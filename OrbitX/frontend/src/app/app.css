@@ -1183,3 +1183,40 @@ html, body { min-height: 100%; background: #07111d url("/assets/orbit-earth-back
 .authority-warning-approved, .authority-warning-broadcast, .authority-warning-completed { border: 1px solid #bfe4d8; background: #f1fbf7; color: #28745d; }
 @media (max-width: 900px) { .authority-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .alert-actions { align-items: flex-start; flex-direction: column; gap: 7px; }.alert-action-buttons { width: 100%; justify-content: space-between; }.authority-record { grid-template-columns: 30px minmax(0, 1fr); }.authority-record > .secondary-button { grid-column: 2; justify-self: start; }.authority-warning-body { align-items: flex-start; flex-direction: column; gap: 12px; }.authority-warning-body .primary-button { width: 100%; } }
+
+/* Leaflet integration */
+.map-leaflet { position:absolute; inset:0; }
+.map-leaflet .leaflet-container { height:100%; width:100%; background:#0c1722; font-family: var(--sans); }
+.leaflet-control-attribution { background: rgba(8,17,27,.82) !important; color:#8fa3b5 !important; font-size:9px !important; }
+.leaflet-control-attribution a { color:#76d2dd !important; }
+.lf-div-icon { background: transparent !important; border: 0 !important; }
+.lf-detection { width:22px; height:22px; display:grid; place-items:center; }
+.lf-detection-core { width:10px; height:10px; border-radius:50%; background:var(--c); border:2px solid #ffe1bf; box-shadow:0 0 0 4px rgba(255,135,51,.16), 0 0 12px color-mix(in srgb, var(--c) 70%, transparent); }
+.lf-incident { width:22px; height:22px; display:grid; place-items:center; position:relative; }
+.lf-incident-core { width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 10px var(--c); }
+.lf-incident-ring { position:absolute; width:20px; height:20px; border-radius:50%; border:1px solid var(--c); opacity:.9; }
+.lf-depot { display:flex; align-items:center; gap:4px; transform:translateX(18px); }
+.lf-depot-dot { width:10px; height:10px; border-radius:2px; background:#36C5D9; box-shadow:0 0 0 3px rgba(54,197,217,.18); transform:rotate(45deg); flex:0 0 auto; }
+.lf-depot-label { color:#dff7fb; font-size:9px; font-weight:600; white-space:nowrap; text-shadow:0 1px 4px #000; background:rgba(8,17,27,.72); padding:2px 5px; border:1px solid rgba(54,197,217,.25); border-radius:4px; }
+.lf-drone { width:28px; height:28px; display:grid; place-items:center; filter:drop-shadow(0 0 6px rgba(54,197,217,.7)); }
+.lf-cluster { width:34px; height:34px; border-radius:50%; background:rgba(11,18,32,.88); border:2px solid; display:grid; place-items:center; font-size:12px; font-weight:700; box-shadow:0 0 14px rgba(0,0,0,.35); }
+.lf-popup { min-width:190px; color:#E8EEF5; font-size:11px; }
+.lf-popup-eyebrow { color:#8998AA; font-size:9px; letter-spacing:.08em; margin-bottom:4px; }
+.lf-popup b { display:block; margin-bottom:8px; font-size:12px; color:#E8EEF5; }
+.lf-popup-grid { display:grid; grid-template-columns:auto 1fr; gap:4px 10px; }
+.lf-popup-grid span:nth-child(odd) { color:#8998AA; }
+.lf-popup-list { display:flex; flex-direction:column; gap:4px; max-height:160px; overflow:auto; }
+.lf-popup-link { background:#111C2E; color:#E8EEF5; border:1px solid #26354a; border-radius:4px; padding:5px 6px; text-align:left; cursor:pointer; font-size:10px; }
+.lf-popup-link:hover { border-color:#36C5D9; color:#36C5D9; }
+.lf-popup-action { margin-top:8px; width:100%; background:#1C2A3D; color:#E8EEF5; border:1px solid rgba(255,135,51,.4); border-radius:6px; padding:7px 8px; cursor:pointer; font-size:11px; }
+.lf-popup-action:hover { background:#26364d; }
+.lf-note { display:block; margin-top:8px; color:#8998AA; font-size:10px; }
+.lf-tooltip { color:#E8EEF5; font-size:10px; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background:#111C2E; color:#E8EEF5; border:1px solid #2a3a52; box-shadow:0 10px 28px rgba(0,0,0,.4); }
+.leaflet-popup-content { margin:10px 12px; }
+.leaflet-popup-close-button { color:#8998AA !important; }
+.leaflet-tooltip { background:#111C2E; color:#E8EEF5; border:1px solid #2a3a52; box-shadow:0 4px 12px rgba(0,0,0,.35); }
+.leaflet-tooltip-top:before { border-top-color:#2a3a52; }
+.map-visual .leaflet-pane { z-index: 1; }
+.map-visual .leaflet-control-container .leaflet-top,
+.map-visual .leaflet-control-container .leaflet-bottom { z-index: 4; }

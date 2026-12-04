@@ -91,6 +91,8 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   const routePhase: NonNullable<MapRoute["phase"]> = !assessment.feasible ? "Preflight" : simulationProgress <= 0 ? "Preflight" : simulationProgress < .34 ? "Outbound" : simulationProgress < .67 ? "Inspection" : simulationProgress < 1 ? "Return" : "Complete";
   const remainingMinutes = Math.max(0, selected.total * (1 - simulationProgress));
   const route = { from: selected.mapPoint, to: selected.mapPoint, waypoints: routePoints, progress: simulationProgress, phase: routePhase, feasible: assessment.feasible };
+  const inspectionCoord: [number, number] = [Math.max(19, Math.min(37.2, target.coordinate[0] + 0.03)), Math.max(-8.5, Math.min(11.8, target.coordinate[1] + 0.04))];
+  const routePath = { coordinates: [selected.coord, target.coordinate, inspectionCoord, selected.coord] as [number, number][], progress: simulationProgress, feasible: assessment.feasible, phase: routePhase };
 
   return (
     <div className="page-content subpage-content flight-page">
@@ -106,7 +108,7 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
         <section className="panel flight-route-panel">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Route size={16} /></span><h2>Algeria · candidate flight path</h2></div><p>{selected.name} <ChevronRight size={13} /> {target.region} incident <ChevronRight size={13} /> inspection <ChevronRight size={13} /> return</p></div><span className="sample-tag">ATLAS-RECON-X1 · SIMULATED</span></div>
           <div className="flight-map-legend"><span><i className="route-dot route-depot-dot" />Depot / return</span><span><i className="route-dot route-target-dot" />Incident</span><span><i className="route-dot route-inspection-dot" />Inspection</span><span className={assessment.feasible ? "route-state-ok" : "route-state-no"}>{assessment.feasible ? routePhase : "Movement held at depot"}</span></div>
-          <MapPanel focus={target.coordinate} selectedDetection={target.id} onDetectionSelect={() => {}} detections={detections} clusters={clusterData} route={route} full />
+          <MapPanel focus={target.coordinate} selectedDetection={target.id} onDetectionSelect={() => {}} detections={detections} clusters={clusterData} route={route} routePath={routePath} full />
           <FlightEventFeed events={allEvents} visibleEvents={visibleEvents} paused={paused} onPauseToggle={() => setPaused((value) => !value)} onReplay={() => { setVisibleEvents(0); setSimulationElapsedMs(0); setSimulationEvents([]); setReturnNoticeAdded(false); setPaused(false); }} />
         </section>
         <aside className="flight-side-column">
