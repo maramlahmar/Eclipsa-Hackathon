@@ -3,6 +3,8 @@
 Generated: 2026-12-04 (data-prep pass)  
 Scope: **data only**. No backend/frontend/module implementation.
 
+**Field contracts (all attributes):** `DATA_CONTRACTS.md` — use this as the schema source of truth to avoid integration conflicts.
+
 ## Use these datasets directly
 
 | Dataset | Path | Format | Status | Notes |

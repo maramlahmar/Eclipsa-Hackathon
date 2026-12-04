@@ -37,6 +37,7 @@ data/
 ## Read first
 
 - **Team handoff:** `04_DOCUMENTATION/DATA_READINESS_HANDOFF.md`
+- **Field contracts (all attributes):** `04_DOCUMENTATION/DATA_CONTRACTS.md`
 - **Validation report:** `04_DOCUMENTATION/DATA_QUALITY/DATA_READINESS_REPORT.json`
 
 ## Rules
