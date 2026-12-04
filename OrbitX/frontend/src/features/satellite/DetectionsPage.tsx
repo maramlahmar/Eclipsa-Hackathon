@@ -4,6 +4,7 @@ import { PageHeading } from "../../components/layout/PageHeading";
 import { DetectionsTable } from "../../components/incidents/DetectionsTable";
 import { api } from "../../services/api";
 import type { Detection, Priority } from "../../types";
+import { useI18n } from "../../i18n/I18nContext";
 
 function toPriority(conf?: string | null, frp?: number | null): Priority {
   const c = (conf || "").toLowerCase();
@@ -14,6 +15,7 @@ function toPriority(conf?: string | null, frp?: number | null): Priority {
 }
 
 export function DetectionsPage({ onSelect }: { onSelect: (item: Detection) => void }) {
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [priorityFilter, setPriorityFilter] = useState("All priorities");
   const [rows, setRows] = useState<Detection[]>([]);
@@ -42,5 +44,5 @@ export function DetectionsPage({ onSelect }: { onSelect: (item: Detection) => vo
     return matchQuery && (priorityFilter === "All priorities" || item.priority === priorityFilter);
   }), [query, priorityFilter, rows]);
 
-  return <div className="page-content subpage-content"><PageHeading eyebrow="INTELLIGENCE" title="Fire intelligence" description="" /><div className="panel detections-full-panel"><div className="table-toolbar"><label className="search-control"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by ID, location, source" /></label><select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}><option>All priorities</option><option>High</option><option>Medium</option><option>Low</option></select><span className="table-result-count">{visible.length} of {rows.length} records</span></div><DetectionsTable rows={visible} onSelect={onSelect} /><div className="table-bottom-note"><Database size={13} />{status === "unavailable" ? "Observation data unavailable." : "Loaded from processed FIRMS observations."}</div></div></div>;
+  return <div className="page-content subpage-content"><PageHeading eyebrow={t("page.detections.eyebrow")} title={t("page.detections.title")} description="" /><div className="panel detections-full-panel"><div className="table-toolbar"><label className="search-control"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("detections.search")} /></label><select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}><option value="All priorities">{t("detections.allPriorities")}</option><option value="High">{t("detections.high")}</option><option value="Medium">{t("detections.medium")}</option><option value="Low">{t("detections.low")}</option></select><span className="table-result-count">{visible.length} / {rows.length} {t("common.records")}</span></div><DetectionsTable rows={visible} onSelect={onSelect} /><div className="table-bottom-note"><Database size={13} />{status === "unavailable" ? t("detections.unavailable") : t("detections.loaded")}</div></div></div>;
 }

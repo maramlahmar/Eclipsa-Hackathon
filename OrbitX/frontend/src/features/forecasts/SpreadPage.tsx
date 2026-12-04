@@ -6,6 +6,7 @@ import { MapPanel } from "../../components/map/MapPanel";
 import { api } from "../../services/api";
 import { loadDetections } from "../../services/data";
 import type { Coordinate, Detection, IncidentCluster } from "../../types";
+import { useI18n } from "../../i18n/I18nContext";
 
 function toCluster(it: any): IncidentCluster {
   const p = String(it?.priority?.priority_category || "MEDIUM").toUpperCase();
@@ -15,6 +16,7 @@ function toCluster(it: any): IncidentCluster {
 }
 
 export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void }) {
+  const { t } = useI18n();
   const [horizon, setHorizon] = useState<ForecastHorizon>(3);
   const [forecast, setForecast] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
@@ -48,19 +50,19 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
     : (detections[0]?.coordinate || [36.75, 3.06] as [number, number]);
   const active = detections.find((item) => item.id === selectedDetection) || detections[0];
 
-  return <div className="page-content subpage-content"><PageHeading eyebrow="FireFuture" title="Fire spread scenarios" description="" />
+  return <div className="page-content subpage-content"><PageHeading eyebrow={t("page.spread.eyebrow")} title={t("page.spread.title")} description="" />
     <div className="autopilot-actions">
-      {p1Forecasts.length > 0 && <select value={selectedP1} onChange={(e)=>{ setSelectedP1(e.target.value); const f=p1Forecasts.find((x:any)=>x.incident_id===e.target.value); if(f) setForecast(f); }}><option value="">Select incident</option>{p1Forecasts.map((f:any)=><option key={f.incident_id} value={f.incident_id}>{String(f.incident_id).slice(-18)}</option>)}</select>}
-      {loading && <span className="sample-tag">UPDATING...</span>}
-      {error && <span className="danger-text">Unavailable</span>}
-      {activeForecast && !loading && <span className="sample-tag">READY</span>}
+      {p1Forecasts.length > 0 && <select value={selectedP1} onChange={(e)=>{ setSelectedP1(e.target.value); const f=p1Forecasts.find((x:any)=>x.incident_id===e.target.value); if(f) setForecast(f); }}><option value="">{t("common.selectIncident")}</option>{p1Forecasts.map((f:any)=><option key={f.incident_id} value={f.incident_id}>{String(f.incident_id).slice(-18)}</option>)}</select>}
+      {loading && <span className="sample-tag">{t("common.updating")}</span>}
+      {error && <span className="danger-text">{t("common.unavailable")}</span>}
+      {activeForecast && !loading && <span className="sample-tag">{t("common.ready")}</span>}
     </div>
     <HorizonSelector value={horizon} onChange={setHorizon} />
-    <div className="forecast-layout"><section className="panel forecast-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Navigation size={16} /></span><h2>Directional scenario area</h2></div></div><span className="sample-tag">T+{horizon}H</span></div>
+    <div className="forecast-layout"><section className="panel forecast-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Navigation size={16} /></span><h2>{t("spread.directional")}</h2></div></div><span className="sample-tag">T+{horizon}H</span></div>
       <div className="spread-map-wrap"><MapPanel focus={activeForecast?.origin_latitude ? activeCoord : focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={detections} clusters={clusters} spread={{ coordinate: activeCoord, horizon }} /></div>
-      <div className="map-footer"><span><span className="legend-symbol legend-detection" />Observation</span><span><span className="legend-symbol legend-priority" />Scenario area</span></div>
+      <div className="map-footer"><span><span className="legend-symbol legend-detection" />{t("map.thermal")}</span><span><span className="legend-symbol legend-priority" />{t("spread.directional")}</span></div>
     </section>
-    <aside className="forecast-side"><section className="panel forecast-result"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={16} /></span><h2>Scenario output</h2></div></div></div><div className="forecast-area"><strong>{String(area)}</strong><span>km²</span></div><div className="forecast-stat"><span>Protected-zone intersection</span><b>{String(exposed)}</b></div><div className="forecast-stat"><span>Estimated time of impact</span><b className="unknown-state">{real?.eta_minutes != null ? `${real.eta_minutes} min` : "Undetermined"}</b></div><div className="forecast-stat"><span>Model status</span><b>{activeForecast?.status || (loading ? "Loading" : "-")}</b></div></section>
-      <section className="panel forecast-inputs"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Database size={16} /></span><h2>Inputs</h2></div></div></div><div className="input-status-row"><span>Wind</span><b>{activeForecast?.wind?.speed_kmh != null ? `${activeForecast.wind.speed_kmh} km/h` : (activeForecast ? "Model input" : "-")}</b></div><div className="input-status-row"><span>Origin</span><b>{activeCoord ? `${activeCoord[0].toFixed(3)}, ${activeCoord[1].toFixed(3)}` : "-"}</b></div><div className="input-status-row"><span>Data</span><b>{activeForecast ? "P1/P2 backend result" : "-"}</b></div><div className="forecast-caution"><AlertTriangle size={14} />{activeForecast?.limitations?.[0] || "ETI remains undetermined when inputs are insufficient."}</div></section></aside></div>
+    <aside className="forecast-side"><section className="panel forecast-result"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={16} /></span><h2>{t("spread.output")}</h2></div></div></div><div className="forecast-area"><strong>{String(area)}</strong><span>km²</span></div><div className="forecast-stat"><span>{t("spread.intersection")}</span><b>{String(exposed)}</b></div><div className="forecast-stat"><span>{t("spread.eti")}</span><b className="unknown-state">{real?.eta_minutes != null ? `${real.eta_minutes} min` : "Undetermined"}</b></div><div className="forecast-stat"><span>{t("spread.modelStatus")}</span><b>{activeForecast?.status || (loading ? "Loading" : "-")}</b></div></section>
+      <section className="panel forecast-inputs"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Database size={16} /></span><h2>{t("spread.inputs")}</h2></div></div></div><div className="input-status-row"><span>{t("common.wind")}</span><b>{activeForecast?.wind?.speed_kmh != null ? `${activeForecast.wind.speed_kmh} km/h` : (activeForecast ? "Model input" : "-")}</b></div><div className="input-status-row"><span>{t("common.origin")}</span><b>{activeCoord ? `${activeCoord[0].toFixed(3)}, ${activeCoord[1].toFixed(3)}` : "-"}</b></div><div className="input-status-row"><span>{t("common.data")}</span><b>{activeForecast ? t("spread.dataP1P2") : "-"}</b></div><div className="forecast-caution"><AlertTriangle size={14} />{activeForecast?.limitations?.[0] || t("spread.etiNote")}</div></section></aside></div>
   </div>;
 }

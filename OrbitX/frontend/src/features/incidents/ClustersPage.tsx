@@ -6,6 +6,7 @@ import { loadDetections } from "../../services/data";
 import { PriorityBadge } from "../../components/incidents/PriorityBadge";
 import { MapPanel } from "../../components/map/MapPanel";
 import type { Coordinate, Detection, IncidentCluster } from "../../types";
+import { useI18n } from "../../i18n/I18nContext";
 
 function toCluster(it: any): IncidentCluster {
   const p = String(it?.priority?.priority_category || "MEDIUM").toUpperCase();
@@ -36,6 +37,7 @@ function toCluster(it: any): IncidentCluster {
 const priorityColors: Record<string,string> = { Critical: "#ef4444", High: "#f97316", Medium: "#eab308", Low: "#22c55e" };
 
 export function ClustersPage({ focus, onSelectCluster, selectedCluster }: { focus: Coordinate | null; onSelectCluster: (cluster: IncidentCluster) => void; selectedCluster: string }) {
+  const { t } = useI18n();
   const [detections, setDetections] = useState<Detection[]>([]);
   const [p1Items, setP1Items] = useState<any[]>([]);
   const [busy, setBusy] = useState(false);
@@ -62,12 +64,12 @@ export function ClustersPage({ focus, onSelectCluster, selectedCluster }: { focu
   const hypotheses = realHypotheses.length ? realHypotheses.slice(0,4).map((h:any)=>{ const id = h.hypothesis_id || h.hypothesis || h.name || ''; return { name: h.hypothesis_label || HN[id] || id || 'Hypothesis', evidence: h.evidence_summary || h.summary || h.rationale || (h.status ? `Status: ${h.status}` : '') }; }) : [];
   const scores = realHypotheses.length ? realHypotheses.slice(0,4).map((h:any)=>Number(h.support_score_0_100 ?? h.net_heuristic_score_0_100 ?? h.score_0_100 ?? h.score ?? 0)) : [];
 
-  return <div className="page-content subpage-content"><PageHeading eyebrow="FireFingerprint" title="Incident intelligence" description="" />
+  return <div className="page-content subpage-content"><PageHeading eyebrow={t("page.clusters.eyebrow")} title={t("page.clusters.title")} description="" />
     <div className="cluster-page-grid">
       <section className="panel cluster-list-panel">
-        <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Layers2 size={16} /></span><h2>Candidate incidents</h2></div></div><span className="alert-total">{String(clusters.length).padStart(2,"0")}</span></div>
-        <div className="cluster-list">{clusters.map((item) => <button key={item.id} className={"cluster-list-item " + (selectedCluster === item.id ? "cluster-list-active" : "")} onClick={() => onSelectCluster(item)}><div className="cluster-list-top"><span className="cluster-id"><span className="cluster-small-dot" style={{ background: priorityColors[item.priority] }} />{String(item.id).slice(-10)}</span><PriorityBadge level={item.priority} /></div><strong>{item.region}</strong><div className="cluster-list-meta"><span><CircleDot size={12} />{item.count} observations</span><span>{item.period || "-"}</span></div></button>)}
-          {!clusters.length && <div className="alert-empty">{busy ? "Loading..." : "No incidents"}</div>}
+        <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Layers2 size={16} /></span><h2>{t("clusters.candidateIncidents")}</h2></div></div><span className="alert-total">{String(clusters.length).padStart(2,"0")}</span></div>
+        <div className="cluster-list">{clusters.map((item) => <button key={item.id} className={"cluster-list-item " + (selectedCluster === item.id ? "cluster-list-active" : "")} onClick={() => onSelectCluster(item)}><div className="cluster-list-top"><span className="cluster-id"><span className="cluster-small-dot" style={{ background: priorityColors[item.priority] }} />{String(item.id).slice(-10)}</span><PriorityBadge level={item.priority} /></div><strong>{item.region}</strong><div className="cluster-list-meta"><span><CircleDot size={12} />{item.count} {t("common.observations")}</span><span>{item.period || "-"}</span></div></button>)}
+          {!clusters.length && <div className="alert-empty">{busy ? t("common.loading") : t("common.noIncidents")}</div>}
         </div>
       </section>
       <div className="cluster-detail-column">
@@ -76,13 +78,13 @@ export function ClustersPage({ focus, onSelectCluster, selectedCluster }: { focu
           <MapPanel focus={focus || active?.coordinate || null} selectedDetection={null} onDetectionSelect={() => {}} detections={detections} clusters={clusters} />
         </section>
         <section className="panel cluster-stats-panel">
-          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Activity size={16} /></span><h2>Hypothesis assessment</h2></div></div>{active && <PriorityBadge level={active.priority as any} />}</div>
+          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Activity size={16} /></span><h2>{t("clusters.hypothesisAssessment")}</h2></div></div>{active && <PriorityBadge level={active.priority as any} />}</div>
           {active ? <>
-            <div className="cluster-stat-grid"><div><span>Observations</span><b>{active.count}</b></div><div><span>Extent</span><b>{active.extent}</b></div><div><span>Observation window</span><b>{active.period || "-"}</b></div><div><span>Mean FRP</span><b>{Number(active.avgFrp||0).toFixed(1)} <small>MW</small></b></div></div>
+            <div className="cluster-stat-grid"><div><span>{t("clusters.observations")}</span><b>{active.count}</b></div><div><span>{t("clusters.extent")}</span><b>{active.extent}</b></div><div><span>{t("clusters.window")}</span><b>{active.period || "-"}</b></div><div><span>{t("clusters.meanFrp")}</span><b>{Number(active.avgFrp||0).toFixed(1)} <small>MW</small></b></div></div>
             <div className="hypothesis-list">{hypotheses.map((item: any, i: number) => <div className="hypothesis-row" key={item.name}><div className="hypothesis-label"><b>{item.name}</b><small>{item.evidence}</small></div><div className="hypothesis-track"><i style={{ width: (scores[i]||0) + "%" }} /></div><strong>{scores[i]||0}<small>/100</small></strong></div>)}
-              {!hypotheses.length && <div className="alert-empty">No hypothesis data</div>}
+              {!hypotheses.length && <div className="alert-empty">{t("common.noHypothesisData")}</div>}
             </div>
-          </> : <div className="alert-empty">{busy ? "Loading..." : "No incident selected"}</div>}
+          </> : <div className="alert-empty">{busy ? t("common.loading") : t("common.noIncidentSelected")}</div>}
         </section>
       </div>
     </div>

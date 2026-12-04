@@ -4,6 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Crosshair, Maximize2, Minus, Plane, Plus, X } from 'lucide-react';
 import type { Coordinate, Detection, IncidentCluster, MapRoute } from '../../types';
+import { useI18n } from "../../i18n/I18nContext";
 import { priorityColors } from '../../features/incidents/priority';
 import { PriorityBadge } from '../incidents/PriorityBadge';
 import { candidateDepots } from '../../features/uav/missionData';
@@ -82,6 +83,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
   spread?: { coordinate: Coordinate; horizon: number } | null;
   geofences?: any;
 }) {
+  const { t } = useI18n();
   const [showDetections, setShowDetections] = useState(true);
   const [showClusters, setShowClusters] = useState(true);
   const [showPriority, setShowPriority] = useState(true);
@@ -173,7 +175,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
             }
             const item = items[0]; const color = toneForPriority(item.priority);
             return <Marker key={item.id} position={[item.coordinate[0], item.coordinate[1]]} icon={makeIcon('detection', color)} eventHandlers={{ click: () => onDetectionSelect(item) }}>
-              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">THERMAL DETECTION</div><b>{item.id}</b><div className="lf-popup-grid"><span>Location</span><span>{item.region}</span><span>Lat/Lng</span><span>{item.coordinate[0].toFixed(3)}, {item.coordinate[1].toFixed(3)}</span><span>Severity</span><span style={{color}}>{item.priority}</span><span>Status</span><span>{item.confidence} confidence</span><span>Acquired</span><span>{item.acquired}</span><span>FRP</span><span>{item.frp.toFixed(1)} MW</span></div>{onSendDrone && <button className="lf-popup-action" onClick={() => onSendDrone(item)}>Open mission</button>}</div></Popup>
+              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">THERMAL DETECTION</div><b>{item.id}</b><div className="lf-popup-grid"><span>Location</span><span>{item.region}</span><span>Lat/Lng</span><span>{item.coordinate[0].toFixed(3)}, {item.coordinate[1].toFixed(3)}</span><span>Severity</span><span style={{color}}>{item.priority}</span><span>Status</span><span>{item.confidence} confidence</span><span>Acquired</span><span>{item.acquired}</span><span>FRP</span><span>{item.frp.toFixed(1)} MW</span></div>{onSendDrone && <button className="lf-popup-action" onClick={() => onSendDrone(item)}>{t("common.openMission")}</button>}</div></Popup>
               <Tooltip direction="top" offset={[0,-8]} opacity={0.95}><span className="lf-tooltip">{item.region} · {item.id}</span></Tooltip>
             </Marker>;
           })}
@@ -197,14 +199,14 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
       </div>
 
       <div className="map-overlay-grid" />
-      {!full && selectedItem && onSendDrone && <aside className="map-selection-card"><div className="map-selection-top"><div><small>SELECTED INCIDENT</small><b>{selectedItem.region}</b></div>{onClearSelection && <button className="map-selection-close" onClick={onClearSelection} aria-label="Close selected hotspot"><X size={14} /></button>}</div><div className="map-selection-meta"><PriorityBadge level={selectedItem.priority} /><span>{selectedItem.frp.toFixed(1)} MW · {selectedItem.confidence}</span></div><button className="primary-button" onClick={() => onSendDrone(selectedItem)}><Plane size={15} />Open mission</button><small className="map-selection-note">Starts a mission simulation after the P04 safety check.</small></aside>}
+      {!full && selectedItem && onSendDrone && <aside className="map-selection-card"><div className="map-selection-top"><div><small>SELECTED INCIDENT</small><b>{selectedItem.region}</b></div>{onClearSelection && <button className="map-selection-close" onClick={onClearSelection} aria-label="Close selected hotspot"><X size={14} /></button>}</div><div className="map-selection-meta"><PriorityBadge level={selectedItem.priority} /><span>{selectedItem.frp.toFixed(1)} MW · {selectedItem.confidence}</span></div><button className="primary-button" onClick={() => onSendDrone(selectedItem)}><Plane size={15} />{t("common.openMission")}</button><small className="map-selection-note">Starts a mission simulation after the P04 safety check.</small></aside>}
 
       <div className="map-layer-switcher" aria-label="Map layers">
-        <button className={showDetections ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDetections(!showDetections)} aria-pressed={showDetections}><span className="layer-dot layer-orange" />Thermal observations</button>
-        <button className={showClusters ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowClusters(!showClusters)} aria-pressed={showClusters}><span className="layer-dot layer-gold" />Candidate incidents</button>
-        <button className={showPriority ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowPriority(!showPriority)} aria-pressed={showPriority}><span className="layer-dot layer-red" />Risk areas</button>
-        <button className={showDepots ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDepots(!showDepots)} aria-pressed={showDepots}><span className="layer-dot layer-cyan" />UAV depots</button>
-        <button className={showGeofences ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowGeofences(!showGeofences)} aria-pressed={showGeofences}><span className="layer-dot layer-red" />Geofences</button>
+        <button className={showDetections ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDetections(!showDetections)} aria-pressed={showDetections}><span className="layer-dot layer-orange" />{t("map.thermal")}</button>
+        <button className={showClusters ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowClusters(!showClusters)} aria-pressed={showClusters}><span className="layer-dot layer-gold" />{t("map.candidates")}</button>
+        <button className={showPriority ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowPriority(!showPriority)} aria-pressed={showPriority}><span className="layer-dot layer-red" />{t("map.risk")}</button>
+        <button className={showDepots ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDepots(!showDepots)} aria-pressed={showDepots}><span className="layer-dot layer-cyan" />{t("map.depots")}</button>
+        <button className={showGeofences ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowGeofences(!showGeofences)} aria-pressed={showGeofences}><span className="layer-dot layer-red" />{t("map.geofences")}</button>
       </div>
       <div className="map-scale">ALGERIA <span /> OSM</div>
       <div className="map-caption"><span className="map-caption-pulse" />OpenStreetMap · OpenStreetMap</div>

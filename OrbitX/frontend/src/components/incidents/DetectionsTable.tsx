@@ -1,5 +1,6 @@
 import { ArrowUpRight, Satellite } from "lucide-react";
 import type { Detection } from "../../types";
+import { useI18n } from "../../i18n/I18nContext";
 import { priorityColors, sortByPriority } from "../../features/incidents/priority";
 import { PriorityBadge } from "./PriorityBadge";
 
@@ -8,11 +9,12 @@ export function DetectionsTable({ rows, onSelect, compact = false }: {
   onSelect: (item: Detection) => void;
   compact?: boolean;
 }) {
+  const { t } = useI18n();
   const orderedRows = sortByPriority(rows);
   return (
     <div className="table-scroll">
       <table className="detection-table">
-        <thead><tr><th>Observation</th><th>Location</th><th>Input source</th><th>Confidence</th><th>FRP</th><th>Replay time</th><th>Priority</th>{!compact && <th />}</tr></thead>
+        <thead><tr><th>Observation</th><th>{t("common.origin")}</th><th>Input source</th><th>Confidence</th><th>FRP</th><th>Replay time</th><th>{t("common.decision")}</th>{!compact && <th />}</tr></thead>
         <tbody>{orderedRows.map((item) => (
           <tr key={item.id} onClick={() => onSelect(item)}>
             <td><span className="id-cell"><span className="table-observation-dot" style={{ background: priorityColors[item.priority] }} />{item.id}</span></td>
