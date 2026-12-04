@@ -49,7 +49,7 @@ function FocusController({ focus, selected, detections, clusters, depots }: { fo
 function ZoomControls({ onReset }: { onReset: () => void }) {
   const map = useMap();
   return <div className="map-tools">
-    <button aria-label="Center map" title="Center map" onClick={() => { onReset(); map.setView([28.4, 2.5], 5); }}><Crosshair size={15} /></button>
+    <button aria-label="Center map" title="Center map" onClick={() => { onReset(); map.setView([28.7, 2.5], 6); }}><Crosshair size={15} /></button>
     <button aria-label="Zoom out" title="Zoom out" onClick={() => map.zoomOut()}><Minus size={15} /></button>
     <button aria-label="Zoom in" title="Zoom in" onClick={() => map.zoomIn()}><Plus size={15} /></button>
     <button aria-label="Expand map" title="Expand map" onClick={(event) => { const el = (event.currentTarget as HTMLElement).closest('.map-visual'); if (el && !document.fullscreenElement) void (el as any).requestFullscreen?.(); else if (document.fullscreenElement) void document.exitFullscreen(); setTimeout(() => map.invalidateSize(), 150); }}><Maximize2 size={15} /></button>
@@ -134,7 +134,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
   return (
     <div className={"map-visual " + (full ? "map-visual-full" : "") }>
       <div className="map-art map-leaflet">
-        <MapContainer center={[28.4, 2.5]} zoom={5} minZoom={4} maxZoom={14} scrollWheelZoom={true} style={{ height: '100%', width: '100%' }} zoomControl={false}>
+        <MapContainer center={[28.7, 2.5]} zoom={6} minZoom={4} maxZoom={14} scrollWheelZoom={true} style={{ height: '100%', width: '100%' }} zoomControl={false}>
           <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
           <FocusController focus={focus} selected={selectedDetection} detections={detections} clusters={clusters} depots={depotList} />
           <ZoomControls onReset={() => setResetKey(v=>v+1)} />

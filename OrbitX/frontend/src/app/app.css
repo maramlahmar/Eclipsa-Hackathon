@@ -165,9 +165,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .alert-meta { display: flex; align-items: center; gap: 12px; color: #73869a; font: 12px var(--mono); }
 .alert-meta span { display: inline-flex; align-items: center; gap: 4px; }
 .alert-meta svg { color: #7593a4; }
-.alert-actions { display: flex; align-items: center; justify-content: space-between; min-height: 27px; padding: 0 9px; border-top: 1px solid rgba(138, 160, 184, .08); background: rgba(5, 12, 20, .22); }
-.cluster-link { display: inline-flex; align-items: center; gap: 5px; color: #81abb2; font: 12px var(--mono); }
-.alert-plan { display: inline-flex; align-items: center; gap: 2px; padding: 3px 0 3px 7px; border: 0; background: transparent; color: #72c9d2; cursor: pointer; font-size: 12px; font-weight: 600; }
+.alert-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; min-height: 34px; padding: 8px 12px; border-top: 1px solid rgba(138, 160, 184, .08); background: rgba(5, 12, 20, .22); }
+.cluster-link { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; color: #81abb2; font: 12px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1 1 140px; }
+.alert-plan { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #72c9d2; cursor: pointer; font-size: 12px; font-weight: 600; white-space: nowrap; flex: 0 0 auto; }
 .alert-list-link { margin: 10px 13px 12px auto; }
 
 .map-visual { position: relative; height: 345px; overflow: hidden; background: #0c1b29; isolation: isolate; }
@@ -1125,7 +1125,7 @@ html, body { min-height: 100%; background: #07111d url("/assets/orbit-earth-back
 
 /* Operational handoff and authority coordination surfaces. */
 .alert-action-buttons { display: flex; align-items: center; gap: 8px; }
-.alert-contact { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: transparent; color: #167fa7; font-size: 12px; font-weight: 700; cursor: pointer; }
+.alert-contact { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #167fa7; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
 .alert-contact:hover { color: #0d5f84; }
 .operational-handoff-panel { min-height: 0; }
 .handoff-list { display: grid; gap: 0; padding: 0 16px; }
@@ -1330,7 +1330,7 @@ p, span, label, small, b, strong, td, th, li, h1, h2, h3, h4, h5, h6, button, a,
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 10px 12px; line-height: 1.45; vertical-align: top; }
-.alert-place, .alert-reason, .alert-id, .cluster-link, .mission-target, .mission-preview-bottom span { overflow-wrap: anywhere; }
+.alert-place, .alert-reason, .alert-id, .mission-target, .mission-preview-bottom span { overflow-wrap: anywhere; }
 .nav-item span { white-space: nowrap; }
 .user-chip b, .user-chip small { white-space: nowrap; }
 .breadcrumb b, .breadcrumb span { white-space: nowrap; }
@@ -1507,3 +1507,11 @@ th, td { padding: 10px 12px !important; }
   .panel { padding: var(--space-3) !important; }
   th, td { padding: 10px 12px !important; }
 }
+
+
+/* Alert footer layout fix */
+.alert-actions { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px 12px !important; flex-wrap: wrap !important; min-height: 40px !important; padding: 8px 12px !important; }
+.alert-action-buttons { display: inline-flex !important; align-items: center !important; gap: 12px !important; flex: 0 0 auto !important; margin-left: auto; }
+.cluster-link { min-width: 0 !important; max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; flex: 1 1 120px !important; }
+.alert-contact, .alert-plan { white-space: nowrap !important; flex: 0 0 auto !important; }
+.alert-id { white-space: nowrap; }
