@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "../services/api";
 import { Check } from "lucide-react";
 import { HeaderBar } from "../components/layout/HeaderBar";
 import { Sidebar } from "../components/layout/Sidebar";
@@ -34,6 +35,11 @@ export default function App() {
   const [missionTarget, setMissionTarget] = useState<string | undefined>();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toast, setToast] = useState("");
+  const [backendStatus, setBackendStatus] = useState<"checking"|"ok"|"down">("checking");
+
+  useEffect(() => {
+    api.health().then(() => setBackendStatus("ok")).catch(() => setBackendStatus("down"));
+  }, []);
 
   function selectDetection(item: Detection) {
     setSelectedDetection(item.id);
