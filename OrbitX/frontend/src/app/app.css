@@ -1266,3 +1266,11 @@ table td { color: #cfdbe6 !important; }
 .autopilot-actions { padding: 8px 0; gap: 10px; }
 .sample-tag { color: #cfdbe6 !important; font-weight: 600; }
 button { font-weight: 600; }
+
+
+/* Margins */
+.panel { margin-bottom: 16px !important; }
+.panel-heading { margin-bottom: 12px !important; }
+.metric-card, .card, .mission-preview-card, .alert-card, .authority-record, .audit-item { margin-bottom: 12px !important; }
+.autopilot-actions { margin: 10px 0 !important; gap: 10px; }
+table th, table td { padding: 8px 10px !important; }
