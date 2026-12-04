@@ -94,9 +94,18 @@ function MissionCoverage() {
   async function runRealPlan() {
     setLoading(true); setError(null);
     try {
+      let inc:any = null;
+      try {
+        const p1 = await api.p1Incidents?.(10);
+        const items = (p1?.items || []);
+        inc = items.find((it:any)=>String(it?.priority?.priority_category||'').includes('HIGH')) || items[0] || null;
+      } catch {}
+      const lat = Number(inc?.latitude ?? inc?.centroid_latitude ?? 36.75);
+      const lon = Number(inc?.longitude ?? inc?.centroid_longitude ?? 3.06);
+      const d = 0.01;
       const result = await api.p5Plan({
-        incident_id: "INCIDENT",
-        target_polygon: [[36.75,3.05],[36.75,3.06],[36.76,3.06],[36.76,3.05],[36.75,3.05]],
+        incident_id: inc?.incident_id || "INCIDENT",
+        target_polygon: [[lat-d,lon-d],[lat-d,lon+d],[lat+d,lon+d],[lat+d,lon-d],[lat-d,lon-d]],
         sensor_swath_m: 450,
         overlap: overlap/100,
         cruise_speed_kmh: 65,
@@ -123,8 +132,16 @@ function MissionAutopilot() {
   async function runP6() {
     setP6err(null);
     try {
-      const prev = { mission_id:"MISSION-1", incident_id:"INCIDENT", phase:"IN_FLIGHT", depot_id:"DEPOT-TIZI", target_latitude:36.712, target_longitude:4.052, battery_pct:83, wind_speed_kmh:24, wind_bearing_deg:315, wind_coverage_status:"ok" };
-      const cur = { ...prev, wind_speed_kmh: windShift?46:24, target_latitude: incidentExpansion?36.722:36.712, battery_pct: windShift?76:78 };
+      let inc:any = null;
+      try {
+        const p1 = await api.p1Incidents?.(10);
+        const items = (p1?.items || []);
+        inc = items.find((it:any)=>String(it?.priority?.priority_category||'').includes('HIGH')) || items[0] || null;
+      } catch {}
+      const lat = Number(inc?.latitude ?? inc?.centroid_latitude ?? 36.712);
+      const lon = Number(inc?.longitude ?? inc?.centroid_longitude ?? 4.052);
+      const prev = { mission_id:"MISSION-1", incident_id: inc?.incident_id || "INCIDENT", phase:"IN_FLIGHT", depot_id:"DEPOT-TIZI", target_latitude:lat, target_longitude:lon, battery_pct:83, wind_speed_kmh:24, wind_bearing_deg:315, wind_coverage_status:"ok" };
+      const cur = { ...prev, wind_speed_kmh: windShift?46:24, target_latitude: incidentExpansion? lat+0.01 : lat, target_longitude: incidentExpansion? lon+0.01 : lon, battery_pct: windShift?76:78 };
       const res = await api.p6Assess({ previous: prev, current: cur, inspection_duration_min: 10 });
       setP6(res);
     } catch(e:any){ setP6err(e.message||"Backend unavailable"); }
