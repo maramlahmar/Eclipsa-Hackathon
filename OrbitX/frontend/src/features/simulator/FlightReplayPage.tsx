@@ -5,7 +5,7 @@ import { MapPanel } from "../../components/map/MapPanel";
 import { FlightEventFeed } from "../../components/simulator/FlightEventFeed";
 import { mapPositions } from "../../components/map/mapLocations";
 import { assessCandidateDepots, UAV_SIMULATION_CONFIG } from "../uav/missionAssessment";
-import { fallbackClusters as clusterData, fallbackDetections as detections } from "../../services/data";
+import { fallbackClusters as clusterData, loadDetections } from "../../services/data";
 import { p5TelemetrySocket } from "../../services/websocket";
 import type { Detection, MapRoute } from "../../types";
 import type { FlightEvent, MissionAssessmentRow } from "../uav/types";
@@ -20,12 +20,12 @@ function buildFlightEvents(target: Detection, rows: MissionAssessmentRow[], sele
     ];
   }
   return [
-    { time: "T+00:00", title: "P04 assessment · CONDITIONAL", detail: `${selected.id} is the only candidate that passes the illustrative endurance, wind and reserve checks. Depot status is unverified.`, tone: "info" },
-    { time: "T+00:02", title: "Demo mission started", detail: `Atlas-Recon-X1 departs ${selected.id} in this local simulation. This does not control a physical aircraft.`, tone: "success" },
+    { time: "T+00:00", title: "P04 assessment · CONDITIONAL", detail: `${selected.id} is the only candidate that passes the estimated endurance, wind and reserve checks. Depot status is unverified.`, tone: "info" },
+    { time: "T+00:02", title: "Mission started", detail: `Atlas-Recon-X1 departs ${selected.id} in this `, tone: "success" },
     { time: "T+00:05", title: "Route update · en route", detail: `${target.region} candidate area · ${(selected.distance * 2).toFixed(1)} km round trip · NW wind scenario 24 km/h.`, tone: "info" },
-    { time: "T+00:08", title: "Perimeter scan update", detail: `Scenario scan is focused on ${target.region}. The hotspot remains an unconfirmed candidate.`, tone: "warning" },
+    { time: "T+00:08", title: "Perimeter scan update", detail: `Scan focused on ${target.region}. The hotspot remains an unconfirmed candidate.`, tone: "warning" },
     { time: "T+00:10", title: "Return leg started", detail: `Inspection waypoint complete. The simulated aircraft is following the planned return path to ${selected.id}.`, tone: "info" },
-    { time: "T+00:11", title: "Priority alert added to replay feed", detail: `Internal EOC demo update · ${target.priority.toUpperCase()} · ${target.id}. No public warning or message was sent.`, tone: target.priority === "Critical" ? "critical" : "warning" },
+    { time: "T+00:11", title: "Priority alert added to replay feed", detail: `Alert · ${target.priority.toUpperCase()} · ${target.id}. `, tone: target.priority === "Critical" ? "critical" : "warning" },
     { time: "T+00:14", title: "Mission report saved locally", detail: `Simulated route complete. Modeled return reserve: ${selected.reserve.toFixed(0)}%. Human authorization remains required.`, tone: "success" },
   ];
 }
@@ -47,8 +47,9 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   const [simulationElapsedMs, setSimulationElapsedMs] = useState(0);
   const [simulationEvents, setSimulationEvents] = useState<FlightEvent[]>([]);
   const [returnNoticeAdded, setReturnNoticeAdded] = useState(false);
+  const detections = target ? [target] : [];
   const allEvents = [...events, ...simulationEvents];
-  const launchEvent = events.findIndex((event) => event.title === "Demo mission started");
+  const launchEvent = events.findIndex((event) => event.title === "Mission started");
   const missionStarted = (launchEvent >= 0 && visibleEvents > launchEvent) || wsStatus === "connected" || wsStatus === "done";
   const simulationDurationMs = assessment ? Math.max(8000, Math.min(18000, assessment.selected.total * 220)) : 12000;
   const localProgress = missionStarted && assessment?.feasible ? Math.max(0, Math.min(1, simulationElapsedMs / simulationDurationMs)) : 0;
@@ -128,7 +129,7 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
         </section>
         <aside className="flight-side-column">
           <section className="panel flight-decision-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><ShieldCheck size={16} /></span><h2>P04 mission decision</h2></div><p>Both candidate depots assessed</p></div><span className={assessment.feasible ? "model-go" : "model-no-go"}>{assessment.feasible ? "CONDITIONAL" : "NO-GO"}</span></div><div className="flight-depot-list">{assessmentRows.map((row) => <div key={row.id} className="flight-depot-row"><div><b>{row.id}</b><small>{row.name} · {(row.distance * 2).toFixed(1)} km round trip</small></div><span className={row.feasible ? "model-go" : "model-no-go"}>{row.feasible ? "GO · model" : "NO-GO"}</span></div>)}</div><div className="flight-decision-note"><AlertTriangle size={14} /><span>{assessment.feasible ? "Model passes with conditions. Depot availability, wind observations and permissions still need operator validation." : "No flight is simulated because neither candidate depot passes the modeled endurance and reserve checks."}</span></div></section>
-                    <section className="panel flight-telemetry-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Activity size={16} /></span><h2>Replay telemetry</h2></div><p>{wsStatus === "connected" || wsStatus === "done" ? "Live telemetry (WebSocket)" : "Illustrative values — no live link"}</p></div></div><div className="flight-telemetry-grid"><div><span>Mission state</span><b>{assessment.feasible ? routePhase === "Complete" ? "Complete" : routePhase === "Return" ? "Returning to depot" : "In progress" : "Held at depot"}</b></div><div><span>Wind scenario</span><b>NW — {UAV_SIMULATION_CONFIG.windKmh} km/h</b></div><div><span>Position</span><b>{wsFrame?.latitude ? `${Number(wsFrame.latitude).toFixed(4)}, ${Number(wsFrame.longitude).toFixed(4)}` : (routePhase === "Inspection" ? "Inspection waypoint" : routePhase === "Return" ? selected.id + " return leg" : routePhase === "Complete" ? selected.id : routePhase === "Outbound" ? target.region + " outbound" : selected.id)}</b></div><div><span>Route progress</span><b>{wsFrame?.progress_pct != null ? Number(wsFrame.progress_pct).toFixed(0) : (simulationProgress * 100).toFixed(0)}% — {wsFrame?.battery_pct != null ? Number(wsFrame.battery_pct).toFixed(0) : batteryPct.toFixed(0)}% battery</b></div></div>{returnThresholdReached && <div className="flight-return-warning"><AlertTriangle size={14} />Drone returning to depot — battery reached the required return reserve.</div>}</section>
+                    <section className="panel flight-telemetry-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Activity size={16} /></span><h2>Replay telemetry</h2></div><p>{wsStatus === "connected" || wsStatus === "done" ? "Live telemetry (WebSocket)" : "Values — no live link"}</p></div></div><div className="flight-telemetry-grid"><div><span>Mission state</span><b>{assessment.feasible ? routePhase === "Complete" ? "Complete" : routePhase === "Return" ? "Returning to depot" : "In progress" : "Held at depot"}</b></div><div><span>Wind scenario</span><b>NW — {UAV_SIMULATION_CONFIG.windKmh} km/h</b></div><div><span>Position</span><b>{wsFrame?.latitude ? `${Number(wsFrame.latitude).toFixed(4)}, ${Number(wsFrame.longitude).toFixed(4)}` : (routePhase === "Inspection" ? "Inspection waypoint" : routePhase === "Return" ? selected.id + " return leg" : routePhase === "Complete" ? selected.id : routePhase === "Outbound" ? target.region + " outbound" : selected.id)}</b></div><div><span>Route progress</span><b>{wsFrame?.progress_pct != null ? Number(wsFrame.progress_pct).toFixed(0) : (simulationProgress * 100).toFixed(0)}% — {wsFrame?.battery_pct != null ? Number(wsFrame.battery_pct).toFixed(0) : batteryPct.toFixed(0)}% battery</b></div></div>{returnThresholdReached && <div className="flight-return-warning"><AlertTriangle size={14} />Drone returning to depot — battery reached the required return reserve.</div>}</section>
           <button className="secondary-button flight-back-button" onClick={onChooseTarget}><MapPinned size={15} />Choose another candidate</button>
         </aside>
       </div>

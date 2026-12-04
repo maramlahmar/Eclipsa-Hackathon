@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, ArrowUpRight, BellRing, Check, ChevronRight, Clock3, MessageSquare, ShieldAlert, ShieldCheck } from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
-import { fallbackAlerts as alerts } from "../../services/data";
+import { api } from "../../services/api";
 import type { AlertItem, NotificationState, PublicWarningState } from "../../types";
 import { demonstrationAuthorities } from "./authorityData";
 
@@ -20,7 +20,9 @@ function nextWarningState(state: PublicWarningState) {
 
 export function AuthorityPage({ selectedAlertId, onOpenAlertCenter, role = "operator" }: { selectedAlertId: string | null; onOpenAlertCenter: () => void; role?: "operator" | "supervisor" | "admin" }) {
   const canCoordinate = role === "supervisor" || role === "admin";
+  const [alerts, setAlerts] = useState<any[]>([]);
   const [notificationStates, setNotificationStates] = useState<Record<string, NotificationState>>(() => Object.fromEntries(demonstrationAuthorities.map((authority) => [authority.id, authority.state])));
+  useEffect(() => { api.p3Alerts().then((r:any)=>setAlerts(r?.items||[])).catch(()=>{}); }, []);
   const [warningState, setWarningState] = useState<PublicWarningState>("Not Issued");
   const selectedAlert: AlertItem = useMemo(() => alerts.find((item) => item.id === selectedAlertId) || alerts.find((item) => item.priority === "Critical") || alerts[0], [selectedAlertId]);
   const acknowledgedCount = Object.values(notificationStates).filter((state) => state === "Acknowledged").length;

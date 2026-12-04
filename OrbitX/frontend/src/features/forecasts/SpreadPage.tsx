@@ -18,7 +18,7 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
   const [selectedP1, setSelectedP1] = useState<string>("");
   useEffect(() => { loadDetections(200).then(setDetections); }, []);
   const active = detections.find((item) => item.id === selectedDetection) || detections[0];
-  const scenarios: Record<number, { area: string; exposed: string }> = { 1: { area: "2.4", exposed: "No intersection" }, 3: { area: "5.7", exposed: "1 illustrative zone" }, 6: { area: "9.1", exposed: "2 illustrative zones" } };
+  const scenarios: Record<number, { area: string; exposed: string }> = { 1: { area: "-", exposed: "-" }, 3: { area: "-", exposed: "-" }, 6: { area: "-", exposed: "-" } };
 
   async function runForecast() {
     setLoading(true); setError(null);
