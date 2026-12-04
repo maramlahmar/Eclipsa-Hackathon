@@ -33,11 +33,12 @@ async def p5_telemetry(ws: WebSocket):
         req = CoverageRequest.model_validate(payload)
         plan = svc.plan(req)
         sim = svc.simulate(plan, cruise_speed_kmh=req.cruise_speed_kmh, tick_s=2.0)
-        await ws.send_json({"type": "plan", "plan": plan.model_dump()})
+        mission_id = plan.mission_id
+        await ws.send_json({"type": "plan", "mission_id": mission_id, "plan": plan.model_dump()})
         for frame in sim.frames:
-            await ws.send_json({"type": "telemetry", "frame": frame.model_dump()})
+            await ws.send_json({"type": "telemetry", "mission_id": mission_id, "frame": frame.model_dump()})
             await asyncio.sleep(0.05)
-        await ws.send_json({"type": "done", "final": {"progress_pct": 100.0, "coverage_pct": sim.final_coverage_pct, "battery_pct": sim.final_battery_pct}})
+        await ws.send_json({"type": "done", "mission_id": mission_id, "final": {"progress_pct": 100.0, "coverage_pct": sim.final_coverage_pct, "battery_pct": sim.final_battery_pct}})
     except WebSocketDisconnect:
         return
     except Exception as e:
