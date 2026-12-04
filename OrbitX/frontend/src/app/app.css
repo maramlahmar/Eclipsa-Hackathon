@@ -1279,3 +1279,10 @@ table th, table td { padding: 8px 10px !important; }
 
 /* Titles */
 .map-heading h2, .panel-heading h2, .page-heading h2, .section-title, .panel-title-row h2, .panel-heading p, .page-heading p { color: #5f7488 !important; }
+
+
+/* Charts sizing */
+.charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.chart-panel { min-width: 0; overflow: hidden; }
+.chart-svg { width: 100%; height: auto; max-height: 220px; display: block; }
+@media (max-width: 1100px) { .charts-grid { grid-template-columns: 1fr; } }
