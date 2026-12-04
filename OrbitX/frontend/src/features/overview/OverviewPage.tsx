@@ -91,10 +91,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
       </div>
       <OverviewCharts />
       <div className="secondary-grid">
-        <section className="panel handoff-panel">
-          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Database size={16} /></span><h2>Operational handoff</h2></div></div></div>
-          <div className="handoff-list"><button onClick={() => onPageChange("detections")}><div><span>Fire intelligence</span></div><ArrowUpRight size={14} /></button><button onClick={() => onPageChange("clusters")}><div><span>Incidents</span></div><ArrowUpRight size={14} /></button><button onClick={() => onPageChange("priorities")}><div><span>Alert center</span></div><ArrowUpRight size={14} /></button><button onClick={() => onPageChange("spread")}><div><span>Fire spread</span></div><ArrowUpRight size={14} /></button></div>
-        </section>
+        
         <section className="panel mission-preview">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon violet-icon"><Plane size={16} /></span><h2>Reconnaissance</h2></div></div><button className="panel-action" onClick={() => onPageChange("missions")}>Open <ArrowUpRight size={14} /></button></div>
           <div className="mission-preview-card">
