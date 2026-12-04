@@ -27,7 +27,7 @@ function MissionFeasibility() {
         inc = items.find((it: any) => String(it?.priority?.priority_category || "").toUpperCase().includes("HIGH")) || items[0] || null;
       } catch {}
       if (!inc) {
-        /* P1 optional */
+        try { await api.p1Run(1000); const p1b = await api.p1Incidents?.(10); inc = (p1b?.items || [])[0] || null; } catch {}
       }
       setIncident(inc);
       const lat = Number(inc?.latitude ?? inc?.centroid_latitude ?? 36.75);
