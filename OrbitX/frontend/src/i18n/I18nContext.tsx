@@ -26,6 +26,7 @@ const statusMap: Record<string, {fr:string; ar:string}> = {
   "SIMULATED": {fr:"SIMULÉ", ar:"محاكاة"}, "ILLUSTRATIVE": {fr:"ILLUSTRATIF", ar:"توضيحي"},
   "NEW": {fr:"NOUVEAU", ar:"جديد"},
   "ESCALATION": {fr:"ESCALADE", ar:"تصعيد"}, "THREAT": {fr:"MENACE", ar:"تهديد"},
+  "URGENT": {fr:"URGENT", ar:"عاجل"},
   "EXPANSION": {fr:"EXTENSION", ar:"توسع"},
   "IN_FLIGHT": {fr:"EN VOL", ar:"في الجو"}, "IN FLIGHT": {fr:"EN VOL", ar:"في الجو"},
   "IN_PROGRESS": {fr:"EN COURS", ar:"قيد التنفيذ"}, "IN PROGRESS": {fr:"EN COURS", ar:"قيد التنفيذ"},
