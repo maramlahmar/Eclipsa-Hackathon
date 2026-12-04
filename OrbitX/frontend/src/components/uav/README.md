@@ -1,3 +1,3 @@
 # Uav
 
-Implement the responsibilities assigned to this module in the Pair 1 / Pair 2 task PDFs. See the root README and docs.
+`MissionModal` creates local mission planning records. Mission workflow and flight simulation screens live in `features/uav` and `features/simulator`.

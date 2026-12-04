@@ -1,0 +1,25 @@
+import { ArrowUpRight, Satellite } from "lucide-react";
+import type { Detection } from "../../types";
+import { priorityColors, sortByPriority } from "../../features/incidents/priority";
+import { PriorityBadge } from "./PriorityBadge";
+
+export function DetectionsTable({ rows, onSelect, compact = false }: {
+  rows: Detection[];
+  onSelect: (item: Detection) => void;
+  compact?: boolean;
+}) {
+  const orderedRows = sortByPriority(rows);
+  return (
+    <div className="table-scroll">
+      <table className="detection-table">
+        <thead><tr><th>Observation</th><th>Location</th><th>Input source</th><th>Confidence</th><th>FRP</th><th>Replay time</th><th>Priority</th>{!compact && <th />}</tr></thead>
+        <tbody>{orderedRows.map((item) => (
+          <tr key={item.id} onClick={() => onSelect(item)}>
+            <td><span className="id-cell"><span className="table-observation-dot" style={{ background: priorityColors[item.priority] }} />{item.id}</span></td>
+            <td>{item.region}</td><td><span className="satellite-cell"><Satellite size={13} />{item.satellite}</span></td><td><span className="confidence-cell"><span className={"confidence-dot confidence-" + item.confidence.toLowerCase()} />{item.confidence}</span></td><td className="mono-cell">{item.frp.toFixed(1)} <span>MW</span></td><td className="mono-cell muted-cell">{item.acquired}</td><td><PriorityBadge level={item.priority} /></td>{!compact && <td><button className="table-action" aria-label={"View " + item.id}><ArrowUpRight size={15} /></button></td>}
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  );
+}

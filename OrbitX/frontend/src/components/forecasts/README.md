@@ -1,3 +1,3 @@
-# Forecasts
+# Forecast components
 
-Implement the responsibilities assigned to this module in the Pair 1 / Pair 2 task PDFs. See the root README and docs.
+`HorizonSelector` is the reusable 1, 3, and 6 hour control used by the spread forecast page in `features/forecasts`.

@@ -1,3 +1,3 @@
 # Alerts
 
-Implement the responsibilities assigned to this module in the Pair 1 / Pair 2 task PDFs. See the root README and docs.
+`AlertCard` is the reusable priority alert used on the Overview. The alert history screen composition lives in `features/alerts`.

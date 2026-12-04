@@ -1,0 +1,3407 @@
+{
+	"title": "EONET Events",
+	"description": "Natural events from EONET.",
+	"link": "https://eonet.gsfc.nasa.gov/api/v3/events",
+	"events": [
+		{
+			"id": "EONET_26791",
+			"title": "Wildfire Dugger, Cleburne, Alabama",
+            "description": "5 Miles SE from Piedmont, AL",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26791",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000537"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 567.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-25T10:43:00Z",
+					"type": "Point", 
+							"coordinates": [ -85.567703, 33.877067 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26792",
+			"title": "Wildfire Bagley, Lafayette, Mississippi",
+            "description": "11 Miles NE from Oxford, MS",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26792",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000751"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 563.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-24T10:44:00Z",
+					"type": "Point", 
+							"coordinates": [ -89.405333, 34.478889 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26793",
+			"title": "Prescribed Fire rx-Scuppernong South, Waukesha, Wisconsin",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26793",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WIWIS-RX3541"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1126.30,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-24T08:15:00Z",
+					"type": "Point", 
+							"coordinates": [ -88.5082286, 42.8927838 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26661",
+			"title": "Wildfire Little Ridge, Highland, Virginia",
+            "description": "12 Miles SW from Monterey, VA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26661",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-VAVAF-260139"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 900.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-21T23:15:00Z",
+					"type": "Point", 
+							"coordinates": [ -79.791367, 38.313617 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26662",
+			"title": "Wildfire White Oak Flat, Alleghany, Virginia",
+            "description": "2 Miles NW from Clifton Forge, VA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26662",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-VAVAF-260136"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2237.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-20T13:16:00Z",
+					"type": "Point", 
+							"coordinates": [ -79.862117, 37.8422 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26568",
+			"title": "Wildfire Greene - Caney Creek Lane, Greene, Tennessee",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26568",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-TNTNS-261114"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 500.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-18T14:11:00Z",
+					"type": "Point", 
+							"coordinates": [ -82.7985, 36.36301667 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26569",
+			"title": "Prescribed Fire 2027 TXTMR HFR RX, Matagorda, Texas",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26569",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-TXHGR-000422"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1016.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-18T09:44:00Z",
+					"type": "Point", 
+							"coordinates": [ -95.80795, 28.762433 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26571",
+			"title": "Prescribed Fire OAK Compartment 29 RX, Bibb, Alabama",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26571",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000534"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 713.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-18T09:18:00Z",
+					"type": "Point", 
+							"coordinates": [ -87.347136, 32.945935 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26572",
+			"title": "Prescribed Fire rx-Lapham Good Oak 2026, Waukesha, Wisconsin",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26572",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WIWIS-RX3524"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 638.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-18T08:47:00Z",
+					"type": "Point", 
+							"coordinates": [ -88.3992015, 43.0403647 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26573",
+			"title": "Prescribed Fire STEELY MILL RX, El Dorado, California",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26573",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-CAENF-035548"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1406.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-16T11:32:00Z",
+					"type": "Point", 
+							"coordinates": [ -120.50025, 38.619383 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26665",
+			"title": "Prescribed Fire RX D7 Second Skinny Landings, Mineral, Montana",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26665",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MTLNF-260581"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 542.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-16T09:41:00Z",
+					"type": "Point", 
+							"coordinates": [ -114.752017, 47.122717 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26575",
+			"title": "Prescribed Fire Elk/Clark Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26575",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001646"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 979.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-16T09:06:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.578139, 35.050444 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26465",
+			"title": "Wildfire Range 47, Forrest, Mississippi",
+            "description": "16 Miles SE from Hattiesburg, MS",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26465",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000723"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2378.77,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-13T15:18:00Z",
+					"type": "Point", 
+							"coordinates": [ -89.159329, 31.099822 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26464",
+			"title": "Wildfire 201W, Perry, Mississippi",
+            "description": "7 Miles SW from New Augusta, MS",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26464",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000720"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2700.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-13T13:31:00Z",
+					"type": "Point", 
+							"coordinates": [ -89.079783, 31.119783 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26469",
+			"title": "Prescribed Fire rx-Northern Scuppernong, Waukesha, Wisconsin",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26469",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WIWIS-RX3504"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1401.80,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-13T10:30:00Z",
+					"type": "Point", 
+							"coordinates": [ -88.4829256, 42.9241779 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26467",
+			"title": "Prescribed Fire 3R RX - KRUMM MP, Stevens, Washington",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26467",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002229"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 500.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-12T11:59:00Z",
+					"type": "Point", 
+							"coordinates": [ -117.533129, 48.402056 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26468",
+			"title": "Prescribed Fire Holly Springs 119-1 &amp; 84-2 RX, Lafayette, Mississippi",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26468",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000714"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 729.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-12T09:20:00Z",
+					"type": "Point", 
+							"coordinates": [ -89.421184, 34.49329 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26331",
+			"title": "Wildfire Red Hill, Perry, Mississippi",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26331",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000713"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 519.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-12T00:22:00Z",
+					"type": "Point", 
+							"coordinates": [ -89.063853, 31.130069 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26332",
+			"title": "Prescribed Fire Bienville CPT 29 Sub 2 RX, Scott, Mississippi",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26332",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000709"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 660.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-11T09:57:00Z",
+					"type": "Point", 
+							"coordinates": [ -89.5974, 32.425 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26576",
+			"title": "Prescribed Fire TSK Compartment 6 RX, Macon, Alabama",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26576",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000525"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 503.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-11T08:18:00Z",
+					"type": "Point", 
+							"coordinates": [ -85.653222, 32.446972 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26577",
+			"title": "Prescribed Fire Strawberry RX, Wasatch, Utah",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26577",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-UTUWF-200865"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 635.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-10T17:06:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.2668, 40.31 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26333",
+			"title": "Prescribed Fire Compartment 170 RX, Greene, Georgia",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26333",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-GACHF-260217"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 643.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-09T16:30:00Z",
+					"type": "Point", 
+							"coordinates": [ -83.259363, 33.747313 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26663",
+			"title": "Prescribed Fire 3R RX - ROCKY MP, Stevens, Washington",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26663",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002230"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 550.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-09T11:50:00Z",
+					"type": "Point", 
+							"coordinates": [ -117.618779, 48.387611 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26258",
+			"title": "Wildfire FOOT CREEK, Johnson, Wyoming",
+            "description": "10 Miles W from Bufffalo, WY",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26258",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WYBHF-000401"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 683.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-05T16:11:00Z",
+					"type": "Point", 
+							"coordinates": [ -106.93255, 44.318717 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26260",
+			"title": "Prescribed Fire Cold Springs RX, Wasatch, Utah",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26260",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-UTUWF-200860"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 904.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-03T10:48:00Z",
+					"type": "Point", 
+							"coordinates": [ -110.943493, 40.511329 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26057",
+			"title": "Wildfire Wild River, Coos, New Hampshire",
+            "description": "5 Miles SW from Shelburne, NH",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26057",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-NHWMF-000182"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 982.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-11-02T07:58:00Z",
+					"type": "Point", 
+							"coordinates": [ -71.031283, 44.330583 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25984",
+			"title": "Prescribed Fire Dry Lake Hills Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25984",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001612"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 902.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-30T10:13:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.616667, 35.266667 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25986",
+			"title": "Prescribed Fire McCarty Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25986",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001609"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 832.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-29T12:16:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.262694, 34.513944 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25985",
+			"title": "Prescribed Fire Freidland-Chimney Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25985",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001608"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1029.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-29T11:37:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.666667, 35.283333 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26056",
+			"title": "Prescribed Fire TON RX - BAILEY LOST HP, Okanogan, Washington",
+            "description": " ",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26056",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002153"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 740.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-29T11:08:00Z",
+					"type": "Point", 
+							"coordinates": [ -119.055205, 48.532726 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25827",
+			"title": "Wildfire South Tank Trail, Perry, Mississippi",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25827",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000680"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1000.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-28T18:02:00Z",
+					"type": "Point", 
+							"coordinates": [ -89.097783, 31.085833 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26259",
+			"title": "Prescribed Fire 3R RX - DRUMMOND MP, Stevens, Washington",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26259",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002228"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 645.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-28T11:42:00Z",
+					"type": "Point", 
+							"coordinates": [ -117.533129, 48.402056 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25829",
+			"title": "Prescribed Fire Walker Hill 3 Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25829",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001563"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 784.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-28T11:22:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.835978, 35.259781 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25830",
+			"title": "Prescribed Fire Brie Slash Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25830",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001597"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 700.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-28T11:21:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.315915, 34.545833 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25828",
+			"title": "Prescribed Fire Newman 3 Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25828",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001600"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 756.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-28T10:09:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.639444, 35.017139 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_26334",
+			"title": "Prescribed Fire REP RX - WALKER HP, Ferry, Washington",
+            "description": " ",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26334",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WACOF-001045"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 540.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-26T11:39:00Z",
+					"type": "Point", 
+							"coordinates": [ -118.561685, 48.675381 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25769",
+			"title": "Wildfire Range  47B, Forrest, Mississippi",
+            "description": "3 Miles NE from Brooklyn, MS",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25769",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000672"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 636.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-24T17:10:00Z",
+					"type": "Point", 
+							"coordinates": [ -89.161, 31.099 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25590",
+			"title": "Wildfire BEE HAVEN (2) (24-06), Hamilton, Florida",
+            "description": "28 Miles NW from LAKE CITY, FL",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25590",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-FLFLS-260601105"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2060.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-22T21:45:00Z",
+					"type": "Point", 
+							"coordinates": [ -82.8577778, 30.4952778 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25768",
+			"title": "Prescribed Fire Frog Tank 2 Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25768",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001589"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1989.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-21T15:57:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.657083, 34.962583 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25455",
+			"title": "Prescribed Fire STE - Goodin Ridge RX, McCreary, Kentucky",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25455",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-KYDBF-260285"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2604.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-18T08:25:00Z",
+					"type": "Point", 
+							"coordinates": [ -84.376511, 36.948746 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25591",
+			"title": "Wildfire Bras, Sanders, Montana",
+            "description": "2 Miles E from HOT SPRINGS, MT",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25591",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MTFHA-000179"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1688.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-17T23:28:00Z",
+					"type": "Point", 
+							"coordinates": [ -114.5861111, 47.2780556 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25450",
+			"title": "Wildfire COOLEY, Mendocino, California",
+            "description": "4 Miles S from Yorkville, CA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25450",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-CAMEU-012265"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1365.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-16T20:14:00Z",
+					"type": "Point", 
+							"coordinates": [ -123.188056, 38.819722 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25452",
+			"title": "Wildfire NORTE, Orange, California",
+            "description": "1 Miles NW from San Clemente, CA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25452",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-CAORC-149182"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 570.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-16T14:52:00Z",
+					"type": "Point", 
+							"coordinates": [ -117.63483, 33.47965118 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25454",
+			"title": "Prescribed Fire Rx Polk 9275, Polk, Texas",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25454",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-TXTXS-269275"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 900.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-16T08:31:00Z",
+					"type": "Point", 
+							"coordinates": [ -94.72916667, 30.57111111 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25451",
+			"title": "Wildfire HENDERSON, San Diego, California",
+            "description": "3 Miles N from OCEANSIDE, CA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25451",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-CAPMQ-003992"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 3260.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-15T17:11:00Z",
+					"type": "Point", 
+							"coordinates": [ -117.40938, 33.34329 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25456",
+			"title": "Prescribed Fire Newman 2 Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25456",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001569"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 723.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-15T11:29:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.65, 35.016667 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25310",
+			"title": "Prescribed Fire Newman Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25310",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001566"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 751.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-14T10:42:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.65, 35.016667 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25311",
+			"title": "Prescribed Fire Jane 102 RX, Harney, Oregon",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25311",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-ORMAF-002746"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 3000.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-13T10:24:00Z",
+					"type": "Point", 
+							"coordinates": [ -118.766432, 44.025847 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25312",
+			"title": "Prescribed Fire SRF 2026 Rx Implementation, Humboldt, California",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25312",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-CASRF-000982"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 500.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-12T16:27:00Z",
+					"type": "Point", 
+							"coordinates": [ -123.540573, 41.300685 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25238",
+			"title": "Wildfire Buckhorn 2, Cassia, Idaho",
+            "description": "12 Miles S from Murtaugh, ID",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25238",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-IDTFD-000268"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2000.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-10T14:58:00Z",
+					"type": "Point", 
+							"coordinates": [ -114.102967, 42.337217 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25233",
+			"title": "Wildfire PK, Sheridan, Wyoming",
+            "description": "10 Miles W from Sheridan, WY",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25233",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WYSHX-000391"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1645.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-09T19:26:00Z",
+					"type": "Point", 
+							"coordinates": [ -107.2199, 44.7516 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25232",
+			"title": "Wildfire CYRUS, Kern, California",
+            "description": "4 Miles SE from KERNVILLE, CA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25232",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-CASQF-001695"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 543.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-09T17:15:00Z",
+					"type": "Point", 
+							"coordinates": [ -118.418, 35.69875 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25234",
+			"title": "Prescribed Fire Bridger Trail Unit - KPERP Rx NKRD CY26, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25234",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZKNF-001107"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 5019.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-09T11:49:00Z",
+					"type": "Point", 
+							"coordinates": [ -112.185988, 36.73752 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25309",
+			"title": "Wildfire Craig Lake 1, Baraga, Michigan",
+            "description": "7 Miles NW from Michigamme, MI",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25309",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MIMIS-070006"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 604.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-08T18:05:00Z",
+					"type": "Point", 
+							"coordinates": [ -88.16960353, 46.63331342 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25235",
+			"title": "Prescribed Fire COOPER UNIT - KPERP RX NKRD  CY26, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25235",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZKNF-001101"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2000.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-08T12:16:00Z",
+					"type": "Point", 
+							"coordinates": [ -112.214205, 36.754175 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25119",
+			"title": "Prescribed Fire CON BSE13 RX, Covington, Alabama",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25119",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000498"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 614.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-07T10:45:00Z",
+					"type": "Point", 
+							"coordinates": [ -86.526643, 31.124246 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25240",
+			"title": "Prescribed Fire Bartlett Creek RX, Custer, Idaho",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25240",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-IDSCF-260197"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2000.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-06T11:34:00Z",
+					"type": "Point", 
+							"coordinates": [ -114.2, 43.9 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25117",
+			"title": "Wildfire Jones, Elko, Nevada",
+            "description": "1 Miles S from Deeth, NV",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25117",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-NVECFX-010656"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1657.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-05T23:14:00Z",
+					"type": "Point", 
+							"coordinates": [ -115.20765, 41.02195 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25592",
+			"title": "Prescribed Fire RX MFD Morrison Peak, Missoula, Montana",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25592",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MTMFD-260508"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 672.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-05T17:33:00Z",
+					"type": "Point", 
+							"coordinates": [ -113.615933, 46.930733 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25239",
+			"title": "Prescribed Fire West Fork RX, Wasatch, Utah",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25239",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-UTUWF-200827"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 730.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-05T14:54:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.058383, 40.4646 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25118",
+			"title": "Wildfire BOUQUET, Los Angeles, California",
+            "description": "8 Miles NE from Saugus, CA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25118",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-CAANF-264196"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1048.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-03T17:30:00Z",
+					"type": "Point", 
+							"coordinates": [ -118.40183, 34.561835 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25043",
+			"title": "Prescribed Fire D3 Bear RX, Greenlee, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25043",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZASF-000967"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 5072.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-02T17:58:00Z",
+					"type": "Point", 
+							"coordinates": [ -109.401883, 33.447133 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25042",
+			"title": "Wildfire Bull, Washoe, Nevada",
+            "description": "15 Miles W from Reno, NV",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25042",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-NVTMFX-030869"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1529.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-02T14:26:00Z",
+					"type": "Point", 
+							"coordinates": [ -119.987683, 39.539067 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25236",
+			"title": "Prescribed Fire McCRAKEN RX-WRD CY26, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25236",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZKNF-001070"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 530.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-01T17:00:00Z",
+					"type": "Point", 
+							"coordinates": [ -112.266889, 35.116944 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25237",
+			"title": "Prescribed Fire KENDRICK RX-WRD CY26, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25237",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZKNF-001068"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1190.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-10-01T16:51:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.909179, 35.403321 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25045",
+			"title": "Prescribed Fire Starvation 11A Rx, Wallowa, Oregon",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25045",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-ORWWF-000669"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 719.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-30T15:52:00Z",
+					"type": "Point", 
+							"coordinates": [ -117.251676, 45.701354 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24964",
+			"title": "Wildfire SAN FRANCISCO 2, Starr, Texas",
+            "description": "2 Miles S from LA CASITA, TX",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24964",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-TXRGR-000402"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 510.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-30T08:56:00Z",
+					"type": "Point", 
+							"coordinates": [ -98.692222, 26.286667 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24963",
+			"title": "Wildfire Hatch Grade, Walla Walla, Washington",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24963",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WAWFS-000664"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 5000.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-29T19:50:00Z",
+					"type": "Point", 
+							"coordinates": [ -118.8588, 46.0322 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24965",
+			"title": "Wildfire 3 ALPHA SIERRA, Broward, Florida",
+            "description": "5 Miles W from WESTON, FL",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24965",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-FLFLS-1800153"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 774.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-28T21:53:00Z",
+					"type": "Point", 
+							"coordinates": [ -80.5952778, 26.1341667 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25041",
+			"title": "Prescribed Fire Walker Hill Piles RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25041",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001521"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 725.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-28T09:55:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.847278, 35.281778 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24904",
+			"title": "Wildfire Rafter 4B, Schleicher, Texas",
+            "description": "8 Miles SE from Eldorado, TX",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24904",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-TXTXS-268989"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2125.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-26T15:18:00Z",
+					"type": "Point", 
+							"coordinates": [ -100.49806, 30.76633 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24905",
+			"title": "Wildfire SECOND STREET, Benton, Washington",
+            "description": "1 Miles SE from Benton City, WA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24905",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-WAWFS-260847"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1151.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-25T18:57:00Z",
+					"type": "Point", 
+							"coordinates": [ -119.470139, 46.253671 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_25044",
+			"title": "Prescribed Fire Wolf A RX, Grant, Oregon",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25044",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-ORMAF-002744"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1620.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-24T14:39:00Z",
+					"type": "Point", 
+							"coordinates": [ -118.7167, 44.1182 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24908",
+			"title": "Prescribed Fire Bonanza Ridge RX, Broadwater, Montana",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24908",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MTHLF-000752"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 550.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-24T12:55:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.7702, 46.2447 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24809",
+			"title": "Wildfire Merit Creek, Greene, Mississippi",
+            "description": "4 Miles S from McLain, MS",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24809",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000578"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 828.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-23T10:12:00Z",
+					"type": "Point", 
+							"coordinates": [ -88.83785, 31.052583 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24907",
+			"title": "Prescribed Fire Kelly Gulch RX, Lewis and Clark, Montana",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24907",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MTHLF-000746"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1250.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-22T13:20:00Z",
+					"type": "Point", 
+							"coordinates": [ -111.726667, 46.735 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24710",
+			"title": "Wildfire Round Prarie, Morehouse, Louisiana",
+            "description": "8 Miles NW from Bastrop, LA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24710",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-LALAS-000390"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 738.55,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-20T17:32:00Z",
+					"type": "Point", 
+							"coordinates": [ -91.989455, 32.858241 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24810",
+			"title": "Prescribed Fire CRAWFORD CORRAL RX, Tulare, California",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24810",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-CATUU-000092"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 690.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-19T13:26:00Z",
+					"type": "Point", 
+							"coordinates": [ -118.9721, 36.601661 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24906",
+			"title": "Prescribed Fire Bear River MBR Unit 2c RX, Box Elder, Utah",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24906",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-UTBBR-200788"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 710.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-18T15:00:00Z",
+					"type": "Point", 
+							"coordinates": [ -112.314683, 41.4797 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24719",
+			"title": "Prescribed Fire D2 Dye RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24719",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZASF-000955"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 5246.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-17T17:44:00Z",
+					"type": "Point", 
+							"coordinates": [ -110.9112, 34.43545 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24718",
+			"title": "Prescribed Fire D2 Vincent RX, Coconino, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24718",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZASF-000953"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2258.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-17T17:35:00Z",
+					"type": "Point", 
+							"coordinates": [ -110.965566, 34.446292 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24483",
+			"title": "Wildfire Breezy, Starr, Texas",
+            "description": "7 Miles NE from Rio Grande City, TX",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24483",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-TXTXS-268653"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 500.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-16T20:17:00Z",
+					"type": "Point", 
+							"coordinates": [ -98.712896, 26.45826 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24488",
+			"title": "Wildfire FLORISTON, Nevada, California",
+            "description": "10 Miles NE from Truckee, CA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24488",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-CANEU-029037"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 610.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-16T13:01:00Z",
+					"type": "Point", 
+							"coordinates": [ -120.025216, 39.394425 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24499",
+			"title": "Prescribed Fire RX CALV BU 104-108, Vernon, Louisiana",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24499",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-LAKIF-000378"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 878.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-16T09:08:00Z",
+					"type": "Point", 
+							"coordinates": [ -93.164867, 30.957333 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24482",
+			"title": "Wildfire Clark, Edwards, Texas",
+            "description": "10 Miles SW from Rock Springs, TX",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24482",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-TXTXS-268613"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1523.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-16T00:29:00Z",
+					"type": "Point", 
+							"coordinates": [ -100.3453084, 29.9328492 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24476",
+			"title": "Wildfire Calvary Creek, Washita, Oklahoma",
+            "description": "4 Miles E from Rocky, OK",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24476",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-OKOKS-261109"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 905.90,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-15T17:09:00Z",
+					"type": "Point", 
+							"coordinates": [ -98.9880556, 35.1580556 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24481",
+			"title": "Wildfire Dry River, Sutton, Texas",
+            "description": "5 Miles SE from Sonora, TX",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24481",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-TXTXS-268594"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 8761.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-15T16:59:00Z",
+					"type": "Point", 
+							"coordinates": [ -100.7446997, 30.54096369 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24478",
+			"title": "Wildfire BLUE LAKE, Indian River, Florida",
+            "description": "5 Miles W from FELLSMERE, FL",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24478",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-FLFLS-1600755"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 950.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-15T16:38:00Z",
+					"type": "Point", 
+							"coordinates": [ -80.7169444, 27.7427778 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24485",
+			"title": "Wildfire Lobo, Eastland, Texas",
+            "description": "3 Miles NE from Cisco, TX",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24485",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-TXTXS-268583"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 658.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-15T14:12:00Z",
+					"type": "Point", 
+							"coordinates": [ -98.93066189, 32.42654762 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24484",
+			"title": "Wildfire DOME, Mariposa, California",
+            "description": "1 Miles N from Wawona, CA",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24484",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-CAYNP-000100"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1177.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-15T11:29:00Z",
+					"type": "Point", 
+							"coordinates": [ -119.616167, 37.5662 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24502",
+			"title": "Wildfire Bunker Fire, Calhoun, Arkansas",
+            "description": "2 Miles E from East Camden, AR",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24502",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-ARARS-000000"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2338.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-15T02:47:00Z",
+					"type": "Point", 
+							"coordinates": [ -92.5861667, 33.5743333 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24473",
+			"title": "Wildfire Hydra, Bosque, Texas",
+            "description": "3 Miles S from Meridian, TX",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24473",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-TXTXS-268545"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1100.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-14T18:19:00Z",
+					"type": "Point", 
+							"coordinates": [ -97.653304, 31.848649 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24474",
+			"title": "Wildfire Atoka Lake, Atoka, Oklahoma",
+            "description": "2 Miles NE from Atoka, OK",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24474",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-OKOKS-261105"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 727.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-14T17:55:00Z",
+					"type": "Point", 
+							"coordinates": [ -96.1063889, 34.4136111 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24475",
+			"title": "Wildfire Tram Trail, Pushmataha, Oklahoma",
+            "description": "6 Miles NE from Rattan, OK",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24475",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-OKOKS-261089"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 660.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-14T16:52:00Z",
+					"type": "Point", 
+							"coordinates": [ -95.3741667, 34.2822222 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24490",
+			"title": "Wildfire Bunker Fire, Calhoun, Arkansas",
+            "description": "2 Miles E from East Camden, AR",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24490",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-ARARS-100236"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2832.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-14T14:22:00Z",
+					"type": "Point", 
+							"coordinates": [ -92.5862323, 33.5744871 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24477",
+			"title": "Wildfire Black Kettle, Roger Mills, Oklahoma",
+            "description": "4 Miles SE from Roll, OK",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24477",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-OKOKS-261103"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 1526.50,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-14T13:07:00Z",
+					"type": "Point", 
+							"coordinates": [ -99.6561111, 35.7588889 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24487",
+			"title": "Wildfire Davis Coulee, Big Horn, Montana",
+            "description": "9 Miles SW from Crow Agency, MT",
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24487",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-MTCRA-261393"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 15470.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-14T11:43:00Z",
+					"type": "Point", 
+							"coordinates": [ -107.6275, 45.5398 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24715",
+			"title": "Prescribed Fire D7 Rhoton Seep RX, Apache, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24715",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZASF-000947"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2609.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-14T11:06:00Z",
+					"type": "Point", 
+							"coordinates": [ -109.807526, 34.156645 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24711",
+			"title": "Prescribed Fire D7 Morgan Unit 5 RX, Navajo, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24711",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZASF-000946"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 2085.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-14T11:05:00Z",
+					"type": "Point", 
+							"coordinates": [ -110.122144, 34.225084 ]
+							}
+
+						
+			]
+		},
+
+			{
+			"id": "EONET_24713",
+			"title": "Prescribed Fire D7 Butler West RX, Apache, Arizona",
+            "description": null,
+			"link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24713",
+			"closed": null,
+				"categories": [
+					{
+					"id": "wildfires",
+					"title": "Wildfires"
+				}
+
+	    				],
+    			"sources": [
+					{
+					"id": "IRWIN",
+					"url": "https://irwin.doi.gov/observer/incidents/2026-AZASF-000945"
+				}
+
+						
+			],
+					"geometry": [
+					{
+							"magnitudeValue": 788.00,
+					"magnitudeUnit": "acres",
+					"date": "2026-09-14T11:03:00Z",
+					"type": "Point", 
+							"coordinates": [ -109.720126, 34.191317 ]
+							}
+
+						
+			]
+		}
+
+		]
+}
