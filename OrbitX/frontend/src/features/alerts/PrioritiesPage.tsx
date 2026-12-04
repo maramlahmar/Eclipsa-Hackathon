@@ -68,13 +68,26 @@ export function PrioritiesPage({ onAlertSelect }: { onAlertSelect: (item: AlertI
   const friendlyReason = (item: any) => {
     const reason = String(item?.trigger_reason || "").trim();
     const generic = !reason || /new candidate incident was created/i.test(reason);
-    if (!generic) return reason;
     const at = String(item?.alert_type || "").toUpperCase();
-    if (at === "NEW") return t("alerts.newDetected");
-    if (at === "ESCALATION") return t("alerts.escalationDetected");
-    if (at === "THREAT") return t("alerts.threatDetected");
-    if (at === "EXPANSION") return t("alerts.expansionDetected");
-    return t("alerts.updateDetected");
+    if (generic) {
+      if (at === "NEW") return t("alerts.newDetected");
+      if (at === "ESCALATION") return t("alerts.escalationDetected");
+      if (at === "THREAT") return t("alerts.threatDetected");
+      if (at === "EXPANSION") return t("alerts.expansionDetected");
+      return t("alerts.updateDetected");
+    }
+    // Translate common backend phrases for display; preserve IDs/numbers.
+    const map: Array<[RegExp, string]> = [
+      [/new candidate incident was created/ig, t("alerts.newDetected")],
+      [/incident escalation detected/ig, t("alerts.escalationDetected")],
+      [/threat condition detected/ig, t("alerts.threatDetected")],
+      [/incident expansion detected/ig, t("alerts.expansionDetected")],
+      [/incident update detected/ig, t("alerts.updateDetected")],
+      [/potential wildfire activity near/ig, t("authority.potentialActivity")],
+    ];
+    let out = reason;
+    for (const [re, rep] of map) out = out.replace(re, rep);
+    return out;
   };
   const toAlertItem = (item: any, index: number): AlertItem => ({
     id: item.alert_id || item.id || `AL-${index+1}`,

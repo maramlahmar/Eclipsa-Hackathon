@@ -12,13 +12,20 @@ type I18nValue = {
 const I18nContext = createContext<I18nValue | null>(null);
 
 const statusMap: Record<string, {fr:string; ar:string}> = {
-  "High": {fr:"Élevée", ar:"عالية"}, "Medium": {fr:"Moyenne", ar:"متوسطة"}, "Low": {fr:"Faible", ar:"منخفضة"},
-  "Critical": {fr:"Critique", ar:"حرجة"}, "Active": {fr:"Actif", ar:"نشط"}, "Pending": {fr:"En attente", ar:"قيد الانتظار"},
-  "Completed": {fr:"Terminé", ar:"مكتمل"}, "GO": {fr:"GO", ar:"GO"}, "NO-GO": {fr:"NO-GO", ar:"NO-GO"}, "NO_GO": {fr:"NO-GO", ar:"NO-GO"},
-  "CONDITIONAL": {fr:"CONDITIONNEL", ar:"مشروط"}, "APPROVED": {fr:"APPROUVÉ", ar:"موافق عليه"}, "REJECTED": {fr:"REJETÉ", ar:"مرفوض"},
+  "High": {fr:"ÉLEVÉ", ar:"مرتفع"}, "HIGH": {fr:"ÉLEVÉ", ar:"مرتفع"},
+  "Medium": {fr:"MOYEN", ar:"متوسط"}, "MEDIUM": {fr:"MOYEN", ar:"متوسط"},
+  "Low": {fr:"FAIBLE", ar:"منخفض"}, "LOW": {fr:"FAIBLE", ar:"منخفض"},
+  "Critical": {fr:"CRITIQUE", ar:"حرج"}, "CRITICAL": {fr:"CRITIQUE", ar:"حرج"},
+  "Active": {fr:"ACTIF", ar:"نشط"}, "ACTIVE": {fr:"ACTIF", ar:"نشط"},
+  "Pending": {fr:"EN ATTENTE", ar:"قيد الانتظار"}, "PENDING": {fr:"EN ATTENTE", ar:"قيد الانتظار"},
+  "Completed": {fr:"TERMINÉ", ar:"مكتمل"}, "COMPLETED": {fr:"TERMINÉ", ar:"مكتمل"},
+  "GO": {fr:"GO", ar:"GO"}, "NO-GO": {fr:"NO-GO", ar:"NO-GO"}, "NO_GO": {fr:"NO-GO", ar:"NO-GO"},
+  "CONDITIONAL": {fr:"CONDITIONNEL", ar:"مشروط"},
+  "APPROVED": {fr:"APPROUVÉ", ar:"موافق عليه"}, "REJECTED": {fr:"REJETÉ", ar:"مرفوض"},
   "READY": {fr:"PRÊT", ar:"جاهز"}, "UNAVAILABLE": {fr:"INDISPONIBLE", ar:"غير متاح"}, "UNKNOWN": {fr:"INCONNU", ar:"غير معروف"},
-  "SIMULATED": {fr:"SIMULÉ", ar:"محاكاة"}, "NEW": {fr:"NOUVEAU", ar:"جديد"}, "ESCALATION": {fr:"ESCALADE", ar:"تصعيد"},
-  "THREAT": {fr:"MENACE", ar:"تهديد"}, "EXPANSION": {fr:"EXTENSION", ar:"توسع"}, "undetermined": {fr:"indéterminé", ar:"غير محدد"},
+  "SIMULATED": {fr:"SIMULÉ", ar:"محاكاة"}, "NEW": {fr:"NOUVEAU", ar:"جديد"},
+  "ESCALATION": {fr:"ESCALADE", ar:"تصعيد"}, "THREAT": {fr:"MENACE", ar:"تهديد"},
+  "EXPANSION": {fr:"EXTENSION", ar:"توسع"}, "undetermined": {fr:"indéterminé", ar:"غير محدد"},
 };
 
 

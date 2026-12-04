@@ -1585,3 +1585,9 @@ th, td { padding: 10px 12px !important; }
 [dir="rtl"] .map-legend { direction: rtl; }
 [dir="rtl"] .leaflet-container { direction: ltr; }
 @media (max-width: 1100px) { [dir="rtl"] .main-column { margin-right: 0; } [dir="rtl"] .sidebar { inset: 0 0 0 auto; transform: translateX(100%); } [dir="rtl"] .sidebar.sidebar-open { transform: translateX(0); } }
+
+/* legend/readability safeguards */
+.map-legend, .flight-map-legend { overflow-x:auto; overflow-y:hidden; white-space:nowrap; flex-wrap:nowrap; max-width:100%; }
+.map-legend > span, .flight-map-legend > span { flex:0 0 auto; white-space:nowrap; }
+.sidebar .nav-item span, .sidebar .workspace-selector b, .sidebar .workspace-selector small, .sidebar .system-status b, .sidebar .system-status small { white-space:normal; overflow:visible; text-overflow:clip; line-height:1.25; }
+.sidebar .nav-item { align-items:flex-start; min-height:40px; }
