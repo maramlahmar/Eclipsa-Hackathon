@@ -36,3 +36,4 @@ data/01_RAW_DATA/06_GEOFABRIK/*.cpg
 # Processed Geofabrik GeoPackages can be very large; regenerate with scripts.
 data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/*.gpkg
 data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/*.gpkg-*
+!data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/*_sample.gpkg
