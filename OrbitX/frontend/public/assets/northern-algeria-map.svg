@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" fill="none">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1a242d"/>
+      <stop offset="1" stop-color="#11171d"/>
+    </linearGradient>
+    <linearGradient id="land" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#283039"/>
+      <stop offset=".55" stop-color="#20272e"/>
+      <stop offset="1" stop-color="#191f25"/>
+    </linearGradient>
+    <pattern id="grid" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M96 0H0v96" stroke="#9aa7b0" stroke-opacity=".09" stroke-width="1"/>
+      <circle cx="0" cy="0" r="2" fill="#b4bec3" fill-opacity=".12"/>
+    </pattern>
+    <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="760" fill="url(#water)"/>
+  <path d="M0 0h1400v192c-81-10-126 12-192 4-74-9-95 17-157 14-65-4-101 26-172 13-74-13-113 11-179 0-71-11-106 22-167 12-66-11-111 23-174 8-68-16-104 7-170-2-66-8-118 22-189 9V0Z" fill="#24303a" fill-opacity=".78"/>
+  <path d="M0 196c71 14 123-17 189-9 66 9 102-7 170 2 63 15 108-19 174-8 61 10 96-23 167-12 66 11 105-13 179 0 71 13 107-17 172-13 62 3 83-23 157-14 66 8 111-14 192-4v622H0V196Z" fill="url(#land)"/>
+  <path d="M0 196c71 14 123-17 189-9 66 9 102-7 170 2 63 15 108-19 174-8 61 10 96-23 167-12 66 11 105-13 179 0 71 13 107-17 172-13 62 3 83-23 157-14 66 8 111-14 192-4" stroke="#909ba4" stroke-opacity=".56" stroke-width="3"/>
+  <path d="M80 237c83-10 147 29 221 12s112 16 188 9 115-25 188-8 101-20 178-3 102 14 172-4 113 2 202-12M35 302c92 18 154-20 230-4s131-11 211 7 131-10 203 2 139 18 209 0 144-10 225 11M2 395c98-9 164 23 253 11s132 5 223 21 132-20 226-8 146 14 228 1 136-14 198 9M40 514c88-17 169 1 246 19s144-1 225 14 141 5 222-9 151 12 229 22 123 4 191-8M20 640c124-16 204 18 299 7s157 4 247 21 164 14 253-7 170 10 272 17" stroke="#9ba6ac" stroke-opacity=".15" stroke-width="2"/>
+  <path d="M170 214c-10 80 18 130 2 211s26 130 12 218M355 195c26 83-3 153 22 232s-3 161 19 251M551 198c-11 77 23 133 9 220s24 148 9 225M738 181c22 82-11 154 14 230s-5 154 16 250M928 177c-12 74 20 151 1 225s19 152 4 258M1113 172c21 87-7 163 17 242s-4 148 17 235M1281 174c-14 86 17 155 1 238s14 154 4 234" stroke="#9ba6ac" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M84 267c54-51 127-70 205-44 53 17 91 63 148 55 59-9 98-51 163-39 55 10 88 52 147 43 59-9 98-46 156-33 53 12 94 63 153 51 47-10 91-37 145-24" stroke="#b0b9bc" stroke-opacity=".16" stroke-width="2"/>
+  <path d="M125 468c57-31 120-33 177-2 47 25 83 45 132 31 54-15 91-29 144-8 56 22 103 36 159 12 51-22 96-37 150-16 53 21 98 55 155 33 49-20 87-42 139-25" stroke="#aaa69f" stroke-opacity=".12" stroke-width="2"/>
+  <rect width="1400" height="760" fill="url(#grid)"/>
+  <g fill="#c2d3ce" fill-opacity=".62" font-family="Segoe UI, sans-serif" font-size="15" letter-spacing="4">
+    <text x="520" y="105">MEDITERRANEAN SEA</text>
+    <text x="1010" y="635" fill-opacity=".45" font-size="22" letter-spacing="8">ALGERIA</text>
+  </g>
+  <g stroke="#b4c8be" stroke-opacity=".2" stroke-width="1.5">
+    <path d="M93 710h110"/><path d="M93 704v12M203 704v12"/>
+  </g>
+  <g fill="#91a99f" fill-opacity=".55" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1">
+    <text x="93" y="735">0</text><text x="182" y="735">100 KM</text>
+    <text x="50" y="130">37° N</text><text x="50" y="510">36° N</text>
+  </g>
+</svg>
