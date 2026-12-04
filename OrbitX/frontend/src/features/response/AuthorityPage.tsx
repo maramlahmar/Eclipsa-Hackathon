@@ -3,7 +3,7 @@ import { AlertTriangle, ArrowUpRight, BellRing, Check, ChevronRight, Clock3, Mes
 import { PageHeading } from "../../components/layout/PageHeading";
 import { loadAlerts } from "../../services/data";
 import type { AlertItem, NotificationState, PublicWarningState } from "../../types";
-import { demonstrationAuthorities } from "./authorityData";
+import { demonstrationAuthorities as authorityDirectory } from "./authorityData";
 
 const warningOrder: PublicWarningState[] = ["Not Issued", "Pending Approval", "Approved", "Broadcast", "Completed"];
 
@@ -21,12 +21,12 @@ function nextWarningState(state: PublicWarningState) {
 export function AuthorityPage({ selectedAlertId, onOpenAlertCenter, role = "operator" }: { selectedAlertId: string | null; onOpenAlertCenter: () => void; role?: "operator" | "supervisor" | "admin" }) {
   const canCoordinate = role === "supervisor" || role === "admin";
   const [alerts, setAlerts] = useState<any[]>([]);
-  const [notificationStates, setNotificationStates] = useState<Record<string, NotificationState>>(() => Object.fromEntries(demonstrationAuthorities.map((authority) => [authority.id, authority.state])));
+  const [notificationStates, setNotificationStates] = useState<Record<string, NotificationState>>(() => Object.fromEntries(authorityDirectory.map((authority) => [authority.id, authority.state])));
   useEffect(() => { loadAlerts().then(setAlerts).catch(()=>{}); }, []);
   const [warningState, setWarningState] = useState<PublicWarningState>("Not Issued");
   const selectedAlert: AlertItem = useMemo(() => alerts.find((item) => item.id === selectedAlertId) || alerts.find((item) => item.priority === "Critical") || alerts[0], [selectedAlertId]);
   const acknowledgedCount = Object.values(notificationStates).filter((state) => state === "Acknowledged").length;
-  const warningActionLabel = warningState === "Not Issued" ? "Prepare for authority approval" : warningState === "Pending Approval" ? "Record authority approval (demo)" : warningState === "Approved" ? "Record external broadcast (demo)" : warningState === "Broadcast" ? "Mark coordination complete" : "Workflow complete";
+  const warningActionLabel = warningState === "Not Issued" ? "Prepare for authority approval" : warningState === "Pending Approval" ? "Record authority approval" : warningState === "Approved" ? "Record external broadcast (demo)" : warningState === "Broadcast" ? "Mark coordination complete" : "Workflow complete";
 
   return (
     <div className="page-content subpage-content authority-page">
@@ -45,7 +45,7 @@ export function AuthorityPage({ selectedAlertId, onOpenAlertCenter, role = "oper
       </div>
       <section className="panel authority-notification-panel">
         <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><MessageSquare size={16} /></span><h2>Authority notifications</h2></div><p>Pending, sent and acknowledged states are tracked per institution.</p></div><span className="table-count">NO LIVE ACCOUNTS</span></div>
-        <div className="authority-record-list">{demonstrationAuthorities.map((authority) => { const state = notificationStates[authority.id]; return <article className="authority-record" key={authority.id}><div className="authority-record-icon"><ShieldCheck size={17} /></div><div className="authority-record-main"><div className="authority-record-heading"><h3>{authority.type}</h3><span className={"authority-notification-state authority-state-" + state.toLowerCase()}>{state}</span></div><p>{authority.responsibility}</p><small>{authority.channel} · {authority.note}</small></div><button className="secondary-button" disabled={!canCoordinate || state === "Acknowledged" || state === "Failed"} onClick={() => setNotificationStates((current) => ({ ...current, [authority.id]: nextNotificationState(state) }))}>{state === "Pending" ? "Send coordination note" : state === "Sent" ? "Record acknowledgment" : "Acknowledged"}</button></article>; })}</div>
+        <div className="authority-record-list">{authorityDirectory.map((authority) => { const state = notificationStates[authority.id]; return <article className="authority-record" key={authority.id}><div className="authority-record-icon"><ShieldCheck size={17} /></div><div className="authority-record-main"><div className="authority-record-heading"><h3>{authority.type}</h3><span className={"authority-notification-state authority-state-" + state.toLowerCase()}>{state}</span></div><p>{authority.responsibility}</p><small>{authority.channel} · {authority.note}</small></div><button className="secondary-button" disabled={!canCoordinate || state === "Acknowledged" || state === "Failed"} onClick={() => setNotificationStates((current) => ({ ...current, [authority.id]: nextNotificationState(state) }))}>{state === "Pending" ? "Send coordination note" : state === "Sent" ? "Record acknowledgment" : "Acknowledged"}</button></article>; })}</div>
       </section>
       <section className="panel authority-warning-panel">
         <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><AlertTriangle size={16} /></span><h2>Public warning workflow</h2></div><p>Authority-led channels only · no citizen messaging from this prototype</p></div><span className={"authority-warning-state authority-warning-" + warningState.toLowerCase().replaceAll(" ", "-")}>{warningState}</span></div>
