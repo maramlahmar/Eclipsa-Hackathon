@@ -225,19 +225,11 @@ export function MissionsPage({ missions }: { missions: Mission[] }) {
   return (
     <div className="page-content subpage-content">
       <PageHeading eyebrow="OPERATIONS" title="UAV missions" description="" />
-      <section className="panel" style={{ marginBottom: 16 }}>
-        <div className="panel-heading">
-          <div>
-            <div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Plane size={16} /></span><h2>Mission workflow</h2></div>
-            <p>Select a step to evaluate feasibility, generate a coverage plan, or assess adaptation.</p>
-          </div>
-        </div>
-        <div className="autopilot-actions">
-          {([{k:"P04",l:"Feasibility"},{k:"P05",l:"Coverage plan"},{k:"P06",l:"Adaptation"}] as const).map((t) => (
-            <button key={t.k} className={tab === t.k ? "primary-button" : "secondary-button"} onClick={() => setTab(t.k)}>{t.l}</button>
-          ))}
-        </div>
-      </section>
+      <div className="autopilot-actions" style={{ marginBottom: 12 }}>
+        {([{k:"P04",l:"Feasibility"},{k:"P05",l:"Coverage plan"},{k:"P06",l:"Adaptation"}] as const).map((t) => (
+          <button key={t.k} className={tab === t.k ? "primary-button" : "secondary-button"} onClick={() => setTab(t.k)}>{t.l}</button>
+        ))}
+      </div>
       {tab === "P04" && <MissionFeasibility />}
       {tab === "P05" && <MissionCoverage />}
       {tab === "P06" && <MissionAutopilot />}
