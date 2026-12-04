@@ -73,7 +73,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
 
   return (
     <div className="overview-content">
-      <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="" right={<span className="sample-tag sample-tag-large">{live?.status?.data_ready ? "ONLINE" : "CONNECTING"}</span>} />
+      <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="" />
       <div className="metric-grid">
         <MetricCard title="Active incidents" value={String(p1Items.length || chainStatus?.p1 || 0).padStart(2, "0")} note="" icon={Flame} />
         <MetricCard title="Thermal observations" value={String(mapDetections.length || live?.firms?.count || 0).padStart(2, "0")} note="" icon={Satellite} />

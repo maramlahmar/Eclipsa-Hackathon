@@ -30,7 +30,7 @@ export function AuthorityPage({ selectedAlertId, onOpenAlertCenter, role = "oper
 
   return (
     <div className="page-content subpage-content authority-page">
-      <PageHeading eyebrow="EOC · AUTHORITY COORDINATION" title="Authority coordination" description="" right={<span className="sample-tag sample-tag-large">AUTHORITY</span>} />
+      <PageHeading eyebrow="EOC · AUTHORITY COORDINATION" title="Authority coordination" description="" />
       <div className="authority-boundary"><ShieldAlert size={16} /><span><b>Human authorization required.</b> VIGIFEU DZ prepares institutional information; it never sends citizen SMS, publishes evacuation instructions, or contacts an authority account automatically. Current role: <b>{role}</b>{!canCoordinate ? ' (read-only for coordination actions)' : ''}.</span></div>
       <div className="authority-layout">
         <section className="panel authority-incident-panel">

@@ -56,7 +56,7 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
     ? [Number(activeForecast.origin_latitude), Number(activeForecast.origin_longitude)] as [number, number]
     : active.coordinate;
 
-  return <div className="page-content subpage-content"><PageHeading eyebrow="FireFuture" title="Fire spread scenarios" description="" right={<span className="sample-tag sample-tag-large">FORECAST</span>} />
+  return <div className="page-content subpage-content"><PageHeading eyebrow="FireFuture" title="Fire spread scenarios" description="" />
     <div className="autopilot-actions">
       {p1Forecasts.length > 0 && <select value={selectedP1} onChange={(e)=>{ setSelectedP1(e.target.value); const f=p1Forecasts.find((x:any)=>x.incident_id===e.target.value); if(f) setForecast(f); }}><option value="">Select incident</option>{p1Forecasts.map((f:any)=><option key={f.incident_id} value={f.incident_id}>{String(f.incident_id).slice(-18)} (obs:{f.p1_observation_count ?? "-"})</option>)}</select>}
       {loading && <span className="sample-tag">UPDATING...</span>}
