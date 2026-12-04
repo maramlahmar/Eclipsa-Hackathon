@@ -1,32 +1,36 @@
-﻿from fastapi import APIRouter
+﻿import json
+from pathlib import Path
+
+from fastapi import APIRouter
 
 router = APIRouter()
+ROOT = Path(__file__).resolve().parents[3] / "data" / "02_PROCESSED_DATA"
+
 
 @router.get("/candidates")
 def candidates():
-    # Contract-shaped mock until P1 module is pushed. No fake confirmation.
+    # Real processed organizer FIRMS data (prepared). P1 scoring/clustering can be layered on top.
+    p = ROOT / "ORGANIZER" / "TRACK2_EARTHWATCH" / "firms_normalized.json"
+    data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"detections": []}
+    items = (data.get("detections") or [])[:50]
+    mapped = []
+    for d in items:
+        mapped.append({
+            "incident_id": d.get("id"),
+            "latitude": d.get("latitude"),
+            "longitude": d.get("longitude"),
+            "acq_datetime_utc": d.get("acq_datetime_utc"),
+            "confidence_label": d.get("confidence_label"),
+            "frp_mw": d.get("frp_mw"),
+            "source": d.get("source"),
+            "footprint": None,
+            "explanation": "Processed organizer FIRMS detection (real data).",
+        })
     return {
-        "status": "mock",
+        "status": "real_data",
         "module": "P1 FireFingerprint",
-        "items": [
-            {
-                "incident_id": "INC-DEMO-001",
-                "latitude": 36.712,
-                "longitude": 4.052,
-                "footprint": None,
-                "detection_count": 11,
-                "mean_frp_mw": 16.8,
-                "confidence_label": "High",
-                "confidence_score": None,
-                "explanation": "Repeated thermal observations in same area (demo).",
-                "hypotheses": {
-                    "wildfire_likelihood": 0.72,
-                    "industrial_heat_likelihood": 0.19,
-                    "agricultural_burn_likelihood": 0.38,
-                    "false_positive_likelihood": 0.12,
-                },
-                "unknowns": ["land_cover_unavailable", "industrial_registry_unavailable"],
-                "source": "mock_pending_p1",
-            }
-        ],
+        "count": len(mapped),
+        "total_available": len(data.get("detections") or []),
+        "items": mapped,
+        "limitations": ["Real normalized detections shown; full clustering/scoring engine wiring can be added next."],
     }
