@@ -1,32 +1,48 @@
 # VIGIFEU DZ data directory
 
-This tree keeps raw and processed data separate. Raw source files are
-immutable; normalised or derived outputs live under `02_PROCESSED_DATA/`.
+This tree keeps raw and processed data separate. Raw source files are immutable; normalised or derived outputs live under `02_PROCESSED_DATA/`.
+
+## Current structure (collected + organizer only)
 
 ```
 data/
 ├── 01_RAW_DATA/
-│   ├── 01_NASA_FIRMS/        # MODIS, VIIRS_NOAA20, VIIRS_NOAA21, VIIRS_SNPP
-│   └── 04_WEATHER/
-│       ├── ERA5/             # raw GRIB archives (not committed)
-│       │   └── 2025-08/
-│       └── NASA_POWER/
-│           └── HOURLY/
+│   ├── 01_NASA_FIRMS/              # MODIS, VIIRS_NOAA20, VIIRS_NOAA21, VIIRS_SNPP
+│   ├── 04_WEATHER/
+│   │   ├── ERA5/                   # raw GRIB archives (gitignored)
+│   │   └── NASA_POWER/HOURLY/      # raw NASA POWER point responses
+│   ├── 06_GEOFABRIK/               # .geofabrik_download.json only; PBF not present locally
+│   └── 08_ORGANIZER_DATA/
+│       └── TRACK2_EARTHWATCH/      # immutable organizer challenge files
 ├── 02_PROCESSED_DATA/
-│   ├── SATELLITE/            # normalised fire detections
+│   ├── ORGANIZER/
+│   │   └── TRACK2_EARTHWATCH/      # code-ready normalized organizer data
+│   ├── SATELLITE/NASA_FIRMS/       # normalized fire detections
 │   └── WEATHER/
-│       ├── ERA5/             # normalised hourly weather grids
-│       │   └── 2025-08/
-│       └── HISTORICAL/       # normalised NASA POWER series
-├── 03_MODULE_DATA/           # P01–P06 module outputs
+│       ├── ERA5/                   # normalized hourly weather grids
+│       └── HISTORICAL/             # normalized NASA POWER series
+├── 03_MODULE_DATA/
+│   ├── P01_FIREFINGERPRINT/
+│   ├── P02_FIREFUTURE/
+│   ├── P04_DRONE_GUARDIAN/
+│   └── P05_SMARTSWEEP/
 └── 04_DOCUMENTATION/
-    ├── DATA_SOURCES/
     ├── DATA_DICTIONARY/
-    └── DATA_INVENTORY/
+    ├── DATA_INVENTORY/
+    ├── DATA_QUALITY/
+    ├── DATA_READINESS_HANDOFF.md   # START HERE for team
+    └── DATA_SOURCES/
 ```
 
-See `04_DOCUMENTATION/` for source notes, fields and the dataset inventory.
-The point weather integration code lives in `intelligence/weather/`; the ERA5
-gridded weather pipeline lives in `intelligence/era5/`; the FIRMS ingestion
-pipeline lives in `intelligence/fire/` and feeds P01 in
-`backend/earth_intelligence/`.
+## Read first
+
+- **Team handoff:** `04_DOCUMENTATION/DATA_READINESS_HANDOFF.md`
+- **Validation report:** `04_DOCUMENTATION/DATA_QUALITY/DATA_READINESS_REPORT.json`
+
+## Rules
+
+- Raw files are immutable; never overwrite them.
+- Use processed normalized outputs for code.
+- Organizer data is demo/simulation data - not live operational feeds.
+- No additional external data collected beyond what is present here plus organizers.
+- Geofabrik is not ready locally (PBF/GPKG absent); handle as unavailable.

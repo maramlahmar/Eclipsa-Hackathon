@@ -1,0 +1,6 @@
+detection_id,acq_datetime_utc,acq_time_raw,latitude,longitude,frp_mw,confidence_raw,confidence_class,confidence_score,satellite,daynight,source_file,source_row_number,is_valid,quality_flags
+CORRUPT-3,,BAD_TS,999.0,-999.0,,,unknown,,,,firms_thermal_detections_15000.csv,6279,False,"[""latitude_out_of_range"", ""longitude_out_of_range"", ""confidence_missing"", ""timestamp_unparseable""]"
+CORRUPT-4,,BAD_TS,999.0,-999.0,,,unknown,,,,firms_thermal_detections_15000.csv,6915,False,"[""latitude_out_of_range"", ""longitude_out_of_range"", ""confidence_missing"", ""timestamp_unparseable""]"
+CORRUPT-2,,BAD_TS,999.0,-999.0,,,unknown,,,,firms_thermal_detections_15000.csv,8623,False,"[""latitude_out_of_range"", ""longitude_out_of_range"", ""confidence_missing"", ""timestamp_unparseable""]"
+CORRUPT-0,,BAD_TS,999.0,-999.0,,,unknown,,,,firms_thermal_detections_15000.csv,8840,False,"[""latitude_out_of_range"", ""longitude_out_of_range"", ""confidence_missing"", ""timestamp_unparseable""]"
+CORRUPT-1,,BAD_TS,999.0,-999.0,,,unknown,,,,firms_thermal_detections_15000.csv,10718,False,"[""latitude_out_of_range"", ""longitude_out_of_range"", ""confidence_missing"", ""timestamp_unparseable""]"

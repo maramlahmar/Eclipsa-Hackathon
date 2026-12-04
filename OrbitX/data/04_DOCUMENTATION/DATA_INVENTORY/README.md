@@ -1,112 +1,61 @@
 # Data inventory
 
-## NASA POWER hourly weather
+## Team handoff
 
+Read first: `../DATA_READINESS_HANDOFF.md`  
+Machine-readable validation: `../DATA_QUALITY/DATA_READINESS_REPORT.json`
+
+## Ready / usable datasets
+
+### NASA FIRMS active fire detections (processed, ready)
 | Item | Value |
-| --- | --- |
-| Source | NASA POWER (Prediction Of Worldwide Energy Resources) |
-| Service | Hourly point API |
-| Endpoint | `https://power.larc.nasa.gov/api/temporal/hourly/point` |
-| Variables | `T2M`, `RH2M`, `WS10M`, `WD10M`, `PRECTOTCORR` |
-| Community | `RE` |
-| Time standard | UTC |
-| Hourly availability | 2001-01-01 to near real time |
-| Processing delay | 2–3 days for meteorological parameters |
-| API key | Not required for standard public requests |
-| Raw storage | `data/01_RAW_DATA/04_WEATHER/NASA_POWER/HOURLY/` |
-| Processed storage | `data/02_PROCESSED_DATA/WEATHER/HISTORICAL/` |
-| Retrieval code | `intelligence/weather/` |
-| Integration script | `scripts/fetch_nasa_power_weather.py` |
+|---|---|
+| Raw | `data/01_RAW_DATA/01_NASA_FIRMS/<product>/` |
+| Processed | `data/02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/<product>/` |
+| Products | MODIS, VIIRS_NOAA20, VIIRS_NOAA21, VIIRS_SNPP |
+| Format | Normalized gzip CSV + metadata JSON |
+| Use | Direct for historical/archive detection context. Not confirmed wildfires. |
 
-## Raw file naming
-
-```
-nasa_power_hourly_lat<lat><N|S>_lon<lon><E|W>_<start>_<end>_retrieved_<timestamp>_<hash>.json
-```
-
-Example:
-
-```
-nasa_power_hourly_lat36.720566N_lon3.029026E_20240101_20240102_retrieved_20240105T120000Z_ab12cd34ef56.json
-```
-
-## Processed file naming
-
-```
-nasa_power_hourly_normalized_lat<lat><N|S>_lon<lon><E|W>_<start>_<end>_retrieved_<timestamp>_<hash>.json
-```
-
-## Governance
-
-- Raw files are immutable and are never overwritten.
-- Identical raw responses are de-duplicated with a stable SHA-256 fingerprint
-  that ignores volatile API processing-time metadata.
-- Normalised files reference the raw file by path and hash.
-- Source, retrieval timestamp, coordinates, requested period, units, API
-  parameters, API version, fill value and underlying data sources are recorded.
-- Observation timestamps and retrieval timestamps remain separate.
-- NASA POWER historical data is not a future forecast and must not be used as
-  live mission telemetry.
-
-## ECMWF ERA5 hourly weather grid
-
+### ECMWF ERA5 hourly grid (processed, ready)
 | Item | Value |
-| --- | --- |
-| Source | ECMWF ERA5 reanalysis (Copernicus Climate Change Service) |
-| Product | ERA5 single-level hourly data |
-| Variables | `t2m`, `u10`, `v10`, `tp` |
-| Coverage | Algeria subset, 18.75°N–37.25°N, 8.75°W–11.75°E |
-| Grid | Regular latitude/longitude, 0.25°, 75 × 84 = 6,300 points |
-| Period | 2025-08-01 00:00 to 2025-08-31 23:00 UTC |
-| Timesteps | 744 hourly fields |
-| Rows | 4,687,200 (744 × 6,300) |
-| Temporal nature | Historical reanalysis, not a forecast |
-| Raw storage | `data/01_RAW_DATA/04_WEATHER/ERA5/2025-08/` |
-| Processed storage | `data/02_PROCESSED_DATA/WEATHER/ERA5/2025-08/` |
-| Processed format | Deterministic gzip CSV plus JSON metadata |
-| Ingestion code | `intelligence/era5/` |
-| Ingestion script | `scripts/ingest_era5_grib.py` |
-| Documentation | `data/04_DOCUMENTATION/DATA_SOURCES/ERA5.md` |
+|---|---|
+| Raw | `data/01_RAW_DATA/04_WEATHER/ERA5/2025-08/` (GRIB gitignored) |
+| Processed | `data/02_PROCESSED_DATA/WEATHER/ERA5/2025-08/` |
+| Coverage | 2025-08, Algeria bbox, 0.25°, 744 timesteps, 4,687,200 rows |
+| Format | Normalized gzip CSV + metadata JSON |
+| Use | Direct for historical reanalysis weather. Not forecast. |
 
-Notes:
-
-- The raw GRIB archive is large and is not committed to Git.
-- Processed outputs are committed so the team can use them directly.
-- `tp` is the precipitation accumulated over the hour ending at the timestamp;
-  `t2m`, `u10` and `v10` are instantaneous values for that hour.
-- A grid cell is an area average, not a weather-station measurement.
-
-### ERA5 file naming
-
-```
-data/01_RAW_DATA/04_WEATHER/ERA5/<period>/era5_algeria_<period>.grib
-data/02_PROCESSED_DATA/WEATHER/ERA5/<period>/era5_hourly_grid_<period>_normalized.csv.gz
-data/02_PROCESSED_DATA/WEATHER/ERA5/<period>/era5_hourly_grid_<period>_metadata.json
-```
-
-## NASA FIRMS active fire detections
-
+### NASA POWER point weather (sample only)
 | Item | Value |
-| --- | --- |
-| Source | NASA FIRMS (Fire Information for Resource Management System) |
-| Service | Archive area download |
-| Products | MODIS C6.1; VIIRS C2 (NOAA-20, NOAA-21, Suomi NPP) |
-| Coverage | Algeria subset, roughly 19.5°N–37.1°N, 8.2°W–11.0°E |
-| Period | 2018-01-01 to 2025-12-31 (NOAA-21 from 2023-03-01) |
-| Detections | 1,774,452 across the four products |
-| Retrieval date | 2026-12-04 |
-| Raw storage | `data/01_RAW_DATA/01_NASA_FIRMS/<product>/` |
-| Processed storage | `data/02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/<product>/` |
-| Processed format | Deterministic gzip CSV plus JSON metadata |
-| Ingestion code | `intelligence/fire/` |
-| Ingestion script | `scripts/ingest_nasa_firms.py` |
-| Module | P01 FireFingerprint |
-| Documentation | `data/01_RAW_DATA/01_NASA_FIRMS/README.md` |
+|---|---|
+| Raw | `data/01_RAW_DATA/04_WEATHER/NASA_POWER/HOURLY/` |
+| Processed | `data/02_PROCESSED_DATA/WEATHER/HISTORICAL/` |
+| Coverage | 1 point, 2024-01-01 to 2024-01-02 |
+| Use | Schema/sample only; not sufficient coverage. |
 
-Notes:
+### Organizer track2_earthwatch (normalized, ready with caveats)
+| Item | Value |
+|---|---|
+| Raw | `data/01_RAW_DATA/08_ORGANIZER_DATA/TRACK2_EARTHWATCH/` (immutable) |
+| Processed | `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/` |
+| Files | FIRMS detections, EONET curated events, geofences, UAV depots, wind/terrain grid |
+| Use | Direct for MVP demo, with caveats below. |
 
-- Raw CSVs keep the exact FIRMS filenames and field values.
-- MODIS `confidence` is numeric (0–100); VIIRS `confidence` is `l` / `n` / `h`.
-  Normalise downstream rather than comparing raw values.
-- A thermal detection is not a confirmed wildfire; P01 must cluster, check
-  temporal persistence and evaluate competing hypotheses.
+## Organizer caveats (must handle in code)
+
+- **FIRMS organizer**: 15,205 raw -> 15,200 clean, 5 rejected. Mixed timestamp/confidence formats normalized; confidence score is ordinal, not probability.
+- **Wind grid**: does not cover DEPOT-TIZI (36.7118,4.0459) or DEPOT-TARF (36.7672,8.3138). Handle out-of-coverage explicitly; no silent guess.
+- **Geofences**: 4 demo geofences only.
+- **Depots**: simulation depots, `authorization_status=not_authorized_for_real_flight`.
+- **EONET**: curated/simulated, not live NASA EONET.
+
+## Not ready / unavailable locally
+
+| Dataset | Status | Notes |
+|---|---|---|
+| Geofabrik/OSM PBF+GPKG | Not ready locally | Only download metadata present; no PBF/GPKG on this machine. Module GEOFABRIK_LAYERS manifests remain unavailable. |
+| DEM / land cover / population / WDPA / admin boundaries / forecast weather | Not collected | No further collection. Code must expose unavailable/assumed state, not fake data. |
+
+## Removed empty placeholders
+
+Empty uncollected data folders and `.gitkeep` placeholders were removed to keep the data tree clean and aligned with collected+organizer-only scope.

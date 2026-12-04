@@ -1,0 +1,142 @@
+{
+  "protected_geofences": [
+    {
+      "zone_id": "GF-01",
+      "name": "Yakouren Cedar Forest Reserve",
+      "category": "Forest",
+      "priority": "CRITICAL",
+      "polygon": [
+        [
+          36.7,
+          4.35
+        ],
+        [
+          36.78,
+          4.35
+        ],
+        [
+          36.78,
+          4.48
+        ],
+        [
+          36.7,
+          4.48
+        ],
+        [
+          36.7,
+          4.35
+        ]
+      ]
+    },
+    {
+      "zone_id": "GF-02",
+      "name": "Azazga Hospital & Municipality",
+      "category": "Hospital_Town",
+      "priority": "CRITICAL",
+      "polygon": [
+        [
+          36.72,
+          4.34
+        ],
+        [
+          36.76,
+          4.34
+        ],
+        [
+          36.76,
+          4.4
+        ],
+        [
+          36.72,
+          4.4
+        ],
+        [
+          36.72,
+          4.34
+        ]
+      ]
+    },
+    {
+      "zone_id": "GF-03",
+      "name": "El Kala Biosphere & Wetlands",
+      "category": "Forest",
+      "priority": "HIGH",
+      "polygon": [
+        [
+          36.78,
+          8.4
+        ],
+        [
+          36.88,
+          8.4
+        ],
+        [
+          36.88,
+          8.55
+        ],
+        [
+          36.78,
+          8.55
+        ],
+        [
+          36.78,
+          8.4
+        ]
+      ]
+    },
+    {
+      "zone_id": "GF-04",
+      "name": "Ouarsenis Cedar Sanctuary",
+      "category": "Forest",
+      "priority": "HIGH",
+      "polygon": [
+        [
+          36.1,
+          1.55
+        ],
+        [
+          36.18,
+          1.55
+        ],
+        [
+          36.18,
+          1.66
+        ],
+        [
+          36.1,
+          1.66
+        ],
+        [
+          36.1,
+          1.55
+        ]
+      ]
+    }
+  ],
+  "uav_depots": [
+    {
+      "depot_id": "DEPOT-TIZI",
+      "name": "Tizi Ouzou Civil Protection Airfield",
+      "lat": 36.7118,
+      "lon": 4.0459,
+      "uav_model": "Atlas-Recon-X1",
+      "max_battery_min": 55,
+      "cruise_airspeed_kmh": 65.0,
+      "sensor_swath_m": 450,
+      "max_safe_wind_kmh": 42.0,
+      "mandatory_rtb_reserve_pct": 20.0
+    },
+    {
+      "depot_id": "DEPOT-TARF",
+      "name": "El Tarf Forestry Recon Base",
+      "lat": 36.7672,
+      "lon": 8.3138,
+      "uav_model": "Atlas-Recon-X1",
+      "max_battery_min": 55,
+      "cruise_airspeed_kmh": 65.0,
+      "sensor_swath_m": 450,
+      "max_safe_wind_kmh": 42.0,
+      "mandatory_rtb_reserve_pct": 20.0
+    }
+  ]
+}
