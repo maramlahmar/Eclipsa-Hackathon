@@ -281,7 +281,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .detail-measurements div:nth-child(2n) { border-right: 0; }.detail-measurements div:nth-last-child(-n+2) { border-bottom: 0; }
 .detail-measurements span, .detail-measurements b { display: block; }
 .detail-measurements span { color: #7c8fa0; font-size: 8px; }
-.detail-measurements b { margin-top: 5px; color: #d9e4eb; font: 500 10px var(--mono); }
+.detail-measurements b { margin-top: 5px; color: #5f7488; font: 500 10px var(--mono); }
 .detail-measurements b small { color: #8295a7; font: 8px var(--mono); }
 .detail-time { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: #90a2b1; font-size: 8px; }
 .detail-time svg { color: #6baeba; }.detail-time span { margin-left: auto; color: #73889a; font: 8px var(--mono); }
@@ -1079,7 +1079,7 @@ body { background: #edf3f8; color: #17324b; font-family: Inter, "Segoe UI", Aria
 .bulletin-preview { border-color: #dce6ec; background: #f8fafc; }.bulletin-preview h3 { color: #19344d; }.bulletin-preview p { color: #586f82; }
 .priority-summary-card b { color: #17334c; }.priority-summary-card small { color: #6d8293; }
 .forecast-area strong, .forecast-stat b { color: #19344d; }.forecast-stat, .input-status-row { border-color: #e7edf1; color: #5e7386; }.input-status-row b { color: #29455c; }
-.horizon-switch button, .module-tab { border-color: #d9e4eb; background: #fff; color: #29465e; }.module-tab b { color: #19344d; }.module-tab span, .module-tab small { color: #657b8d; }.module-tab-active, .horizon-switch .horizon-active { border-color: #1785ae; background: #edf7fb; color: #146d8e; box-shadow: inset 0 -2px #1689b5; }
+.horizon-switch button, .module-tab { border-color: #5f7488; background: #fff; color: #29465e; }.module-tab b { color: #19344d; }.module-tab span, .module-tab small { color: #657b8d; }.module-tab-active, .horizon-switch .horizon-active { border-color: #1785ae; background: #edf7fb; color: #146d8e; box-shadow: inset 0 -2px #1689b5; }
 .profile-metrics > div, .crosswind-control, .telemetry-grid > div { border-color: #dfe8ee; background: #f7fafc; }.profile-metrics b, .telemetry-grid b { color: #19344d; }.profile-metrics small, .crosswind-control label, .crosswind-control > small, .telemetry-grid small { color: #607688; }
 .feasibility-table th { border-color: #e0e8ee; color: #60768a; }.feasibility-table td { border-color: #e8eef2; color: #29445b; }.feasibility-table td b, .certificate-grid b { color: #1d3a53; }.feasibility-table td small, .certificate-grid small { color: #62798c; }
 .certificate-grid > div { border-color: #e5ecf1; }.human-review, .mission-assumption { border-color: #ead8bd; background: #fff8ec; color: #6f5b3c; }.mission-assumption { border: 0; background: transparent; }.human-review svg, .mission-assumption svg { color: #bd792a; }
@@ -1166,7 +1166,7 @@ html, body { min-height: 100%; background: #07111d url("/assets/orbit-earth-back
 .authority-step-list > div { display: flex; align-items: center; gap: 8px; padding: 10px; border: 1px solid #e3eaf0; border-radius: 7px; color: #7a8e9e; font-size: 10px; }
 .authority-step-list svg { flex: 0 0 auto; }
 .authority-step-done { border-color: #bfe4d8 !important; background: #f1fbf7; color: #28745d !important; }
-.authority-step-current { border-color: #d9e4eb !important; background: #f7fafc; }
+.authority-step-current { border-color: #5f7488 !important; background: #f7fafc; }
 .authority-notification-panel, .authority-warning-panel { margin-bottom: 14px; }
 .authority-record-list { display: grid; }
 .authority-record { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 13px 15px; border-top: 1px solid #e7edf2; }
