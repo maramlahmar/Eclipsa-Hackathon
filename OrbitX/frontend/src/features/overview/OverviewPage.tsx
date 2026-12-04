@@ -8,6 +8,7 @@ import { api } from "../../services/api";
 import { loadDetections, loadAlerts } from "../../services/data";
 import { OverviewCharts } from "./OverviewCharts";
 import type { AlertItem, AppPage, Detection, Mission, Priority } from "../../types";
+import { useI18n } from "../../i18n/I18nContext";
 
 export function OverviewPage({ missions, focus, selectedDetection, selectedAlert, onDetectionSelect, onAlertSelect, onSendDrone, onPlanAlert, onContactAuthorities, onClearSelection, onPageChange }: {
   missions: Mission[];
@@ -22,6 +23,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
   onClearSelection: () => void;
   onPageChange: (page: AppPage) => void;
 }) {
+  const { t } = useI18n();
   const [alertPriority, setAlertPriority] = useState<Priority | "All">("All");
   const [live, setLive] = useState<any>(null);
   const [mapDetections, setMapDetections] = useState<Detection[]>([]);
@@ -87,20 +89,20 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
           <div className="map-footer"><span><span className="legend-symbol legend-detection" />Thermal observation</span><span><span className="legend-symbol legend-cluster" />Incident</span></div>
         </section>
         <section className="panel alerts-panel">
-          <div className="panel-heading alerts-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><AlertTriangle size={16} /></span><h2>Priority alerts</h2><span className="alert-total">{String(alerts.length).padStart(2, "0")}</span></div></div><button className="panel-action" onClick={() => onPageChange("priorities")}>Open alerts <ArrowUpRight size={14} /></button></div>
-          <div className="alert-list">{visibleAlerts.length ? visibleAlerts.map((item: any) => <AlertCard key={item.id} item={item} active={selectedAlert === item.id} onSelect={() => onAlertSelect(item)} onPlan={() => onPlanAlert(item)} onContact={() => onContactAuthorities(item)} />) : <div className="alert-empty">No alerts.</div>}</div>
+          <div className="panel-heading alerts-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><AlertTriangle size={16} /></span><h2>Priority alerts</h2><span className="alert-total">{String(alerts.length).padStart(2, "0")}</span></div></div><button className="panel-action" onClick={() => onPageChange("priorities")}>{t("overview.openAlerts")} <ArrowUpRight size={14} /></button></div>
+          <div className="alert-list">{visibleAlerts.length ? visibleAlerts.map((item: any) => <AlertCard key={item.id} item={item} active={selectedAlert === item.id} onSelect={() => onAlertSelect(item)} onPlan={() => onPlanAlert(item)} onContact={() => onContactAuthorities(item)} />) : <div className="alert-empty">{t("overview.noAlerts")}.</div>}</div>
         </section>
       </div>
       <OverviewCharts detections={mapDetections} />
       <div className="secondary-grid">
         
         <section className="panel mission-preview">
-          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon violet-icon"><Plane size={16} /></span><h2>Reconnaissance</h2></div></div><button className="panel-action" onClick={() => onPageChange("missions")}>Open <ArrowUpRight size={14} /></button></div>
+          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon violet-icon"><Plane size={16} /></span><h2>Reconnaissance</h2></div></div><button className="panel-action" onClick={() => onPageChange("missions")}>{t("common.open")} <ArrowUpRight size={14} /></button></div>
           <div className="mission-preview-card">
             <div className="mission-preview-top"><span className="mission-state-dot" /><span className="mission-status">ACTIVE</span></div>
             <h3>{p1Items[0]?.incident_id ? `Incident ${String(p1Items[0].incident_id).slice(-10)}` : "No incident"}</h3>
             <div className="mission-preview-meta">{p1Items[0]?.latitude != null ? `${Number(p1Items[0].latitude).toFixed(3)}, ${Number(p1Items[0].longitude).toFixed(3)}` : "—"}</div>
-            <div className="mission-preview-bottom"><span>{p1Items.length} incidents</span><button className="mission-open-link" onClick={() => onPageChange("missions")}>Open</button></div>
+            <div className="mission-preview-bottom"><span>{p1Items.length} {t("overview.incidents")}</span><button className="mission-open-link" onClick={() => onPageChange("missions")}>{t("common.open")}</button></div>
           </div>
         </section>
       </div>

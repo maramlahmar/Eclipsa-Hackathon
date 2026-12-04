@@ -1567,3 +1567,12 @@ th, td { padding: 10px 12px !important; }
   color: #FFF7E6 !important;
 }
 .eti-unavailable svg, .forecast-caution svg { color: #F6C76E !important; flex: 0 0 auto; }
+
+
+/* RTL support */
+[dir="rtl"] body { direction: rtl; }
+[dir="rtl"] .sidebar { border-right: 0; border-left: 1px solid rgba(255,255,255,.08); }
+[dir="rtl"] .main-column { margin-left: 0; margin-right: 252px; }
+[dir="rtl"] .panel-heading p { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .text-link svg, [dir="rtl"] .panel-action svg { transform: scaleX(-1); }
+@media (max-width: 1100px) { [dir="rtl"] .main-column { margin-right: 0; } }

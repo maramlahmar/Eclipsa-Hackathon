@@ -2,20 +2,20 @@ import type { ComponentType } from "react";
 import { Building2, LayoutDashboard, Layers2, Map, Navigation, Plane, Satellite, ShieldAlert } from "lucide-react";
 import type { AppPage } from "../../types";
 
-export const pageLabels: Record<AppPage, string> = {
-  overview: "Overview",
-  map: "National map",
-  detections: "Observations",
-  clusters: "Incident intelligence",
-  priorities: "Alert center",
-  spread: "Fire spread",
-  missions: "UAV missions",
-  flight: "Flight replay",
-  authority: "Authority coordination",
-};
+export const pageLabels = (t: (k:string)=>string): Record<AppPage, string> => ({
+  overview: t("nav.overview"),
+  map: t("nav.map"),
+  detections: t("nav.fireIntelligence"),
+  clusters: t("nav.incidents"),
+  priorities: t("nav.alerts"),
+  spread: t("nav.spread"),
+  missions: t("nav.missions"),
+  flight: t("nav.flight"),
+  authority: t("nav.authority"),
+});
 
-export const navGroups: { title: string; items: { id: AppPage; label: string; icon: ComponentType<{ size?: number; strokeWidth?: number }> }[] }[] = [
-  { title: "Command", items: [{ id: "overview", label: "Overview", icon: LayoutDashboard }, { id: "map", label: "National map", icon: Map }] },
-  { title: "Intelligence", items: [{ id: "clusters", label: "Incidents", icon: Layers2 }, { id: "detections", label: "Fire intelligence", icon: Satellite }, { id: "spread", label: "Fire spread", icon: Navigation }, { id: "priorities", label: "Alert center", icon: ShieldAlert }] },
-  { title: "Operations", items: [{ id: "missions", label: "UAV missions", icon: Plane }, { id: "flight", label: "Flight replay", icon: Navigation }, { id: "authority", label: "Authority coordination", icon: Building2 }] },
+export const navGroups = (t: (k:string)=>string): { title: string; items: { id: AppPage; label: string; icon: ComponentType<{ size?: number; strokeWidth?: number }> }[] }[] => [
+  { title: t("nav.command"), items: [{ id: "overview", label: t("nav.overview"), icon: LayoutDashboard }, { id: "map", label: t("nav.map"), icon: Map }] },
+  { title: t("nav.intelligence"), items: [{ id: "clusters", label: t("nav.incidents"), icon: Layers2 }, { id: "detections", label: t("nav.fireIntelligence"), icon: Satellite }, { id: "spread", label: t("nav.spread"), icon: Navigation }, { id: "priorities", label: t("nav.alerts"), icon: ShieldAlert }] },
+  { title: t("nav.operations"), items: [{ id: "missions", label: t("nav.missions"), icon: Plane }, { id: "flight", label: t("nav.flight"), icon: Navigation }, { id: "authority", label: t("nav.authority"), icon: Building2 }] },
 ];

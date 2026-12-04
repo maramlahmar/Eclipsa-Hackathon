@@ -3,6 +3,7 @@ import { Activity, Check, Layers2, Plane, Radio, Route, Shield, ShieldCheck, Win
 import { PageHeading } from "../../components/layout/PageHeading";
 import { api } from "../../services/api";
 import type { Mission } from "../../types";
+import { useI18n } from "../../i18n/I18nContext";
 
 function metric(v: any, suffix = "") {
   if (v === null || v === undefined || v === "") return "—";
@@ -11,6 +12,7 @@ function metric(v: any, suffix = "") {
 }
 
 function MissionFeasibility() {
+  const { t } = useI18n();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [cert, setCert] = useState<any | null>(null);
@@ -60,7 +62,7 @@ function MissionFeasibility() {
         <section className="panel mission-parameters">
           <div className="panel-heading">
             <div>
-              <div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Plane size={16} /></span><h2>Mission assessment</h2></div>
+              <div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Plane size={16} /></span><h2>{t("missions.missionAssessment")}</h2></div>
             </div>
             <span className="sample-tag">Feasibility</span>
           </div>
@@ -73,12 +75,12 @@ function MissionFeasibility() {
           </div>
           <div className="autopilot-actions">
             {loading && <span className="sample-tag">LOADING...</span>}
-            {error && <span className="danger-text">Unavailable</span>}
+            {error && <span className="danger-text">{t("common.unavailable")}</span>}
           </div>
         </section>
 
         <section className="panel candidate-depots">
-          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon green-icon"><Layers2 size={16} /></span><h2>Depots</h2></div></div></div>
+          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon green-icon"><Layers2 size={16} /></span><h2>{t("missions.depots")}</h2></div></div></div>
           <div className="table-scroll">
             <table className="feasibility-table">
               <thead><tr><th>Depot</th><th>Distance</th><th>Wind</th><th>Reserve</th><th>Result</th></tr></thead>
@@ -100,9 +102,9 @@ function MissionFeasibility() {
 
       <aside className="mission-side">
         <section className="panel certificate">
-          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><ShieldCheck size={16} /></span><h2>Feasibility</h2></div></div></div>
+          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><ShieldCheck size={16} /></span><h2>{t("missions.feasibility")}</h2></div></div></div>
           <div className="certificate-grid">
-            <div><span>Selected depot</span><b>{selected?.depot_name || selected?.name || selected?.depot_id || "—"}</b></div>
+            <div><span>{t("missions.selectedDepot")}</span><b>{selected?.depot_name || selected?.name || selected?.depot_id || "—"}</b></div>
             <div><span>Decision</span><b>{decision}</b></div>
             <div><span>Reserve</span><b>{metric(selected?.battery_reserve_pct, "%")}</b></div>
             <div><span>Distance</span><b>{metric(selected?.distance_km, " km")}</b></div>
@@ -115,6 +117,7 @@ function MissionFeasibility() {
 }
 
 function MissionCoverage() {
+  const { t } = useI18n();
   const [plan, setPlan] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -152,7 +155,7 @@ function MissionCoverage() {
     <div className="mission-module-grid">
       <section className="panel coverage-panel">
         <div className="panel-heading">
-          <div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Route size={16} /></span><h2>Coverage plan</h2></div></div>
+          <div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Route size={16} /></span><h2>{t("missions.coverage")}</h2></div></div>
           <span className="sample-tag">Coverage plan</span>
         </div>
         <div className="profile-metrics">
@@ -161,13 +164,14 @@ function MissionCoverage() {
           <div><b>{plan?.incident_id || plan?.plan?.incident_id || "—"}</b><small>Incident</small></div>
         </div>
         {loading && <div className="autopilot-actions"><span className="sample-tag">LOADING...</span></div>}
-        {error && <div className="autopilot-actions"><span className="danger-text">Unavailable</span></div>}
+        {error && <div className="autopilot-actions"><span className="danger-text">{t("common.unavailable")}</span></div>}
       </section>
     </div>
   );
 }
 
 function MissionAutopilot() {
+  const { t } = useI18n();
   const [p6, setP6] = useState<any | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -203,16 +207,16 @@ function MissionAutopilot() {
           <div><b>{p6?.p4_decision || "—"}</b><small>P4</small></div>
           <div><b>{p6?.route_regenerated ? "Yes" : "No"}</b><small>Route regenerated</small></div>
         </div>
-        {error && <div className="autopilot-actions"><span className="danger-text">Unavailable</span></div>}
+        {error && <div className="autopilot-actions"><span className="danger-text">{t("common.unavailable")}</span></div>}
       </section>
 
       <aside className="mission-side">
         <section className="panel audit-panel">
-          <div className="panel-heading"><div><div className="panel-title-row"><Shield size={16} /><h2>Decision</h2></div></div></div>
+          <div className="panel-heading"><div><div className="panel-title-row"><Shield size={16} /><h2>{t("common.decision")}</h2></div></div></div>
           <div className="audit-list">
             {Array.isArray(p6?.explanation) && p6.explanation.length ? p6.explanation.map((x: string, i: number) => (
               <div className="audit-item" key={i}><b>{x}</b></div>
-            )) : <div className="audit-item"><b>No decision</b></div>}
+            )) : <div className="audit-item"><b>{t("missions.noDecision")}</b></div>}
           </div>
         </section>
       </aside>
@@ -221,12 +225,13 @@ function MissionAutopilot() {
 }
 
 export function MissionsPage({ missions }: { missions: Mission[] }) {
+  const { t } = useI18n();
   const [tab, setTab] = useState<"P04" | "P05" | "P06">("P04");
   return (
     <div className="page-content subpage-content">
-      <PageHeading eyebrow="OPERATIONS" title="UAV missions" description="" />
+      <PageHeading eyebrow={t("page.missions.eyebrow")} title={t("page.missions.title")} description="" />
       <div className="autopilot-actions" style={{ marginBottom: 12 }}>
-        {([{k:"P04",l:"Feasibility"},{k:"P05",l:"Coverage plan"},{k:"P06",l:"Adaptation"}] as const).map((t) => (
+        {([{k:"P04",l:t("missions.feasibility")},{k:"P05",l:t("missions.coverage")},{k:"P06",l:t("missions.adaptation")}] as const).map((t) => (
           <button key={t.k} className={tab === t.k ? "primary-button" : "secondary-button"} onClick={() => setTab(t.k)}>{t.l}</button>
         ))}
       </div>

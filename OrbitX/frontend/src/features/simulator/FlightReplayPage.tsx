@@ -5,6 +5,7 @@ import { MapPanel } from "../../components/map/MapPanel";
 import { api } from "../../services/api";
 import { loadDetections } from "../../services/data";
 import type { Detection, IncidentCluster, MapRoute } from "../../types";
+import { useI18n } from "../../i18n/I18nContext";
 
 function toCluster(it: any): IncidentCluster {
   const p = String(it?.priority?.priority_category || "MEDIUM").toUpperCase();
@@ -14,6 +15,7 @@ function toCluster(it: any): IncidentCluster {
 }
 
 export function FlightReplayPage({ target, onChooseTarget }: { target: Detection | null; onChooseTarget: () => void }) {
+  const { t } = useI18n();
   const [detections, setDetections] = useState<Detection[]>([]);
   const [clusters, setClusters] = useState<IncidentCluster[]>([]);
   const [p4, setP4] = useState<any>(null);
@@ -41,8 +43,8 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   }, [target?.id]);
 
   if (!target) {
-    return <div className="page-content subpage-content"><PageHeading eyebrow="Simulation" title="Mission replay" description="" />
-      <div className="panel flight-empty"><div className="flight-empty-inner"><span className="flight-empty-icon"><Route size={18} /></span><h2>No observation selected</h2><p>Select an observation from the map to evaluate a UAV mission.</p><button className="primary-button" onClick={onChooseTarget}>Open map</button></div></div>
+    return <div className="page-content subpage-content"><PageHeading eyebrow={t("page.flight.eyebrow")} title={t("page.flight.title")} description="" />
+      <div className="panel flight-empty"><div className="flight-empty-inner"><span className="flight-empty-icon"><Route size={18} /></span><h2>{t("flight.noObservation")}</h2><p>{t("flight.selectObservation")}</p><button className="primary-button" onClick={onChooseTarget}>{t("common.openMap")}</button></div></div>
     </div>;
   }
 
@@ -71,33 +73,33 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   ].filter(Boolean) as any[];
 
   return <div className="page-content subpage-content">
-    <PageHeading eyebrow="Simulation" title="Mission replay" description="" />
+    <PageHeading eyebrow={t("page.flight.eyebrow")} title={t("page.flight.title")} description="" />
     <div className="mission-strip">
-      <article><span>Decision</span><b>{decision}</b><small>{best?.depot_name || best?.depot_id || "-"}</small></article>
-      <article><span>Distance</span><b>{best?.distance_km != null ? `${Number(best.distance_km).toFixed(1)} km` : "-"}</b><small>Depot to target</small></article>
-      <article><span>Wind</span><b>{best?.wind_speed_kmh != null ? `${Number(best.wind_speed_kmh).toFixed(1)} km/h` : "-"}</b><small>Assessment input</small></article>
-      <article><span>Mission</span><b>{p5Plan?.mission_id ? String(p5Plan.mission_id).slice(-12) : "-"}</b><small>{p5Sim?.status || p5Plan?.status || "-"}</small></article>
+      <article><span>{t("flight.decision")}</span><b>{decision}</b><small>{best?.depot_name || best?.depot_id || "-"}</small></article>
+      <article><span>{t("common.distance")}</span><b>{best?.distance_km != null ? `${Number(best.distance_km).toFixed(1)} km` : "-"}</b><small>{t("flight.depotToTarget")}</small></article>
+      <article><span>{t("common.wind")}</span><b>{best?.wind_speed_kmh != null ? `${Number(best.wind_speed_kmh).toFixed(1)} km/h` : "-"}</b><small>{t("flight.assessmentInput")}</small></article>
+      <article><span>{t("common.mission")}</span><b>{p5Plan?.mission_id ? String(p5Plan.mission_id).slice(-12) : "-"}</b><small>{p5Sim?.status || p5Plan?.status || "-"}</small></article>
     </div>
     <div className="flight-layout">
       <section className="panel flight-map-panel">
-        <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Route size={16} /></span><h2>Mission map</h2></div></div></div>
+        <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Route size={16} /></span><h2>{t("flight.missionMap")}</h2></div></div></div>
         <MapPanel focus={target.coordinate} selectedDetection={target.id} onDetectionSelect={() => {}} detections={detections} clusters={clusters} route={route} routePath={routePath} full />
       </section>
       <aside className="flight-side">
         <section className="panel flight-decision-panel">
-          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><ShieldCheck size={16} /></span><h2>Mission assessment</h2></div></div></div>
-          {loading && <div className="alert-empty">Loading...</div>}
+          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><ShieldCheck size={16} /></span><h2>{t("flight.assessment")}</h2></div></div></div>
+          {loading && <div className="alert-empty">{t("common.loading")}</div>}
           {error && <div className="alert-empty">{error}</div>}
           {!loading && best && <div className="flight-decision">
-            <div className="flight-decision-top"><div><span className="flight-decision-label">Selected depot</span><b>{best.depot_name || best.depot_id || "-"}</b></div><span className={"mission-badge " + (decision === "GO" ? "ok" : "warn")}>{decision}</span></div>
-            <div className="flight-decision-metrics"><article><span>Distance</span><b>{best.distance_km != null ? Number(best.distance_km).toFixed(1) : "-"} km</b></article><article><span>Reserve</span><b>{best.battery_reserve_pct != null ? Number(best.battery_reserve_pct).toFixed(0) : "-"}%</b></article><article><span>Feasible</span><b>{String(best.feasible ?? "-")}</b></article><article><span>Score</span><b>{best.score != null ? Number(best.score).toFixed(2) : "-"}</b></article></div>
+            <div className="flight-decision-top"><div><span className="flight-decision-label">{t("missions.selectedDepot")}</span><b>{best.depot_name || best.depot_id || "-"}</b></div><span className={"mission-badge " + (decision === "GO" ? "ok" : "warn")}>{decision}</span></div>
+            <div className="flight-decision-metrics"><article><span>{t("common.distance")}</span><b>{best.distance_km != null ? Number(best.distance_km).toFixed(1) : "-"} km</b></article><article><span>{t("common.reserve")}</span><b>{best.battery_reserve_pct != null ? Number(best.battery_reserve_pct).toFixed(0) : "-"}%</b></article><article><span>{t("common.feasible")}</span><b>{String(best.feasible ?? "-")}</b></article><article><span>{t("common.score")}</span><b>{best.score != null ? Number(best.score).toFixed(2) : "-"}</b></article></div>
             {best.reason && <p className="flight-decision-note">{best.reason}</p>}
           </div>}
         </section>
         <section className="panel flight-telemetry-panel">
-          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Activity size={16} /></span><h2>Mission events</h2></div></div></div>
+          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Activity size={16} /></span><h2>{t("flight.events")}</h2></div></div></div>
           <div className="event-feed">{events.map((ev, i) => <div key={i} className={`event-row ${ev.tone || ""}`}><span className="event-time">{ev.time}</span><div><b>{ev.title}</b><p>{ev.detail}</p></div></div>)}
-            {!events.length && !loading && <div className="alert-empty">No mission data</div>}
+            {!events.length && !loading && <div className="alert-empty">{t("common.noMissionData")}</div>}
           </div>
         </section>
       </aside>
