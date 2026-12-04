@@ -135,6 +135,11 @@ def _evaluate_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+@router.get("/history")
+def history(incident_id: str | None = Query(None), limit: int = Query(200)):
+    return alerts(incident_id=incident_id, limit=limit)
+
+
 @router.get("/alerts")
 def alerts(incident_id: str | None = Query(None), limit: int = Query(200)):
     sm = _state_manager()
@@ -179,41 +184,34 @@ def evaluate(limit: int = Query(20, ge=1, le=200)):
     return _evaluate_rows(rows)
 
 
-@router.post("/evaluate-from-p1")
-def evaluate_from_p1(limit: int = Query(20, ge=1, le=200)):
-    """End-to-end P1->P2->P3: take top P1 cluster incidents and evaluate alerts."""
+def _p1_incidents(limit: int = 20) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
     try:
         from backend.api.routes import p1 as p1_route
         last = p1_route._LAST_RUN
         if not last or not last.get("incidents"):
-            # Auto-run P1 clustering so the chain is end-to-end.
             last = p1_route.run_pipeline(limit=1500, eps_km=5.0, min_samples=3, window_hours=24)
-    except Exception as e:
-        return {
-            "status": "p1_error",
-            "module": "P3 AlertBrain",
-            "message": f"Could not obtain P1 incidents: {e}",
-            "items": [],
-        }
-    if not last or not last.get("incidents"):
-        return {
-            "status": "no_p1_incidents",
-            "module": "P3 AlertBrain",
-            "message": "P1 run produced no incidents.",
-            "items": [],
-        }
-    incidents = (last.get("incidents") or [])[:limit]
+    except Exception:
+        return [], None
+    return (last.get("incidents") or [])[:limit], last
+
+
+@router.post("/evaluate-from-p1")
+def evaluate_from_p1(limit: int = Query(20, ge=1, le=200)):
+    """End-to-end P1->P2->P3: take top P1 cluster incidents and evaluate alerts."""
+    incidents, last = _p1_incidents(limit=limit)
+    if not incidents:
+        return {"status": "no_p1_incidents", "module": "P3 AlertBrain", "message": "No P1 incidents available.", "items": []}
     rows: list[dict[str, Any]] = []
     for inc in incidents:
-        lat = inc.get("centroid_latitude")
-        lon = inc.get("centroid_longitude")
+        lat = inc.get("centroid_latitude") or inc.get("latitude")
+        lon = inc.get("centroid_longitude") or inc.get("longitude")
         if lat is None or lon is None:
             continue
         rows.append({
             "detection_id": inc.get("incident_id"),
             "_lat": float(lat),
             "_lon": float(lon),
-            "_frp": float(inc.get("mean_frp_mw") or 0),
+            "_frp": float(inc.get("mean_frp_mw") or inc.get("positive_frp_median_mw") or 0),
             "confidence_class": inc.get("confidence_summary") or "nominal",
             "satellite": "P1_CLUSTER",
             "source_file": "P1_on_demand_run",
@@ -223,6 +221,78 @@ def evaluate_from_p1(limit: int = Query(20, ge=1, le=200)):
         return {"status": "no_valid_incidents", "module": "P3 AlertBrain", "message": "P1 run had no incidents with coordinates."}
     result = _evaluate_rows(rows)
     result["source"] = "P1_on_demand_incidents"
-    result["p1_config"] = last.get("config")
+    result["p1_config"] = (last or {}).get("config")
     result["notes"] = (result.get("notes") or []) + ["Incidents sourced from last P1 on-demand clustering run (P1->P2->P3 chain)."]
     return result
+
+
+@router.post("/simulate-progression")
+def simulate_progression(limit: int = Query(3, ge=1, le=10)):
+    """Demo-safe progression: NEW -> ESCALATION/EXPANSION/THREAT using real P3 engine and real P1 incidents."""
+    incidents, last = _p1_incidents(limit=limit)
+    if not incidents:
+        return {"status": "no_p1_incidents", "module": "P3 AlertBrain", "message": "No P1 incidents available."}
+    sm = _state_manager()
+    created = 0
+    suppressed = 0
+    processed = 0
+    details = []
+    weather = {"status": "matched", "wind_speed_kmh": 24.0, "wind_bearing_deg": 315.0, "terrain_slope_deg": 10.0, "fuel_dryness_index": 0.5}
+    for inc in incidents:
+        lat = inc.get("centroid_latitude") or inc.get("latitude")
+        lon = inc.get("centroid_longitude") or inc.get("longitude")
+        if lat is None or lon is None:
+            continue
+        base_id = str(inc.get("incident_id"))
+        base = {
+            "incident_id": base_id,
+            "latitude": float(lat),
+            "longitude": float(lon),
+            "frp_mean_mw": float(inc.get("mean_frp_mw") or inc.get("positive_frp_median_mw") or 10.0),
+            "severity": "MEDIUM",
+            "footprint_area_km2": 0.5,
+            "is_simulated": True,
+            "source": "P1_CLUSTER",
+            "acq_datetime_utc": inc.get("start_time_utc"),
+        }
+        # Step 1: NEW
+        try:
+            r1 = process_update(incident=base, forecast_result={"status":"unavailable","incident_id":base_id,"forecasts":[]}, geofence_result={"intersections":[]}, eti_result={"eti_status":"undetermined"}, state_manager=sm)
+            created += int(r1.get("alerts_created_count",0)); suppressed += int(r1.get("duplicates_suppressed",0)); processed += 1
+        except Exception:
+            pass
+        # Step 2: ESCALATION/EXPANSION (+THREAT if intersects geofence)
+        updated = dict(base)
+        updated["severity"] = "HIGH"
+        updated["frp_mean_mw"] = float(base["frp_mean_mw"]) * 1.6
+        updated["footprint_area_km2"] = float(base["footprint_area_km2"]) * 2.0
+        try:
+            forecast = generate_spread_forecasts(incident=updated, weather=weather)
+        except Exception:
+            forecast = {"status":"unavailable","incident_id":base_id,"forecasts":[]}
+        geofence_result = {"intersections": [], "coverage_note": "Geofence file not found"}
+        if GEOFENCES.exists():
+            try:
+                geofence_result = intersect_forecasts_with_geofences(forecast, GEOFENCES)
+            except Exception as e:
+                geofence_result = {"intersections": [], "coverage_note": f"Intersection error: {e}"}
+        try:
+            r2 = process_update(incident=updated, forecast_result=forecast, geofence_result=geofence_result, eti_result={"eti_status":"undetermined"}, state_manager=sm)
+            created += int(r2.get("alerts_created_count",0)); suppressed += int(r2.get("duplicates_suppressed",0))
+            details.append({"incident_id": base_id, "step1_created": r1.get("alerts_created_count",0), "step2_created": r2.get("alerts_created_count",0), "threatened_zones": geofence_result.get("intersections", []) and [i.get("zone_id") for i in geofence_result.get("intersections", [])]})
+        except Exception as e:
+            details.append({"incident_id": base_id, "error": str(e)})
+    return {
+        "status": "ok",
+        "module": "P3 AlertBrain",
+        "processed_incidents": processed,
+        "alerts_created": created,
+        "duplicates_suppressed": suppressed,
+        "total_alerts_stored": len(sm.list_alerts()),
+        "details": details,
+        "notes": [
+            "Real P3 engine progression demo (NEW -> ESCALATION/EXPANSION/THREAT when applicable).",
+            "No URGENT is generated because ETI is undetermined (defensible rule).",
+            "Alerts are deduped by fingerprint; repeated runs do not duplicate identical events.",
+        ],
+    }
