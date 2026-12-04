@@ -1,1 +1,31 @@
-// Typed REST API client belongs here.
+﻿export const API_BASE = (import.meta as any).env?.VITE_API_BASE_URL || 'http://localhost:8000';
+
+async function post<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(${API_BASE}, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+async function get<T>(path: string): Promise<T> {
+  const res = await fetch(${API_BASE});
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+export const api = {
+  health: () => get<any>('/health'),
+  dataStatus: () => get<any>('/api/data/status'),
+  depots: () => get<any>('/api/data/depots'),
+  geofences: () => get<any>('/api/data/geofences'),
+  p1Candidates: () => get<any>('/api/p1/candidates'),
+  p2Forecast: (id: string) => get<any>(/api/p2/forecast/),
+  p3Alerts: () => get<any>('/api/p3/alerts'),
+  p4Evaluate: (body: any) => post<any>('/api/p4/evaluate', body),
+  p5Plan: (body: any) => post<any>('/api/p5/plan', body),
+  p5Simulate: (body: any) => post<any>('/api/p5/simulate', body),
+  p6Assess: (body: any) => post<any>('/api/p6/assess', body),
+};
