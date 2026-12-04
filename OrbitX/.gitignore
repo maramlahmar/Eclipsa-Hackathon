@@ -41,3 +41,7 @@ data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/*.gpkg-*
 # Runtime P3 alert state DB
 data/03_MODULE_DATA/P03_ALERTBRAIN/*.sqlite
 
+
+# Runtime P1 on-demand run artifacts
+data/03_MODULE_DATA/P01_FIREFINGERPRINT/runs/
+

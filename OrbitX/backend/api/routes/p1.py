@@ -21,6 +21,7 @@ router = APIRouter()
 ROOT = Path(__file__).resolve().parents[3]
 DATA_ROOT = ROOT / "data" / "02_PROCESSED_DATA"
 P01_OUTPUTS = ROOT / "data" / "03_MODULE_DATA" / "P01_FIREFINGERPRINT" / "experiments"
+P01_RUNS = ROOT / "data" / "03_MODULE_DATA" / "P01_FIREFINGERPRINT" / "runs"
 FIRMS_CSV = DATA_ROOT / "ORGANIZER" / "TRACK2_EARTHWATCH" / "firms_thermal_detections_normalized.csv"
 
 _LAST_RUN: dict[str, Any] | None = None
@@ -49,6 +50,27 @@ def _json_safe(obj: Any):
         except Exception:
             pass
     return obj
+
+def _persist_run(payload: dict[str, Any]) -> dict[str, str]:
+    P01_RUNS.mkdir(parents=True, exist_ok=True)
+    from datetime import datetime, timezone
+    ts = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    latest = P01_RUNS / 'latest_run.json'
+    stamped = P01_RUNS / f'run_{ts}.json'
+    incidents = P01_RUNS / 'latest_incidents.json'
+    text = json.dumps(payload, ensure_ascii=False, indent=2)
+    stamped.write_text(text, encoding='utf-8')
+    latest.write_text(text, encoding='utf-8')
+    incidents.write_text(json.dumps({
+        'status': payload.get('status'),
+        'module': payload.get('module'),
+        'canonical_code': payload.get('canonical_code'),
+        'config': payload.get('config'),
+        'incident_count': payload.get('incident_count'),
+        'items': payload.get('incidents', []),
+        'generated_at_utc': ts,
+    }, ensure_ascii=False, indent=2), encoding='utf-8')
+    return {'latest_run': str(latest), 'timestamped_run': str(stamped), 'latest_incidents': str(incidents)}
 
 
 @router.get("/status")
@@ -283,14 +305,35 @@ def run_pipeline(limit: int = Query(1500, ge=100, le=5000), eps_km: float = Quer
     global _LAST_RUN
     payload = _full_pipeline(limit=limit, eps_km=eps_km, min_samples=min_samples, window_hours=window_hours)
     if payload.get("status") == "ok":
+        try:
+            payload["artifacts"] = _persist_run(payload)
+        except Exception as e:
+            payload["artifacts_error"] = str(e)
         _LAST_RUN = payload
     return payload
 
 
+@router.get("/latest")
+def latest_run():
+    """Return latest persisted P01 run (stable incident contract)."""
+    p = P01_RUNS / 'latest_run.json'
+    if p.exists():
+        data = _load_json(p)
+        if isinstance(data, dict):
+            return data
+    if _LAST_RUN is not None:
+        return _LAST_RUN
+    return {"status": "no_run", "module": "P1 FireFingerprint", "message": "No P01 run found. Call POST /api/p1/run first."}
+
+
 @router.get("/incidents")
 def incidents(limit: int = Query(200, ge=1, le=1000)):
-    """Return incidents/clusters from the last on-demand P01 run."""
-    if _LAST_RUN is None:
+    """Return incidents from the last (or latest persisted) P01 run."""
+    run = _LAST_RUN
+    if run is None:
+        p = P01_RUNS / 'latest_run.json'
+        run = _load_json(p) if p.exists() else None
+    if not run:
         return {
             "status": "no_run",
             "module": "P1 FireFingerprint",
@@ -298,14 +341,14 @@ def incidents(limit: int = Query(200, ge=1, le=1000)):
             "message": "No P01 run yet. Call POST /api/p1/run first.",
             "items": [],
         }
-    items = (_LAST_RUN.get("incidents") or [])[:limit]
+    items = (run.get("incidents") or [])[:limit]
     return {
         "status": "ok",
         "module": "P1 FireFingerprint",
         "canonical_code": "intelligence.fire",
         "count": len(items),
-        "total": _LAST_RUN.get("incident_count", len(items)),
-        "config": _LAST_RUN.get("config"),
+        "total": run.get("incident_count", len(items)),
+        "config": run.get("config"),
         "items": items,
     }
 
