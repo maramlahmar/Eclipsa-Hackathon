@@ -17,4 +17,3 @@ export function Sidebar({ active, onChange, mobileOpen, onClose }: { active: App
     </>
   );
 }
-

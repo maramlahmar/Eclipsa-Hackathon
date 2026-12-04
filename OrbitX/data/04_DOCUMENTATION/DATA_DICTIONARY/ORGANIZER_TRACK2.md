@@ -1,6 +1,6 @@
 # Data dictionary: Organizer track2_earthwatch (normalized)
 
-Source raw files (immutable): `data/01_RAW_DATA/08_ORGANIZER_DATA/TRACK2_EARTHWATCH/`  
+Source raw files (immutable): `data/01_RAW_DATA/08_ORGANIZER_DATA/TRACK2_EARTHWATCH/`
 Normalized outputs: `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/`
 
 ## FIRMS thermal detections

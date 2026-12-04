@@ -62,4 +62,3 @@ python scripts/validate_geofabrik.py
 Code: `intelligence/geofabrik/`. OSM data is © OpenStreetMap contributors,
 licensed under ODbL 1.0. Missing OSM features are not proof of real-world
 absence.
-

@@ -2,8 +2,8 @@
 
 ## Source
 
-**NASA EONET (Earth Observatory Natural Event Tracker)**  
-Official documentation: <https://eonet.gsfc.nasa.gov/docs/v3>  
+**NASA EONET (Earth Observatory Natural Event Tracker)**
+Official documentation: <https://eonet.gsfc.nasa.gov/docs/v3>
 API base: `https://eonet.gsfc.nasa.gov/api/v3`
 
 **No API key is required** for the public v3 API.

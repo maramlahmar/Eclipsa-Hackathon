@@ -1,6 +1,6 @@
 # Data Contracts (Team Integration)
 
-**Purpose:** single source of truth for data fields the team codes against.  
+**Purpose:** single source of truth for data fields the team codes against.
 **Rule:** code reads from **processed/normalized** files only, never raw. If a field is missing, handle as `null/unknown/unavailable` - do not invent values.
 
 ## Global conventions
@@ -18,8 +18,8 @@
 
 ## 1) Organizer FIRMS detections (PRIMARY for MVP demo)
 
-**File:** `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/firms_thermal_detections_normalized.csv`  
-**Rejected:** `.../firms_thermal_detections_rejected.csv` (same schema)  
+**File:** `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/firms_thermal_detections_normalized.csv`
+**Rejected:** `.../firms_thermal_detections_rejected.csv` (same schema)
 **Metadata:** `.../firms_thermal_detections_metadata.json`
 
 | Field | Type | Nullable | Allowed / format | Description |
@@ -44,7 +44,7 @@
 
 ## 2) NASA FIRMS archive detections (historical context)
 
-**Files:** `data/02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/<PRODUCT>/nasa_firms_<product>_normalized.csv.gz`  
+**Files:** `data/02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/<PRODUCT>/nasa_firms_<product>_normalized.csv.gz`
 **Metadata:** `.../nasa_firms_<product>_metadata.json`
 
 | Field | Type | Nullable | Allowed / format | Description |
@@ -101,7 +101,7 @@ Geometry item:
 
 ## 4) Organizer geofences
 
-**File:** `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/geofences_normalized.geojson`  
+**File:** `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/geofences_normalized.geojson`
 GeoJSON FeatureCollection, EPSG:4326.
 
 Feature properties:
@@ -145,7 +145,7 @@ Geometry: `Polygon`, coordinates `[ [ [lon,lat], ... ] ]`.
 
 ## 6) Organizer wind/terrain grid
 
-**File:** `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/wind_terrain_grid_normalized.csv`  
+**File:** `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/wind_terrain_grid_normalized.csv`
 **Metadata:** `.../wind_terrain_grid_metadata.json` (includes `depot_coverage`).
 
 | Field | Type | Nullable | Description |
@@ -167,7 +167,7 @@ Geometry: `Polygon`, coordinates `[ [ [lon,lat], ... ] ]`.
 
 ## 7) ERA5 hourly grid (processed)
 
-**File:** `data/02_PROCESSED_DATA/WEATHER/ERA5/2025-08/era5_hourly_grid_2025-08_normalized.csv.gz`  
+**File:** `data/02_PROCESSED_DATA/WEATHER/ERA5/2025-08/era5_hourly_grid_2025-08_normalized.csv.gz`
 **Metadata:** `.../era5_hourly_grid_2025-08_metadata.json`
 
 | Field | Type | Nullable | Unit | Description |
@@ -184,13 +184,13 @@ Geometry: `Polygon`, coordinates `[ [ [lon,lat], ... ] ]`.
 
 ## 8) NASA POWER (sample only)
 
-**File:** `data/02_PROCESSED_DATA/WEATHER/HISTORICAL/nasa_power_hourly_normalized_*.json`  
+**File:** `data/02_PROCESSED_DATA/WEATHER/HISTORICAL/nasa_power_hourly_normalized_*.json`
 Use as schema/sample only, not sufficient coverage.
 
 ## 9) Geofabrik/OSM sample GeoPackage (Algiers bbox, dev sample)
 
-**File:** `data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik_sample.gpkg`  
-**README:** `.../vigifeu_geofabrik_sample_README.md`  
+**File:** `data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik_sample.gpkg`
+**README:** `.../vigifeu_geofabrik_sample_README.md`
 **CRS:** EPSG:4326. **Coverage:** sample bbox only (min_lon=3.05, min_lat=36.75, max_lon=3.09, max_lat=36.79), 9,315 features. **Not full Algeria.**
 
 Layers (same attribute schema):

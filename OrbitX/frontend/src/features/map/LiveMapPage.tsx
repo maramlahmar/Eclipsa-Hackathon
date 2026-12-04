@@ -18,5 +18,3 @@ export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSen
     </div>
   );
 }
-
-

@@ -2,7 +2,7 @@
 
 ## Team handoff
 
-Read first: `../DATA_READINESS_HANDOFF.md`  
+Read first: `../DATA_READINESS_HANDOFF.md`
 Machine-readable validation: `../DATA_QUALITY/DATA_READINESS_REPORT.json`
 
 ## Ready / usable datasets

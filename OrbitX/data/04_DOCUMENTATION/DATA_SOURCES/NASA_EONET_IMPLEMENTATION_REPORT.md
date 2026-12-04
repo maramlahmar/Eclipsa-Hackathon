@@ -1,6 +1,6 @@
 # NASA EONET integration implementation report
 
-**Date:** 2026-12-04  
+**Date:** 2026-12-04
 **Scope:** audit the organizer EONET dataset and implement a reusable, tested
 NASA EONET v3 connector for VIGIFEU DZ.
 

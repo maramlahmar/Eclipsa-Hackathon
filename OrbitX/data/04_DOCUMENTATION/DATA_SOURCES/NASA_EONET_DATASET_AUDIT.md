@@ -1,10 +1,10 @@
 # NASA EONET organizer dataset audit
 
-**Audit date:** 2026-12-04 (UTC)  
-**Dataset:** `data/01_RAW_DATA/02_NASA_EONET/HISTORICAL/eonet_curated_events_5000.json`  
-**Size:** 1,222,112 bytes  
-**SHA-256:** `3e84a33d5e23b2fe62206c4e0838152377e66fa6d72a6bb7dcc79f972f5eec91`  
-**JSON validity:** valid UTF-8 JSON  
+**Audit date:** 2026-12-04 (UTC)
+**Dataset:** `data/01_RAW_DATA/02_NASA_EONET/HISTORICAL/eonet_curated_events_5000.json`
+**Size:** 1,222,112 bytes
+**SHA-256:** `3e84a33d5e23b2fe62206c4e0838152377e66fa6d72a6bb7dcc79f972f5eec91`
+**JSON validity:** valid UTF-8 JSON
 **Modification status:** read-only audit; the original file was not changed.
 
 > **Provenance conclusion:** the file is structurally EONET-like but is **not an
