@@ -105,8 +105,8 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
                   <tr key={r.depot_id || r.name} className={r.depot_id === cert?.selected_depot_id ? "row-selected" : ""}>
                     <td>{r.depot_name || r.name || r.depot_id}</td>
                     <td>{metric(r.distance_km, " km")}</td>
-                    <td>{metric(r.wind_speed_kmh, " km/h")}</td>
-                    <td>{metric(r.battery_reserve_pct, "%")}</td>
+                    <td>{metric(r.outbound?.wind?.wind_speed_kmh, " km/h")}</td>
+                    <td>{metric(r.remaining_energy_pct, "%")}</td>
                     <td>{tStatus(r.decision || "—")}</td>
                   </tr>
                 )) : <tr><td colSpan={5}>{t("common.noDataShort")}</td></tr>}
@@ -122,7 +122,7 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
           <div className="certificate-grid">
             <div><span>{t("missions.selectedDepot")}</span><b>{selected?.depot_name || selected?.name || selected?.depot_id || "—"}</b></div>
             <div><span>{t("common.decision")}</span><b>{tStatus(decision)}</b></div>
-            <div><span>{t("common.reserve")}</span><b>{metric(selected?.battery_reserve_pct, "%")}</b></div>
+            <div><span>{t("common.reserve")}</span><b>{metric(selected?.remaining_energy_pct, "%")}</b></div>
             <div><span>{t("common.distance")}</span><b>{metric(selected?.distance_km, " km")}</b></div>
           </div>
           {reasons.length > 0 && <div className="audit-list">{reasons.slice(0,6).map((r: any, i: number) => <div className="audit-item" key={i}><b>{typeof r === "string" ? r : (r.message || r.code || JSON.stringify(r))}</b></div>)}</div>}

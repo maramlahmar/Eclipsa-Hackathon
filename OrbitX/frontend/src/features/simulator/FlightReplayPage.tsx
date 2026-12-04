@@ -32,10 +32,11 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   const [p4, setP4] = useState<any>(null);
   const [p5Plan, setP5Plan] = useState<any>(null);
   const [p5Sim, setP5Sim] = useState<any>(null);
+  const [depots, setDepots] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => { loadDetections(200).then(setDetections).catch(()=>{}); api.p1Incidents?.(50).then((r:any)=>{ const items=r?.items||[]; setP1Items(items); setClusters(items.map(toCluster)); }).catch(()=>{}); }, []);
+  useEffect(() => { loadDetections(200).then(setDetections).catch(()=>{}); api.p1Incidents?.(50).then((r:any)=>{ const items=r?.items||[]; setP1Items(items); setClusters(items.map(toCluster)); }).catch(()=>{}); api.depots().then((r:any)=>setDepots(r?.items||[])).catch(()=>{}); }, []);
 
   useEffect(() => {
     (async () => {
@@ -55,11 +56,13 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
         }
         setLinkedIncident(inc);
         const incidentId = inc?.incident_id || target.id;
-        const p4res = await api.p4Evaluate({ latitude: lat, longitude: lon, incident_id: incidentId, priority: target.priority || "HIGH", confidence: 0.7 });
+        const p4res = await api.p4Evaluate({ incident_id: incidentId, target_latitude: lat, target_longitude: lon, inspection_duration_min: 10, uav_profile: { crosswind_limit_is_assumption: true } });
         setP4(p4res);
-        const plan = await api.p5Plan({ incident_id: incidentId, center_latitude: lat, center_longitude: lon, area_km2: 3, priority: target.priority || "HIGH", wind_bearing_deg: 270 }).catch(()=>null);
+        const d = 0.01;
+        const planReq = { incident_id: incidentId, target_polygon: [[lat-d,lon-d],[lat-d,lon+d],[lat+d,lon+d],[lat+d,lon-d],[lat-d,lon-d]], sensor_swath_m: 450, overlap: 0.2, cruise_speed_kmh: 65 };
+        const plan = await api.p5Plan(planReq).catch(()=>null);
         setP5Plan(plan);
-        if (plan?.mission_id) { const sim = await api.p5Simulate({ incident_id: incidentId, center_latitude: lat, center_longitude: lon, area_km2: 3, priority: target.priority || "HIGH", wind_bearing_deg: 270 }).catch(()=>null); setP5Sim(sim); }
+        if (plan?.mission_id || plan?.plan) { const sim = await api.p5Simulate(planReq).catch(()=>null); setP5Sim(sim); }
       } catch (e:any) { setError(e?.message || "Unavailable"); }
       finally { setLoading(false); }
     })();
@@ -71,10 +74,12 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
     </div>;
   }
 
-  const decision = p4?.selected_decision?.decision || p4?.decision || "-";
-  const best = p4?.selected_decision || p4?.candidates?.[0] || null;
-  const depotLat = Number(best?.depot_latitude ?? best?.latitude ?? 0);
-  const depotLon = Number(best?.depot_longitude ?? best?.longitude ?? 0);
+  const rows = Array.isArray(p4?.depots_evaluated) ? p4.depots_evaluated : [];
+  const best = rows.find((r: any) => r.depot_id === p4?.selected_depot_id) || rows[0] || null;
+  const decision = p4?.selected_decision || best?.decision || "-";
+  const depotInfo = depots.find((d: any) => d.depot_id === best?.depot_id) || null;
+  const depotLat = Number(depotInfo?.latitude ?? depotInfo?.lat ?? 0);
+  const depotLon = Number(depotInfo?.longitude ?? depotInfo?.lon ?? 0);
   const routePath = (depotLat && depotLon) ? {
     coordinates: [[depotLat, depotLon], target.coordinate, [depotLat, depotLon]] as [number, number][],
     progress: 1,
@@ -117,8 +122,8 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
           {error && <div className="alert-empty">{error}</div>}
           {!loading && best && <div className="flight-decision">
             <div className="flight-decision-top"><div><span className="flight-decision-label">{t("missions.selectedDepot")}</span><b>{best.depot_name || best.depot_id || "-"}</b></div><span className={"mission-badge " + (decision === "GO" ? "ok" : "warn")}>{tStatus(String(decision))}</span></div>
-            <div className="flight-decision-metrics"><article><span>{t("common.distance")}</span><b>{best.distance_km != null ? Number(best.distance_km).toFixed(1) : "-"} km</b></article><article><span>{t("common.reserve")}</span><b>{best.battery_reserve_pct != null ? Number(best.battery_reserve_pct).toFixed(0) : "-"}%</b></article><article><span>{t("common.wind")}</span><b>{best.wind_speed_kmh != null ? Number(best.wind_speed_kmh).toFixed(1) : "-"} km/h</b></article><article><span>{t("common.score")}</span><b>{best.score != null ? Number(best.score).toFixed(2) : "-"}</b></article></div>
-            {best.reason && <p className="flight-decision-note">{best.reason}</p>}
+            <div className="flight-decision-metrics"><article><span>{t("common.distance")}</span><b>{best.distance_km != null ? Number(best.distance_km).toFixed(1) : "-"} km</b></article><article><span>{t("common.reserve")}</span><b>{best.remaining_energy_pct != null ? Number(best.remaining_energy_pct).toFixed(0) : "-"}%</b></article><article><span>{t("common.wind")}</span><b>{best.outbound?.wind?.wind_speed_kmh != null ? Number(best.outbound.wind.wind_speed_kmh).toFixed(1) : "-"} km/h</b></article><article><span>{t("common.score")}</span><b>{tStatus(String(best.decision || "-"))}</b></article></div>
+            {Array.isArray(p4?.decision_reasons) && p4.decision_reasons.length > 0 && <p className="flight-decision-note">{p4.decision_reasons[0]}</p>}
           </div>}
         </section>
         <section className="panel flight-telemetry-panel">
