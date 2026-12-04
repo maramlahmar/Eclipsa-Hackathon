@@ -15,7 +15,7 @@ export function AlertCard({ item, active, onSelect, onPlan, onContact }: {
     <article className={"alert-card " + (active ? "alert-card-active" : "")}>
       <button className="alert-main" onClick={onSelect} aria-label={item.region}>
         <div className="alert-priority-row"><PriorityBadge level={item.priority} /><span className="alert-id">{item.id || "-"}</span></div>
-        <div className="alert-place">{item.region || "Incident"}<span>{item.municipality || "-"}</span></div>
+        <div className="alert-place">{item.region || t("common.incident")}<span>{item.municipality || "-"}</span></div>
         <p className="alert-reason">{item.reason || "-"}</p>
         <div className="alert-meta"><span><CircleDot size={12} />{item.count ?? 0}</span><span><Clock3 size={12} />{item.latest || "-"}</span></div>
       </button>

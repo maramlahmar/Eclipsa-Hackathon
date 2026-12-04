@@ -23,9 +23,13 @@ const statusMap: Record<string, {fr:string; ar:string}> = {
   "CONDITIONAL": {fr:"CONDITIONNEL", ar:"مشروط"},
   "APPROVED": {fr:"APPROUVÉ", ar:"موافق عليه"}, "REJECTED": {fr:"REJETÉ", ar:"مرفوض"},
   "READY": {fr:"PRÊT", ar:"جاهز"}, "UNAVAILABLE": {fr:"INDISPONIBLE", ar:"غير متاح"}, "UNKNOWN": {fr:"INCONNU", ar:"غير معروف"},
-  "SIMULATED": {fr:"SIMULÉ", ar:"محاكاة"}, "NEW": {fr:"NOUVEAU", ar:"جديد"},
+  "SIMULATED": {fr:"SIMULÉ", ar:"محاكاة"}, "ILLUSTRATIVE": {fr:"ILLUSTRATIF", ar:"توضيحي"},
+  "NEW": {fr:"NOUVEAU", ar:"جديد"},
   "ESCALATION": {fr:"ESCALADE", ar:"تصعيد"}, "THREAT": {fr:"MENACE", ar:"تهديد"},
-  "EXPANSION": {fr:"EXTENSION", ar:"توسع"}, "undetermined": {fr:"indéterminé", ar:"غير محدد"},
+  "EXPANSION": {fr:"EXTENSION", ar:"توسع"},
+  "IN_FLIGHT": {fr:"EN VOL", ar:"في الجو"}, "IN FLIGHT": {fr:"EN VOL", ar:"في الجو"},
+  "IN_PROGRESS": {fr:"EN COURS", ar:"قيد التنفيذ"}, "IN PROGRESS": {fr:"EN COURS", ar:"قيد التنفيذ"},
+  "undetermined": {fr:"indéterminé", ar:"غير محدد"},
 };
 
 

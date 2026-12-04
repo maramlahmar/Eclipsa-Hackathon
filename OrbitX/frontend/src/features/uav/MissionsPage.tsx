@@ -12,7 +12,7 @@ function metric(v: any, suffix = "") {
 }
 
 function MissionFeasibility() {
-  const { t } = useI18n();
+  const { t, tStatus } = useI18n();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [cert, setCert] = useState<any | null>(null);
@@ -105,9 +105,9 @@ function MissionFeasibility() {
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><ShieldCheck size={16} /></span><h2>{t("missions.feasibility")}</h2></div></div></div>
           <div className="certificate-grid">
             <div><span>{t("missions.selectedDepot")}</span><b>{selected?.depot_name || selected?.name || selected?.depot_id || "—"}</b></div>
-            <div><span>Decision</span><b>{decision}</b></div>
-            <div><span>Reserve</span><b>{metric(selected?.battery_reserve_pct, "%")}</b></div>
-            <div><span>Distance</span><b>{metric(selected?.distance_km, " km")}</b></div>
+            <div><span>{t("common.decision")}</span><b>{tStatus(decision)}</b></div>
+            <div><span>{t("common.reserve")}</span><b>{metric(selected?.battery_reserve_pct, "%")}</b></div>
+            <div><span>{t("common.distance")}</span><b>{metric(selected?.distance_km, " km")}</b></div>
           </div>
           {reasons.length > 0 && <div className="audit-list">{reasons.slice(0,6).map((r: any, i: number) => <div className="audit-item" key={i}><b>{typeof r === "string" ? r : (r.message || r.code || JSON.stringify(r))}</b></div>)}</div>}
         </section>
@@ -117,7 +117,7 @@ function MissionFeasibility() {
 }
 
 function MissionCoverage() {
-  const { t } = useI18n();
+  const { t, tStatus } = useI18n();
   const [plan, setPlan] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -171,7 +171,7 @@ function MissionCoverage() {
 }
 
 function MissionAutopilot() {
-  const { t } = useI18n();
+  const { t, tStatus } = useI18n();
   const [p6, setP6] = useState<any | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -225,7 +225,7 @@ function MissionAutopilot() {
 }
 
 export function MissionsPage({ missions }: { missions: Mission[] }) {
-  const { t } = useI18n();
+  const { t, tStatus } = useI18n();
   const [tab, setTab] = useState<"P04" | "P05" | "P06">("P04");
   return (
     <div className="page-content subpage-content">

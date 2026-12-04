@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Circle, CircleMarker, GeoJSON, MapContainer, Marker, Polyline, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -83,7 +83,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
   spread?: { coordinate: Coordinate; horizon: number } | null;
   geofences?: any;
 }) {
-  const { t } = useI18n();
+  const { t, tStatus } = useI18n();
   const [showDetections, setShowDetections] = useState(true);
   const [showClusters, setShowClusters] = useState(true);
   const [showPriority, setShowPriority] = useState(true);
@@ -159,7 +159,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
           {showClusters && clusters.filter(c=>isValidCoord(c.coordinate)).map((cluster) => {
             const color = priorityColors[cluster.priority];
             return <CircleMarker key={cluster.id} center={[cluster.coordinate[0], cluster.coordinate[1]]} radius={14} pathOptions={{ color, weight: 1.5, fillColor: color, fillOpacity: 0.10, dashArray: '4 3' }}>
-              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("overview.incident")}</div><b>{cluster.id} — {cluster.region}</b><div className="lf-popup-grid"><span>{t("common.priority")}</span><span>{cluster.priority}</span><span>{t("clusters.observations")}</span><span>{cluster.count}</span><span>{t("clusters.extent")}</span><span>{cluster.extent}</span><span>{t("common.period") || "Period"}</span><span>{cluster.period}</span></div></div></Popup>
+              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("overview.incident")}</div><b>{cluster.id} — {cluster.region}</b><div className="lf-popup-grid"><span>{t("common.priority")}</span><span>{tStatus(cluster.priority)}</span><span>{t("clusters.observations")}</span><span>{cluster.count}</span><span>{t("clusters.extent")}</span><span>{cluster.extent}</span><span>{t("common.period") || "Period"}</span><span>{cluster.period}</span></div></div></Popup>
             </CircleMarker>;
           })}
 
@@ -170,7 +170,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
               const top = items.slice().sort((a,b)=> ({Critical:4,High:3,Medium:2,Low:1}[b.priority]||0)-({Critical:4,High:3,Medium:2,Low:1}[a.priority]||0))[0];
               const color = toneForPriority(top.priority);
               return <Marker key={`cluster-${region}`} position={[lat,lon]} icon={makeIcon('cluster', color, String(items.length))} eventHandlers={{ click: () => onDetectionSelect(top) }}>
-                <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("map.thermalObs")}</div><b>{region} — {items.length} observations</b><div className="lf-popup-list">{items.map(it => <button key={it.id} className="lf-popup-link" onClick={() => onDetectionSelect(it)}>{it.id} · {it.priority} · {it.frp.toFixed(1)} MW</button>)}</div></div></Popup>
+                <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("map.thermalObs")}</div><b>{region} — {items.length} {t("common.observations")}</b><div className="lf-popup-list">{items.map(it => <button key={it.id} className="lf-popup-link" onClick={() => onDetectionSelect(it)}>{it.id} · {it.priority} · {it.frp.toFixed(1)} MW</button>)}</div></div></Popup>
               </Marker>;
             }
             const item = items[0]; const color = toneForPriority(item.priority);

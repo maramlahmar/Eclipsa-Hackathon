@@ -9,7 +9,7 @@ import { useI18n } from "../../i18n/I18nContext";
 type ApiAlert = { alert_id: string; incident_id?: string; alert_type?: string; priority?: string; trigger_reason?: string; evidence?: any; previous_state?: any; new_state?: any; timestamp_utc?: string };
 
 export function PrioritiesPage({ onAlertSelect }: { onAlertSelect: (item: AlertItem) => void }) {
-  const { t } = useI18n();
+  const { t, lang, tStatus } = useI18n();
   const [items, setItems] = useState<any[]>([]);
   const [source, setSource] = useState("demo");
   const [busy, setBusy] = useState(false);
@@ -61,8 +61,8 @@ export function PrioritiesPage({ onAlertSelect }: { onAlertSelect: (item: AlertI
     const raw = String(v || "");
     const d = new Date(raw);
     if (!raw || Number.isNaN(d.getTime())) return { date: raw || "-", time: "" };
-    const date = d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
-    const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: "UTC" });
+    const date = d.toLocaleDateString(lang === "ar" ? "ar-DZ" : "fr-FR", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+    const time = d.toLocaleTimeString(lang === "ar" ? "ar-DZ" : "fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: "UTC" });
     return { date, time };
   };
   const friendlyReason = (item: any) => {
