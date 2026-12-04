@@ -49,10 +49,11 @@ function FocusController({ focus, selected, detections, clusters, depots }: { fo
 
 function ZoomControls({ onReset }: { onReset: () => void }) {
   const map = useMap();
+  const { t } = useI18n();
   return <div className="map-tools">
-    <button aria-label="Center map" title="Center map" onClick={() => { onReset(); map.setView([28.7, 2.5], 6); }}><Crosshair size={15} /></button>
-    <button aria-label="Zoom out" title="Zoom out" onClick={() => map.zoomOut()}><Minus size={15} /></button>
-    <button aria-label="Zoom in" title="Zoom in" onClick={() => map.zoomIn()}><Plus size={15} /></button>
+    <button aria-label={t("map.center")} title={t("map.center")} onClick={() => { onReset(); map.setView([28.7, 2.5], 6); }}><Crosshair size={15} /></button>
+    <button aria-label={t("map.zoomOut")} title={t("map.zoomOut")} onClick={() => map.zoomOut()}><Minus size={15} /></button>
+    <button aria-label={t("map.zoomIn")} title={t("map.zoomIn")} onClick={() => map.zoomIn()}><Plus size={15} /></button>
     <button aria-label="Expand map" title="Expand map" onClick={(event) => { const el = (event.currentTarget as HTMLElement).closest('.map-visual'); if (el && !document.fullscreenElement) void (el as any).requestFullscreen?.(); else if (document.fullscreenElement) void document.exitFullscreen(); setTimeout(() => map.invalidateSize(), 150); }}><Maximize2 size={15} /></button>
   </div>;
 }

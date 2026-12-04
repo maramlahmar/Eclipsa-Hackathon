@@ -46,6 +46,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
     document.body.dir = dir;
+    document.title = lang === "ar" ? "VIGIFEU DZ - نظام إدارة حرائق الغابات" : "VIGIFEU DZ - Centre opérationnel de gestion des incendies";
   }, [lang]);
 
   const value = useMemo<I18nValue>(() => ({
