@@ -1269,6 +1269,7 @@ button { font-weight: 600; }
 
 
 /* Margins */
+body { padding: 12px !important; }
 .panel { margin-bottom: 16px !important; }
 .panel-heading { margin-bottom: 12px !important; }
 .metric-card, .card, .mission-preview-card, .alert-card, .authority-record, .audit-item { margin-bottom: 12px !important; }
