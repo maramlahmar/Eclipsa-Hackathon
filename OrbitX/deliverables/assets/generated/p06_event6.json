@@ -1,0 +1,62 @@
+{
+  "timestamp_utc": "2026-12-04T18:02:53.608816Z",
+  "mission_id": "MSN-ELKALA-06",
+  "trigger_changes": [
+    {
+      "type": "wind_change",
+      "severity": "critical",
+      "details": {
+        "delta_kmh": 8.100000000000001,
+        "new_wind_kmh": 45.5
+      }
+    },
+    {
+      "type": "target_moved",
+      "severity": "warning",
+      "details": {
+        "distance_km": 0.672
+      }
+    }
+  ],
+  "previous_state": {
+    "mission_id": "MSN-ELKALA-06",
+    "incident_id": "P01-TEMP-00006",
+    "phase": "IN_FLIGHT",
+    "depot_id": "DEPOT-TARF",
+    "target_latitude": 36.79473760714286,
+    "target_longitude": 8.399717582142857,
+    "battery_pct": 78.0,
+    "wind_speed_kmh": 37.4,
+    "wind_bearing_deg": 227.0,
+    "wind_coverage_status": "ok",
+    "route_version": 1,
+    "telemetry_timestamp_utc": null,
+    "notes": []
+  },
+  "new_state": {
+    "mission_id": "MSN-ELKALA-06",
+    "incident_id": "P01-TEMP-00006",
+    "phase": "IN_FLIGHT",
+    "depot_id": "DEPOT-TARF",
+    "target_latitude": 36.79903760714286,
+    "target_longitude": 8.405017582142857,
+    "battery_pct": 66.0,
+    "wind_speed_kmh": 45.5,
+    "wind_bearing_deg": 235.0,
+    "wind_coverage_status": "ok",
+    "route_version": 1,
+    "telemetry_timestamp_utc": null,
+    "notes": []
+  },
+  "decision": "RETURN_TO_BASE",
+  "explanation": [
+    "P4 reassessment requested due to material change: ['wind_change', 'target_moved'].",
+    "outbound wind unavailable/out of coverage; cannot confirm safety.",
+    "return wind unavailable/out of coverage; cannot confirm safety.",
+    "Mission energy cannot be computed because required wind/time inputs are missing.",
+    "P4 CONDITIONAL (missing input/unresolved constraint); conservative decision applied until resolved."
+  ],
+  "p4_decision": "CONDITIONAL",
+  "p5_plan_version": null,
+  "route_regenerated": false
+}

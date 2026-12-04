@@ -1,0 +1,149 @@
+{
+  "plan_version": "p05-v1",
+  "generated_at_utc": "2026-12-04T18:02:53.551372Z",
+  "incident_id": "P01-TEMP-00006",
+  "sensor_swath_m": 450.0,
+  "overlap": 0.2,
+  "route_spacing_m": 360.0,
+  "target_area_m2": 8234495.22,
+  "covered_area_m2": 8234495.22,
+  "coverage_pct": 100.0,
+  "uncovered_area_m2": 0.0,
+  "route": [
+    {
+      "seq": 0,
+      "latitude": 36.7672,
+      "longitude": 8.3138,
+      "kind": "transit"
+    },
+    {
+      "seq": 1,
+      "latitude": 36.7831988,
+      "longitude": 8.3837176,
+      "kind": "scan"
+    },
+    {
+      "seq": 2,
+      "latitude": 36.7833602,
+      "longitude": 8.4157176,
+      "kind": "scan"
+    },
+    {
+      "seq": 3,
+      "latitude": 36.7866055,
+      "longitude": 8.4157176,
+      "kind": "turn"
+    },
+    {
+      "seq": 4,
+      "latitude": 36.786444,
+      "longitude": 8.3837176,
+      "kind": "scan"
+    },
+    {
+      "seq": 5,
+      "latitude": 36.7896893,
+      "longitude": 8.3837176,
+      "kind": "turn"
+    },
+    {
+      "seq": 6,
+      "latitude": 36.7898508,
+      "longitude": 8.4157176,
+      "kind": "scan"
+    },
+    {
+      "seq": 7,
+      "latitude": 36.793096,
+      "longitude": 8.4157176,
+      "kind": "turn"
+    },
+    {
+      "seq": 8,
+      "latitude": 36.7929345,
+      "longitude": 8.3837176,
+      "kind": "scan"
+    },
+    {
+      "seq": 9,
+      "latitude": 36.7961798,
+      "longitude": 8.3837176,
+      "kind": "turn"
+    },
+    {
+      "seq": 10,
+      "latitude": 36.7963413,
+      "longitude": 8.4157176,
+      "kind": "scan"
+    },
+    {
+      "seq": 11,
+      "latitude": 36.7995865,
+      "longitude": 8.4157176,
+      "kind": "turn"
+    },
+    {
+      "seq": 12,
+      "latitude": 36.799425,
+      "longitude": 8.3837176,
+      "kind": "scan"
+    },
+    {
+      "seq": 13,
+      "latitude": 36.8026703,
+      "longitude": 8.3837176,
+      "kind": "turn"
+    },
+    {
+      "seq": 14,
+      "latitude": 36.8028318,
+      "longitude": 8.4157176,
+      "kind": "scan"
+    },
+    {
+      "seq": 15,
+      "latitude": 36.8060771,
+      "longitude": 8.4157176,
+      "kind": "turn"
+    },
+    {
+      "seq": 16,
+      "latitude": 36.8059155,
+      "longitude": 8.3837176,
+      "kind": "scan"
+    }
+  ],
+  "route_length_m": 22840.241,
+  "estimated_duration_min": 21.083,
+  "assumptions": [
+    "Boustrophedon sweep generated in local projected CRS derived from polygon centroid.",
+    "Coverage estimated by buffering route centerline by half sensor swath and intersecting with target polygon.",
+    "Deterministic for same inputs and configuration."
+  ],
+  "limitations": [
+    "Simulation/planning output only; not a live UAV control command.",
+    "Does not account for obstacles, no-fly zones, terrain elevation, or wind drift unless modeled separately."
+  ],
+  "target_polygon": [
+    [
+      36.78173760714286,
+      8.383717582142857
+    ],
+    [
+      36.78173760714286,
+      8.415717582142857
+    ],
+    [
+      36.807737607142855,
+      8.415717582142857
+    ],
+    [
+      36.807737607142855,
+      8.383717582142857
+    ],
+    [
+      36.78173760714286,
+      8.383717582142857
+    ]
+  ]
+}

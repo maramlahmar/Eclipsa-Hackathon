@@ -1,0 +1,219 @@
+{
+  "state": {
+    "incident_id": "P01-TEMP-00006",
+    "severity": "HIGH",
+    "frp_mean_mw": 52.135,
+    "footprint_area_km2": 44.4814,
+    "observation_count": 2800,
+    "is_simulated": true,
+    "threatened_zone_ids": [
+      "GF-03"
+    ],
+    "eti": {
+      "eti_status": "bounded_interval",
+      "eti_hours_min": 0,
+      "eti_hours_max": 1,
+      "target_zone_id": null,
+      "method": "first_intersecting_discrete_forecast_horizon",
+      "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+    },
+    "forecast_status": "generated",
+    "forecast_generated_at_utc": "2026-12-04T18:02:53.546580Z"
+  },
+  "first_update": [
+    {
+      "alert_id": "ALT-259E47B80362",
+      "incident_id": "P01-TEMP-00006",
+      "trigger": "NEW",
+      "severity": "HIGH",
+      "created_at_utc": "2026-12-04T18:02:53.548153Z",
+      "evidence": [
+        "A candidate incident has been received for the first time."
+      ],
+      "explanation": "A new candidate incident was created.",
+      "affected_zone_ids": [
+        "GF-03"
+      ],
+      "eti": {
+        "eti_status": "bounded_interval",
+        "eti_hours_min": 0,
+        "eti_hours_max": 1,
+        "target_zone_id": null,
+        "method": "first_intersecting_discrete_forecast_horizon",
+        "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+      },
+      "status": "NEW",
+      "is_simulated": true
+    },
+    {
+      "alert_id": "ALT-5F14373761DC",
+      "incident_id": "P01-TEMP-00006",
+      "trigger": "THREAT",
+      "severity": "HIGH",
+      "created_at_utc": "2026-12-04T18:02:53.548174Z",
+      "evidence": [
+        "New projected geofence intersection: GF-03."
+      ],
+      "explanation": "The projected hazard intersects one or more newly threatened demonstration geofences.",
+      "affected_zone_ids": [
+        "GF-03"
+      ],
+      "eti": {
+        "eti_status": "bounded_interval",
+        "eti_hours_min": 0,
+        "eti_hours_max": 1,
+        "target_zone_id": null,
+        "method": "first_intersecting_discrete_forecast_horizon",
+        "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+      },
+      "status": "NEW",
+      "is_simulated": true
+    },
+    {
+      "alert_id": "ALT-0F622681719D",
+      "incident_id": "P01-TEMP-00006",
+      "trigger": "URGENT",
+      "severity": "CRITICAL",
+      "created_at_utc": "2026-12-04T18:02:53.548185Z",
+      "evidence": [
+        "Defensible ETI upper bound is 1 hour(s)."
+      ],
+      "explanation": "The configured urgent ETI threshold was crossed.",
+      "affected_zone_ids": [
+        "GF-03"
+      ],
+      "eti": {
+        "eti_status": "bounded_interval",
+        "eti_hours_min": 0,
+        "eti_hours_max": 1,
+        "target_zone_id": null,
+        "method": "first_intersecting_discrete_forecast_horizon",
+        "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+      },
+      "status": "NEW",
+      "is_simulated": true
+    }
+  ],
+  "change_update": [
+    {
+      "alert_id": "ALT-DBB4F630AFA2",
+      "incident_id": "P01-TEMP-00006",
+      "trigger": "ESCALATION",
+      "severity": "HIGH",
+      "created_at_utc": "2026-12-04T18:02:53.548195Z",
+      "evidence": [
+        "Severity changed from MEDIUM to HIGH."
+      ],
+      "explanation": "The incident severity increased.",
+      "affected_zone_ids": [
+        "GF-03"
+      ],
+      "eti": {
+        "eti_status": "bounded_interval",
+        "eti_hours_min": 0,
+        "eti_hours_max": 1,
+        "target_zone_id": null,
+        "method": "first_intersecting_discrete_forecast_horizon",
+        "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+      },
+      "status": "NEW",
+      "is_simulated": true
+    },
+    {
+      "alert_id": "ALT-0B76126C9212",
+      "incident_id": "P01-TEMP-00006",
+      "trigger": "ESCALATION",
+      "severity": "HIGH",
+      "created_at_utc": "2026-12-04T18:02:53.548215Z",
+      "evidence": [
+        "Mean FRP increased from 40.000 MW to 52.135 MW."
+      ],
+      "explanation": "Configured thermal-activity increase threshold was crossed.",
+      "affected_zone_ids": [
+        "GF-03"
+      ],
+      "eti": {
+        "eti_status": "bounded_interval",
+        "eti_hours_min": 0,
+        "eti_hours_max": 1,
+        "target_zone_id": null,
+        "method": "first_intersecting_discrete_forecast_horizon",
+        "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+      },
+      "status": "NEW",
+      "is_simulated": true
+    },
+    {
+      "alert_id": "ALT-7F511E2D3E7B",
+      "incident_id": "P01-TEMP-00006",
+      "trigger": "EXPANSION",
+      "severity": "HIGH",
+      "created_at_utc": "2026-12-04T18:02:53.548221Z",
+      "evidence": [
+        "Footprint area increased from 10.0000 to 44.4814 km\u00b2."
+      ],
+      "explanation": "Configured geographic-expansion threshold was crossed.",
+      "affected_zone_ids": [
+        "GF-03"
+      ],
+      "eti": {
+        "eti_status": "bounded_interval",
+        "eti_hours_min": 0,
+        "eti_hours_max": 1,
+        "target_zone_id": null,
+        "method": "first_intersecting_discrete_forecast_horizon",
+        "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+      },
+      "status": "NEW",
+      "is_simulated": true
+    },
+    {
+      "alert_id": "ALT-45903AF7AEFD",
+      "incident_id": "P01-TEMP-00006",
+      "trigger": "THREAT",
+      "severity": "HIGH",
+      "created_at_utc": "2026-12-04T18:02:53.548229Z",
+      "evidence": [
+        "New projected geofence intersection: GF-03."
+      ],
+      "explanation": "The projected hazard intersects one or more newly threatened demonstration geofences.",
+      "affected_zone_ids": [
+        "GF-03"
+      ],
+      "eti": {
+        "eti_status": "bounded_interval",
+        "eti_hours_min": 0,
+        "eti_hours_max": 1,
+        "target_zone_id": null,
+        "method": "first_intersecting_discrete_forecast_horizon",
+        "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+      },
+      "status": "NEW",
+      "is_simulated": true
+    },
+    {
+      "alert_id": "ALT-8190BB7B4096",
+      "incident_id": "P01-TEMP-00006",
+      "trigger": "URGENT",
+      "severity": "CRITICAL",
+      "created_at_utc": "2026-12-04T18:02:53.548236Z",
+      "evidence": [
+        "Defensible ETI upper bound is 1 hour(s)."
+      ],
+      "explanation": "The configured urgent ETI threshold was crossed.",
+      "affected_zone_ids": [
+        "GF-03"
+      ],
+      "eti": {
+        "eti_status": "bounded_interval",
+        "eti_hours_min": 0,
+        "eti_hours_max": 1,
+        "target_zone_id": null,
+        "method": "first_intersecting_discrete_forecast_horizon",
+        "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+      },
+      "status": "NEW",
+      "is_simulated": true
+    }
+  ]
+}

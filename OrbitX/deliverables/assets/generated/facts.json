@@ -1,0 +1,5368 @@
+{
+  "event_id": "P01-TEMP-00006",
+  "event_timestamp": "2026-11-27T10:00:00Z",
+  "centroid": {
+    "latitude": 36.79473760714286,
+    "longitude": 8.399717582142857
+  },
+  "event_summary": {
+    "event_id": "P01-TEMP-00006",
+    "first_observation_utc": "2026-11-28T00:00:09Z",
+    "last_observation_utc": "2026-11-30T23:59:13Z",
+    "cluster_node_count": "12",
+    "observation_count": "2800",
+    "investigation_required_observation_count": "0",
+    "split_detected": "False",
+    "merge_detected": "False",
+    "footprint_changes": "contraction|expansion|expansion|stable|expansion|stable|stable|expansion|expansion|contraction|contraction",
+    "end_interpretation": "not reobserved within available observation horizon; disappearance does not establish extinction",
+    "event_interpretation": "associated thermal observations; not confirmed wildfire activity"
+  },
+  "context": {
+    "event_id": "P01-TEMP-00006",
+    "cluster_node_count": "12",
+    "observation_count": "2800",
+    "distinct_utc_dates": "3",
+    "unique_detection_count": "2800",
+    "investigation_required_count": "0",
+    "unknown_confidence_count": "0",
+    "missing_frp_count": "0",
+    "negative_frp_count": "0",
+    "duplicate_payload_conflict_count": "0",
+    "duplicate_group_count": "0",
+    "duplicate_extra_source_rows": "0",
+    "positive_frp_count": "2800",
+    "positive_frp_median_mw": "52.135",
+    "positive_frp_max_mw": "227.47",
+    "positive_frp_first_to_last_node_trend": "increasing",
+    "footprint_expansion_windows": "5",
+    "footprint_contraction_windows": "3",
+    "footprint_stable_windows": "3",
+    "duplicate_group_count_distinct": "0",
+    "nearby_forest_feature_count": "3",
+    "nearest_forest_distance_km": "0.0",
+    "nearby_agricultural_landuse_count": "0",
+    "nearest_agricultural_landuse_distance_km": "",
+    "nearby_industrial_landuse_count": "0",
+    "nearest_industrial_landuse_distance_km": "",
+    "nearby_mapped_settlement_count": "3",
+    "curated_eonet_wildfire_match_count": "0",
+    "geofabrik_context_note": "Processed OSM/Geofabrik data is incomplete; only positive mapped matches are used. No nearby match remains UNKNOWN.",
+    "eonet_provenance_note": "Curated/simulated organizer EONET-like data; not a live or independent confirmation."
+  },
+  "priority": {
+    "event_id": "P01-TEMP-00006",
+    "priority_score_0_100": "22.61",
+    "priority_category": "LOW_PRIORITY",
+    "quality_review_component": "0.0",
+    "missing_context_component": "10.0",
+    "conflicting_evidence_component": "0.0",
+    "footprint_dynamics_component": "10.0",
+    "uncertain_association_component": "0.0",
+    "conditional_frp_component": "2.61",
+    "priority_interpretation": "human investigation information priority, not fire severity",
+    "observation_count": "2800",
+    "duration_hours": "71.9844",
+    "investigation_required_count": "0",
+    "missing_frp_count": "0",
+    "footprint_expansion_windows": "5",
+    "uncertain_association_count": "0",
+    "priority_trigger_evidence_ids": "P01-EV-10f63cfc84e26d|P01-EV-17736fce5e4fb4|P01-EV-2b4785434645d9|P01-EV-35512cea320e76|P01-EV-52d00ac276ac1c|P01-EV-98a5028fdb043e|P01-EV-d3b98be82022ca|P01-EV-fdfc6f74b9c7f6|P05-EV-8bf693b77146a5|P05-EV-9f187008267a8a|P05-EV-ca794fd87f4dd0|P05-EV-e8361d16f5c927",
+    "priority_reason": "missing_context_component|footprint_dynamics_component|conditional_frp_component"
+  },
+  "scores": {
+    "H1_WILDFIRE": {
+      "event_id": "P01-TEMP-00006",
+      "hypothesis_id": "H1_WILDFIRE",
+      "assessment_status": "SUPPORTED_BY_EVIDENCE",
+      "support_score_0_100": "39.5",
+      "contradicting_contribution_0_100": "0.0",
+      "net_heuristic_score_0_100": "39.5",
+      "evidence_completeness_percent": "80.0",
+      "evidence_quality_percent": "67.91",
+      "uncertainty_index_0_100": "14.0",
+      "supporting_evidence_count": "9",
+      "contradicting_evidence_count": "0",
+      "missing_evidence_count": "2",
+      "scored_evidence_count": "9",
+      "evidence_ids": "P01-EV-a2a2153787e359|P01-EV-d28e437d1bd99b|P01-EV-1743eeacc1a91c|P01-EV-7bd346e2d5ed12|P01-EV-095a7c36ae04a6|P01-EV-52d00ac276ac1c|P01-EV-2b4785434645d9|P05-EV-b640edd5890d9d|P05-EV-2ec7a38e07091e|P05-EV-6b3ff524ad18c5|P05-EV-8bf693b77146a5",
+      "interpretation": "experimental heuristic evidence points; not probability or confirmed incident status",
+      "phase4_assessment_status": "SUPPORTED_BY_EVIDENCE",
+      "phase4_supporting_evidence_count": "5",
+      "phase4_contradicting_evidence_count": "0",
+      "phase4_missing_evidence_count": "2"
+    },
+    "H2_AGRICULTURAL_BURNING": {
+      "event_id": "P01-TEMP-00006",
+      "hypothesis_id": "H2_AGRICULTURAL_BURNING",
+      "assessment_status": "WEAK_EVIDENCE",
+      "support_score_0_100": "25.5",
+      "contradicting_contribution_0_100": "0.0",
+      "net_heuristic_score_0_100": "25.5",
+      "evidence_completeness_percent": "60.0",
+      "evidence_quality_percent": "75.0",
+      "uncertainty_index_0_100": "28.0",
+      "supporting_evidence_count": "6",
+      "contradicting_evidence_count": "0",
+      "missing_evidence_count": "2",
+      "scored_evidence_count": "6",
+      "evidence_ids": "P01-EV-ec1e929a78c145|P01-EV-718a0decd083b2|P01-EV-fdfc6f74b9c7f6|P01-EV-35512cea320e76|P05-EV-2d07e4abdceed2|P05-EV-517647b2f32750|P05-EV-d9b1408ff6babf|P05-EV-ca794fd87f4dd0",
+      "interpretation": "experimental heuristic evidence points; not probability or confirmed incident status",
+      "phase4_assessment_status": "WEAK_EVIDENCE",
+      "phase4_supporting_evidence_count": "2",
+      "phase4_contradicting_evidence_count": "0",
+      "phase4_missing_evidence_count": "2"
+    },
+    "H3_INDUSTRIAL_HEAT": {
+      "event_id": "P01-TEMP-00006",
+      "hypothesis_id": "H3_INDUSTRIAL_HEAT",
+      "assessment_status": "WEAK_EVIDENCE",
+      "support_score_0_100": "25.5",
+      "contradicting_contribution_0_100": "0.0",
+      "net_heuristic_score_0_100": "25.5",
+      "evidence_completeness_percent": "60.0",
+      "evidence_quality_percent": "75.0",
+      "uncertainty_index_0_100": "28.0",
+      "supporting_evidence_count": "6",
+      "contradicting_evidence_count": "0",
+      "missing_evidence_count": "2",
+      "scored_evidence_count": "6",
+      "evidence_ids": "P01-EV-83ad8375a38a05|P01-EV-85feb2076f06c7|P01-EV-98a5028fdb043e|P01-EV-d3b98be82022ca|P05-EV-88fb14653e0c05|P05-EV-469afa768faeb9|P05-EV-0cc548d9284cc4|P05-EV-9f187008267a8a",
+      "interpretation": "experimental heuristic evidence points; not probability or confirmed incident status",
+      "phase4_assessment_status": "WEAK_EVIDENCE",
+      "phase4_supporting_evidence_count": "2",
+      "phase4_contradicting_evidence_count": "0",
+      "phase4_missing_evidence_count": "2"
+    },
+    "H4_ISOLATED_ANOMALY": {
+      "event_id": "P01-TEMP-00006",
+      "hypothesis_id": "H4_ISOLATED_ANOMALY",
+      "assessment_status": "CONTRADICTED_BY_EVIDENCE",
+      "support_score_0_100": "0.0",
+      "contradicting_contribution_0_100": "15.5",
+      "net_heuristic_score_0_100": "0.0",
+      "evidence_completeness_percent": "80.0",
+      "evidence_quality_percent": "75.0",
+      "uncertainty_index_0_100": "14.0",
+      "supporting_evidence_count": "0",
+      "contradicting_evidence_count": "2",
+      "missing_evidence_count": "1",
+      "scored_evidence_count": "2",
+      "evidence_ids": "P01-EV-10f63cfc84e26d|P01-EV-17736fce5e4fb4|P05-EV-e8361d16f5c927",
+      "interpretation": "experimental heuristic evidence points; not probability or confirmed incident status",
+      "phase4_assessment_status": "CONTRADICTED_BY_EVIDENCE",
+      "phase4_supporting_evidence_count": "0",
+      "phase4_contradicting_evidence_count": "1",
+      "phase4_missing_evidence_count": "1"
+    }
+  },
+  "p02": {
+    "weather": {
+      "status": "matched",
+      "source_type": "organizer_simulation_grid",
+      "grid_id": "WIND-49",
+      "source_file": "wind_and_terrain_grid_6000.csv",
+      "matched_at_utc": "2026-11-27T10:00:00Z",
+      "grid_latitude": 36.6,
+      "grid_longitude": 8.9,
+      "distance_km": 49.582,
+      "time_delta_hours": 0.0,
+      "time_delta_hours_signed": 0.0,
+      "time_policy": "either",
+      "wind_speed_kmh": 37.4,
+      "wind_bearing_deg": 227.0,
+      "terrain_slope_deg": 16.4,
+      "fuel_dryness_index": 0.95,
+      "matching_method": "nearest_unambiguous_grid_record_within_spatiotemporal_tolerances",
+      "ambiguous_candidates_within_tolerance": 0,
+      "grid_validation": {
+        "total_rows": 6000,
+        "accepted_rows": 5546,
+        "rejected_rows": 454,
+        "validation_counts": {
+          "missing_values": 0,
+          "invalid_numeric_values": 0,
+          "non_finite_values": 0,
+          "out_of_range_values": 0,
+          "invalid_timestamps": 0,
+          "invalid_source_flags": 0
+        },
+        "duplicate_audit": {
+          "duplicate_groups": 227,
+          "exact_duplicate_groups": 0,
+          "conflicting_duplicate_groups": 227,
+          "conflicting_duplicate_rows_rejected": 454
+        }
+      },
+      "inside_grid_bbox": false,
+      "coverage_note": "Outside rectangular bounds; matched only because an unambiguous node met the configured distance and time tolerances.",
+      "spatial_node_count": 50,
+      "grid_resolution_warning": "Organizer simulation-grid values are coarse inputs, not locally measured weather. Nearest-node matching does not constitute spatial interpolation."
+    },
+    "forecast": {
+      "status": "generated",
+      "incident_id": "P01-TEMP-00006",
+      "generated_at_utc": "2026-12-04T18:02:53.546580Z",
+      "geometry_crs": "EPSG:4326",
+      "environment": {
+        "source_type": "organizer_simulation_grid",
+        "matched_at_utc": "2026-11-27T10:00:00Z",
+        "distance_km": 49.582,
+        "wind_speed_kmh": 37.4,
+        "wind_bearing_deg": 227.0,
+        "wind_direction_convention": "from",
+        "terrain_slope_deg": 16.4,
+        "fuel_dryness_index": 0.95
+      },
+      "rate_components_kmh": {
+        "base": 0.1,
+        "wind": 0.561,
+        "slope": 0.082,
+        "dryness": 0.2375,
+        "uncapped_total": 0.9805,
+        "effective_rate": 0.9805
+      },
+      "assumptions": {
+        "initial_radius_m": 250.0,
+        "base_rate_kmh": 0.1,
+        "wind_factor": 0.015,
+        "slope_factor": 0.005,
+        "dryness_factor": 0.25,
+        "crosswind_ratio": 0.35,
+        "max_rate_kmh": 5.0,
+        "wind_direction_convention": "from",
+        "rate_formula": "base_rate_kmh + wind_factor*wind_speed_kmh + slope_factor*terrain_slope_deg + dryness_factor*fuel_dryness_index",
+        "wind_direction_convention_status": "unverified_assumption_confirm_with_organizer",
+        "slope_aspect_available": false,
+        "initial_footprint_source": "assumed_circle",
+        "model_limitation": "Simplified directional scenario only. Not a calibrated wildfire behaviour model or a verified burn perimeter."
+      },
+      "uncertainty": [
+        "Organizer wind/terrain grid is simulation/demo data.",
+        "Weather grid has coarse spatial resolution.",
+        "Spread coefficients are uncalibrated.",
+        "Wind direction convention is unverified.",
+        "Terrain slope aspect is unavailable.",
+        "Fuel dryness is represented by one matched value.",
+        "No dynamic fuel, fire intensity or atmospheric feedback model.",
+        "When no P01 footprint is supplied, an assumed initial radius is used."
+      ],
+      "forecasts": [
+        {
+          "horizon_hours": 1,
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  8.409801789421383,
+                  36.80229931103691
+                ],
+                [
+                  8.409944692751854,
+                  36.802167344124896
+                ],
+                [
+                  8.410076643093138,
+                  36.802027421578174
+                ],
+                [
+                  8.410197499169122,
+                  36.80187969326541
+                ],
+                [
+                  8.410307131591955,
+                  36.80172431741119
+                ],
+                [
+                  8.410405423000526,
+                  36.80156146042648
+                ],
+                [
+                  8.410492268185944,
+                  36.80139129673023
+                ],
+                [
+                  8.41056757420403,
+                  36.801214008562546
+                ],
+                [
+                  8.410631260474627,
+                  36.801029785789375
+                ],
+                [
+                  8.410683258867612,
+                  36.800838825699145
+                ],
+                [
+                  8.410723513775613,
+                  36.800641332791436
+                ],
+                [
+                  8.410751982173133,
+                  36.80043751855788
+                ],
+                [
+                  8.410768633662423,
+                  36.80022760125569
+                ],
+                [
+                  8.410773450505545,
+                  36.80001180567391
+                ],
+                [
+                  8.410766427642995,
+                  36.79979036289263
+                ],
+                [
+                  8.410747572698753,
+                  36.799563510035625
+                ],
+                [
+                  8.410716905971618,
+                  36.799331490016385
+                ],
+                [
+                  8.410674460413018,
+                  36.799094551278046
+                ],
+                [
+                  8.410620281591234,
+                  36.798852947527365
+                ],
+                [
+                  8.41055442764214,
+                  36.798606937463155
+                ],
+                [
+                  8.410476969206405,
+                  36.798356784499276
+                ],
+                [
+                  8.410387989353332,
+                  36.798102756482706
+                ],
+                [
+                  8.410287583491376,
+                  36.79784512540679
+                ],
+                [
+                  8.410175859265438,
+                  36.79758416712006
+                ],
+                [
+                  8.410052936441028,
+                  36.79732016103107
+                ],
+                [
+                  8.409918946775482,
+                  36.79705338980924
+                ],
+                [
+                  8.409774033876332,
+                  36.79678413908239
+                ],
+                [
+                  8.40961835304696,
+                  36.796512697130964
+                ],
+                [
+                  8.409452071119789,
+                  36.796239354579605
+                ],
+                [
+                  8.409275366277033,
+                  36.795964404086035
+                ],
+                [
+                  8.409088427859416,
+                  36.79568814002789
+                ],
+                [
+                  8.408891456162895,
+                  36.79541085818772
+                ],
+                [
+                  8.408684662223674,
+                  36.79513285543644
+                ],
+                [
+                  8.40846826759172,
+                  36.79485442941563
+                ],
+                [
+                  8.40824250409307,
+                  36.79457587821906
+                ],
+                [
+                  8.408007613581127,
+                  36.794297500073675
+                ],
+                [
+                  8.407763847677238,
+                  36.79401959302051
+                ],
+                [
+                  8.407511467500878,
+                  36.793742454595744
+                ],
+                [
+                  8.407250743389609,
+                  36.79346638151227
+                ],
+                [
+                  8.40698195460929,
+                  36.79319166934233
+                ],
+                [
+                  8.406705389054677,
+                  36.7929186122011
+                ],
+                [
+                  8.406421342940853,
+                  36.79264750243207
+                ],
+                [
+                  8.406130120485761,
+                  36.79237863029416
+                ],
+                [
+                  8.405832033584229,
+                  36.79211228365116
+                ],
+                [
+                  8.405527401473776,
+                  36.79184874766368
+                ],
+                [
+                  8.405216550392577,
+                  36.79158830448406
+                ],
+                [
+                  8.40489981323001,
+                  36.791331232954334
+                ],
+                [
+                  8.404577529170103,
+                  36.79107780830794
+                ],
+                [
+                  8.404250043328238,
+                  36.79082830187515
+                ],
+                [
+                  8.403917706381637,
+                  36.790582980792706
+                ],
+                [
+                  8.403580874193736,
+                  36.79034210771795
+                ],
+                [
+                  8.4032399074333,
+                  36.7901059405477
+                ],
+                [
+                  8.402895171188225,
+                  36.78987473214226
+                ],
+                [
+                  8.402547034574699,
+                  36.78964873005485
+                ],
+                [
+                  8.402195870342144,
+                  36.789428176266526
+                ],
+                [
+                  8.40184205447422,
+                  36.78921330692732
+                ],
+                [
+                  8.401485965786453,
+                  36.78900435210333
+                ],
+                [
+                  8.401127985520839,
+                  36.78880153553057
+                ],
+                [
+                  8.40076849693787,
+                  36.78860507437538
+                ],
+                [
+                  8.400407884906478,
+                  36.78841517900202
+                ],
+                [
+                  8.400046535492221,
+                  36.788232052747404
+                ],
+                [
+                  8.399684835544265,
+                  36.788055891703344
+                ],
+                [
+                  8.399323172281523,
+                  36.787886884506726
+                ],
+                [
+                  8.398961932878436,
+                  36.787725212137396
+                ],
+                [
+                  8.398601504050829,
+                  36.787571047724406
+                ],
+                [
+                  8.398242271642253,
+                  36.78742455636054
+                ],
+                [
+                  8.397884620211311,
+                  36.78728589492564
+                ],
+                [
+                  8.397528932620363,
+                  36.78715521191833
+                ],
+                [
+                  8.397175589626034,
+                  36.787032647297096
+                ],
+                [
+                  8.396824969472059,
+                  36.78691833233029
+                ],
+                [
+                  8.396477447484736,
+                  36.786812389455456
+                ],
+                [
+                  8.3961333956716,
+                  36.786714932148094
+                ],
+                [
+                  8.39579318232359,
+                  36.786626064800046
+                ],
+                [
+                  8.395457171621228,
+                  36.78654588260758
+                ],
+                [
+                  8.39512572324521,
+                  36.78647447146925
+                ],
+                [
+                  8.39479919199176,
+                  36.786411907893836
+                ],
+                [
+                  8.394477927393298,
+                  36.78635825891818
+                ],
+                [
+                  8.394162273344666,
+                  36.78631358203523
+                ],
+                [
+                  8.393852567735388,
+                  36.786277925132325
+                ],
+                [
+                  8.393549142088396,
+                  36.78625132643966
+                ],
+                [
+                  8.393252321205507,
+                  36.7862338144892
+                ],
+                [
+                  8.392962422820128,
+                  36.78622540808387
+                ],
+                [
+                  8.392679757257476,
+                  36.786226116277234
+                ],
+                [
+                  8.3924046271027,
+                  36.78623593836355
+                ],
+                [
+                  8.392137326877346,
+                  36.78625486387834
+                ],
+                [
+                  8.39187814272434,
+                  36.78628287260934
+                ],
+                [
+                  8.39162735210198,
+                  36.78631993461789
+                ],
+                [
+                  8.391385223487173,
+                  36.78636601027086
+                ],
+                [
+                  8.391152016088261,
+                  36.78642105028269
+                ],
+                [
+                  8.390927979567763,
+                  36.78648499576814
+                ],
+                [
+                  8.390713353775292,
+                  36.78655777830497
+                ],
+                [
+                  8.390508368490947,
+                  36.78663932000701
+                ],
+                [
+                  8.390313243179468,
+                  36.78672953360745
+                ],
+                [
+                  8.390128186755367,
+                  36.7868283225519
+                ],
+                [
+                  8.38995339735937,
+                  36.786935581101694
+                ],
+                [
+                  8.389789062146344,
+                  36.787051194446924
+                ],
+                [
+                  8.389635357084929,
+                  36.7871750388291
+                ],
+                [
+                  8.38949244676915,
+                  36.787306981673574
+                ],
+                [
+                  8.389360484242124,
+                  36.787446881731285
+                ],
+                [
+                  8.38923961083217,
+                  36.78759458922984
+                ],
+                [
+                  8.389129956001339,
+                  36.78774994603377
+                ],
+                [
+                  8.389031637206717,
+                  36.78791278581371
+                ],
+                [
+                  8.388944759774459,
+                  36.78808293422437
+                ],
+                [
+                  8.388869416786816,
+                  36.78826020909112
+                ],
+                [
+                  8.388805688982284,
+                  36.78844442060495
+                ],
+                [
+                  8.388753644668808,
+                  36.78863537152564
+                ],
+                [
+                  8.388713339650446,
+                  36.78883285739291
+                ],
+                [
+                  8.388684817167215,
+                  36.789036666745254
+                ],
+                [
+                  8.388668107848499,
+                  36.789246581346326
+                ],
+                [
+                  8.388663229679892,
+                  36.789462376418726
+                ],
+                [
+                  8.388670187983443,
+                  36.78968382088447
+                ],
+                [
+                  8.388688975411675,
+                  36.78991067761261
+                ],
+                [
+                  8.388719571954887,
+                  36.790142703673084
+                ],
+                [
+                  8.388761944962194,
+                  36.79037965059687
+                ],
+                [
+                  8.388816049175988,
+                  36.790621264642155
+                ],
+                [
+                  8.388881826779876,
+                  36.79086728706606
+                ],
+                [
+                  8.388959207460104,
+                  36.79111745440178
+                ],
+                [
+                  8.389048108480345,
+                  36.79137149874081
+                ],
+                [
+                  8.389148434769702,
+                  36.79162914801991
+                ],
+                [
+                  8.389260079024032,
+                  36.79189012631259
+                ],
+                [
+                  8.389382921820273,
+                  36.79215415412464
+                ],
+                [
+                  8.389516831743771,
+                  36.79242094869359
+                ],
+                [
+                  8.389661665528475,
+                  36.79269022429169
+                ],
+                [
+                  8.389817268209754,
+                  36.79296169253195
+                ],
+                [
+                  8.389983473289867,
+                  36.79323506267718
+                ],
+                [
+                  8.390160102915655,
+                  36.793510041951485
+                ],
+                [
+                  8.390346968068478,
+                  36.79378633585399
+                ],
+                [
+                  8.390543868766114,
+                  36.794063648474335
+                ],
+                [
+                  8.39075059427639,
+                  36.794341682809815
+                ],
+                [
+                  8.39096692334236,
+                  36.7946201410836
+                ],
+                [
+                  8.391192624418748,
+                  36.79489872506381
+                ],
+                [
+                  8.391427455919459,
+                  36.795177136383096
+                ],
+                [
+                  8.391671166475835,
+                  36.795455076858396
+                ],
+                [
+                  8.39192349520541,
+                  36.79573224881041
+                ],
+                [
+                  8.392184171990928,
+                  36.79600835538264
+                ],
+                [
+                  8.392452917769177,
+                  36.796283100859476
+                ],
+                [
+                  8.392729444829563,
+                  36.7965561909831
+                ],
+                [
+                  8.393013457121825,
+                  36.79682733326879
+                ],
+                [
+                  8.39330465057283,
+                  36.797096237318385
+                ],
+                [
+                  8.393602713411985,
+                  36.79736261513145
+                ],
+                [
+                  8.393907326504795,
+                  36.79762618141388
+                ],
+                [
+                  8.394218163694521,
+                  36.797886653883644
+                ],
+                [
+                  8.394534892151276,
+                  36.79814375357325
+                ],
+                [
+                  8.39485717272831,
+                  36.79839720512868
+                ],
+                [
+                  8.395184660325128,
+                  36.79864673710446
+                ],
+                [
+                  8.395517004257053,
+                  36.79889208225443
+                ],
+                [
+                  8.395853848630685,
+                  36.79913297781822
+                ],
+                [
+                  8.396194832725099,
+                  36.799369165802695
+                ],
+                [
+                  8.39653959137816,
+                  36.79960039325841
+                ],
+                [
+                  8.39688775537774,
+                  36.79982641255059
+                ],
+                [
+                  8.397238951857137,
+                  36.80004698162448
+                ],
+                [
+                  8.397592804694604,
+                  36.80026186426465
+                ],
+                [
+                  8.397948934916307,
+                  36.800470830347976
+                ],
+                [
+                  8.398306961102405,
+                  36.80067365609027
+                ],
+                [
+                  8.398666499795754,
+                  36.80087012428589
+                ],
+                [
+                  8.399027165912848,
+                  36.801060024540476
+                ],
+                [
+                  8.399388573156523,
+                  36.80124315349621
+                ],
+                [
+                  8.399750334429985,
+                  36.80141931504966
+                ],
+                [
+                  8.40011206225171,
+                  36.801588320561805
+                ],
+                [
+                  8.400473369170806,
+                  36.801749989060006
+                ],
+                [
+                  8.400833868182335,
+                  36.80190414743178
+                ],
+                [
+                  8.401193173142207,
+                  36.80205063061017
+                ],
+                [
+                  8.40155089918114,
+                  36.80218928175048
+                ],
+                [
+                  8.401906663117304,
+                  36.8023199523981
+                ],
+                [
+                  8.402260083867134,
+                  36.80244250264748
+                ],
+                [
+                  8.402610782853952,
+                  36.80255680129183
+                ],
+                [
+                  8.402958384413866,
+                  36.80266272596348
+                ],
+                [
+                  8.403302516198615,
+                  36.80276016326489
+                ],
+                [
+                  8.403642809574803,
+                  36.80284900888989
+                ],
+                [
+                  8.403978900019217,
+                  36.802929167735236
+                ],
+                [
+                  8.404310427509694,
+                  36.80300055400233
+                ],
+                [
+                  8.404637036911222,
+                  36.80306309128889
+                ],
+                [
+                  8.404958378356747,
+                  36.803116712670686
+                ],
+                [
+                  8.40527410762236,
+                  36.8031613607729
+                ],
+                [
+                  8.405583886496432,
+                  36.80319698783144
+                ],
+                [
+                  8.405887383142305,
+                  36.80322355574391
+                ],
+                [
+                  8.40618427245414,
+                  36.803241036110165
+                ],
+                [
+                  8.406474236405497,
+                  36.80324941026252
+                ],
+                [
+                  8.40675696439042,
+                  36.80324866928553
+                ],
+                [
+                  8.407032153556429,
+                  36.80323881402529
+                ],
+                [
+                  8.407299509129302,
+                  36.80321985508837
+                ],
+                [
+                  8.407558744729089,
+                  36.80319181283014
+                ],
+                [
+                  8.407809582677196,
+                  36.803154717332816
+                ],
+                [
+                  8.408051754294073,
+                  36.80310860837297
+                ],
+                [
+                  8.408285000187226,
+                  36.80305353537875
+                ],
+                [
+                  8.40850907052929,
+                  36.80298955737663
+                ],
+                [
+                  8.408723725325832,
+                  36.80291674292813
+                ],
+                [
+                  8.408928734672546,
+                  36.80283517005601
+                ],
+                [
+                  8.409123879001667,
+                  36.802744926160614
+                ],
+                [
+                  8.40930894931724,
+                  36.80264610792603
+                ],
+                [
+                  8.409483747419044,
+                  36.80253882121634
+                ],
+                [
+                  8.409648086114943,
+                  36.80242318096207
+                ],
+                [
+                  8.409801789421383,
+                  36.80229931103691
+                ]
+              ]
+            ]
+          },
+          "estimated_scenario_rate_kmh": 0.9805,
+          "rate_components_kmh": {
+            "base": 0.1,
+            "wind": 0.561,
+            "slope": 0.082,
+            "dryness": 0.2375,
+            "uncapped_total": 0.9805,
+            "effective_rate": 0.9805
+          },
+          "scenario_area_km2": 2.2926,
+          "wind_direction_to_deg": 47.0,
+          "initial_footprint_preserved": true,
+          "status": "illustrative_scenario_not_validated"
+        },
+        {
+          "horizon_hours": 3,
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  8.425876696850771,
+                  36.81434831698852
+                ],
+                [
+                  8.426182580536443,
+                  36.81406184558148
+                ],
+                [
+                  8.426460115469347,
+                  36.813754683751675
+                ],
+                [
+                  8.426709004577459,
+                  36.81342716061191
+                ],
+                [
+                  8.4269289815159,
+                  36.81307962705933
+                ],
+                [
+                  8.427119810951355,
+                  36.812712455399065
+                ],
+                [
+                  8.427281288813202,
+                  36.8123260389448
+                ],
+                [
+                  8.427413242510772,
+                  36.81192079159701
+                ],
+                [
+                  8.427515531116825,
+                  36.811497147399315
+                ],
+                [
+                  8.427588045516838,
+                  36.8110555600732
+                ],
+                [
+                  8.427630708524045,
+                  36.81059650253193
+                ],
+                [
+                  8.427643474960158,
+                  36.81012046637388
+                ],
+                [
+                  8.427626331701468,
+                  36.809627961356014
+                ],
+                [
+                  8.427579297690674,
+                  36.80911951484801
+                ],
+                [
+                  8.427502423913968,
+                  36.80859567126759
+                ],
+                [
+                  8.427395793343898,
+                  36.808056991497736
+                ],
+                [
+                  8.427259520847594,
+                  36.80750405228634
+                ],
+                [
+                  8.427093753060932,
+                  36.806937445628975
+                ],
+                [
+                  8.42689866822839,
+                  36.806357778135414
+                ],
+                [
+                  8.426674476009065,
+                  36.80576567038061
+                ],
+                [
+                  8.426421417248907,
+                  36.80516175624081
+                ],
+                [
+                  8.426139763719476,
+                  36.80454668221545
+                ],
+                [
+                  8.425829817823566,
+                  36.803921106735785
+                ],
+                [
+                  8.425491912267933,
+                  36.80328569946057
+                ],
+                [
+                  8.425126409703585,
+                  36.80264114056004
+                ],
+                [
+                  8.424733702333896,
+                  36.80198811998851
+                ],
+                [
+                  8.42431421149124,
+                  36.80132733674672
+                ],
+                [
+                  8.423868387182258,
+                  36.80065949813442
+                ],
+                [
+                  8.423396707602567,
+                  36.79998531899426
+                ],
+                [
+                  8.422899678621262,
+                  36.79930552094751
+                ],
+                [
+                  8.422377833235934,
+                  36.798620831622735
+                ],
+                [
+                  8.421831730998557,
+                  36.797931983877895
+                ],
+                [
+                  8.421261957413165,
+                  36.79723971501703
+                ],
+                [
+                  8.420669123305762,
+                  36.79654476600216
+                ],
+                [
+                  8.420053864167249,
+                  36.79584788066121
+                ],
+                [
+                  8.419416839470063,
+                  36.79514980489309
+                ],
+                [
+                  8.418758731959267,
+                  36.79445128587033
+                ],
+                [
+                  8.418080246918873,
+                  36.793753071240495
+                ],
+                [
+                  8.417382111414183,
+                  36.79305590832708
+                ],
+                [
+                  8.416665073510982,
+                  36.79236054333069
+                ],
+                [
+                  8.415929901472417,
+                  36.791667720531485
+                ],
+                [
+                  8.415177382934436,
+                  36.79097818149355
+                ],
+                [
+                  8.414408324060673,
+                  36.7902926642723
+                ],
+                [
+                  8.413623548677716,
+                  36.789611902625445
+                ],
+                [
+                  8.412823897391638,
+                  36.78893662522863
+                ],
+                [
+                  8.412010226686817,
+                  36.78826755489642
+                ],
+                [
+                  8.411183408007918,
+                  36.78760540780957
+                ],
+                [
+                  8.41034432682614,
+                  36.78695089274927
+                ],
+                [
+                  8.409493881690596,
+                  36.786304710339294
+                ],
+                [
+                  8.408632983266008,
+                  36.785667552296786
+                ],
+                [
+                  8.407762553357554,
+                  36.78504010069262
+                ],
+                [
+                  8.406883523924106,
+                  36.78442302722183
+                ],
+                [
+                  8.405996836080739,
+                  36.78381699248527
+                ],
+                [
+                  8.405103439091723,
+                  36.78322264528294
+                ],
+                [
+                  8.404204289354999,
+                  36.782640621919874
+                ],
+                [
+                  8.403300349379172,
+                  36.78207154552544
+                ],
+                [
+                  8.402392586754265,
+                  36.781516025386495
+                ],
+                [
+                  8.401481973117168,
+                  36.78097465629538
+                ],
+                [
+                  8.400569483112985,
+                  36.780448017913265
+                ],
+                [
+                  8.399656093353334,
+                  36.77993667414978
+                ],
+                [
+                  8.398742781372732,
+                  36.7794411725591
+                ],
+                [
+                  8.397830524584181,
+                  36.778962043753786
+                ],
+                [
+                  8.396920299235001,
+                  36.77849980083642
+                ],
+                [
+                  8.396013079364122,
+                  36.77805493885004
+                ],
+                [
+                  8.395109835761842,
+                  36.77762793424777
+                ],
+                [
+                  8.394211534933198,
+                  36.77721924438222
+                ],
+                [
+                  8.393319138066065,
+                  36.77682930701538
+                ],
+                [
+                  8.392433600005031,
+                  36.77645853984919
+                ],
+                [
+                  8.391555868232153,
+                  36.77610734007772
+                ],
+                [
+                  8.390686881855702,
+                  36.77577608396109
+                ],
+                [
+                  8.389827570607888,
+                  36.77546512642177
+                ],
+                [
+                  8.388978853852727,
+                  36.7751748006636
+                ],
+                [
+                  8.388141639605013,
+                  36.774905417814125
+                ],
+                [
+                  8.387316823561472,
+                  36.77465726659034
+                ],
+                [
+                  8.386505288145083,
+                  36.77443061298842
+                ],
+                [
+                  8.385707901563652,
+                  36.774225699997764
+                ],
+                [
+                  8.384925516883548,
+                  36.7740427473396
+                ],
+                [
+                  8.384158971119614,
+                  36.77388195123041
+                ],
+                [
+                  8.383409084342214,
+                  36.77374348417051
+                ],
+                [
+                  8.382676658802364,
+                  36.77362749475796
+                ],
+                [
+                  8.381962478075861,
+                  36.773534107528135
+                ],
+                [
+                  8.381267306227295,
+                  36.773463422818836
+                ],
+                [
+                  8.38059188699486,
+                  36.773415516661515
+                ],
+                [
+                  8.379936942996789,
+                  36.77339044069834
+                ],
+                [
+                  8.379303174960324,
+                  36.77338822212545
+                ],
+                [
+                  8.378691260973895,
+                  36.77340886366232
+                ],
+                [
+                  8.378101855763445,
+                  36.77345234354746
+                ],
+                [
+                  8.377535589993602,
+                  36.7735186155602
+                ],
+                [
+                  8.37699306959441,
+                  36.773607609068705
+                ],
+                [
+                  8.376474875114367,
+                  36.77371922910427
+                ],
+                [
+                  8.37598156110047,
+                  36.77385335646154
+                ],
+                [
+                  8.375513655505888,
+                  36.7740098478248
+                ],
+                [
+                  8.375071659125858,
+                  36.77418853592009
+                ],
+                [
+                  8.374656045062569,
+                  36.77438922969317
+                ],
+                [
+                  8.374267258219314,
+                  36.77461171451267
+                ],
+                [
+                  8.373905714824776,
+                  36.774855752398906
+                ],
+                [
+                  8.373571801987694,
+                  36.775121082277444
+                ],
+                [
+                  8.37326587728252,
+                  36.77540742025775
+                ],
+                [
+                  8.372988268366452,
+                  36.77571445993608
+                ],
+                [
+                  8.372739272628325,
+                  36.77604187272277
+                ],
+                [
+                  8.372519156869648,
+                  36.77638930819317
+                ],
+                [
+                  8.372328157018156,
+                  36.77675639446214
+                ],
+                [
+                  8.372166477874238,
+                  36.7771427385817
+                ],
+                [
+                  8.37203429289047,
+                  36.777547926961105
+                ],
+                [
+                  8.37193174398451,
+                  36.77797152580925
+                ],
+                [
+                  8.371858941385517,
+                  36.77841308159883
+                ],
+                [
+                  8.371815963514361,
+                  36.778872121551636
+                ],
+                [
+                  8.371802856897652,
+                  36.77934815414459
+                ],
+                [
+                  8.371819636115774,
+                  36.77984066963602
+                ],
+                [
+                  8.371866283784941,
+                  36.78034914061139
+                ],
+                [
+                  8.371942750573288,
+                  36.7808730225482
+                ],
+                [
+                  8.372048955251103,
+                  36.78141175439924
+                ],
+                [
+                  8.37218478477496,
+                  36.78196475919356
+                ],
+                [
+                  8.372350094405855,
+                  36.782531444654765
+                ],
+                [
+                  8.372544707861229,
+                  36.78311120383565
+                ],
+                [
+                  8.372768417500481,
+                  36.78370341576863
+                ],
+                [
+                  8.373020984544143,
+                  36.78430744613138
+                ],
+                [
+                  8.373302139326261,
+                  36.7849226479267
+                ],
+                [
+                  8.373611581579748,
+                  36.78554836217627
+                ],
+                [
+                  8.373948980754527,
+                  36.786183918627096
+                ],
+                [
+                  8.374313976367985,
+                  36.78682863647015
+                ],
+                [
+                  8.374706178387584,
+                  36.787481825070465
+                ],
+                [
+                  8.375125167644953,
+                  36.78814278470784
+                ],
+                [
+                  8.375570496281302,
+                  36.78881080732711
+                ],
+                [
+                  8.376041688223568,
+                  36.78948517729769
+                ],
+                [
+                  8.37653823969078,
+                  36.790165172181176
+                ],
+                [
+                  8.377059619730156,
+                  36.7908500635061
+                ],
+                [
+                  8.377605270782388,
+                  36.791539117549505
+                ],
+                [
+                  8.378174609275487,
+                  36.79223159612394
+                ],
+                [
+                  8.378767026246583,
+                  36.79292675736939
+                ],
+                [
+                  8.37938188799102,
+                  36.79362385654909
+                ],
+                [
+                  8.38001853673806,
+                  36.79432214684845
+                ],
+                [
+                  8.380676291352513,
+                  36.79502088017632
+                ],
+                [
+                  8.381354448061531,
+                  36.79571930796741
+                ],
+                [
+                  8.382052281205773,
+                  36.79641668198544
+                ],
+                [
+                  8.382769044014205,
+                  36.79711225512583
+                ],
+                [
+                  8.383503969401682,
+                  36.79780528221711
+                ],
+                [
+                  8.384256270788457,
+                  36.79849502082038
+                ],
+                [
+                  8.385025142940764,
+                  36.79918073202569
+                ],
+                [
+                  8.38580976283159,
+                  36.799861681244614
+                ],
+                [
+                  8.386609290520703,
+                  36.80053713899834
+                ],
+                [
+                  8.387422870052987,
+                  36.801206381699934
+                ],
+                [
+                  8.38824963037419,
+                  36.80186869243057
+                ],
+                [
+                  8.389088686263008,
+                  36.802523361708296
+                ],
+                [
+                  8.38993913927864,
+                  36.80316968824897
+                ],
+                [
+                  8.390800078722636,
+                  36.803806979718246
+                ],
+                [
+                  8.391670582614141,
+                  36.804434553473875
+                ],
+                [
+                  8.392549718677497,
+                  36.80505173729778
+                ],
+                [
+                  8.393436545341018,
+                  36.80565787011654
+                ],
+                [
+                  8.39433011274597,
+                  36.806252302710185
+                ],
+                [
+                  8.395229463764695,
+                  36.80683439840797
+                ],
+                [
+                  8.396133635026642,
+                  36.807403533770824
+                ],
+                [
+                  8.3970416579514,
+                  36.807959099259364
+                ],
+                [
+                  8.397952559787429,
+                  36.808500499887074
+                ],
+                [
+                  8.398865364655517,
+                  36.80902715585764
+                ],
+                [
+                  8.39977909459575,
+                  36.80953850318626
+                ],
+                [
+                  8.400692770616901,
+                  36.81003399430341
+                ],
+                [
+                  8.401605413747099,
+                  36.810513098641394
+                ],
+                [
+                  8.402516046084642,
+                  36.81097530320242
+                ],
+                [
+                  8.403423691847818,
+                  36.81142011310765
+                ],
+                [
+                  8.404327378422593,
+                  36.811847052127035
+                ],
+                [
+                  8.40522613740705,
+                  36.812255663188736
+                ],
+                [
+                  8.406119005651416,
+                  36.81264550886827
+                ],
+                [
+                  8.407005026292605,
+                  36.81301617185631
+                ],
+                [
+                  8.40788324978207,
+                  36.81336725540486
+                ],
+                [
+                  8.408752734905935,
+                  36.81369838375151
+                ],
+                [
+                  8.409612549796273,
+                  36.814009202520936
+                ],
+                [
+                  8.410461772932399,
+                  36.81429937910348
+                ],
+                [
+                  8.411299494131102,
+                  36.81456860301042
+                ],
+                [
+                  8.412124815524837,
+                  36.81481658620541
+                ],
+                [
+                  8.412936852526629,
+                  36.815043063411764
+                ],
+                [
+                  8.413734734780789,
+                  36.81524779239541
+                ],
+                [
+                  8.414517607098423,
+                  36.81543055422312
+                ],
+                [
+                  8.415284630376531,
+                  36.81559115349554
+                ],
+                [
+                  8.41603498249998,
+                  36.815729418555286
+                ],
+                [
+                  8.416767859225034,
+                  36.81584520166922
+                ],
+                [
+                  8.417482475043897,
+                  36.81593837918545
+                ],
+                [
+                  8.418178064028815,
+                  36.81600885166413
+                ],
+                [
+                  8.41885388065536,
+                  36.816056543982654
+                ],
+                [
+                  8.419509200603603,
+                  36.816081405414536
+                ],
+                [
+                  8.420143321536417,
+                  36.816083409682314
+                ],
+                [
+                  8.420755563854222,
+                  36.81606255498416
+                ],
+                [
+                  8.421345271425102,
+                  36.81601886399435
+                ],
+                [
+                  8.421911812289677,
+                  36.8159523838376
+                ],
+                [
+                  8.422454579339918,
+                  36.81586318603697
+                ],
+                [
+                  8.4229729909711,
+                  36.81575136643603
+                ],
+                [
+                  8.423466491706387,
+                  36.81561704509471
+                ],
+                [
+                  8.423934552793025,
+                  36.815460366159385
+                ],
+                [
+                  8.424376672769924,
+                  36.81528149770716
+                ],
+                [
+                  8.424792378005664,
+                  36.81508063156468
+                ],
+                [
+                  8.425181223206506,
+                  36.81485798310139
+                ],
+                [
+                  8.425542791893895,
+                  36.81461379099774
+                ],
+                [
+                  8.425876696850771,
+                  36.81434831698852
+                ]
+              ]
+            ]
+          },
+          "estimated_scenario_rate_kmh": 0.9805,
+          "rate_components_kmh": {
+            "base": 0.1,
+            "wind": 0.561,
+            "slope": 0.082,
+            "dryness": 0.2375,
+            "uncapped_total": 0.9805,
+            "effective_rate": 0.9805
+          },
+          "scenario_area_km2": 12.8267,
+          "wind_direction_to_deg": 47.0,
+          "initial_footprint_preserved": true,
+          "status": "illustrative_scenario_not_validated"
+        },
+        {
+          "horizon_hours": 6,
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  8.449998507084917,
+                  36.83241770405782
+                ],
+                [
+                  8.45054883454579,
+                  36.831899394038714
+                ],
+                [
+                  8.451044697001485,
+                  36.83134129965613
+                ],
+                [
+                  8.451485563898732,
+                  36.83074401920438
+                ],
+                [
+                  8.451870963765687,
+                  36.83010819286823
+                ],
+                [
+                  8.452200484714098,
+                  36.8294345020348
+                ],
+                [
+                  8.452473774876863,
+                  36.82872366856171
+                ],
+                [
+                  8.45269054278062,
+                  36.82797645400209
+                ],
+                [
+                  8.452850557652713,
+                  36.82719365878756
+                ],
+                [
+                  8.452953649662618,
+                  36.826376121369776
+                ],
+                [
+                  8.452999710097187,
+                  36.82552471732173
+                ],
+                [
+                  8.452988691469905,
+                  36.82464035839959
+                ],
+                [
+                  8.452920607563833,
+                  36.82372399156613
+                ],
+                [
+                  8.452795533408263,
+                  36.82277659797686
+                ],
+                [
+                  8.45261360518938,
+                  36.82179919192989
+                ],
+                [
+                  8.452375020094639,
+                  36.820792819780564
+                ],
+                [
+                  8.452080036091504,
+                  36.819758558822286
+                ],
+                [
+                  8.45172897164048,
+                  36.81869751613441
+                ],
+                [
+                  8.451322205343054,
+                  36.81761082739855
+                ],
+                [
+                  8.450860175524797,
+                  36.81649965568482
+                ],
+                [
+                  8.45034337975422,
+                  36.815365190208745
+                ],
+                [
+                  8.449772374297837,
+                  36.814208645060674
+                ],
+                [
+                  8.44914777351229,
+                  36.813031257908875
+                ],
+                [
+                  8.448470249173917,
+                  36.81183428867751
+                ],
+                [
+                  8.447740529746886,
+                  36.810619018201244
+                ],
+                [
+                  8.446959399590414,
+                  36.809386746857456
+                ],
+                [
+                  8.446127698106222,
+                  36.80813879317803
+                ],
+                [
+                  8.445246318827065,
+                  36.80687649244176
+                ],
+                [
+                  8.444316208447374,
+                  36.805601195248975
+                ],
+                [
+                  8.443338365797098,
+                  36.80431426608016
+                ],
+                [
+                  8.442313840760034,
+                  36.80301708183961
+                ],
+                [
+                  8.441243733137606,
+                  36.801711030386066
+                ],
+                [
+                  8.440129191459564,
+                  36.80039750905166
+                ],
+                [
+                  8.438971411742875,
+                  36.799077923150946
+                ],
+                [
+                  8.437771636200145,
+                  36.79775368448129
+                ],
+                [
+                  8.436531151899002,
+                  36.79642620981639
+                ],
+                [
+                  8.435251289373978,
+                  36.79509691939459
+                ],
+                [
+                  8.43393342119238,
+                  36.79376723540343
+                ],
+                [
+                  8.432578960475704,
+                  36.79243858046207
+                ],
+                [
+                  8.43118935937826,
+                  36.79111237610319
+                ],
+                [
+                  8.42976610752463,
+                  36.789790041256076
+                ],
+                [
+                  8.428310730407715,
+                  36.788472990732274
+                ],
+                [
+                  8.426824787749048,
+                  36.78716263371571
+                ],
+                [
+                  8.425309871823178,
+                  36.78586037225848
+                ],
+                [
+                  8.423767605748056,
+                  36.78456759978437
+                ],
+                [
+                  8.422199641743,
+                  36.78328569960122
+                ],
+                [
+                  8.420607659356481,
+                  36.78201604342413
+                ],
+                [
+                  8.418993363665326,
+                  36.78075998991063
+                ],
+                [
+                  8.41735848344739,
+                  36.77951888320986
+                ],
+                [
+                  8.415704769329814,
+                  36.77829405152684
+                ],
+                [
+                  8.414033991914538,
+                  36.77708680570366
+                ],
+                [
+                  8.412347939883379,
+                  36.77589843781888
+                ],
+                [
+                  8.410648418084474,
+                  36.77473021980691
+                ],
+                [
+                  8.408937245602315,
+                  36.773583402098495
+                ],
+                [
+                  8.40721625381327,
+                  36.77245921228389
+                ],
+                [
+                  8.405487284428759,
+                  36.77135885380035
+                ],
+                [
+                  8.403752187528086,
+                  36.77028350464506
+                ],
+                [
+                  8.402012819583161,
+                  36.76923431611483
+                ],
+                [
+                  8.400271041476959,
+                  36.76821241157429
+                ],
+                [
+                  8.398528716518062,
+                  36.767218885253456
+                ],
+                [
+                  8.396787708453202,
+                  36.76625480107622
+                ],
+                [
+                  8.395049879479991,
+                  36.765321191520954
+                ],
+                [
+                  8.393317088261888,
+                  36.7644190565144
+                ],
+                [
+                  8.391591187947514,
+                  36.76354936236007
+                ],
+                [
+                  8.389874024196391,
+                  36.76271304070235
+                ],
+                [
+                  8.388167433213145,
+                  36.761910987527344
+                ],
+                [
+                  8.386473239792272,
+                  36.76114406220157
+                ],
+                [
+                  8.384793255375532,
+                  36.76041308654954
+                ],
+                [
+                  8.383129276123883,
+                  36.75971884397125
+                ],
+                [
+                  8.381483081006174,
+                  36.759062078600515
+                ],
+                [
+                  8.379856429906367,
+                  36.75844349450501
+                ],
+                [
+                  8.378251061751444,
+                  36.757863754929
+                ],
+                [
+                  8.37666869266183,
+                  36.75732348157947
+                ],
+                [
+                  8.375111014126325,
+                  36.756823253956476
+                ],
+                [
+                  8.373579691203458,
+                  36.756363608728584
+                ],
+                [
+                  8.372076360751066,
+                  36.75594503915376
+                ],
+                [
+                  8.37060262968593,
+                  36.755567994546674
+                ],
+                [
+                  8.369160073275484,
+                  36.75523287979293
+                ],
+                [
+                  8.367750233463044,
+                  36.754940054910556
+                ],
+                [
+                  8.366374617228571,
+                  36.75468983465952
+                ],
+                [
+                  8.365034694986532,
+                  36.75448248819962
+                ],
+                [
+                  8.36373189902261,
+                  36.754318238796955
+                ],
+                [
+                  8.362467621970792,
+                  36.75419726357966
+                ],
+                [
+                  8.361243215332518,
+                  36.75411969334288
+                ],
+                [
+                  8.36005998803933,
+                  36.754085612403344
+                ],
+                [
+                  8.358919205060674,
+                  36.75409505850376
+                ],
+                [
+                  8.357822086058079,
+                  36.754148022767
+                ],
+                [
+                  8.356769804087367,
+                  36.7542444497004
+                ],
+                [
+                  8.35576348435003,
+                  36.754384237249916
+                ],
+                [
+                  8.354804202995243,
+                  36.75456723690426
+                ],
+                [
+                  8.353892985973667,
+                  36.7547932538489
+                ],
+                [
+                  8.353030807944274,
+                  36.7550620471698
+                ],
+                [
+                  8.352218591235335,
+                  36.75537333010665
+                ],
+                [
+                  8.35145720486072,
+                  36.75572677035529
+                ],
+                [
+                  8.35074746359242,
+                  36.756121990419295
+                ],
+                [
+                  8.350090127090407,
+                  36.75655856800991
+                ],
+                [
+                  8.349485899090686,
+                  36.75703603649438
+                ],
+                [
+                  8.348935426652371,
+                  36.75755388539188
+                ],
+                [
+                  8.348439299464662,
+                  36.75811156091676
+                ],
+                [
+                  8.347998049214475,
+                  36.75870846656832
+                ],
+                [
+                  8.347612149015237,
+                  36.759343963766774
+                ],
+                [
+                  8.34728201289771,
+                  36.7600173725344
+                ],
+                [
+                  8.347007995363239,
+                  36.76072797222143
+                ],
+                [
+                  8.346790390999924,
+                  36.76147500227581
+                ],
+                [
+                  8.346629434162258,
+                  36.76225766305604
+                ],
+                [
+                  8.346525298714443,
+                  36.7630751166861
+                ],
+                [
+                  8.346478097837768,
+                  36.7639264879518
+                ],
+                [
+                  8.346487883902302,
+                  36.76481086523735
+                ],
+                [
+                  8.346554648403014,
+                  36.76572730150133
+                ],
+                [
+                  8.34667832196051,
+                  36.76667481529092
+                ],
+                [
+                  8.34685877438617,
+                  36.7676523917933
+                ],
+                [
+                  8.347095814812114,
+                  36.76865898392318
+                ],
+                [
+                  8.347389191885396,
+                  36.769693513445176
+                ],
+                [
+                  8.34773859402661,
+                  36.77075487212993
+                ],
+                [
+                  8.348143649752553,
+                  36.77184192294262
+                ],
+                [
+                  8.348603928062547,
+                  36.77295350126273
+                ],
+                [
+                  8.349118938888342,
+                  36.77408841613353
+                ],
+                [
+                  8.349688133606787,
+                  36.77524545154032
+                ],
+                [
+                  8.350310905615112,
+                  36.776423367715445
+                ],
+                [
+                  8.350986590968054,
+                  36.777620902469394
+                ],
+                [
+                  8.351714469076294,
+                  36.77883677254588
+                ],
+                [
+                  8.352493763465384,
+                  36.78006967499991
+                ],
+                [
+                  8.353323642594637,
+                  36.78131828859706
+                ],
+                [
+                  8.354203220734881,
+                  36.782581275232744
+                ],
+                [
+                  8.355131558904477,
+                  36.78385728136946
+                ],
+                [
+                  8.35610766586228,
+                  36.78514493949091
+                ],
+                [
+                  8.357130499157034,
+                  36.78644286957135
+                ],
+                [
+                  8.35819896623159,
+                  36.78774968055823
+                ],
+                [
+                  8.359311925581276,
+                  36.78906397186694
+                ],
+                [
+                  8.360468187964882,
+                  36.79038433488582
+                ],
+                [
+                  8.361666517667267,
+                  36.7917093544898
+                ],
+                [
+                  8.36290563381211,
+                  36.793037610561065
+                ],
+                [
+                  8.364184211723513,
+                  36.79436767951515
+                ],
+                [
+                  8.365500884335098,
+                  36.79569813583075
+                ],
+                [
+                  8.36685424364498,
+                  36.79702755358149
+                ],
+                [
+                  8.368242842215238,
+                  36.79835450796824
+                ],
+                [
+                  8.36966519471427,
+                  36.799677576849966
+                ],
+                [
+                  8.371119779500365,
+                  36.800995342271875
+                ],
+                [
+                  8.372605040244865,
+                  36.802306391988765
+                ],
+                [
+                  8.374119387593273,
+                  36.80360932098226
+                ],
+                [
+                  8.375661200862432,
+                  36.80490273297009
+                ],
+                [
+                  8.377228829771944,
+                  36.806185241905936
+                ],
+                [
+                  8.378820596208326,
+                  36.80745547346791
+                ],
+                [
+                  8.380434796019491,
+                  36.80871206653459
+                ],
+                [
+                  8.382069700838132,
+                  36.809953674646415
+                ],
+                [
+                  8.383723559931811,
+                  36.81117896745121
+                ],
+                [
+                  8.385394602077756,
+                  36.81238663213232
+                ],
+                [
+                  8.387081037460566,
+                  36.81357537481756
+                ],
+                [
+                  8.388781059590523,
+                  36.814743921967526
+                ],
+                [
+                  8.390492847240653,
+                  36.81589102174212
+                ],
+                [
+                  8.392214566400352,
+                  36.8170154453432
+                ],
+                [
+                  8.393944372243505,
+                  36.81811598833238
+                ],
+                [
+                  8.395680411108948,
+                  36.81919147192244
+                ],
+                [
+                  8.397420822491162,
+                  36.82024074424084
+                ],
+                [
+                  8.399163741038999,
+                  36.82126268156419
+                ],
+                [
+                  8.400907298560343,
+                  36.8222561895221
+                ],
+                [
+                  8.40264962603044,
+                  36.82322020426927
+                ],
+                [
+                  8.404388855601784,
+                  36.82415369362465
+                ],
+                [
+                  8.406123122613337,
+                  36.82505565817622
+                ],
+                [
+                  8.4078505675969,
+                  36.825925132350356
+                ],
+                [
+                  8.409569338278446,
+                  36.826761185444695
+                ],
+                [
+                  8.411277591572222,
+                  36.82756292262313
+                ],
+                [
+                  8.41297349556545,
+                  36.82832948587231
+                ],
+                [
+                  8.414655231491441,
+                  36.82906005491818
+                ],
+                [
+                  8.416320995688986,
+                  36.829753848101866
+                ],
+                [
+                  8.41796900154583,
+                  36.830410123213966
+                ],
+                [
+                  8.41959748142413,
+                  36.831028178286154
+                ],
+                [
+                  8.421204688565794,
+                  36.831607352339525
+                ],
+                [
+                  8.422788898975567,
+                  36.83214702608876
+                ],
+                [
+                  8.424348413279812,
+                  36.83264662260136
+                ],
+                [
+                  8.425881558558954,
+                  36.83310560791128
+                ],
+                [
+                  8.427386690151545,
+                  36.83352349158643
+                ],
+                [
+                  8.428862193428028,
+                  36.83389982724926
+                ],
+                [
+                  8.430306485532078,
+                  36.83423421305001
+                ],
+                [
+                  8.431718017087874,
+                  36.83452629209209
+                ],
+                [
+                  8.43309527387114,
+                  36.83477575280937
+                ],
+                [
+                  8.434436778442324,
+                  36.834982329294505
+                ],
+                [
+                  8.435741091739951,
+                  36.83514580157853
+                ],
+                [
+                  8.437006814632586,
+                  36.83526599586104
+                ],
+                [
+                  8.438232589427477,
+                  36.835342784691
+                ],
+                [
+                  8.439417101334397,
+                  36.835376087097785
+                ],
+                [
+                  8.44055907988302,
+                  36.8353658686725
+                ],
+                [
+                  8.441657300292182,
+                  36.83531214159946
+                ],
+                [
+                  8.442710584789682,
+                  36.83521496463781
+                ],
+                [
+                  8.443717803881043,
+                  36.83507444305334
+                ],
+                [
+                  8.444677877565924,
+                  36.83489072850058
+                ],
+                [
+                  8.445589776500807,
+                  36.83466401885538
+                ],
+                [
+                  8.446452523106656,
+                  36.83439455799802
+                ],
+                [
+                  8.44726519262046,
+                  36.83408263554731
+                ],
+                [
+                  8.448026914089406,
+                  36.833728586545895
+                ],
+                [
+                  8.448736871306572,
+                  36.83333279109699
+                ],
+                [
+                  8.449394303687262,
+                  36.83289567395323
+                ],
+                [
+                  8.449998507084917,
+                  36.83241770405782
+                ]
+              ]
+            ]
+          },
+          "estimated_scenario_rate_kmh": 0.9805,
+          "rate_components_kmh": {
+            "base": 0.1,
+            "wind": 0.561,
+            "slope": 0.082,
+            "dryness": 0.2375,
+            "uncapped_total": 0.9805,
+            "effective_rate": 0.9805
+          },
+          "scenario_area_km2": 44.4814,
+          "wind_direction_to_deg": 47.0,
+          "initial_footprint_preserved": true,
+          "status": "illustrative_scenario_not_validated"
+        }
+      ]
+    },
+    "geofence": {
+      "incident_id": "P01-TEMP-00006",
+      "geofence_source": "C:\\Users\\azizl\\Desktop\\ENSIA_AI_Project\\Eclipsa-Hackathon\\OrbitX\\data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\geofences_normalized.geojson",
+      "coverage_note": "Only the four organizer-provided demonstration geofences are evaluated.",
+      "intersections": [
+        {
+          "zone_id": "GF-03",
+          "name": "El Kala Biosphere & Wetlands",
+          "category": "Forest",
+          "priority": "HIGH",
+          "verification_status": "organizer_provided_unverified",
+          "horizon_hours": 1,
+          "intersects": true,
+          "intersection_geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  8.409944692751854,
+                  36.802167344124896
+                ],
+                [
+                  8.410076643093138,
+                  36.802027421578174
+                ],
+                [
+                  8.410197499169122,
+                  36.80187969326541
+                ],
+                [
+                  8.410307131591955,
+                  36.80172431741119
+                ],
+                [
+                  8.410405423000526,
+                  36.80156146042648
+                ],
+                [
+                  8.410492268185944,
+                  36.80139129673023
+                ],
+                [
+                  8.41056757420403,
+                  36.801214008562546
+                ],
+                [
+                  8.410631260474627,
+                  36.801029785789375
+                ],
+                [
+                  8.410683258867612,
+                  36.800838825699145
+                ],
+                [
+                  8.410723513775613,
+                  36.800641332791436
+                ],
+                [
+                  8.410751982173133,
+                  36.80043751855788
+                ],
+                [
+                  8.410768633662423,
+                  36.80022760125569
+                ],
+                [
+                  8.410773450505545,
+                  36.80001180567391
+                ],
+                [
+                  8.410766427642995,
+                  36.79979036289263
+                ],
+                [
+                  8.410747572698753,
+                  36.799563510035625
+                ],
+                [
+                  8.410716905971618,
+                  36.799331490016385
+                ],
+                [
+                  8.410674460413018,
+                  36.799094551278046
+                ],
+                [
+                  8.410620281591234,
+                  36.798852947527365
+                ],
+                [
+                  8.41055442764214,
+                  36.798606937463155
+                ],
+                [
+                  8.410476969206405,
+                  36.798356784499276
+                ],
+                [
+                  8.410387989353332,
+                  36.798102756482706
+                ],
+                [
+                  8.410287583491376,
+                  36.79784512540679
+                ],
+                [
+                  8.410175859265438,
+                  36.79758416712006
+                ],
+                [
+                  8.410052936441028,
+                  36.79732016103107
+                ],
+                [
+                  8.409918946775482,
+                  36.79705338980924
+                ],
+                [
+                  8.409774033876332,
+                  36.79678413908239
+                ],
+                [
+                  8.40961835304696,
+                  36.796512697130964
+                ],
+                [
+                  8.409452071119789,
+                  36.796239354579605
+                ],
+                [
+                  8.409275366277033,
+                  36.795964404086035
+                ],
+                [
+                  8.409088427859416,
+                  36.79568814002789
+                ],
+                [
+                  8.408891456162895,
+                  36.79541085818772
+                ],
+                [
+                  8.408684662223674,
+                  36.79513285543644
+                ],
+                [
+                  8.40846826759172,
+                  36.79485442941563
+                ],
+                [
+                  8.40824250409307,
+                  36.79457587821906
+                ],
+                [
+                  8.408007613581127,
+                  36.794297500073675
+                ],
+                [
+                  8.407763847677238,
+                  36.79401959302051
+                ],
+                [
+                  8.407511467500878,
+                  36.793742454595744
+                ],
+                [
+                  8.407250743389609,
+                  36.79346638151227
+                ],
+                [
+                  8.40698195460929,
+                  36.79319166934233
+                ],
+                [
+                  8.406705389054677,
+                  36.7929186122011
+                ],
+                [
+                  8.406421342940853,
+                  36.79264750243207
+                ],
+                [
+                  8.406130120485761,
+                  36.79237863029416
+                ],
+                [
+                  8.405832033584229,
+                  36.79211228365116
+                ],
+                [
+                  8.405527401473776,
+                  36.79184874766368
+                ],
+                [
+                  8.405216550392577,
+                  36.79158830448406
+                ],
+                [
+                  8.40489981323001,
+                  36.791331232954334
+                ],
+                [
+                  8.404577529170103,
+                  36.79107780830794
+                ],
+                [
+                  8.404250043328238,
+                  36.79082830187515
+                ],
+                [
+                  8.403917706381637,
+                  36.790582980792706
+                ],
+                [
+                  8.403580874193736,
+                  36.79034210771795
+                ],
+                [
+                  8.4032399074333,
+                  36.7901059405477
+                ],
+                [
+                  8.402895171188225,
+                  36.78987473214226
+                ],
+                [
+                  8.402547034574699,
+                  36.78964873005485
+                ],
+                [
+                  8.402195870342144,
+                  36.789428176266526
+                ],
+                [
+                  8.40184205447422,
+                  36.78921330692732
+                ],
+                [
+                  8.401485965786453,
+                  36.78900435210333
+                ],
+                [
+                  8.401127985520839,
+                  36.78880153553057
+                ],
+                [
+                  8.40076849693787,
+                  36.78860507437538
+                ],
+                [
+                  8.400407884906478,
+                  36.78841517900202
+                ],
+                [
+                  8.400046535492221,
+                  36.788232052747404
+                ],
+                [
+                  8.4,
+                  36.78820938826835
+                ],
+                [
+                  8.4,
+                  36.80153596313419
+                ],
+                [
+                  8.40011206225171,
+                  36.801588320561805
+                ],
+                [
+                  8.400473369170806,
+                  36.801749989060006
+                ],
+                [
+                  8.400833868182335,
+                  36.80190414743178
+                ],
+                [
+                  8.401193173142207,
+                  36.80205063061017
+                ],
+                [
+                  8.40155089918114,
+                  36.80218928175048
+                ],
+                [
+                  8.401906663117304,
+                  36.8023199523981
+                ],
+                [
+                  8.402260083867134,
+                  36.80244250264748
+                ],
+                [
+                  8.402610782853952,
+                  36.80255680129183
+                ],
+                [
+                  8.402958384413866,
+                  36.80266272596348
+                ],
+                [
+                  8.403302516198615,
+                  36.80276016326489
+                ],
+                [
+                  8.403642809574803,
+                  36.80284900888989
+                ],
+                [
+                  8.403978900019217,
+                  36.802929167735236
+                ],
+                [
+                  8.404310427509694,
+                  36.80300055400233
+                ],
+                [
+                  8.404637036911222,
+                  36.80306309128889
+                ],
+                [
+                  8.404958378356747,
+                  36.803116712670686
+                ],
+                [
+                  8.40527410762236,
+                  36.8031613607729
+                ],
+                [
+                  8.405583886496432,
+                  36.80319698783144
+                ],
+                [
+                  8.405887383142305,
+                  36.80322355574391
+                ],
+                [
+                  8.40618427245414,
+                  36.803241036110165
+                ],
+                [
+                  8.406474236405497,
+                  36.80324941026252
+                ],
+                [
+                  8.40675696439042,
+                  36.80324866928553
+                ],
+                [
+                  8.407032153556429,
+                  36.80323881402529
+                ],
+                [
+                  8.407299509129302,
+                  36.80321985508837
+                ],
+                [
+                  8.407558744729089,
+                  36.80319181283014
+                ],
+                [
+                  8.407809582677196,
+                  36.803154717332816
+                ],
+                [
+                  8.408051754294073,
+                  36.80310860837297
+                ],
+                [
+                  8.408285000187226,
+                  36.80305353537875
+                ],
+                [
+                  8.40850907052929,
+                  36.80298955737663
+                ],
+                [
+                  8.408723725325832,
+                  36.80291674292813
+                ],
+                [
+                  8.408928734672546,
+                  36.80283517005601
+                ],
+                [
+                  8.409123879001667,
+                  36.802744926160614
+                ],
+                [
+                  8.40930894931724,
+                  36.80264610792603
+                ],
+                [
+                  8.409483747419044,
+                  36.80253882121634
+                ],
+                [
+                  8.409648086114943,
+                  36.80242318096207
+                ],
+                [
+                  8.409801789421383,
+                  36.80229931103691
+                ],
+                [
+                  8.409944692751854,
+                  36.802167344124896
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "zone_id": "GF-03",
+          "name": "El Kala Biosphere & Wetlands",
+          "category": "Forest",
+          "priority": "HIGH",
+          "verification_status": "organizer_provided_unverified",
+          "horizon_hours": 3,
+          "intersects": true,
+          "intersection_geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  8.426182580536443,
+                  36.81406184558148
+                ],
+                [
+                  8.426460115469347,
+                  36.813754683751675
+                ],
+                [
+                  8.426709004577459,
+                  36.81342716061191
+                ],
+                [
+                  8.4269289815159,
+                  36.81307962705933
+                ],
+                [
+                  8.427119810951355,
+                  36.812712455399065
+                ],
+                [
+                  8.427281288813202,
+                  36.8123260389448
+                ],
+                [
+                  8.427413242510772,
+                  36.81192079159701
+                ],
+                [
+                  8.427515531116825,
+                  36.811497147399315
+                ],
+                [
+                  8.427588045516838,
+                  36.8110555600732
+                ],
+                [
+                  8.427630708524045,
+                  36.81059650253193
+                ],
+                [
+                  8.427643474960158,
+                  36.81012046637388
+                ],
+                [
+                  8.427626331701468,
+                  36.809627961356014
+                ],
+                [
+                  8.427579297690674,
+                  36.80911951484801
+                ],
+                [
+                  8.427502423913968,
+                  36.80859567126759
+                ],
+                [
+                  8.427395793343898,
+                  36.808056991497736
+                ],
+                [
+                  8.427259520847594,
+                  36.80750405228634
+                ],
+                [
+                  8.427093753060932,
+                  36.806937445628975
+                ],
+                [
+                  8.42689866822839,
+                  36.806357778135414
+                ],
+                [
+                  8.426674476009065,
+                  36.80576567038061
+                ],
+                [
+                  8.426421417248907,
+                  36.80516175624081
+                ],
+                [
+                  8.426139763719476,
+                  36.80454668221545
+                ],
+                [
+                  8.425829817823566,
+                  36.803921106735785
+                ],
+                [
+                  8.425491912267933,
+                  36.80328569946057
+                ],
+                [
+                  8.425126409703585,
+                  36.80264114056004
+                ],
+                [
+                  8.424733702333896,
+                  36.80198811998851
+                ],
+                [
+                  8.42431421149124,
+                  36.80132733674672
+                ],
+                [
+                  8.423868387182258,
+                  36.80065949813442
+                ],
+                [
+                  8.423396707602567,
+                  36.79998531899426
+                ],
+                [
+                  8.422899678621262,
+                  36.79930552094751
+                ],
+                [
+                  8.422377833235934,
+                  36.798620831622735
+                ],
+                [
+                  8.421831730998557,
+                  36.797931983877895
+                ],
+                [
+                  8.421261957413165,
+                  36.79723971501703
+                ],
+                [
+                  8.420669123305762,
+                  36.79654476600216
+                ],
+                [
+                  8.420053864167249,
+                  36.79584788066121
+                ],
+                [
+                  8.419416839470063,
+                  36.79514980489309
+                ],
+                [
+                  8.418758731959267,
+                  36.79445128587033
+                ],
+                [
+                  8.418080246918873,
+                  36.793753071240495
+                ],
+                [
+                  8.417382111414183,
+                  36.79305590832708
+                ],
+                [
+                  8.416665073510982,
+                  36.79236054333069
+                ],
+                [
+                  8.415929901472417,
+                  36.791667720531485
+                ],
+                [
+                  8.415177382934436,
+                  36.79097818149355
+                ],
+                [
+                  8.414408324060673,
+                  36.7902926642723
+                ],
+                [
+                  8.413623548677716,
+                  36.789611902625445
+                ],
+                [
+                  8.412823897391638,
+                  36.78893662522863
+                ],
+                [
+                  8.412010226686817,
+                  36.78826755489642
+                ],
+                [
+                  8.411183408007918,
+                  36.78760540780957
+                ],
+                [
+                  8.41034432682614,
+                  36.78695089274927
+                ],
+                [
+                  8.409493881690596,
+                  36.786304710339294
+                ],
+                [
+                  8.408632983266008,
+                  36.785667552296786
+                ],
+                [
+                  8.407762553357554,
+                  36.78504010069262
+                ],
+                [
+                  8.406883523924106,
+                  36.78442302722183
+                ],
+                [
+                  8.405996836080739,
+                  36.78381699248527
+                ],
+                [
+                  8.405103439091723,
+                  36.78322264528294
+                ],
+                [
+                  8.404204289354999,
+                  36.782640621919874
+                ],
+                [
+                  8.403300349379172,
+                  36.78207154552544
+                ],
+                [
+                  8.402392586754265,
+                  36.781516025386495
+                ],
+                [
+                  8.401481973117168,
+                  36.78097465629538
+                ],
+                [
+                  8.400569483112985,
+                  36.780448017913265
+                ],
+                [
+                  8.4,
+                  36.78012920369934
+                ],
+                [
+                  8.4,
+                  36.80965830130179
+                ],
+                [
+                  8.400692770616901,
+                  36.81003399430341
+                ],
+                [
+                  8.401605413747099,
+                  36.810513098641394
+                ],
+                [
+                  8.402516046084642,
+                  36.81097530320242
+                ],
+                [
+                  8.403423691847818,
+                  36.81142011310765
+                ],
+                [
+                  8.404327378422593,
+                  36.811847052127035
+                ],
+                [
+                  8.40522613740705,
+                  36.812255663188736
+                ],
+                [
+                  8.406119005651416,
+                  36.81264550886827
+                ],
+                [
+                  8.407005026292605,
+                  36.81301617185631
+                ],
+                [
+                  8.40788324978207,
+                  36.81336725540486
+                ],
+                [
+                  8.408752734905935,
+                  36.81369838375151
+                ],
+                [
+                  8.409612549796273,
+                  36.814009202520936
+                ],
+                [
+                  8.410461772932399,
+                  36.81429937910348
+                ],
+                [
+                  8.411299494131102,
+                  36.81456860301042
+                ],
+                [
+                  8.412124815524837,
+                  36.81481658620541
+                ],
+                [
+                  8.412936852526629,
+                  36.815043063411764
+                ],
+                [
+                  8.413734734780789,
+                  36.81524779239541
+                ],
+                [
+                  8.414517607098423,
+                  36.81543055422312
+                ],
+                [
+                  8.415284630376531,
+                  36.81559115349554
+                ],
+                [
+                  8.41603498249998,
+                  36.815729418555286
+                ],
+                [
+                  8.416767859225034,
+                  36.81584520166922
+                ],
+                [
+                  8.417482475043897,
+                  36.81593837918545
+                ],
+                [
+                  8.418178064028815,
+                  36.81600885166413
+                ],
+                [
+                  8.41885388065536,
+                  36.816056543982654
+                ],
+                [
+                  8.419509200603603,
+                  36.816081405414536
+                ],
+                [
+                  8.420143321536417,
+                  36.816083409682314
+                ],
+                [
+                  8.420755563854222,
+                  36.81606255498416
+                ],
+                [
+                  8.421345271425102,
+                  36.81601886399435
+                ],
+                [
+                  8.421911812289677,
+                  36.8159523838376
+                ],
+                [
+                  8.422454579339918,
+                  36.81586318603697
+                ],
+                [
+                  8.4229729909711,
+                  36.81575136643603
+                ],
+                [
+                  8.423466491706387,
+                  36.81561704509471
+                ],
+                [
+                  8.423934552793025,
+                  36.815460366159385
+                ],
+                [
+                  8.424376672769924,
+                  36.81528149770716
+                ],
+                [
+                  8.424792378005664,
+                  36.81508063156468
+                ],
+                [
+                  8.425181223206506,
+                  36.81485798310139
+                ],
+                [
+                  8.425542791893895,
+                  36.81461379099774
+                ],
+                [
+                  8.425876696850771,
+                  36.81434831698852
+                ],
+                [
+                  8.426182580536443,
+                  36.81406184558148
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "zone_id": "GF-03",
+          "name": "El Kala Biosphere & Wetlands",
+          "category": "Forest",
+          "priority": "HIGH",
+          "verification_status": "organizer_provided_unverified",
+          "horizon_hours": 6,
+          "intersects": true,
+          "intersection_geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  8.45054883454579,
+                  36.831899394038714
+                ],
+                [
+                  8.451044697001485,
+                  36.83134129965613
+                ],
+                [
+                  8.451485563898732,
+                  36.83074401920438
+                ],
+                [
+                  8.451870963765687,
+                  36.83010819286823
+                ],
+                [
+                  8.452200484714098,
+                  36.8294345020348
+                ],
+                [
+                  8.452473774876863,
+                  36.82872366856171
+                ],
+                [
+                  8.45269054278062,
+                  36.82797645400209
+                ],
+                [
+                  8.452850557652713,
+                  36.82719365878756
+                ],
+                [
+                  8.452953649662618,
+                  36.826376121369776
+                ],
+                [
+                  8.452999710097187,
+                  36.82552471732173
+                ],
+                [
+                  8.452988691469905,
+                  36.82464035839959
+                ],
+                [
+                  8.452920607563833,
+                  36.82372399156613
+                ],
+                [
+                  8.452795533408263,
+                  36.82277659797686
+                ],
+                [
+                  8.45261360518938,
+                  36.82179919192989
+                ],
+                [
+                  8.452375020094639,
+                  36.820792819780564
+                ],
+                [
+                  8.452080036091504,
+                  36.819758558822286
+                ],
+                [
+                  8.45172897164048,
+                  36.81869751613441
+                ],
+                [
+                  8.451322205343054,
+                  36.81761082739855
+                ],
+                [
+                  8.450860175524797,
+                  36.81649965568482
+                ],
+                [
+                  8.45034337975422,
+                  36.815365190208745
+                ],
+                [
+                  8.449772374297837,
+                  36.814208645060674
+                ],
+                [
+                  8.44914777351229,
+                  36.813031257908875
+                ],
+                [
+                  8.448470249173917,
+                  36.81183428867751
+                ],
+                [
+                  8.447740529746886,
+                  36.810619018201244
+                ],
+                [
+                  8.446959399590414,
+                  36.809386746857456
+                ],
+                [
+                  8.446127698106222,
+                  36.80813879317803
+                ],
+                [
+                  8.445246318827065,
+                  36.80687649244176
+                ],
+                [
+                  8.444316208447374,
+                  36.805601195248975
+                ],
+                [
+                  8.443338365797098,
+                  36.80431426608016
+                ],
+                [
+                  8.442313840760034,
+                  36.80301708183961
+                ],
+                [
+                  8.441243733137606,
+                  36.801711030386066
+                ],
+                [
+                  8.440129191459564,
+                  36.80039750905166
+                ],
+                [
+                  8.438971411742875,
+                  36.799077923150946
+                ],
+                [
+                  8.437771636200145,
+                  36.79775368448129
+                ],
+                [
+                  8.436531151899002,
+                  36.79642620981639
+                ],
+                [
+                  8.435251289373978,
+                  36.79509691939459
+                ],
+                [
+                  8.43393342119238,
+                  36.79376723540343
+                ],
+                [
+                  8.432578960475704,
+                  36.79243858046207
+                ],
+                [
+                  8.43118935937826,
+                  36.79111237610319
+                ],
+                [
+                  8.42976610752463,
+                  36.789790041256076
+                ],
+                [
+                  8.428310730407715,
+                  36.788472990732274
+                ],
+                [
+                  8.426824787749048,
+                  36.78716263371571
+                ],
+                [
+                  8.425309871823178,
+                  36.78586037225848
+                ],
+                [
+                  8.423767605748056,
+                  36.78456759978437
+                ],
+                [
+                  8.422199641743,
+                  36.78328569960122
+                ],
+                [
+                  8.420607659356481,
+                  36.78201604342413
+                ],
+                [
+                  8.418993363665326,
+                  36.78075998991063
+                ],
+                [
+                  8.417992247105447,
+                  36.78
+                ],
+                [
+                  8.4,
+                  36.78
+                ],
+                [
+                  8.4,
+                  36.821739195772906
+                ],
+                [
+                  8.400907298560343,
+                  36.8222561895221
+                ],
+                [
+                  8.40264962603044,
+                  36.82322020426927
+                ],
+                [
+                  8.404388855601784,
+                  36.82415369362465
+                ],
+                [
+                  8.406123122613337,
+                  36.82505565817622
+                ],
+                [
+                  8.4078505675969,
+                  36.825925132350356
+                ],
+                [
+                  8.409569338278446,
+                  36.826761185444695
+                ],
+                [
+                  8.411277591572222,
+                  36.82756292262313
+                ],
+                [
+                  8.41297349556545,
+                  36.82832948587231
+                ],
+                [
+                  8.414655231491441,
+                  36.82906005491818
+                ],
+                [
+                  8.416320995688986,
+                  36.829753848101866
+                ],
+                [
+                  8.41796900154583,
+                  36.830410123213966
+                ],
+                [
+                  8.41959748142413,
+                  36.831028178286154
+                ],
+                [
+                  8.421204688565794,
+                  36.831607352339525
+                ],
+                [
+                  8.422788898975567,
+                  36.83214702608876
+                ],
+                [
+                  8.424348413279812,
+                  36.83264662260136
+                ],
+                [
+                  8.425881558558954,
+                  36.83310560791128
+                ],
+                [
+                  8.427386690151545,
+                  36.83352349158643
+                ],
+                [
+                  8.428862193428028,
+                  36.83389982724926
+                ],
+                [
+                  8.430306485532078,
+                  36.83423421305001
+                ],
+                [
+                  8.431718017087874,
+                  36.83452629209209
+                ],
+                [
+                  8.43309527387114,
+                  36.83477575280937
+                ],
+                [
+                  8.434436778442324,
+                  36.834982329294505
+                ],
+                [
+                  8.435741091739951,
+                  36.83514580157853
+                ],
+                [
+                  8.437006814632586,
+                  36.83526599586104
+                ],
+                [
+                  8.438232589427477,
+                  36.835342784691
+                ],
+                [
+                  8.439417101334397,
+                  36.835376087097785
+                ],
+                [
+                  8.44055907988302,
+                  36.8353658686725
+                ],
+                [
+                  8.441657300292182,
+                  36.83531214159946
+                ],
+                [
+                  8.442710584789682,
+                  36.83521496463781
+                ],
+                [
+                  8.443717803881043,
+                  36.83507444305334
+                ],
+                [
+                  8.444677877565924,
+                  36.83489072850058
+                ],
+                [
+                  8.445589776500807,
+                  36.83466401885538
+                ],
+                [
+                  8.446452523106656,
+                  36.83439455799802
+                ],
+                [
+                  8.44726519262046,
+                  36.83408263554731
+                ],
+                [
+                  8.448026914089406,
+                  36.833728586545895
+                ],
+                [
+                  8.448736871306572,
+                  36.83333279109699
+                ],
+                [
+                  8.449394303687262,
+                  36.83289567395323
+                ],
+                [
+                  8.449998507084917,
+                  36.83241770405782
+                ],
+                [
+                  8.45054883454579,
+                  36.831899394038714
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "eti": {
+      "eti_status": "bounded_interval",
+      "eti_hours_min": 0,
+      "eti_hours_max": 1,
+      "target_zone_id": null,
+      "method": "first_intersecting_discrete_forecast_horizon",
+      "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+    }
+  },
+  "p03": {
+    "state": {
+      "incident_id": "P01-TEMP-00006",
+      "severity": "HIGH",
+      "frp_mean_mw": 52.135,
+      "footprint_area_km2": 44.4814,
+      "observation_count": 2800,
+      "is_simulated": true,
+      "threatened_zone_ids": [
+        "GF-03"
+      ],
+      "eti": {
+        "eti_status": "bounded_interval",
+        "eti_hours_min": 0,
+        "eti_hours_max": 1,
+        "target_zone_id": null,
+        "method": "first_intersecting_discrete_forecast_horizon",
+        "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+      },
+      "forecast_status": "generated",
+      "forecast_generated_at_utc": "2026-12-04T18:02:53.546580Z"
+    },
+    "first_update": [
+      {
+        "alert_id": "ALT-259E47B80362",
+        "incident_id": "P01-TEMP-00006",
+        "trigger": "NEW",
+        "severity": "HIGH",
+        "created_at_utc": "2026-12-04T18:02:53.548153Z",
+        "evidence": [
+          "A candidate incident has been received for the first time."
+        ],
+        "explanation": "A new candidate incident was created.",
+        "affected_zone_ids": [
+          "GF-03"
+        ],
+        "eti": {
+          "eti_status": "bounded_interval",
+          "eti_hours_min": 0,
+          "eti_hours_max": 1,
+          "target_zone_id": null,
+          "method": "first_intersecting_discrete_forecast_horizon",
+          "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+        },
+        "status": "NEW",
+        "is_simulated": true
+      },
+      {
+        "alert_id": "ALT-5F14373761DC",
+        "incident_id": "P01-TEMP-00006",
+        "trigger": "THREAT",
+        "severity": "HIGH",
+        "created_at_utc": "2026-12-04T18:02:53.548174Z",
+        "evidence": [
+          "New projected geofence intersection: GF-03."
+        ],
+        "explanation": "The projected hazard intersects one or more newly threatened demonstration geofences.",
+        "affected_zone_ids": [
+          "GF-03"
+        ],
+        "eti": {
+          "eti_status": "bounded_interval",
+          "eti_hours_min": 0,
+          "eti_hours_max": 1,
+          "target_zone_id": null,
+          "method": "first_intersecting_discrete_forecast_horizon",
+          "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+        },
+        "status": "NEW",
+        "is_simulated": true
+      },
+      {
+        "alert_id": "ALT-0F622681719D",
+        "incident_id": "P01-TEMP-00006",
+        "trigger": "URGENT",
+        "severity": "CRITICAL",
+        "created_at_utc": "2026-12-04T18:02:53.548185Z",
+        "evidence": [
+          "Defensible ETI upper bound is 1 hour(s)."
+        ],
+        "explanation": "The configured urgent ETI threshold was crossed.",
+        "affected_zone_ids": [
+          "GF-03"
+        ],
+        "eti": {
+          "eti_status": "bounded_interval",
+          "eti_hours_min": 0,
+          "eti_hours_max": 1,
+          "target_zone_id": null,
+          "method": "first_intersecting_discrete_forecast_horizon",
+          "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+        },
+        "status": "NEW",
+        "is_simulated": true
+      }
+    ],
+    "change_update": [
+      {
+        "alert_id": "ALT-DBB4F630AFA2",
+        "incident_id": "P01-TEMP-00006",
+        "trigger": "ESCALATION",
+        "severity": "HIGH",
+        "created_at_utc": "2026-12-04T18:02:53.548195Z",
+        "evidence": [
+          "Severity changed from MEDIUM to HIGH."
+        ],
+        "explanation": "The incident severity increased.",
+        "affected_zone_ids": [
+          "GF-03"
+        ],
+        "eti": {
+          "eti_status": "bounded_interval",
+          "eti_hours_min": 0,
+          "eti_hours_max": 1,
+          "target_zone_id": null,
+          "method": "first_intersecting_discrete_forecast_horizon",
+          "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+        },
+        "status": "NEW",
+        "is_simulated": true
+      },
+      {
+        "alert_id": "ALT-0B76126C9212",
+        "incident_id": "P01-TEMP-00006",
+        "trigger": "ESCALATION",
+        "severity": "HIGH",
+        "created_at_utc": "2026-12-04T18:02:53.548215Z",
+        "evidence": [
+          "Mean FRP increased from 40.000 MW to 52.135 MW."
+        ],
+        "explanation": "Configured thermal-activity increase threshold was crossed.",
+        "affected_zone_ids": [
+          "GF-03"
+        ],
+        "eti": {
+          "eti_status": "bounded_interval",
+          "eti_hours_min": 0,
+          "eti_hours_max": 1,
+          "target_zone_id": null,
+          "method": "first_intersecting_discrete_forecast_horizon",
+          "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+        },
+        "status": "NEW",
+        "is_simulated": true
+      },
+      {
+        "alert_id": "ALT-7F511E2D3E7B",
+        "incident_id": "P01-TEMP-00006",
+        "trigger": "EXPANSION",
+        "severity": "HIGH",
+        "created_at_utc": "2026-12-04T18:02:53.548221Z",
+        "evidence": [
+          "Footprint area increased from 10.0000 to 44.4814 km\u00b2."
+        ],
+        "explanation": "Configured geographic-expansion threshold was crossed.",
+        "affected_zone_ids": [
+          "GF-03"
+        ],
+        "eti": {
+          "eti_status": "bounded_interval",
+          "eti_hours_min": 0,
+          "eti_hours_max": 1,
+          "target_zone_id": null,
+          "method": "first_intersecting_discrete_forecast_horizon",
+          "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+        },
+        "status": "NEW",
+        "is_simulated": true
+      },
+      {
+        "alert_id": "ALT-45903AF7AEFD",
+        "incident_id": "P01-TEMP-00006",
+        "trigger": "THREAT",
+        "severity": "HIGH",
+        "created_at_utc": "2026-12-04T18:02:53.548229Z",
+        "evidence": [
+          "New projected geofence intersection: GF-03."
+        ],
+        "explanation": "The projected hazard intersects one or more newly threatened demonstration geofences.",
+        "affected_zone_ids": [
+          "GF-03"
+        ],
+        "eti": {
+          "eti_status": "bounded_interval",
+          "eti_hours_min": 0,
+          "eti_hours_max": 1,
+          "target_zone_id": null,
+          "method": "first_intersecting_discrete_forecast_horizon",
+          "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+        },
+        "status": "NEW",
+        "is_simulated": true
+      },
+      {
+        "alert_id": "ALT-8190BB7B4096",
+        "incident_id": "P01-TEMP-00006",
+        "trigger": "URGENT",
+        "severity": "CRITICAL",
+        "created_at_utc": "2026-12-04T18:02:53.548236Z",
+        "evidence": [
+          "Defensible ETI upper bound is 1 hour(s)."
+        ],
+        "explanation": "The configured urgent ETI threshold was crossed.",
+        "affected_zone_ids": [
+          "GF-03"
+        ],
+        "eti": {
+          "eti_status": "bounded_interval",
+          "eti_hours_min": 0,
+          "eti_hours_max": 1,
+          "target_zone_id": null,
+          "method": "first_intersecting_discrete_forecast_horizon",
+          "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+        },
+        "status": "NEW",
+        "is_simulated": true
+      }
+    ]
+  },
+  "p04": {
+    "certificate_version": "p04-v1",
+    "generated_at_utc": "2026-12-04T18:02:53.548868Z",
+    "incident_id": "P01-TEMP-00006",
+    "target": {
+      "latitude": 36.79473760714286,
+      "longitude": 8.399717582142857
+    },
+    "uav_profile": {
+      "uav_model": "Atlas-Recon-X1",
+      "profile_version": "organizer-sim-v1",
+      "max_battery_min": 55.0,
+      "cruise_airspeed_kmh": 65.0,
+      "sensor_swath_m": 450.0,
+      "max_safe_wind_kmh": 42.0,
+      "mandatory_rtb_reserve_pct": 20.0,
+      "max_crosswind_kmh": 20.0,
+      "crosswind_limit_is_assumption": true
+    },
+    "depots_evaluated": [
+      {
+        "depot_id": "DEPOT-TARF",
+        "depot_name": "El Tarf Forestry Recon Base",
+        "distance_km": 8.242,
+        "outbound": {
+          "distance_km": 8.242,
+          "bearing_deg": 68.164,
+          "duration_min": 4.951,
+          "energy_pct": 9.002,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 0.0,
+            "crosswind_kmh": 13.503,
+            "tailwind_kmh": 34.877,
+            "ground_speed_kmh": 99.877,
+            "effective_travel_kmh": 99.877,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "inspection_duration_min": 12.0,
+        "inspection_energy_pct": 21.818,
+        "return_leg": {
+          "distance_km": 8.242,
+          "bearing_deg": 248.216,
+          "duration_min": 16.41,
+          "energy_pct": 29.836,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 34.865,
+            "crosswind_kmh": 13.534,
+            "tailwind_kmh": 0.0,
+            "ground_speed_kmh": 30.135,
+            "effective_travel_kmh": 30.135,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "total_duration_min": 33.361,
+        "total_energy_pct": 60.656,
+        "required_reserve_pct": 20.0,
+        "remaining_energy_pct": 39.344,
+        "reserve_satisfied": true,
+        "decision": "GO",
+        "feasible": true,
+        "constraints": [
+          {
+            "name": "outbound_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "outbound wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "outbound_crosswind_within_assumption",
+            "passed": true,
+            "hard": true,
+            "value": 13.503,
+            "limit": 20.0,
+            "message": "outbound crosswind 13.50 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "outbound_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 99.877,
+            "limit": "> 0",
+            "message": "outbound ground speed must be positive"
+          },
+          {
+            "name": "return_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "return wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "return_crosswind_within_assumption",
+            "passed": true,
+            "hard": true,
+            "value": 13.534,
+            "limit": 20.0,
+            "message": "return crosswind 13.53 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "return_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 30.135,
+            "limit": "> 0",
+            "message": "return ground speed must be positive"
+          },
+          {
+            "name": "endurance_within_battery",
+            "passed": true,
+            "hard": true,
+            "value": 60.656,
+            "limit": 100.0,
+            "message": "Total mission energy must be <= 100% battery."
+          },
+          {
+            "name": "mandatory_rtb_reserve",
+            "passed": true,
+            "hard": true,
+            "value": 39.344,
+            "limit": 20.0,
+            "message": "Remaining energy 39.34% must be >= reserve 20.00%."
+          },
+          {
+            "name": "endurance_within_max_minutes",
+            "passed": true,
+            "hard": true,
+            "value": 33.361,
+            "limit": 55.0,
+            "message": "Total mission duration must be <= max endurance."
+          }
+        ],
+        "assumptions": [
+          "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+          "Battery burn modeled as proportional to time in air using profile endurance.",
+          "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+          "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+          "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+        ],
+        "limitations": [
+          "Simulation assessment only; not flight authorization.",
+          "Depot is not verified as an authorized/available real-world UAV launch site.",
+          "Wind grid coverage may be incomplete; missing wind is handled conservatively."
+        ],
+        "ranking_score": 189.6918
+      },
+      {
+        "depot_id": "DEPOT-TIZI",
+        "depot_name": "Tizi Ouzou Civil Protection Airfield",
+        "distance_km": 387.965,
+        "outbound": {
+          "distance_km": 387.965,
+          "bearing_deg": 87.336,
+          "duration_min": 248.938,
+          "energy_pct": 452.614,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 0.0,
+            "crosswind_kmh": 24.208,
+            "tailwind_kmh": 28.509,
+            "ground_speed_kmh": 93.509,
+            "effective_travel_kmh": 93.509,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "inspection_duration_min": 12.0,
+        "inspection_energy_pct": 21.818,
+        "return_leg": {
+          "distance_km": 387.965,
+          "bearing_deg": 269.942,
+          "duration_min": 618.748,
+          "energy_pct": 1124.996,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 27.379,
+            "crosswind_kmh": 25.479,
+            "tailwind_kmh": 0.0,
+            "ground_speed_kmh": 37.621,
+            "effective_travel_kmh": 37.621,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "total_duration_min": 879.686,
+        "total_energy_pct": 1599.428,
+        "required_reserve_pct": 20.0,
+        "remaining_energy_pct": -1499.428,
+        "reserve_satisfied": false,
+        "decision": "NO_GO",
+        "feasible": false,
+        "constraints": [
+          {
+            "name": "outbound_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "outbound wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "outbound_crosswind_within_assumption",
+            "passed": false,
+            "hard": true,
+            "value": 24.208,
+            "limit": 20.0,
+            "message": "outbound crosswind 24.21 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "outbound_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 93.509,
+            "limit": "> 0",
+            "message": "outbound ground speed must be positive"
+          },
+          {
+            "name": "return_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "return wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "return_crosswind_within_assumption",
+            "passed": false,
+            "hard": true,
+            "value": 25.479,
+            "limit": 20.0,
+            "message": "return crosswind 25.48 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "return_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 37.621,
+            "limit": "> 0",
+            "message": "return ground speed must be positive"
+          },
+          {
+            "name": "endurance_within_battery",
+            "passed": false,
+            "hard": true,
+            "value": 1599.428,
+            "limit": 100.0,
+            "message": "Total mission energy must be <= 100% battery."
+          },
+          {
+            "name": "mandatory_rtb_reserve",
+            "passed": false,
+            "hard": true,
+            "value": -1499.428,
+            "limit": 20.0,
+            "message": "Remaining energy -1499.43% must be >= reserve 20.00%."
+          },
+          {
+            "name": "endurance_within_max_minutes",
+            "passed": false,
+            "hard": true,
+            "value": 879.686,
+            "limit": 55.0,
+            "message": "Total mission duration must be <= max endurance."
+          }
+        ],
+        "assumptions": [
+          "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+          "Battery burn modeled as proportional to time in air using profile endurance.",
+          "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+          "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+          "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+        ],
+        "limitations": [
+          "Simulation assessment only; not flight authorization.",
+          "Depot is not verified as an authorized/available real-world UAV launch site.",
+          "Wind grid coverage may be incomplete; missing wind is handled conservatively."
+        ],
+        "ranking_score": null
+      }
+    ],
+    "selected_depot_id": "DEPOT-TARF",
+    "selected_decision": "GO",
+    "decision_reasons": [
+      "Selected DEPOT-TARF: all hard constraints satisfied with reserve margin 19.34%."
+    ],
+    "assumptions": [
+      "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+      "Battery burn modeled as proportional to time in air using profile endurance.",
+      "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+      "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+      "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+    ],
+    "limitations": [
+      "Simulation assessment only; not flight authorization.",
+      "Depot is not verified as an authorized/available real-world UAV launch site.",
+      "Wind grid coverage may be incomplete; missing wind is handled conservatively."
+    ],
+    "human_review_required": true,
+    "human_review_note": "Simulation assessment only. Not flight authorization. Competent authority and qualified operator review required."
+  },
+  "p04_with_scan": {
+    "certificate_version": "p04-v1",
+    "generated_at_utc": "2026-12-04T18:02:53.553187Z",
+    "incident_id": "P01-TEMP-00006",
+    "target": {
+      "latitude": 36.79473760714286,
+      "longitude": 8.399717582142857
+    },
+    "uav_profile": {
+      "uav_model": "Atlas-Recon-X1",
+      "profile_version": "organizer-sim-v1",
+      "max_battery_min": 55.0,
+      "cruise_airspeed_kmh": 65.0,
+      "sensor_swath_m": 450.0,
+      "max_safe_wind_kmh": 42.0,
+      "mandatory_rtb_reserve_pct": 20.0,
+      "max_crosswind_kmh": 20.0,
+      "crosswind_limit_is_assumption": true
+    },
+    "depots_evaluated": [
+      {
+        "depot_id": "DEPOT-TARF",
+        "depot_name": "El Tarf Forestry Recon Base",
+        "distance_km": 8.242,
+        "outbound": {
+          "distance_km": 8.242,
+          "bearing_deg": 68.164,
+          "duration_min": 4.951,
+          "energy_pct": 9.002,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 0.0,
+            "crosswind_kmh": 13.503,
+            "tailwind_kmh": 34.877,
+            "ground_speed_kmh": 99.877,
+            "effective_travel_kmh": 99.877,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "inspection_duration_min": 21.083,
+        "inspection_energy_pct": 38.333,
+        "return_leg": {
+          "distance_km": 8.242,
+          "bearing_deg": 248.216,
+          "duration_min": 16.41,
+          "energy_pct": 29.836,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 34.865,
+            "crosswind_kmh": 13.534,
+            "tailwind_kmh": 0.0,
+            "ground_speed_kmh": 30.135,
+            "effective_travel_kmh": 30.135,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "total_duration_min": 42.444,
+        "total_energy_pct": 77.171,
+        "required_reserve_pct": 20.0,
+        "remaining_energy_pct": 22.829,
+        "reserve_satisfied": true,
+        "decision": "GO",
+        "feasible": true,
+        "constraints": [
+          {
+            "name": "outbound_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "outbound wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "outbound_crosswind_within_assumption",
+            "passed": true,
+            "hard": true,
+            "value": 13.503,
+            "limit": 20.0,
+            "message": "outbound crosswind 13.50 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "outbound_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 99.877,
+            "limit": "> 0",
+            "message": "outbound ground speed must be positive"
+          },
+          {
+            "name": "return_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "return wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "return_crosswind_within_assumption",
+            "passed": true,
+            "hard": true,
+            "value": 13.534,
+            "limit": 20.0,
+            "message": "return crosswind 13.53 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "return_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 30.135,
+            "limit": "> 0",
+            "message": "return ground speed must be positive"
+          },
+          {
+            "name": "endurance_within_battery",
+            "passed": true,
+            "hard": true,
+            "value": 77.171,
+            "limit": 100.0,
+            "message": "Total mission energy must be <= 100% battery."
+          },
+          {
+            "name": "mandatory_rtb_reserve",
+            "passed": true,
+            "hard": true,
+            "value": 22.829,
+            "limit": 20.0,
+            "message": "Remaining energy 22.83% must be >= reserve 20.00%."
+          },
+          {
+            "name": "endurance_within_max_minutes",
+            "passed": true,
+            "hard": true,
+            "value": 42.444,
+            "limit": 55.0,
+            "message": "Total mission duration must be <= max endurance."
+          }
+        ],
+        "assumptions": [
+          "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+          "Battery burn modeled as proportional to time in air using profile endurance.",
+          "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+          "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+          "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+        ],
+        "limitations": [
+          "Simulation assessment only; not flight authorization.",
+          "Depot is not verified as an authorized/available real-world UAV launch site.",
+          "Wind grid coverage may be incomplete; missing wind is handled conservatively."
+        ],
+        "ranking_score": 23.6335
+      },
+      {
+        "depot_id": "DEPOT-TIZI",
+        "depot_name": "Tizi Ouzou Civil Protection Airfield",
+        "distance_km": 387.965,
+        "outbound": {
+          "distance_km": 387.965,
+          "bearing_deg": 87.336,
+          "duration_min": 248.938,
+          "energy_pct": 452.614,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 0.0,
+            "crosswind_kmh": 24.208,
+            "tailwind_kmh": 28.509,
+            "ground_speed_kmh": 93.509,
+            "effective_travel_kmh": 93.509,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "inspection_duration_min": 21.083,
+        "inspection_energy_pct": 38.333,
+        "return_leg": {
+          "distance_km": 387.965,
+          "bearing_deg": 269.942,
+          "duration_min": 618.748,
+          "energy_pct": 1124.996,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 27.379,
+            "crosswind_kmh": 25.479,
+            "tailwind_kmh": 0.0,
+            "ground_speed_kmh": 37.621,
+            "effective_travel_kmh": 37.621,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "total_duration_min": 888.769,
+        "total_energy_pct": 1615.943,
+        "required_reserve_pct": 20.0,
+        "remaining_energy_pct": -1515.943,
+        "reserve_satisfied": false,
+        "decision": "NO_GO",
+        "feasible": false,
+        "constraints": [
+          {
+            "name": "outbound_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "outbound wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "outbound_crosswind_within_assumption",
+            "passed": false,
+            "hard": true,
+            "value": 24.208,
+            "limit": 20.0,
+            "message": "outbound crosswind 24.21 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "outbound_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 93.509,
+            "limit": "> 0",
+            "message": "outbound ground speed must be positive"
+          },
+          {
+            "name": "return_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "return wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "return_crosswind_within_assumption",
+            "passed": false,
+            "hard": true,
+            "value": 25.479,
+            "limit": 20.0,
+            "message": "return crosswind 25.48 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "return_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 37.621,
+            "limit": "> 0",
+            "message": "return ground speed must be positive"
+          },
+          {
+            "name": "endurance_within_battery",
+            "passed": false,
+            "hard": true,
+            "value": 1615.943,
+            "limit": 100.0,
+            "message": "Total mission energy must be <= 100% battery."
+          },
+          {
+            "name": "mandatory_rtb_reserve",
+            "passed": false,
+            "hard": true,
+            "value": -1515.943,
+            "limit": 20.0,
+            "message": "Remaining energy -1515.94% must be >= reserve 20.00%."
+          },
+          {
+            "name": "endurance_within_max_minutes",
+            "passed": false,
+            "hard": true,
+            "value": 888.769,
+            "limit": 55.0,
+            "message": "Total mission duration must be <= max endurance."
+          }
+        ],
+        "assumptions": [
+          "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+          "Battery burn modeled as proportional to time in air using profile endurance.",
+          "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+          "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+          "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+        ],
+        "limitations": [
+          "Simulation assessment only; not flight authorization.",
+          "Depot is not verified as an authorized/available real-world UAV launch site.",
+          "Wind grid coverage may be incomplete; missing wind is handled conservatively."
+        ],
+        "ranking_score": null
+      }
+    ],
+    "selected_depot_id": "DEPOT-TARF",
+    "selected_decision": "GO",
+    "decision_reasons": [
+      "Selected DEPOT-TARF: all hard constraints satisfied with reserve margin 2.83%."
+    ],
+    "assumptions": [
+      "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+      "Battery burn modeled as proportional to time in air using profile endurance.",
+      "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+      "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+      "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+    ],
+    "limitations": [
+      "Simulation assessment only; not flight authorization.",
+      "Depot is not verified as an authorized/available real-world UAV launch site.",
+      "Wind grid coverage may be incomplete; missing wind is handled conservatively."
+    ],
+    "human_review_required": true,
+    "human_review_note": "Simulation assessment only. Not flight authorization. Competent authority and qualified operator review required."
+  },
+  "p05": {
+    "plan_version": "p05-v1",
+    "generated_at_utc": "2026-12-04T18:02:53.551372Z",
+    "incident_id": "P01-TEMP-00006",
+    "sensor_swath_m": 450.0,
+    "overlap": 0.2,
+    "route_spacing_m": 360.0,
+    "target_area_m2": 8234495.22,
+    "covered_area_m2": 8234495.22,
+    "coverage_pct": 100.0,
+    "uncovered_area_m2": 0.0,
+    "route": [
+      {
+        "seq": 0,
+        "latitude": 36.7672,
+        "longitude": 8.3138,
+        "kind": "transit"
+      },
+      {
+        "seq": 1,
+        "latitude": 36.7831988,
+        "longitude": 8.3837176,
+        "kind": "scan"
+      },
+      {
+        "seq": 2,
+        "latitude": 36.7833602,
+        "longitude": 8.4157176,
+        "kind": "scan"
+      },
+      {
+        "seq": 3,
+        "latitude": 36.7866055,
+        "longitude": 8.4157176,
+        "kind": "turn"
+      },
+      {
+        "seq": 4,
+        "latitude": 36.786444,
+        "longitude": 8.3837176,
+        "kind": "scan"
+      },
+      {
+        "seq": 5,
+        "latitude": 36.7896893,
+        "longitude": 8.3837176,
+        "kind": "turn"
+      },
+      {
+        "seq": 6,
+        "latitude": 36.7898508,
+        "longitude": 8.4157176,
+        "kind": "scan"
+      },
+      {
+        "seq": 7,
+        "latitude": 36.793096,
+        "longitude": 8.4157176,
+        "kind": "turn"
+      },
+      {
+        "seq": 8,
+        "latitude": 36.7929345,
+        "longitude": 8.3837176,
+        "kind": "scan"
+      },
+      {
+        "seq": 9,
+        "latitude": 36.7961798,
+        "longitude": 8.3837176,
+        "kind": "turn"
+      },
+      {
+        "seq": 10,
+        "latitude": 36.7963413,
+        "longitude": 8.4157176,
+        "kind": "scan"
+      },
+      {
+        "seq": 11,
+        "latitude": 36.7995865,
+        "longitude": 8.4157176,
+        "kind": "turn"
+      },
+      {
+        "seq": 12,
+        "latitude": 36.799425,
+        "longitude": 8.3837176,
+        "kind": "scan"
+      },
+      {
+        "seq": 13,
+        "latitude": 36.8026703,
+        "longitude": 8.3837176,
+        "kind": "turn"
+      },
+      {
+        "seq": 14,
+        "latitude": 36.8028318,
+        "longitude": 8.4157176,
+        "kind": "scan"
+      },
+      {
+        "seq": 15,
+        "latitude": 36.8060771,
+        "longitude": 8.4157176,
+        "kind": "turn"
+      },
+      {
+        "seq": 16,
+        "latitude": 36.8059155,
+        "longitude": 8.3837176,
+        "kind": "scan"
+      }
+    ],
+    "route_length_m": 22840.241,
+    "estimated_duration_min": 21.083,
+    "assumptions": [
+      "Boustrophedon sweep generated in local projected CRS derived from polygon centroid.",
+      "Coverage estimated by buffering route centerline by half sensor swath and intersecting with target polygon.",
+      "Deterministic for same inputs and configuration."
+    ],
+    "limitations": [
+      "Simulation/planning output only; not a live UAV control command.",
+      "Does not account for obstacles, no-fly zones, terrain elevation, or wind drift unless modeled separately."
+    ],
+    "target_polygon": [
+      [
+        36.78173760714286,
+        8.383717582142857
+      ],
+      [
+        36.78173760714286,
+        8.415717582142857
+      ],
+      [
+        36.807737607142855,
+        8.415717582142857
+      ],
+      [
+        36.807737607142855,
+        8.383717582142857
+      ],
+      [
+        36.78173760714286,
+        8.383717582142857
+      ]
+    ]
+  },
+  "p05_large": {
+    "plan_version": "p05-v1",
+    "generated_at_utc": "2026-12-04T18:02:53.556551Z",
+    "incident_id": "P01-TEMP-00006",
+    "sensor_swath_m": 450.0,
+    "overlap": 0.2,
+    "route_spacing_m": 360.0,
+    "target_area_m2": 9422162.779,
+    "covered_area_m2": 9422162.779,
+    "coverage_pct": 100.0,
+    "uncovered_area_m2": 0.0,
+    "route": [
+      {
+        "seq": 0,
+        "latitude": 36.7672,
+        "longitude": 8.3138,
+        "kind": "transit"
+      },
+      {
+        "seq": 1,
+        "latitude": 36.7821887,
+        "longitude": 8.3827176,
+        "kind": "scan"
+      },
+      {
+        "seq": 2,
+        "latitude": 36.7823602,
+        "longitude": 8.4167176,
+        "kind": "scan"
+      },
+      {
+        "seq": 3,
+        "latitude": 36.7856055,
+        "longitude": 8.4167176,
+        "kind": "turn"
+      },
+      {
+        "seq": 4,
+        "latitude": 36.7854339,
+        "longitude": 8.3827176,
+        "kind": "scan"
+      },
+      {
+        "seq": 5,
+        "latitude": 36.7886792,
+        "longitude": 8.3827176,
+        "kind": "turn"
+      },
+      {
+        "seq": 6,
+        "latitude": 36.7888508,
+        "longitude": 8.4167176,
+        "kind": "scan"
+      },
+      {
+        "seq": 7,
+        "latitude": 36.792096,
+        "longitude": 8.4167176,
+        "kind": "turn"
+      },
+      {
+        "seq": 8,
+        "latitude": 36.7919244,
+        "longitude": 8.3827176,
+        "kind": "scan"
+      },
+      {
+        "seq": 9,
+        "latitude": 36.7951697,
+        "longitude": 8.3827176,
+        "kind": "turn"
+      },
+      {
+        "seq": 10,
+        "latitude": 36.7953413,
+        "longitude": 8.4167176,
+        "kind": "scan"
+      },
+      {
+        "seq": 11,
+        "latitude": 36.7985865,
+        "longitude": 8.4167176,
+        "kind": "turn"
+      },
+      {
+        "seq": 12,
+        "latitude": 36.7984149,
+        "longitude": 8.3827176,
+        "kind": "scan"
+      },
+      {
+        "seq": 13,
+        "latitude": 36.8016602,
+        "longitude": 8.3827176,
+        "kind": "turn"
+      },
+      {
+        "seq": 14,
+        "latitude": 36.8018318,
+        "longitude": 8.4167176,
+        "kind": "scan"
+      },
+      {
+        "seq": 15,
+        "latitude": 36.8050771,
+        "longitude": 8.4167176,
+        "kind": "turn"
+      },
+      {
+        "seq": 16,
+        "latitude": 36.8049054,
+        "longitude": 8.3827176,
+        "kind": "scan"
+      },
+      {
+        "seq": 17,
+        "latitude": 36.8081507,
+        "longitude": 8.3827176,
+        "kind": "turn"
+      },
+      {
+        "seq": 18,
+        "latitude": 36.8083223,
+        "longitude": 8.4167176,
+        "kind": "scan"
+      }
+    ],
+    "route_length_m": 27301.006,
+    "estimated_duration_min": 25.201,
+    "assumptions": [
+      "Boustrophedon sweep generated in local projected CRS derived from polygon centroid.",
+      "Coverage estimated by buffering route centerline by half sensor swath and intersecting with target polygon.",
+      "Deterministic for same inputs and configuration."
+    ],
+    "limitations": [
+      "Simulation/planning output only; not a live UAV control command.",
+      "Does not account for obstacles, no-fly zones, terrain elevation, or wind drift unless modeled separately."
+    ],
+    "target_polygon": [
+      [
+        36.780737607142854,
+        8.382717582142858
+      ],
+      [
+        36.780737607142854,
+        8.416717582142857
+      ],
+      [
+        36.80873760714286,
+        8.416717582142857
+      ],
+      [
+        36.80873760714286,
+        8.382717582142858
+      ],
+      [
+        36.780737607142854,
+        8.382717582142858
+      ]
+    ]
+  },
+  "p04_large": {
+    "certificate_version": "p04-v1",
+    "generated_at_utc": "2026-12-04T18:02:53.557519Z",
+    "incident_id": "P01-TEMP-00006",
+    "target": {
+      "latitude": 36.79473760714286,
+      "longitude": 8.399717582142857
+    },
+    "uav_profile": {
+      "uav_model": "Atlas-Recon-X1",
+      "profile_version": "organizer-sim-v1",
+      "max_battery_min": 55.0,
+      "cruise_airspeed_kmh": 65.0,
+      "sensor_swath_m": 450.0,
+      "max_safe_wind_kmh": 42.0,
+      "mandatory_rtb_reserve_pct": 20.0,
+      "max_crosswind_kmh": 20.0,
+      "crosswind_limit_is_assumption": true
+    },
+    "depots_evaluated": [
+      {
+        "depot_id": "DEPOT-TARF",
+        "depot_name": "El Tarf Forestry Recon Base",
+        "distance_km": 8.242,
+        "outbound": {
+          "distance_km": 8.242,
+          "bearing_deg": 68.164,
+          "duration_min": 4.951,
+          "energy_pct": 9.002,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 0.0,
+            "crosswind_kmh": 13.503,
+            "tailwind_kmh": 34.877,
+            "ground_speed_kmh": 99.877,
+            "effective_travel_kmh": 99.877,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "inspection_duration_min": 25.201,
+        "inspection_energy_pct": 45.82,
+        "return_leg": {
+          "distance_km": 8.242,
+          "bearing_deg": 248.216,
+          "duration_min": 16.41,
+          "energy_pct": 29.836,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 34.865,
+            "crosswind_kmh": 13.534,
+            "tailwind_kmh": 0.0,
+            "ground_speed_kmh": 30.135,
+            "effective_travel_kmh": 30.135,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "total_duration_min": 46.562,
+        "total_energy_pct": 84.658,
+        "required_reserve_pct": 20.0,
+        "remaining_energy_pct": 15.342,
+        "reserve_satisfied": false,
+        "decision": "NO_GO",
+        "feasible": false,
+        "constraints": [
+          {
+            "name": "outbound_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "outbound wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "outbound_crosswind_within_assumption",
+            "passed": true,
+            "hard": true,
+            "value": 13.503,
+            "limit": 20.0,
+            "message": "outbound crosswind 13.50 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "outbound_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 99.877,
+            "limit": "> 0",
+            "message": "outbound ground speed must be positive"
+          },
+          {
+            "name": "return_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "return wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "return_crosswind_within_assumption",
+            "passed": true,
+            "hard": true,
+            "value": 13.534,
+            "limit": 20.0,
+            "message": "return crosswind 13.53 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "return_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 30.135,
+            "limit": "> 0",
+            "message": "return ground speed must be positive"
+          },
+          {
+            "name": "endurance_within_battery",
+            "passed": true,
+            "hard": true,
+            "value": 84.658,
+            "limit": 100.0,
+            "message": "Total mission energy must be <= 100% battery."
+          },
+          {
+            "name": "mandatory_rtb_reserve",
+            "passed": false,
+            "hard": true,
+            "value": 15.342,
+            "limit": 20.0,
+            "message": "Remaining energy 15.34% must be >= reserve 20.00%."
+          },
+          {
+            "name": "endurance_within_max_minutes",
+            "passed": true,
+            "hard": true,
+            "value": 46.562,
+            "limit": 55.0,
+            "message": "Total mission duration must be <= max endurance."
+          }
+        ],
+        "assumptions": [
+          "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+          "Battery burn modeled as proportional to time in air using profile endurance.",
+          "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+          "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+          "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+        ],
+        "limitations": [
+          "Simulation assessment only; not flight authorization.",
+          "Depot is not verified as an authorized/available real-world UAV launch site.",
+          "Wind grid coverage may be incomplete; missing wind is handled conservatively.",
+          "No GO depot found; mission not approved as proposed."
+        ],
+        "ranking_score": null
+      },
+      {
+        "depot_id": "DEPOT-TIZI",
+        "depot_name": "Tizi Ouzou Civil Protection Airfield",
+        "distance_km": 387.965,
+        "outbound": {
+          "distance_km": 387.965,
+          "bearing_deg": 87.336,
+          "duration_min": 248.938,
+          "energy_pct": 452.614,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 0.0,
+            "crosswind_kmh": 24.208,
+            "tailwind_kmh": 28.509,
+            "ground_speed_kmh": 93.509,
+            "effective_travel_kmh": 93.509,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "inspection_duration_min": 25.201,
+        "inspection_energy_pct": 45.82,
+        "return_leg": {
+          "distance_km": 387.965,
+          "bearing_deg": 269.942,
+          "duration_min": 618.748,
+          "energy_pct": 1124.996,
+          "wind": {
+            "wind_speed_kmh": 37.4,
+            "wind_bearing_deg": 227.0,
+            "headwind_kmh": 27.379,
+            "crosswind_kmh": 25.479,
+            "tailwind_kmh": 0.0,
+            "ground_speed_kmh": 37.621,
+            "effective_travel_kmh": 37.621,
+            "coverage_status": "ok",
+            "note": null
+          }
+        },
+        "total_duration_min": 892.887,
+        "total_energy_pct": 1623.43,
+        "required_reserve_pct": 20.0,
+        "remaining_energy_pct": -1523.43,
+        "reserve_satisfied": false,
+        "decision": "NO_GO",
+        "feasible": false,
+        "constraints": [
+          {
+            "name": "outbound_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "outbound wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "outbound_crosswind_within_assumption",
+            "passed": false,
+            "hard": true,
+            "value": 24.208,
+            "limit": 20.0,
+            "message": "outbound crosswind 24.21 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "outbound_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 93.509,
+            "limit": "> 0",
+            "message": "outbound ground speed must be positive"
+          },
+          {
+            "name": "return_wind_below_max_safe",
+            "passed": true,
+            "hard": true,
+            "value": 37.4,
+            "limit": 42.0,
+            "message": "return wind 37.40 km/h <= max safe 42.00 km/h"
+          },
+          {
+            "name": "return_crosswind_within_assumption",
+            "passed": false,
+            "hard": true,
+            "value": 25.479,
+            "limit": 20.0,
+            "message": "return crosswind 25.48 km/h <= assumed limit 20.00 km/h"
+          },
+          {
+            "name": "return_ground_speed_positive",
+            "passed": true,
+            "hard": true,
+            "value": 37.621,
+            "limit": "> 0",
+            "message": "return ground speed must be positive"
+          },
+          {
+            "name": "endurance_within_battery",
+            "passed": false,
+            "hard": true,
+            "value": 1623.43,
+            "limit": 100.0,
+            "message": "Total mission energy must be <= 100% battery."
+          },
+          {
+            "name": "mandatory_rtb_reserve",
+            "passed": false,
+            "hard": true,
+            "value": -1523.43,
+            "limit": 20.0,
+            "message": "Remaining energy -1523.43% must be >= reserve 20.00%."
+          },
+          {
+            "name": "endurance_within_max_minutes",
+            "passed": false,
+            "hard": true,
+            "value": 892.887,
+            "limit": 55.0,
+            "message": "Total mission duration must be <= max endurance."
+          }
+        ],
+        "assumptions": [
+          "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+          "Battery burn modeled as proportional to time in air using profile endurance.",
+          "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+          "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+          "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+        ],
+        "limitations": [
+          "Simulation assessment only; not flight authorization.",
+          "Depot is not verified as an authorized/available real-world UAV launch site.",
+          "Wind grid coverage may be incomplete; missing wind is handled conservatively."
+        ],
+        "ranking_score": null
+      }
+    ],
+    "selected_depot_id": "DEPOT-TARF",
+    "selected_decision": "NO_GO",
+    "decision_reasons": [
+      "Remaining energy 15.34% must be >= reserve 20.00%."
+    ],
+    "assumptions": [
+      "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+      "Battery burn modeled as proportional to time in air using profile endurance.",
+      "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+      "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+      "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+    ],
+    "limitations": [
+      "Simulation assessment only; not flight authorization.",
+      "Depot is not verified as an authorized/available real-world UAV launch site.",
+      "Wind grid coverage may be incomplete; missing wind is handled conservatively.",
+      "No GO depot found; mission not approved as proposed."
+    ],
+    "human_review_required": true,
+    "human_review_note": "Simulation assessment only. Not flight authorization. Competent authority and qualified operator review required."
+  },
+  "p06": {
+    "timestamp_utc": "2026-12-04T18:02:53.608816Z",
+    "mission_id": "MSN-ELKALA-06",
+    "trigger_changes": [
+      {
+        "type": "wind_change",
+        "severity": "critical",
+        "details": {
+          "delta_kmh": 8.100000000000001,
+          "new_wind_kmh": 45.5
+        }
+      },
+      {
+        "type": "target_moved",
+        "severity": "warning",
+        "details": {
+          "distance_km": 0.672
+        }
+      }
+    ],
+    "previous_state": {
+      "mission_id": "MSN-ELKALA-06",
+      "incident_id": "P01-TEMP-00006",
+      "phase": "IN_FLIGHT",
+      "depot_id": "DEPOT-TARF",
+      "target_latitude": 36.79473760714286,
+      "target_longitude": 8.399717582142857,
+      "battery_pct": 78.0,
+      "wind_speed_kmh": 37.4,
+      "wind_bearing_deg": 227.0,
+      "wind_coverage_status": "ok",
+      "route_version": 1,
+      "telemetry_timestamp_utc": null,
+      "notes": []
+    },
+    "new_state": {
+      "mission_id": "MSN-ELKALA-06",
+      "incident_id": "P01-TEMP-00006",
+      "phase": "IN_FLIGHT",
+      "depot_id": "DEPOT-TARF",
+      "target_latitude": 36.79903760714286,
+      "target_longitude": 8.405017582142857,
+      "battery_pct": 66.0,
+      "wind_speed_kmh": 45.5,
+      "wind_bearing_deg": 235.0,
+      "wind_coverage_status": "ok",
+      "route_version": 1,
+      "telemetry_timestamp_utc": null,
+      "notes": []
+    },
+    "decision": "RETURN_TO_BASE",
+    "explanation": [
+      "P4 reassessment requested due to material change: ['wind_change', 'target_moved'].",
+      "outbound wind unavailable/out of coverage; cannot confirm safety.",
+      "return wind unavailable/out of coverage; cannot confirm safety.",
+      "Mission energy cannot be computed because required wind/time inputs are missing.",
+      "P4 CONDITIONAL (missing input/unresolved constraint); conservative decision applied until resolved."
+    ],
+    "p4_decision": "CONDITIONAL",
+    "p5_plan_version": null,
+    "route_regenerated": false
+  }
+}

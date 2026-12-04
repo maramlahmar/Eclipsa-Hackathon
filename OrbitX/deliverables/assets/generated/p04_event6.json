@@ -1,0 +1,311 @@
+{
+  "certificate_version": "p04-v1",
+  "generated_at_utc": "2026-12-04T18:02:53.548868Z",
+  "incident_id": "P01-TEMP-00006",
+  "target": {
+    "latitude": 36.79473760714286,
+    "longitude": 8.399717582142857
+  },
+  "uav_profile": {
+    "uav_model": "Atlas-Recon-X1",
+    "profile_version": "organizer-sim-v1",
+    "max_battery_min": 55.0,
+    "cruise_airspeed_kmh": 65.0,
+    "sensor_swath_m": 450.0,
+    "max_safe_wind_kmh": 42.0,
+    "mandatory_rtb_reserve_pct": 20.0,
+    "max_crosswind_kmh": 20.0,
+    "crosswind_limit_is_assumption": true
+  },
+  "depots_evaluated": [
+    {
+      "depot_id": "DEPOT-TARF",
+      "depot_name": "El Tarf Forestry Recon Base",
+      "distance_km": 8.242,
+      "outbound": {
+        "distance_km": 8.242,
+        "bearing_deg": 68.164,
+        "duration_min": 4.951,
+        "energy_pct": 9.002,
+        "wind": {
+          "wind_speed_kmh": 37.4,
+          "wind_bearing_deg": 227.0,
+          "headwind_kmh": 0.0,
+          "crosswind_kmh": 13.503,
+          "tailwind_kmh": 34.877,
+          "ground_speed_kmh": 99.877,
+          "effective_travel_kmh": 99.877,
+          "coverage_status": "ok",
+          "note": null
+        }
+      },
+      "inspection_duration_min": 12.0,
+      "inspection_energy_pct": 21.818,
+      "return_leg": {
+        "distance_km": 8.242,
+        "bearing_deg": 248.216,
+        "duration_min": 16.41,
+        "energy_pct": 29.836,
+        "wind": {
+          "wind_speed_kmh": 37.4,
+          "wind_bearing_deg": 227.0,
+          "headwind_kmh": 34.865,
+          "crosswind_kmh": 13.534,
+          "tailwind_kmh": 0.0,
+          "ground_speed_kmh": 30.135,
+          "effective_travel_kmh": 30.135,
+          "coverage_status": "ok",
+          "note": null
+        }
+      },
+      "total_duration_min": 33.361,
+      "total_energy_pct": 60.656,
+      "required_reserve_pct": 20.0,
+      "remaining_energy_pct": 39.344,
+      "reserve_satisfied": true,
+      "decision": "GO",
+      "feasible": true,
+      "constraints": [
+        {
+          "name": "outbound_wind_below_max_safe",
+          "passed": true,
+          "hard": true,
+          "value": 37.4,
+          "limit": 42.0,
+          "message": "outbound wind 37.40 km/h <= max safe 42.00 km/h"
+        },
+        {
+          "name": "outbound_crosswind_within_assumption",
+          "passed": true,
+          "hard": true,
+          "value": 13.503,
+          "limit": 20.0,
+          "message": "outbound crosswind 13.50 km/h <= assumed limit 20.00 km/h"
+        },
+        {
+          "name": "outbound_ground_speed_positive",
+          "passed": true,
+          "hard": true,
+          "value": 99.877,
+          "limit": "> 0",
+          "message": "outbound ground speed must be positive"
+        },
+        {
+          "name": "return_wind_below_max_safe",
+          "passed": true,
+          "hard": true,
+          "value": 37.4,
+          "limit": 42.0,
+          "message": "return wind 37.40 km/h <= max safe 42.00 km/h"
+        },
+        {
+          "name": "return_crosswind_within_assumption",
+          "passed": true,
+          "hard": true,
+          "value": 13.534,
+          "limit": 20.0,
+          "message": "return crosswind 13.53 km/h <= assumed limit 20.00 km/h"
+        },
+        {
+          "name": "return_ground_speed_positive",
+          "passed": true,
+          "hard": true,
+          "value": 30.135,
+          "limit": "> 0",
+          "message": "return ground speed must be positive"
+        },
+        {
+          "name": "endurance_within_battery",
+          "passed": true,
+          "hard": true,
+          "value": 60.656,
+          "limit": 100.0,
+          "message": "Total mission energy must be <= 100% battery."
+        },
+        {
+          "name": "mandatory_rtb_reserve",
+          "passed": true,
+          "hard": true,
+          "value": 39.344,
+          "limit": 20.0,
+          "message": "Remaining energy 39.34% must be >= reserve 20.00%."
+        },
+        {
+          "name": "endurance_within_max_minutes",
+          "passed": true,
+          "hard": true,
+          "value": 33.361,
+          "limit": 55.0,
+          "message": "Total mission duration must be <= max endurance."
+        }
+      ],
+      "assumptions": [
+        "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+        "Battery burn modeled as proportional to time in air using profile endurance.",
+        "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+        "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+        "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+      ],
+      "limitations": [
+        "Simulation assessment only; not flight authorization.",
+        "Depot is not verified as an authorized/available real-world UAV launch site.",
+        "Wind grid coverage may be incomplete; missing wind is handled conservatively."
+      ],
+      "ranking_score": 189.6918
+    },
+    {
+      "depot_id": "DEPOT-TIZI",
+      "depot_name": "Tizi Ouzou Civil Protection Airfield",
+      "distance_km": 387.965,
+      "outbound": {
+        "distance_km": 387.965,
+        "bearing_deg": 87.336,
+        "duration_min": 248.938,
+        "energy_pct": 452.614,
+        "wind": {
+          "wind_speed_kmh": 37.4,
+          "wind_bearing_deg": 227.0,
+          "headwind_kmh": 0.0,
+          "crosswind_kmh": 24.208,
+          "tailwind_kmh": 28.509,
+          "ground_speed_kmh": 93.509,
+          "effective_travel_kmh": 93.509,
+          "coverage_status": "ok",
+          "note": null
+        }
+      },
+      "inspection_duration_min": 12.0,
+      "inspection_energy_pct": 21.818,
+      "return_leg": {
+        "distance_km": 387.965,
+        "bearing_deg": 269.942,
+        "duration_min": 618.748,
+        "energy_pct": 1124.996,
+        "wind": {
+          "wind_speed_kmh": 37.4,
+          "wind_bearing_deg": 227.0,
+          "headwind_kmh": 27.379,
+          "crosswind_kmh": 25.479,
+          "tailwind_kmh": 0.0,
+          "ground_speed_kmh": 37.621,
+          "effective_travel_kmh": 37.621,
+          "coverage_status": "ok",
+          "note": null
+        }
+      },
+      "total_duration_min": 879.686,
+      "total_energy_pct": 1599.428,
+      "required_reserve_pct": 20.0,
+      "remaining_energy_pct": -1499.428,
+      "reserve_satisfied": false,
+      "decision": "NO_GO",
+      "feasible": false,
+      "constraints": [
+        {
+          "name": "outbound_wind_below_max_safe",
+          "passed": true,
+          "hard": true,
+          "value": 37.4,
+          "limit": 42.0,
+          "message": "outbound wind 37.40 km/h <= max safe 42.00 km/h"
+        },
+        {
+          "name": "outbound_crosswind_within_assumption",
+          "passed": false,
+          "hard": true,
+          "value": 24.208,
+          "limit": 20.0,
+          "message": "outbound crosswind 24.21 km/h <= assumed limit 20.00 km/h"
+        },
+        {
+          "name": "outbound_ground_speed_positive",
+          "passed": true,
+          "hard": true,
+          "value": 93.509,
+          "limit": "> 0",
+          "message": "outbound ground speed must be positive"
+        },
+        {
+          "name": "return_wind_below_max_safe",
+          "passed": true,
+          "hard": true,
+          "value": 37.4,
+          "limit": 42.0,
+          "message": "return wind 37.40 km/h <= max safe 42.00 km/h"
+        },
+        {
+          "name": "return_crosswind_within_assumption",
+          "passed": false,
+          "hard": true,
+          "value": 25.479,
+          "limit": 20.0,
+          "message": "return crosswind 25.48 km/h <= assumed limit 20.00 km/h"
+        },
+        {
+          "name": "return_ground_speed_positive",
+          "passed": true,
+          "hard": true,
+          "value": 37.621,
+          "limit": "> 0",
+          "message": "return ground speed must be positive"
+        },
+        {
+          "name": "endurance_within_battery",
+          "passed": false,
+          "hard": true,
+          "value": 1599.428,
+          "limit": 100.0,
+          "message": "Total mission energy must be <= 100% battery."
+        },
+        {
+          "name": "mandatory_rtb_reserve",
+          "passed": false,
+          "hard": true,
+          "value": -1499.428,
+          "limit": 20.0,
+          "message": "Remaining energy -1499.43% must be >= reserve 20.00%."
+        },
+        {
+          "name": "endurance_within_max_minutes",
+          "passed": false,
+          "hard": true,
+          "value": 879.686,
+          "limit": 55.0,
+          "message": "Total mission duration must be <= max endurance."
+        }
+      ],
+      "assumptions": [
+        "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+        "Battery burn modeled as proportional to time in air using profile endurance.",
+        "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+        "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+        "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+      ],
+      "limitations": [
+        "Simulation assessment only; not flight authorization.",
+        "Depot is not verified as an authorized/available real-world UAV launch site.",
+        "Wind grid coverage may be incomplete; missing wind is handled conservatively."
+      ],
+      "ranking_score": null
+    }
+  ],
+  "selected_depot_id": "DEPOT-TARF",
+  "selected_decision": "GO",
+  "decision_reasons": [
+    "Selected DEPOT-TARF: all hard constraints satisfied with reserve margin 19.34%."
+  ],
+  "assumptions": [
+    "UAV profile: Atlas-Recon-X1 organizer-sim-v1 (simulation).",
+    "Battery burn modeled as proportional to time in air using profile endurance.",
+    "Inspection/hover modeled at same time-burn rate as cruise-equivalent endurance assumption.",
+    "Wind treated as constant for the evaluated mission snapshot unless otherwise supplied.",
+    "Crosswind limit 20.0 km/h is an explicit simulation assumption (no manufacturer-certified Atlas crosswind limit)."
+  ],
+  "limitations": [
+    "Simulation assessment only; not flight authorization.",
+    "Depot is not verified as an authorized/available real-world UAV launch site.",
+    "Wind grid coverage may be incomplete; missing wind is handled conservatively."
+  ],
+  "human_review_required": true,
+  "human_review_note": "Simulation assessment only. Not flight authorization. Competent authority and qualified operator review required."
+}
