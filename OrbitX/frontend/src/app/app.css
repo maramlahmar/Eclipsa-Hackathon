@@ -1343,3 +1343,41 @@ th, td { padding: 10px 12px; line-height: 1.45; vertical-align: top; }
   .forecast-stat, .input-status-row { flex-direction: column; align-items: flex-start; }
   .forecast-stat b, .input-status-row b { text-align: left; }
 }
+
+
+/* Readable dark text on light cards (keep backgrounds) */
+body, .app-shell, .main-column, .page-content, .subpage-content, .overview-content, main {
+  color: #374151 !important;
+}
+.panel, .metric-card, .chart-panel, .missions-list-panel, .detections-full-panel, .map-selection-card,
+.alert-card, .mission-preview-card, .authority-record, .audit-item, .certificate-grid > div, .profile-metrics > div,
+.forecast-panel, .flight-map-panel, .flight-decision-panel, .flight-telemetry-panel, .map-details-panel, .map-inspector {
+  color: #374151;
+}
+h1, .page-heading h1 { color: #172B3D !important; }
+h2, h3, .panel-heading h2, .panel-title-row h2, .map-heading h2, .page-heading h2 { color: #263746 !important; }
+p, li, td, .alert-reason, .panel-heading p, .page-heading p, .map-heading p, .flight-decision-note, .forecast-caution, .input-status-row span, .forecast-stat span {
+  color: #374151 !important;
+}
+label, th, .metric-label, .metric-topline, .detail-measurements span, .profile-metrics span, .profile-metrics small, .certificate-grid span, .table-head span, .alert-meta, .cluster-list-meta, .mission-preview-meta, small, .muted, .subtle {
+  color: #4B5563 !important;
+}
+b, strong, .metric-value, .detail-measurements b, .profile-metrics b, .certificate-grid b, .forecast-stat b, .input-status-row b, .alert-id, .alert-place, td b, th {
+  color: #172B3D !important;
+}
+.secondary-text, .map-footer, .table-count, .mission-preview-bottom span, .data-footnote, .map-footer-right {
+  color: #4B5563 !important;
+}
+input, select, textarea { color: #172B3D !important; }
+input::placeholder, textarea::placeholder { color: #6B7280 !important; }
+/* keep dark sidebar readable */
+.sidebar, .sidebar * { color: inherit; }
+.sidebar { color: #d7e4ef !important; }
+.sidebar .workspace-selector b, .sidebar .nav-group-title, .sidebar .system-status b { color: #edf4f8 !important; }
+.sidebar .workspace-selector small, .sidebar .system-status small { color: #aab9c7 !important; }
+.sidebar .nav-item { color: #c8d7e3 !important; }
+.sidebar .nav-item-active { color: #effbff !important; }
+.sidebar .nav-item-active span:nth-of-type(1) { color: #effbff !important; }
+/* keep topbar readable */
+.topbar, .topbar * { }
+.topbar .breadcrumb span, .topbar .breadcrumb b { color: #263746 !important; }
