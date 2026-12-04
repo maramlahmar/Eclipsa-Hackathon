@@ -47,3 +47,30 @@ nasa_power_hourly_normalized_lat<lat><N|S>_lon<lon><E|W>_<start>_<end>_retrieved
 - Observation timestamps and retrieval timestamps remain separate.
 - NASA POWER historical data is not a future forecast and must not be used as
   live mission telemetry.
+
+## NASA FIRMS active fire detections
+
+| Item | Value |
+| --- | --- |
+| Source | NASA FIRMS (Fire Information for Resource Management System) |
+| Service | Archive area download |
+| Products | MODIS C6.1; VIIRS C2 (NOAA-20, NOAA-21, Suomi NPP) |
+| Coverage | Algeria subset, roughly 19.5°N–37.1°N, 8.2°W–11.0°E |
+| Period | 2018-01-01 to 2025-12-31 (NOAA-21 from 2023-03-01) |
+| Detections | 1,774,452 across the four products |
+| Retrieval date | 2026-12-04 |
+| Raw storage | `data/01_RAW_DATA/01_NASA_FIRMS/<product>/` |
+| Processed storage | `data/02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/<product>/` |
+| Processed format | Deterministic gzip CSV plus JSON metadata |
+| Ingestion code | `intelligence/fire/` |
+| Ingestion script | `scripts/ingest_nasa_firms.py` |
+| Module | P01 FireFingerprint |
+| Documentation | `data/01_RAW_DATA/01_NASA_FIRMS/README.md` |
+
+Notes:
+
+- Raw CSVs keep the exact FIRMS filenames and field values.
+- MODIS `confidence` is numeric (0–100); VIIRS `confidence` is `l` / `n` / `h`.
+  Normalise downstream rather than comparing raw values.
+- A thermal detection is not a confirmed wildfire; P01 must cluster, check
+  temporal persistence and evaluate competing hypotheses.

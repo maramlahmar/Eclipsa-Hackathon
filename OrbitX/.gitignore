@@ -5,3 +5,10 @@ __pycache__/
 node_modules/
 dist/
 .pytest_cache/
+
+# Large NASA FIRMS archive data: download the archive CSVs separately.
+data/01_RAW_DATA/01_NASA_FIRMS/**/*.csv
+
+# Processed FIRMS outputs are derived; regenerate with
+#   python scripts/ingest_nasa_firms.py --all
+data/02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/
