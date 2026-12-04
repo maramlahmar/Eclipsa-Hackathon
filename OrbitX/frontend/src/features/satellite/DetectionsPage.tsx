@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Database, Filter, Search } from "lucide-react";
+import { Database, Search } from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { DetectionsTable } from "../../components/incidents/DetectionsTable";
-import { fallbackDetections } from "../../services/data";
 import { api } from "../../services/api";
 import type { Detection, Priority } from "../../types";
 
@@ -17,8 +16,8 @@ function toPriority(conf?: string | null, frp?: number | null): Priority {
 export function DetectionsPage({ onSelect }: { onSelect: (item: Detection) => void }) {
   const [query, setQuery] = useState("");
   const [priorityFilter, setPriorityFilter] = useState("All priorities");
-  const [rows, setRows] = useState<Detection[]>(fallbackDetections);
-  const [source, setSource] = useState("demo");
+  const [rows, setRows] = useState<Detection[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
 
   useEffect(() => {
     api.firms(200).then((res) => {
@@ -33,8 +32,9 @@ export function DetectionsPage({ onSelect }: { onSelect: (item: Detection) => vo
         acquired: d.acq_datetime_utc || "-",
         priority: toPriority(d.confidence_label, d.frp_mw),
       }));
-      if (items.length) { setRows(items); setSource("processed_firms"); }
-    }).catch(() => {/* keep fallback */});
+      setRows(items);
+      setStatus("ready");
+    }).catch(() => { setStatus("unavailable"); });
   }, []);
 
   const visible = useMemo(() => rows.filter((item) => {
@@ -42,5 +42,5 @@ export function DetectionsPage({ onSelect }: { onSelect: (item: Detection) => vo
     return matchQuery && (priorityFilter === "All priorities" || item.priority === priorityFilter);
   }), [query, priorityFilter, rows]);
 
-  return <div className="page-content subpage-content"><PageHeading eyebrow="INTELLIGENCE — OBSERVATION INPUTS" title="Scenario observations" description="" /><div className="panel detections-full-panel"><div className="table-toolbar"><label className="search-control"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by ID, location, source" /></label><select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}><option>All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><button className="filter-pill"><Filter size={14} />More filters</button><span className="table-result-count">{visible.length} of {rows.length} records</span></div><DetectionsTable rows={visible} onSelect={onSelect} /><div className="table-bottom-note"><Database size={13} />{source === "processed_firms" ? "Loaded from cleaned/processed organizer FIRMS data (data/02_PROCESSED_DATA)." : "Organizer observations and external satellite feeds are not connected. These values are illustrative only."}</div></div></div>;
+  return <div className="page-content subpage-content"><PageHeading eyebrow="INTELLIGENCE" title="Fire intelligence" description="" /><div className="panel detections-full-panel"><div className="table-toolbar"><label className="search-control"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by ID, location, source" /></label><select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}><option>All priorities</option><option>High</option><option>Medium</option><option>Low</option></select><span className="table-result-count">{visible.length} of {rows.length} records</span></div><DetectionsTable rows={visible} onSelect={onSelect} /><div className="table-bottom-note"><Database size={13} />{status === "unavailable" ? "Observation data unavailable." : "Loaded from processed FIRMS observations."}</div></div></div>;
 }
