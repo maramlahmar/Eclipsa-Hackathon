@@ -3,6 +3,7 @@
 Generated: 2026-12-04 (data-prep pass)  
 Scope: **data only**. No backend/frontend/module implementation.
 
+**P01-P06 data map:** `DATA_GUIDE_P01_P06.md` — which module uses which dataset/fields.  
 **Field contracts (all attributes):** `DATA_CONTRACTS.md` — use this as the schema source of truth to avoid integration conflicts.
 
 ## Use these datasets directly
