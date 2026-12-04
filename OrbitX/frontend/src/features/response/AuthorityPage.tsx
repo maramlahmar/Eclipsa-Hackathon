@@ -24,18 +24,20 @@ export function AuthorityPage({ selectedAlertId, onOpenAlertCenter, role = "oper
   const [notificationStates, setNotificationStates] = useState<Record<string, NotificationState>>(() => Object.fromEntries(authorityDirectory.map((authority) => [authority.id, authority.state])));
   useEffect(() => { loadAlerts().then(setAlerts).catch(()=>{}); }, []);
   const [warningState, setWarningState] = useState<PublicWarningState>("Not Issued");
-  const selectedAlert: AlertItem = useMemo(() => alerts.find((item) => item.id === selectedAlertId) || alerts.find((item) => item.priority === "Critical") || alerts[0], [selectedAlertId]);
+  const selectedAlert: AlertItem | undefined = useMemo(() => alerts.find((item: any) => item.id === selectedAlertId) || alerts.find((item: any) => item.priority === "Critical" || item.priority === "HIGH") || alerts[0], [alerts, selectedAlertId]);
   const acknowledgedCount = Object.values(notificationStates).filter((state) => state === "Acknowledged").length;
-  const warningActionLabel = warningState === "Not Issued" ? "Prepare for authority approval" : warningState === "Pending Approval" ? "Record authority approval" : warningState === "Approved" ? "Record external broadcast (demo)" : warningState === "Broadcast" ? "Mark coordination complete" : "Workflow complete";
+  const warningActionLabel = warningState === "Not Issued" ? "Prepare for authority approval" : warningState === "Pending Approval" ? "Record authority approval" : warningState === "Approved" ? "Record external broadcast" : warningState === "Broadcast" ? "Mark coordination complete" : "Workflow complete";
 
   return (
     <div className="page-content subpage-content authority-page">
       <PageHeading eyebrow="EOC · AUTHORITY COORDINATION" title="Authority coordination" description="" />
-      <div className="authority-boundary"><ShieldAlert size={16} /><span><b>Human authorization required.</b> VIGIFEU DZ prepares institutional information; it never sends citizen SMS, publishes evacuation instructions, or contacts an authority account automatically. Current role: <b>{role}</b>{!canCoordinate ? ' (read-only for coordination actions)' : ''}.</span></div>
+      <div className="authority-boundary"><ShieldAlert size={16} /><span><b>Human authorization required.</b> VIGIFEU DZ prepares institutional information; it never sends citizen SMS, publishes evacuation instructions, or contacts an authority account automatically.</span></div>
       <div className="authority-layout">
         <section className="panel authority-incident-panel">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><BellRing size={16} /></span><h2>Selected incident</h2></div><p>Shared reference from the alert and incident records</p></div><button className="text-link" onClick={onOpenAlertCenter}>Open alert history <ArrowUpRight size={14} /></button></div>
-          <div className="authority-incident-card"><div className="authority-incident-top"><span className={"authority-severity authority-severity-" + selectedAlert.priority.toLowerCase()}>{selectedAlert.priority}</span><b>{selectedAlert.id}</b><span>{selectedAlert.latest}</span></div><h3>{selectedAlert.region} · {selectedAlert.municipality}</h3><p>{selectedAlert.reason}</p><div className="authority-incident-meta"><span><MessageSquare size={13} />{selectedAlert.cluster}</span><span><Clock3 size={13} />{selectedAlert.count} linked observations</span></div></div>
+          {selectedAlert ? (
+          <div className="authority-incident-card"><div className="authority-incident-top"><span className={"authority-severity authority-severity-" + String(selectedAlert.priority || "medium").toLowerCase()}>{selectedAlert.priority}</span><b>{selectedAlert.id}</b><span>{selectedAlert.latest}</span></div><h3>{selectedAlert.region} - {selectedAlert.municipality || "Incident"}</h3><p>{selectedAlert.reason}</p><div className="authority-incident-meta"><span><MessageSquare size={13} />{selectedAlert.cluster}</span><span><Clock3 size={13} />{selectedAlert.count} linked observations</span></div></div>
+          ) : <div className="alert-empty">No alert selected</div>}
           
         </section>
         <section className="panel authority-status-panel">
@@ -49,7 +51,7 @@ export function AuthorityPage({ selectedAlertId, onOpenAlertCenter, role = "oper
       </section>
       <section className="panel authority-warning-panel">
         <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><AlertTriangle size={16} /></span><h2>Public warning workflow</h2></div><p>Authority-led channels only · no citizen messaging from this prototype</p></div><span className={"authority-warning-state authority-warning-" + warningState.toLowerCase().replaceAll(" ", "-")}>{warningState}</span></div>
-        <div className="authority-warning-body"><div><b>Draft for {selectedAlert.region}</b><p>Potential wildfire activity near {selectedAlert.municipality}. Civil Protection coordinates targeted SMS with telecom operators; Local Authorities coordinate radio/TV announcements. Both remain external, authority-controlled steps.</p></div><button className="primary-button" disabled={!canCoordinate || warningState === "Completed"} onClick={() => setWarningState(nextWarningState(warningState))}>{canCoordinate ? warningActionLabel : "Supervisor/Admin required"}</button></div>
+        <div className="authority-warning-body"><div><b>Draft for {selectedAlert?.region || "selected area"}</b><p>Potential wildfire activity near {selectedAlert?.municipality || "selected area"}. Civil Protection coordinates targeted SMS with telecom operators; Local Authorities coordinate radio/TV announcements. Both remain external, authority-controlled steps.</p></div><button className="primary-button" disabled={!canCoordinate || warningState === "Completed"} onClick={() => setWarningState(nextWarningState(warningState))}>{canCoordinate ? warningActionLabel : "Supervisor/Admin required"}</button></div>
       </section>
     </div>
   );
