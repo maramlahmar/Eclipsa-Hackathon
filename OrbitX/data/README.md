@@ -8,12 +8,16 @@ data/
 ├── 01_RAW_DATA/
 │   ├── 01_NASA_FIRMS/        # MODIS, VIIRS_NOAA20, VIIRS_NOAA21, VIIRS_SNPP
 │   └── 04_WEATHER/
+│       ├── ERA5/             # raw GRIB archives (not committed)
+│       │   └── 2025-08/
 │       └── NASA_POWER/
 │           └── HOURLY/
 ├── 02_PROCESSED_DATA/
 │   ├── SATELLITE/            # normalised fire detections
 │   └── WEATHER/
-│       └── HISTORICAL/
+│       ├── ERA5/             # normalised hourly weather grids
+│       │   └── 2025-08/
+│       └── HISTORICAL/       # normalised NASA POWER series
 ├── 03_MODULE_DATA/           # P01–P06 module outputs
 └── 04_DOCUMENTATION/
     ├── DATA_SOURCES/
@@ -22,6 +26,7 @@ data/
 ```
 
 See `04_DOCUMENTATION/` for source notes, fields and the dataset inventory.
-The weather integration code lives in `intelligence/weather/`; the FIRMS
-ingestion pipeline lives in `intelligence/fire/` and feeds P01 in
+The point weather integration code lives in `intelligence/weather/`; the ERA5
+gridded weather pipeline lives in `intelligence/era5/`; the FIRMS ingestion
+pipeline lives in `intelligence/fire/` and feeds P01 in
 `backend/earth_intelligence/`.

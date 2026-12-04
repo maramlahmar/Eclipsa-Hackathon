@@ -9,5 +9,15 @@ dist/
 # Large NASA FIRMS archive data: download the archive CSVs separately.
 data/01_RAW_DATA/01_NASA_FIRMS/**/*.csv
 
+# Large ERA5 GRIB archives: download the source files separately.
+data/01_RAW_DATA/04_WEATHER/ERA5/**/*.grib
+data/01_RAW_DATA/04_WEATHER/ERA5/**/*.grib2
+data/01_RAW_DATA/04_WEATHER/ERA5/**/*.grb
+data/01_RAW_DATA/04_WEATHER/ERA5/**/*.grb2
+
 # Processed FIRMS detections are committed so the team can use them directly.
 # Rebuild them with: python scripts/ingest_nasa_firms.py --all
+
+# Processed ERA5 weather tables are committed so the team can use them directly.
+# Rebuild them with: python scripts/ingest_era5_grib.py --all
+

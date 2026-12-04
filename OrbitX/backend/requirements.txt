@@ -8,3 +8,8 @@ shapely
 pyproj
 httpx
 pytest
+
+# ERA5 GRIB ingestion (optional; needed by scripts/ingest_era5_grib.py)
+xarray
+cfgrib
+eccodes

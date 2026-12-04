@@ -13,6 +13,22 @@ python scripts/ingest_nasa_firms.py --product MODIS
 
 Code: `intelligence/fire/`. See `data/04_DOCUMENTATION/DATA_SOURCES/NASA_FIRMS.md`.
 
+## ECMWF ERA5 weather grids
+
+`ingest_era5_grib.py` validates raw ERA5 GRIB files, converts temperature to
+Celsius, derives wind speed/direction and converts precipitation to
+millimetres. It writes deterministic gzip CSV outputs plus JSON metadata.
+
+```bash
+python scripts/ingest_era5_grib.py --all
+python scripts/ingest_era5_grib.py --period 2025-08
+python scripts/ingest_era5_grib.py --input data/01_RAW_DATA/04_WEATHER/ERA5/2025-08/era5_algeria_2025-08.grib
+```
+
+Requires the optional `xarray`, `cfgrib` and `eccodes` packages.
+
+Code: `intelligence/era5/`. See `data/04_DOCUMENTATION/DATA_SOURCES/ERA5.md`.
+
 ## NASA POWER weather
 
 `fetch_nasa_power_weather.py` retrieves historical hourly weather from the NASA

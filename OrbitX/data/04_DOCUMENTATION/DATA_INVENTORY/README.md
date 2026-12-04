@@ -48,6 +48,42 @@ nasa_power_hourly_normalized_lat<lat><N|S>_lon<lon><E|W>_<start>_<end>_retrieved
 - NASA POWER historical data is not a future forecast and must not be used as
   live mission telemetry.
 
+## ECMWF ERA5 hourly weather grid
+
+| Item | Value |
+| --- | --- |
+| Source | ECMWF ERA5 reanalysis (Copernicus Climate Change Service) |
+| Product | ERA5 single-level hourly data |
+| Variables | `t2m`, `u10`, `v10`, `tp` |
+| Coverage | Algeria subset, 18.75°N–37.25°N, 8.75°W–11.75°E |
+| Grid | Regular latitude/longitude, 0.25°, 75 × 84 = 6,300 points |
+| Period | 2025-08-01 00:00 to 2025-08-31 23:00 UTC |
+| Timesteps | 744 hourly fields |
+| Rows | 4,687,200 (744 × 6,300) |
+| Temporal nature | Historical reanalysis, not a forecast |
+| Raw storage | `data/01_RAW_DATA/04_WEATHER/ERA5/2025-08/` |
+| Processed storage | `data/02_PROCESSED_DATA/WEATHER/ERA5/2025-08/` |
+| Processed format | Deterministic gzip CSV plus JSON metadata |
+| Ingestion code | `intelligence/era5/` |
+| Ingestion script | `scripts/ingest_era5_grib.py` |
+| Documentation | `data/04_DOCUMENTATION/DATA_SOURCES/ERA5.md` |
+
+Notes:
+
+- The raw GRIB archive is large and is not committed to Git.
+- Processed outputs are committed so the team can use them directly.
+- `tp` is the precipitation accumulated over the hour ending at the timestamp;
+  `t2m`, `u10` and `v10` are instantaneous values for that hour.
+- A grid cell is an area average, not a weather-station measurement.
+
+### ERA5 file naming
+
+```
+data/01_RAW_DATA/04_WEATHER/ERA5/<period>/era5_algeria_<period>.grib
+data/02_PROCESSED_DATA/WEATHER/ERA5/<period>/era5_hourly_grid_<period>_normalized.csv.gz
+data/02_PROCESSED_DATA/WEATHER/ERA5/<period>/era5_hourly_grid_<period>_metadata.json
+```
+
 ## NASA FIRMS active fire detections
 
 | Item | Value |
