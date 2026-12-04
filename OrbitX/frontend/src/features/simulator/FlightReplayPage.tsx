@@ -6,6 +6,7 @@ import { FlightEventFeed } from "../../components/simulator/FlightEventFeed";
 import { mapPositions } from "../../components/map/mapLocations";
 import { assessCandidateDepots, UAV_SIMULATION_CONFIG } from "../uav/missionAssessment";
 import { fallbackClusters as clusterData, fallbackDetections as detections } from "../../services/data";
+import { p5TelemetrySocket } from "../../services/websocket";
 import type { Detection, MapRoute } from "../../types";
 import type { FlightEvent, MissionAssessmentRow } from "../uav/types";
 
@@ -41,6 +42,8 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   const events = useMemo(() => target && assessment ? buildFlightEvents(target, assessmentRows, assessment.selected, assessment.feasible) : [], [target, assessmentRows, assessment]);
   const [visibleEvents, setVisibleEvents] = useState(1);
   const [paused, setPaused] = useState(false);
+  const [wsStatus, setWsStatus] = useState<"idle"|"connected"|"done"|"error">("idle");
+  const [wsFrame, setWsFrame] = useState<any>(null);
   const [simulationElapsedMs, setSimulationElapsedMs] = useState(0);
   const [simulationEvents, setSimulationEvents] = useState<FlightEvent[]>([]);
   const [returnNoticeAdded, setReturnNoticeAdded] = useState(false);
@@ -80,6 +83,16 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
     setVisibleEvents((value) => Math.max(value, events.length + 1));
   }, [events.length, returnNoticeAdded, returnThresholdReached]);
 
+  useEffect(() => {
+    if (!target) return;
+    const ws = p5TelemetrySocket((msg) => {
+      if (msg?.type === "telemetry") { setWsStatus("connected"); setWsFrame(msg.frame); }
+      if (msg?.type === "done") { setWsStatus("done"); setWsFrame(msg.final || null); }
+      if (msg?.type === "error") setWsStatus("error");
+    }, () => setWsStatus("error"));
+    return () => { try { ws.close(); } catch {} };
+  }, [target?.id]);
+
   if (!target || !assessment) {
     return <div className="page-content subpage-content"><PageHeading eyebrow="OPERATIONS · SIMULATION ONLY" title="Drone route replay" description="Choose a candidate hotspot to assess and preview a drone mission." right={<span className="sample-tag sample-tag-large">NO AIRCRAFT CONNECTION</span>} /><section className="panel flight-empty"><span><Plane size={24} /></span><h2>No candidate selected</h2><p>Select a fire observation from the national map to run the P04 mission check and local route replay.</p><button className="primary-button" onClick={onChooseTarget}><MapPinned size={15} />Choose a candidate on the map</button></section></div>;
   }
@@ -97,7 +110,7 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   return (
     <div className="page-content subpage-content flight-page">
       <PageHeading eyebrow="OPERATIONS · LOCAL REPLAY" title={`Drone route · ${target.region}`} description={`${target.id} · ${target.priority} candidate · P04 feasibility gate before route progression.`} right={<span className={assessment.feasible ? "flight-status flight-status-conditional" : "flight-status flight-status-blocked"}>{assessment.feasible ? "CONDITIONAL · SIMULATION" : "NO-GO · BLOCKED"}</span>} />
-      <div className="flight-status-banner"><Radio size={15} /><span><b>Simulation only.</b> No aircraft is controlled and no public warning is delivered. P04 is decision support, not flight authorization.</span></div>
+      <div className="flight-status-banner"><Radio size={15} /><span><b>Simulation only.</b> No aircraft is controlled and no public warning is delivered. P04 is decision support, not flight authorization.{wsStatus === "connected" ? " WS telemetry connected (P05)." : wsStatus === "done" ? " WS telemetry completed (P05)." : ""}</span></div>
       <div className="flight-metrics">
         <article><span>Mission phase</span><b>{routePhase}</b><small>Depot → incident → inspection → depot</small></article>
         <article><span>Battery</span><b>{batteryPct.toFixed(0)}%</b><small>P04 reserve {selected.reserve.toFixed(0)}% · threshold {UAV_SIMULATION_CONFIG.mandatoryReturnReservePct}%</small></article>
