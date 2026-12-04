@@ -56,6 +56,8 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
       setChainStatus({ p1: p1?.incident_count ?? p1?.count ?? 0, p2: p2?.count ?? 0, p3: p3?.alerts_created ?? 0, p3Total: p3?.total_alerts_stored ?? 0 });
       const p1latest = await api.p1Incidents?.(50).catch(() => null);
       if (p1latest?.items) setP1Items(p1latest.items);
+      const freshAlerts = await loadAlerts().catch(() => []);
+      if (freshAlerts.length) setAlerts(freshAlerts);
     } catch (e: any) {
       setChainStatus({ error: e?.message || "Chain failed" });
     } finally {
