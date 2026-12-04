@@ -85,6 +85,84 @@ def _eonet_matches_for(lat, lon, max_km=50.0):
     matches.sort(key=lambda x:x['distance_km'])
     return matches[:5]
 
+GPKG_PATH = ROOT / "data" / "02_PROCESSED_DATA" / "GEOSPATIAL" / "GEOFABRIK" / "vigifeu_geofabrik_sample.gpkg"
+_OSM_CONTEXT_CACHE: list[dict[str, Any]] | None = None
+
+def _gpkg_to_wkb(blob: bytes) -> bytes:
+    if not blob or blob[:2] != b'GP':
+        return blob
+    flags = blob[3]
+    envelope_indicator = (flags >> 1) & 0x07
+    envelope_sizes = {0:0,1:32,2:48,3:48,4:64}
+    header_len = 8 + envelope_sizes.get(envelope_indicator, 0)
+    return blob[header_len:]
+
+def _load_osm_context() -> list[dict[str, Any]]:
+    global _OSM_CONTEXT_CACHE
+    if _OSM_CONTEXT_CACHE is not None:
+        return _OSM_CONTEXT_CACHE
+    if not GPKG_PATH.exists():
+        _OSM_CONTEXT_CACHE = []
+        return _OSM_CONTEXT_CACHE
+    try:
+        import sqlite3
+        from shapely import wkb
+        out: list[dict[str, Any]] = []
+        con = sqlite3.connect(str(GPKG_PATH))
+        cur = con.cursor()
+        # forests / vegetation -> H1
+        try:
+            cur.execute("SELECT geom, osm_id, name, landuse, natural, leisure FROM forests_vegetation")
+            for geom_blob, osm_id, name, landuse, natural, leisure in cur.fetchall():
+                try:
+                    g = wkb.loads(_gpkg_to_wkb(geom_blob))
+                    c = g.centroid
+                    cat = natural or landuse or leisure or 'vegetation'
+                    out.append({'layer':'forests','category':str(cat),'osm_id':str(osm_id or ''),'name':str(name or ''),'lat':float(c.y),'lon':float(c.x)})
+                except Exception:
+                    continue
+        except Exception:
+            pass
+        # landuse context -> H2/H3
+        try:
+            cur.execute("SELECT geom, osm_id, name, landuse, fclass FROM landuse_context")
+            for geom_blob, osm_id, name, landuse, fclass in cur.fetchall():
+                try:
+                    g = wkb.loads(_gpkg_to_wkb(geom_blob))
+                    c = g.centroid
+                    cat = str(landuse or fclass or 'landuse')
+                    out.append({'layer':'landuse','category':cat,'osm_id':str(osm_id or ''),'name':str(name or ''),'lat':float(c.y),'lon':float(c.x)})
+                except Exception:
+                    continue
+        except Exception:
+            pass
+        con.close()
+        _OSM_CONTEXT_CACHE = out
+    except Exception:
+        _OSM_CONTEXT_CACHE = []
+    return _OSM_CONTEXT_CACHE
+
+def _contextual_matches_for(lat, lon, max_km=5.0):
+    if lat is None or lon is None:
+        return []
+    matches=[]
+    for f in _load_osm_context():
+        d=_haversine_km(lat,lon,f['lat'],f['lon'])
+        if d>max_km:
+            continue
+        layer = f['layer']
+        cat = str(f.get('category') or '')
+        # only emit categories that investigation rules recognize
+        if layer == 'forests':
+            matches.append({'layer':'forests','category':cat,'osm_id':f['osm_id'],'name':f['name'],'distance_km':round(d,3),'cluster_id':''})
+        elif layer == 'landuse':
+            if cat in {'farmland','orchard','vineyard','farmyard','allotments','industrial'}:
+                matches.append({'layer':'landuse','category':cat,'osm_id':f['osm_id'],'name':f['name'],'distance_km':round(d,3),'cluster_id':''})
+            # residential/commercial/military etc are contextual but not directly used by H1-H3 rules; skip to avoid noise
+    matches.sort(key=lambda x:x['distance_km'])
+    # keep a few per relevant type
+    return matches[:10]
+
 
 def _load_json(path: Path):
     if not path.exists():
@@ -283,8 +361,7 @@ def _full_pipeline(limit: int, eps_km: float, min_samples: int, window_hours: in
                 lon = sum(lons)/len(lons)
 
         eonet_matches = _eonet_matches_for(lat, lon, max_km=50.0)
-        # OSM contextual layers not attached in quick run (no per-feature index loaded); EONET curated is attached when available.
-        contextual_matches: list[dict[str, Any]] = []
+        contextual_matches = _contextual_matches_for(lat, lon, max_km=5.0)
         assessments = evaluate_event(event_id=event_id, metrics=metrics, contextual_matches=contextual_matches, eonet_matches=eonet_matches, trace=trace)
         # Build evidence rows for scoring
         evidence_rows: list[dict[str, Any]] = []
