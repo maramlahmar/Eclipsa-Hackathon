@@ -15,6 +15,7 @@ data/
 │   └── 08_ORGANIZER_DATA/
 │       └── TRACK2_EARTHWATCH/      # immutable organizer challenge files
 ├── 02_PROCESSED_DATA/
+│   ├── GEOSPATIAL/GEOFABRIK/       # Geofabrik sample GPKG (Algiers bbox, sample only)
 │   ├── ORGANIZER/
 │   │   └── TRACK2_EARTHWATCH/      # code-ready normalized organizer data
 │   ├── SATELLITE/NASA_FIRMS/       # normalized fire detections
@@ -37,6 +38,7 @@ data/
 ## Read first
 
 - **Team handoff:** `04_DOCUMENTATION/DATA_READINESS_HANDOFF.md`
+- **P01-P06 data map (which module uses which data):** `04_DOCUMENTATION/DATA_GUIDE_P01_P06.md`
 - **Field contracts (all attributes):** `04_DOCUMENTATION/DATA_CONTRACTS.md`
 - **Validation report:** `04_DOCUMENTATION/DATA_QUALITY/DATA_READINESS_REPORT.json`
 

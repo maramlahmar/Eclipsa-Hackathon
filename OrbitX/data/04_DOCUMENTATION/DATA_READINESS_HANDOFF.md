@@ -3,6 +3,7 @@
 Generated: 2026-12-04 (data-prep pass)  
 Scope: **data only**. No backend/frontend/module implementation.
 
+**P01-P06 data map:** `DATA_GUIDE_P01_P06.md` — which module uses which dataset/fields.  
 **Field contracts (all attributes):** `DATA_CONTRACTS.md` — use this as the schema source of truth to avoid integration conflicts.
 
 ## Use these datasets directly
@@ -17,12 +18,13 @@ Scope: **data only**. No backend/frontend/module implementation.
 | Organizer geofences (normalized) | `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/geofences_normalized.geojson` | GeoJSON + metadata JSON | **Ready with caveats** | 4 demo geofences only. Coords converted to GeoJSON [lon,lat]. |
 | Organizer UAV depots (normalized) | `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/uav_depots_normalized.json` | JSON + metadata JSON | **Ready with caveats** | 2 simulation depots, Atlas-Recon-X1. Not authorized real flight depots. |
 | Organizer wind/terrain grid (normalized) | `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/wind_terrain_grid_normalized.csv` | CSV + metadata JSON | **Ready with caveats** | 6,000 rows, 473 timestamps. **Does not cover depot latitudes**. |
+| Geofabrik OSM context (sample) | `data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik_sample.gpkg` | GeoPackage (EPSG:4326) | **Ready as sample** | Algiers bbox only (3.05,36.75,3.09,36.79), 10 layers, 9,315 features. Not full Algeria. ODbL/©OSM. |
 
 ## Do not use directly / not ready
 
 | Dataset | Path | Status | Reason |
 |---|---|---|---|
-| Geofabrik/OSM | `data/01_RAW_DATA/06_GEOFABRIK/` | **Not ready locally** | Only `.geofabrik_download.json` present. PBF/GPKG not on this machine; no further collection allowed. Treat geographic OSM context as unavailable unless provided. |
+| Geofabrik/OSM full Algeria | `data/01_RAW_DATA/06_GEOFABRIK/` | **Not ready locally** | Raw PBF/GPKG full extract not on this machine; no further collection. |
 | Raw organizer files | `data/01_RAW_DATA/08_ORGANIZER_DATA/TRACK2_EARTHWATCH/` | **Raw only** | Keep immutable. Use normalized processed outputs for code. |
 | NASA FIRMS raw archives | `data/01_RAW_DATA/01_NASA_FIRMS/` | **Raw only** | Use processed normalized outputs unless rebuilding. |
 | ERA5 raw GRIB | `data/01_RAW_DATA/04_WEATHER/ERA5/` | **Raw only** | Use processed normalized output unless rebuilding. |
@@ -94,7 +96,7 @@ File: `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/wind_terrain_grid_norm
 4. **Geofences are only 4 demo zones**. Not national protected-area coverage.
 5. **Depots are simulation depots**. `authorization_status=not_authorized_for_real_flight`.
 6. **ERA5 is historical reanalysis, not forecast**. NASA POWER sample is tiny.
-7. **Geofabrik/OSM unavailable locally**. No roads/buildings/water/protected-area processed layers on this machine.
+7. **Geofabrik is sample-only**. The GPKG covers an Algiers bbox only, not full Algeria. Missing OSM features are not proof of absence.
 
 ## Validation summary (organizer)
 
