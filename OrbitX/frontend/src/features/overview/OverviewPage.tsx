@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "../../services/api";
 import { Activity, AlertTriangle, ArrowUpRight, Database, Flame, MapPinned, MapPin, Plane, Plus, Satellite, ShieldCheck, X } from "lucide-react";
 import { AlertCard } from "../../components/alerts/AlertCard";
 import { MapPanel } from "../../components/map/MapPanel";
@@ -24,10 +25,15 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
 }) {
   const [showPreviewNotice, setShowPreviewNotice] = useState(true);
   const [alertPriority, setAlertPriority] = useState<Priority | "All">("All");
+  const [live, setLive] = useState<any>(null);
+  useEffect(() => { Promise.all([api.dataStatus().catch(()=>null), api.firms(5).catch(()=>null), api.geofences().catch(()=>null), api.depots().catch(()=>null)]).then(([status, firms, geofences, depots]) => setLive({status,firms,geofences,depots})); }, []);
   const criticalCount = clusterData.filter((item) => item.priority === "Critical").length;
   const highCount = clusterData.filter((item) => item.priority === "High").length;
   const activeMissionCount = missions.filter((item) => item.status === "In progress").length;
   const visibleAlerts = sortByPriority(alerts.filter((item) => alertPriority === "All" || item.priority === alertPriority));
+  const detectionCount = live?.firms?.total_available ?? detections.length;
+  const geofenceCount = live?.geofences?.geofences?.length ?? 0;
+  const depotCount = live?.depots?.depots?.length ?? 0;
 
   return (
     <div className="page-content overview-content">
@@ -64,7 +70,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
           <button className="mission-create-inline" onClick={() => onPageChange("missions")}><Plus size={15} />Open mission workflow</button>
         </section>
       </div>
-      <div className="data-footnote"><AlertTriangle size={13} /><span>All values shown are illustrative UI sample data. Satellite observations indicate possible hotspots; they do not confirm a fire.</span></div>
+      <div className="data-footnote"><AlertTriangle size={13} /><span>{live?.status?.data_ready ? "Processed/cleaned data connected (FIRMS/geofences/depots). Values still require operator review; observations are not confirmed fires." : "All values shown are illustrative UI sample data. Satellite observations indicate possible hotspots; they do not confirm a fire."}</span></div>
     </div>
   );
 }
