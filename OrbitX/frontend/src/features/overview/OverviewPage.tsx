@@ -91,7 +91,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
           <div className="alert-list">{visibleAlerts.length ? visibleAlerts.map((item: any) => <AlertCard key={item.id} item={item} active={selectedAlert === item.id} onSelect={() => onAlertSelect(item)} onPlan={() => onPlanAlert(item)} onContact={() => onContactAuthorities(item)} />) : <div className="alert-empty">No alerts.</div>}</div>
         </section>
       </div>
-      <OverviewCharts />
+      <OverviewCharts detections={mapDetections} />
       <div className="secondary-grid">
         
         <section className="panel mission-preview">
