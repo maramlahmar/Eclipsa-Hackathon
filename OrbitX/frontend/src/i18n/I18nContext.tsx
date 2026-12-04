@@ -18,6 +18,10 @@ const statusMap: Record<string, {fr:string; ar:string}> = {
   "Critical": {fr:"CRITIQUE", ar:"حرج"}, "CRITICAL": {fr:"CRITIQUE", ar:"حرج"},
   "Active": {fr:"ACTIF", ar:"نشط"}, "ACTIVE": {fr:"ACTIF", ar:"نشط"},
   "Pending": {fr:"EN ATTENTE", ar:"قيد الانتظار"}, "PENDING": {fr:"EN ATTENTE", ar:"قيد الانتظار"},
+  "Sent": {fr:"Envoyé", ar:"مرسل"}, "Acknowledged": {fr:"Accusé réception", ar:"تم الاستلام"},
+  "Not Issued": {fr:"Non émis", ar:"غير صادر"}, "Pending Approval": {fr:"En attente d'approbation", ar:"بانتظار الموافقة"},
+  "Approved": {fr:"Approuvé", ar:"موافق عليه"}, "Broadcast": {fr:"Diffusé", ar:"تم البث"},
+
   "Completed": {fr:"TERMINÉ", ar:"مكتمل"}, "COMPLETED": {fr:"TERMINÉ", ar:"مكتمل"},
   "GO": {fr:"GO", ar:"GO"}, "NO-GO": {fr:"NO-GO", ar:"NO-GO"}, "NO_GO": {fr:"NO-GO", ar:"NO-GO"},
   "CONDITIONAL": {fr:"CONDITIONNEL", ar:"مشروط"},
