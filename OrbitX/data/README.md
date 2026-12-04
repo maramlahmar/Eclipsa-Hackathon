@@ -44,8 +44,9 @@ data/
 
 ## Rules
 
+- **NASA data is NOT used.** Do not integrate NASA FIRMS, ERA5, or NASA POWER.
 - Raw files are immutable; never overwrite them.
 - Use processed normalized outputs for code.
 - Organizer data is demo/simulation data - not live operational feeds.
 - No additional external data collected beyond what is present here plus organizers.
-- Geofabrik is not ready locally (PBF/GPKG absent); handle as unavailable.
+- Geofabrik full extract not available; use the Algiers-bbox sample GPKG only.
