@@ -10,21 +10,32 @@ import { useI18n } from "../../i18n/I18nContext";
 function toCluster(it: any): IncidentCluster {
   const p = String(it?.priority?.priority_category || "MEDIUM").toUpperCase();
   const priority = p.includes("CRIT") || p.includes("HIGH") ? "High" : p.includes("LOW") ? "Low" : "Medium";
-  const lat = Number(it.latitude ?? 0); const lon = Number(it.longitude ?? 0);
+  const lat = Number(it.latitude ?? it.centroid_latitude ?? 0); const lon = Number(it.longitude ?? it.centroid_longitude ?? 0);
   return { id: it.incident_id || "INC", region: String(it.incident_id||"").slice(-8), zone:"", priority: priority as any, confidence:"Medium" as any, detections:Number(it.observation_count||0), count:Number(it.observation_count||0), extent:"", period:"", avgFrp:Number(it.positive_frp_median_mw||0), frp:Number(it.positive_frp_median_mw||0), density:"", status:"Active", window:"", areaKm2:0, center:[lat,lon], coordinate:[lat,lon] } as any;
 }
 
+function distanceKm(a: [number, number], b: [number, number]) {
+  const R = 6371;
+  const dLat = (b[0]-a[0]) * Math.PI/180;
+  const dLon = (b[1]-a[1]) * Math.PI/180;
+  const la1 = a[0]*Math.PI/180, la2 = b[0]*Math.PI/180;
+  const x = Math.sin(dLat/2)**2 + Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+
 export function FlightReplayPage({ target, onChooseTarget }: { target: Detection | null; onChooseTarget: () => void }) {
-  const { t } = useI18n();
+  const { t, tStatus } = useI18n();
   const [detections, setDetections] = useState<Detection[]>([]);
   const [clusters, setClusters] = useState<IncidentCluster[]>([]);
+  const [p1Items, setP1Items] = useState<any[]>([]);
+  const [linkedIncident, setLinkedIncident] = useState<any>(null);
   const [p4, setP4] = useState<any>(null);
   const [p5Plan, setP5Plan] = useState<any>(null);
   const [p5Sim, setP5Sim] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => { loadDetections(200).then(setDetections).catch(()=>{}); api.p1Incidents?.(50).then((r:any)=>{ if(r?.items) setClusters(r.items.map(toCluster)); }).catch(()=>{}); }, []);
+  useEffect(() => { loadDetections(200).then(setDetections).catch(()=>{}); api.p1Incidents?.(50).then((r:any)=>{ const items=r?.items||[]; setP1Items(items); setClusters(items.map(toCluster)); }).catch(()=>{}); }, []);
 
   useEffect(() => {
     (async () => {
@@ -32,15 +43,27 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
       setLoading(true); setError(null);
       try {
         const lat = Number(target.coordinate[0]); const lon = Number(target.coordinate[1]);
-        const p4res = await api.p4Evaluate({ latitude: lat, longitude: lon, incident_id: target.id, priority: target.priority || "HIGH", confidence: 0.7 });
+        // Link satellite observation to nearest P1 incident (canonical incident_id)
+        let inc: any = null;
+        if (p1Items.length) {
+          inc = p1Items.reduce((best: any, it: any) => {
+            const c: [number, number] = [Number(it.latitude ?? it.centroid_latitude ?? 0), Number(it.longitude ?? it.centroid_longitude ?? 0)];
+            if (!best) return it;
+            const bc: [number, number] = [Number(best.latitude ?? best.centroid_latitude ?? 0), Number(best.longitude ?? best.centroid_longitude ?? 0)];
+            return distanceKm([lat,lon], c) < distanceKm([lat,lon], bc) ? it : best;
+          }, null);
+        }
+        setLinkedIncident(inc);
+        const incidentId = inc?.incident_id || target.id;
+        const p4res = await api.p4Evaluate({ latitude: lat, longitude: lon, incident_id: incidentId, priority: target.priority || "HIGH", confidence: 0.7 });
         setP4(p4res);
-        const plan = await api.p5Plan({ incident_id: target.id, center_latitude: lat, center_longitude: lon, area_km2: 3, priority: target.priority || "HIGH", wind_bearing_deg: 270 }).catch(()=>null);
+        const plan = await api.p5Plan({ incident_id: incidentId, center_latitude: lat, center_longitude: lon, area_km2: 3, priority: target.priority || "HIGH", wind_bearing_deg: 270 }).catch(()=>null);
         setP5Plan(plan);
-        if (plan?.mission_id) { const sim = await api.p5Simulate(plan.mission_id).catch(()=>null); setP5Sim(sim); }
+        if (plan?.mission_id) { const sim = await api.p5Simulate({ incident_id: incidentId, center_latitude: lat, center_longitude: lon, area_km2: 3, priority: target.priority || "HIGH", wind_bearing_deg: 270 }).catch(()=>null); setP5Sim(sim); }
       } catch (e:any) { setError(e?.message || "Unavailable"); }
       finally { setLoading(false); }
     })();
-  }, [target?.id]);
+  }, [target?.id, p1Items.length]);
 
   if (!target) {
     return <div className="page-content subpage-content"><PageHeading eyebrow={t("page.flight.eyebrow")} title={t("page.flight.title")} description="" />
@@ -67,18 +90,20 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   } : undefined;
 
   const events = [
-    p4 ? { time: "P4", title: "Feasibility assessment", detail: `Decision: ${decision}. ${best?.reason || best?.notes || ""}`, tone: decision === "GO" ? "success" : "warning" } : null,
-    p5Plan ? { time: "P5", title: "Coverage plan", detail: `Mission ${p5Plan.mission_id || "-"} planned. Waypoints: ${(p5Plan.waypoints || p5Plan.route?.waypoints || []).length || "-"}.`, tone: "info" } : null,
-    p5Sim ? { time: "P5", title: "Simulation", detail: `Status: ${p5Sim.status || p5Sim.state || "completed"}. ${p5Sim.summary || ""}`, tone: "info" } : null,
+    { time: "SAT", title: t("map.satObs"), detail: `${target.id} · ${target.region || "-"} · ${target.coordinate[0].toFixed(3)}, ${target.coordinate[1].toFixed(3)}`, tone: "info" },
+    linkedIncident ? { time: "P1", title: t("common.incident") + " (P1)", detail: `${linkedIncident.incident_id || "-"} · ${t("common.priority")}: ${tStatus(String(linkedIncident?.priority?.priority_category || "-"))}`, tone: "info" } : null,
+    p4 ? { time: "P4", title: t("missions.feasibility"), detail: `${t("common.decision")}: ${tStatus(String(decision))}. ${best?.reason || best?.notes || ""}`, tone: decision === "GO" ? "success" : "warning" } : null,
+    p5Plan ? { time: "P5", title: t("missions.coverage"), detail: `${t("common.mission")}: ${p5Plan.mission_id || "-"} (${t("common.simulatedLabel")})`, tone: "info" } : null,
+    p5Sim ? { time: "P5", title: t("common.simulatedLabel"), detail: `${t("common.status")}: ${tStatus(String(p5Sim.status || p5Sim.state || "completed"))}`, tone: "info" } : null,
   ].filter(Boolean) as any[];
 
   return <div className="page-content subpage-content">
     <PageHeading eyebrow={t("page.flight.eyebrow")} title={t("page.flight.title")} description="" />
     <div className="mission-strip">
-      <article><span>{t("flight.decision")}</span><b>{decision}</b><small>{best?.depot_name || best?.depot_id || "-"}</small></article>
+      <article><span>{t("flight.decision")}</span><b>{tStatus(String(decision))}</b><small>{best?.depot_name || best?.depot_id || "-"}</small></article>
       <article><span>{t("common.distance")}</span><b>{best?.distance_km != null ? `${Number(best.distance_km).toFixed(1)} km` : "-"}</b><small>{t("flight.depotToTarget")}</small></article>
-      <article><span>{t("common.wind")}</span><b>{best?.wind_speed_kmh != null ? `${Number(best.wind_speed_kmh).toFixed(1)} km/h` : "-"}</b><small>{t("flight.assessmentInput")}</small></article>
-      <article><span>{t("common.mission")}</span><b>{p5Plan?.mission_id ? String(p5Plan.mission_id).slice(-12) : "-"}</b><small>{p5Sim?.status || p5Plan?.status || "-"}</small></article>
+      <article><span>{t("common.incident")} (P1)</span><b>{linkedIncident?.incident_id ? String(linkedIncident.incident_id).slice(-16) : "-"}</b><small>{t("map.satObs")}: {target.id}</small></article>
+      <article><span>{t("common.mission")}</span><b>{p5Plan?.mission_id ? String(p5Plan.mission_id).slice(-12) : "-"}</b><small>{t("common.simulatedLabel")}</small></article>
     </div>
     <div className="flight-layout">
       <section className="panel flight-map-panel">
@@ -91,8 +116,8 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
           {loading && <div className="alert-empty">{t("common.loading")}</div>}
           {error && <div className="alert-empty">{error}</div>}
           {!loading && best && <div className="flight-decision">
-            <div className="flight-decision-top"><div><span className="flight-decision-label">{t("missions.selectedDepot")}</span><b>{best.depot_name || best.depot_id || "-"}</b></div><span className={"mission-badge " + (decision === "GO" ? "ok" : "warn")}>{decision}</span></div>
-            <div className="flight-decision-metrics"><article><span>{t("common.distance")}</span><b>{best.distance_km != null ? Number(best.distance_km).toFixed(1) : "-"} km</b></article><article><span>{t("common.reserve")}</span><b>{best.battery_reserve_pct != null ? Number(best.battery_reserve_pct).toFixed(0) : "-"}%</b></article><article><span>{t("common.feasible")}</span><b>{String(best.feasible ?? "-")}</b></article><article><span>{t("common.score")}</span><b>{best.score != null ? Number(best.score).toFixed(2) : "-"}</b></article></div>
+            <div className="flight-decision-top"><div><span className="flight-decision-label">{t("missions.selectedDepot")}</span><b>{best.depot_name || best.depot_id || "-"}</b></div><span className={"mission-badge " + (decision === "GO" ? "ok" : "warn")}>{tStatus(String(decision))}</span></div>
+            <div className="flight-decision-metrics"><article><span>{t("common.distance")}</span><b>{best.distance_km != null ? Number(best.distance_km).toFixed(1) : "-"} km</b></article><article><span>{t("common.reserve")}</span><b>{best.battery_reserve_pct != null ? Number(best.battery_reserve_pct).toFixed(0) : "-"}%</b></article><article><span>{t("common.wind")}</span><b>{best.wind_speed_kmh != null ? Number(best.wind_speed_kmh).toFixed(1) : "-"} km/h</b></article><article><span>{t("common.score")}</span><b>{best.score != null ? Number(best.score).toFixed(2) : "-"}</b></article></div>
             {best.reason && <p className="flight-decision-note">{best.reason}</p>}
           </div>}
         </section>
