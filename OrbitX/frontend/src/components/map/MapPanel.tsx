@@ -153,13 +153,13 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
             return { color, weight: 1.5, fillColor: color, fillOpacity: 0.10, dashArray: '6 4' };
           }} onEachFeature={(feature: any, layer: any) => {
             const pr = feature?.properties || {};
-            layer.bindPopup(`<div class="lf-popup"><div class="lf-popup-eyebrow">GEOFENCE</div><b>${pr.name || pr.zone_id || 'Zone'}</b><div class="lf-popup-grid"><span>ID</span><span>${pr.zone_id || '-'}</span><span>Category</span><span>${pr.category || '-'}</span><span>Priority</span><span>${pr.priority || '-'}</span></div></div>`);
+            layer.bindPopup(`<div class="lf-popup"><div class="lf-popup-eyebrow">{t("map.geofences")}</div><b>${pr.name || pr.zone_id || 'Zone'}</b><div class="lf-popup-grid"><span>ID</span><span>${pr.zone_id || '-'}</span><span>{t("common.category")}</span><span>${pr.category || '-'}</span><span>{t("common.priority")}</span><span>${pr.priority || '-'}</span></div></div>`);
           }} />}
 
           {showClusters && clusters.filter(c=>isValidCoord(c.coordinate)).map((cluster) => {
             const color = priorityColors[cluster.priority];
             return <CircleMarker key={cluster.id} center={[cluster.coordinate[0], cluster.coordinate[1]]} radius={14} pathOptions={{ color, weight: 1.5, fillColor: color, fillOpacity: 0.10, dashArray: '4 3' }}>
-              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">CANDIDATE INCIDENT</div><b>{cluster.id} — {cluster.region}</b><div className="lf-popup-grid"><span>Priority</span><span>{cluster.priority}</span><span>Observations</span><span>{cluster.count}</span><span>Extent</span><span>{cluster.extent}</span><span>Period</span><span>{cluster.period}</span></div></div></Popup>
+              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("overview.incident")}</div><b>{cluster.id} — {cluster.region}</b><div className="lf-popup-grid"><span>{t("common.priority")}</span><span>{cluster.priority}</span><span>{t("clusters.observations")}</span><span>{cluster.count}</span><span>{t("clusters.extent")}</span><span>{cluster.extent}</span><span>{t("common.period") || "Period"}</span><span>{cluster.period}</span></div></div></Popup>
             </CircleMarker>;
           })}
 
@@ -170,29 +170,29 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
               const top = items.slice().sort((a,b)=> ({Critical:4,High:3,Medium:2,Low:1}[b.priority]||0)-({Critical:4,High:3,Medium:2,Low:1}[a.priority]||0))[0];
               const color = toneForPriority(top.priority);
               return <Marker key={`cluster-${region}`} position={[lat,lon]} icon={makeIcon('cluster', color, String(items.length))} eventHandlers={{ click: () => onDetectionSelect(top) }}>
-                <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">THERMAL OBSERVATIONS</div><b>{region} — {items.length} observations</b><div className="lf-popup-list">{items.map(it => <button key={it.id} className="lf-popup-link" onClick={() => onDetectionSelect(it)}>{it.id} · {it.priority} · {it.frp.toFixed(1)} MW</button>)}</div></div></Popup>
+                <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("map.thermalObs")}</div><b>{region} — {items.length} observations</b><div className="lf-popup-list">{items.map(it => <button key={it.id} className="lf-popup-link" onClick={() => onDetectionSelect(it)}>{it.id} · {it.priority} · {it.frp.toFixed(1)} MW</button>)}</div></div></Popup>
               </Marker>;
             }
             const item = items[0]; const color = toneForPriority(item.priority);
             return <Marker key={item.id} position={[item.coordinate[0], item.coordinate[1]]} icon={makeIcon('detection', color)} eventHandlers={{ click: () => onDetectionSelect(item) }}>
-              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">THERMAL DETECTION</div><b>{item.id}</b><div className="lf-popup-grid"><span>Location</span><span>{item.region}</span><span>Lat/Lng</span><span>{item.coordinate[0].toFixed(3)}, {item.coordinate[1].toFixed(3)}</span><span>Severity</span><span style={{color}}>{item.priority}</span><span>Status</span><span>{item.confidence} confidence</span><span>Acquired</span><span>{item.acquired}</span><span>FRP</span><span>{item.frp.toFixed(1)} MW</span></div>{onSendDrone && <button className="lf-popup-action" onClick={() => onSendDrone(item)}>{t("common.openMission")}</button>}</div></Popup>
+              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("map.thermalObs")}</div><b>{item.id}</b><div className="lf-popup-grid"><span>Location</span><span>{item.region}</span><span>Lat/Lng</span><span>{item.coordinate[0].toFixed(3)}, {item.coordinate[1].toFixed(3)}</span><span>Severity</span><span style={{color}}>{item.priority}</span><span>{t("common.status")}</span><span>{item.confidence} confidence</span><span>Acquired</span><span>{item.acquired}</span><span>FRP</span><span>{item.frp.toFixed(1)} MW</span></div>{onSendDrone && <button className="lf-popup-action" onClick={() => onSendDrone(item)}>{t("common.openMission")}</button>}</div></Popup>
               <Tooltip direction="top" offset={[0,-8]} opacity={0.95}><span className="lf-tooltip">{item.region} · {item.id}</span></Tooltip>
             </Marker>;
           })}
 
           {showDepots && depotList.map((depot) => (
             <Marker key={depot.id} position={[depot.coord[0], depot.coord[1]]} icon={makeIcon('depot', '#36C5D9', depot.name)}>
-              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">UAV DEPOT</div><b>{depot.name}</b><div className="lf-popup-grid"><span>ID</span><span>{depot.id}</span><span>Lat/Lng</span><span>{depot.coord[0].toFixed(4)}, {depot.coord[1].toFixed(4)}</span><span>Status</span><span>Unverified candidate</span></div></div></Popup>
+              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("map.depotsLabel")}</div><b>{depot.name}</b><div className="lf-popup-grid"><span>ID</span><span>{depot.id}</span><span>Lat/Lng</span><span>{depot.coord[0].toFixed(4)}, {depot.coord[1].toFixed(4)}</span><span>{t("common.status")}</span><span>{t("common.unverifiedCandidate") || "Unverified candidate"}</span></div></div></Popup>
             </Marker>
           ))}
 
           {routeLatLngs.length > 1 && <>
             <Polyline positions={routeLatLngs.map(c=>[c[0],c[1]] as [number,number])} pathOptions={{ color: routeFeasible ? '#FF8733' : '#EF4444', weight: 2, opacity: 0.45, dashArray: '8 8' }} />
             {progressLine.length > 1 && <Polyline positions={progressLine.map(c=>[c[0],c[1]] as [number,number])} pathOptions={{ color: routeFeasible ? '#36C5D9' : '#EF4444', weight: 3, opacity: 0.95 }} />}
-            <CircleMarker center={[routeLatLngs[0][0], routeLatLngs[0][1]]} radius={5} pathOptions={{color:'#36C5D9',fillColor:'#36C5D9',fillOpacity:1,weight:2}}><Popup><div className="lf-popup"><b>Depot / return point</b></div></Popup></CircleMarker>
+            <CircleMarker center={[routeLatLngs[0][0], routeLatLngs[0][1]]} radius={5} pathOptions={{color:'#36C5D9',fillColor:'#36C5D9',fillOpacity:1,weight:2}}><Popup><div className="lf-popup"><b>{t("common.depotReturn") || "Depot"}</b></div></Popup></CircleMarker>
             {routeLatLngs.slice(1,-1).map((p,i)=>(<CircleMarker key={i} center={[p[0],p[1]]} radius={5} pathOptions={{color:i===0?'#FF8733':'#E8EEF5',fillColor:i===0?'#FF8733':'#E8EEF5',fillOpacity:0.9,weight:2}}><Popup><div className="lf-popup"><b>{i===0?'Incident target':'Inspection waypoint'}</b></div></Popup></CircleMarker>))}
           </>}
-          {drone && routeFeasible && <Marker position={[drone.pos[0], drone.pos[1]]} icon={makeIcon('drone', '#36C5D9', undefined, drone.heading)}><Popup><div className="lf-popup"><div className="lf-popup-eyebrow">UAV</div><b>Atlas-Recon-X1</b><div className="lf-popup-grid"><span>Phase</span><span>{routePhase || 'In flight'}</span><span>Progress</span><span>{Math.round(routeProgress*100)}%</span></div><small className="lf-note">Simulated position only. No live aircraft link.</small></div></Popup></Marker>}
+          {drone && routeFeasible && <Marker position={[drone.pos[0], drone.pos[1]]} icon={makeIcon('drone', '#36C5D9', undefined, drone.heading)}><Popup><div className="lf-popup"><div className="lf-popup-eyebrow">UAV</div><b>Atlas-Recon-X1</b><div className="lf-popup-grid"><span>{t("common.phase") || "Phase"}</span><span>{routePhase || 'In flight'}</span><span>{t("common.progress") || "Progress"}</span><span>{Math.round(routeProgress*100)}%</span></div><small className="lf-note">{t("common.simulatedPosition") || "Simulated position only."}</small></div></Popup></Marker>}
 
           {spread && isValidCoord(spread.coordinate) && <Circle center={[spread.coordinate[0], spread.coordinate[1]]} radius={(spread.horizon || 3) * 1800} pathOptions={{ color:'#FF8733', weight:1.5, fillColor:'#FF8733', fillOpacity:0.08, dashArray:'6 4' }} />}
         </MapContainer>

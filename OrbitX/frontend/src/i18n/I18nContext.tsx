@@ -5,10 +5,22 @@ type I18nValue = {
   lang: Lang;
   setLang: (lang: Lang) => void;
   t: (key: string) => string;
+  tStatus: (value: string | null | undefined) => string;
   dir: "ltr" | "rtl";
 };
 
 const I18nContext = createContext<I18nValue | null>(null);
+
+const statusMap: Record<string, {fr:string; ar:string}> = {
+  "High": {fr:"Élevée", ar:"عالية"}, "Medium": {fr:"Moyenne", ar:"متوسطة"}, "Low": {fr:"Faible", ar:"منخفضة"},
+  "Critical": {fr:"Critique", ar:"حرجة"}, "Active": {fr:"Actif", ar:"نشط"}, "Pending": {fr:"En attente", ar:"قيد الانتظار"},
+  "Completed": {fr:"Terminé", ar:"مكتمل"}, "GO": {fr:"GO", ar:"GO"}, "NO-GO": {fr:"NO-GO", ar:"NO-GO"}, "NO_GO": {fr:"NO-GO", ar:"NO-GO"},
+  "CONDITIONAL": {fr:"CONDITIONNEL", ar:"مشروط"}, "APPROVED": {fr:"APPROUVÉ", ar:"موافق عليه"}, "REJECTED": {fr:"REJETÉ", ar:"مرفوض"},
+  "READY": {fr:"PRÊT", ar:"جاهز"}, "UNAVAILABLE": {fr:"INDISPONIBLE", ar:"غير متاح"}, "UNKNOWN": {fr:"INCONNU", ar:"غير معروف"},
+  "SIMULATED": {fr:"SIMULÉ", ar:"محاكاة"}, "NEW": {fr:"NOUVEAU", ar:"جديد"}, "ESCALATION": {fr:"ESCALADE", ar:"تصعيد"},
+  "THREAT": {fr:"MENACE", ar:"تهديد"}, "EXPANSION": {fr:"EXTENSION", ar:"توسع"}, "undetermined": {fr:"indéterminé", ar:"غير محدد"},
+};
+
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => (localStorage.getItem("vigifeu_lang") as Lang) || "fr");
@@ -29,7 +41,21 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     lang,
     setLang,
     dir: lang === "ar" ? "rtl" : "ltr",
-    t: (key: string) => translations[lang][key] ?? translations.fr[key] ?? key,
+    t: (key: string) => {
+      const v = (translations[lang] as any)[key] ?? (translations.fr as any)[key];
+      if (v == null) {
+        if (import.meta.env?.DEV) console.warn(`[i18n] missing key: ${key} (${lang})`);
+        return key;
+      }
+      return v;
+    },
+    tStatus: (value: string | null | undefined) => {
+      const raw = String(value ?? '').trim();
+      if (!raw) return raw;
+      const mapped = statusMap[raw] || statusMap[raw.toUpperCase()] || statusMap[raw.toLowerCase()];
+      if (mapped) return (mapped as any)[lang] || mapped.fr;
+      return raw;
+    },
   }), [lang]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
