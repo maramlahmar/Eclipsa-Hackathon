@@ -35,6 +35,7 @@ const statusMap: Record<string, {fr:string; ar:string}> = {
   "IN_FLIGHT": {fr:"EN VOL", ar:"في الجو"}, "IN FLIGHT": {fr:"EN VOL", ar:"في الجو"},
   "IN_PROGRESS": {fr:"EN COURS", ar:"قيد التنفيذ"}, "IN PROGRESS": {fr:"EN COURS", ar:"قيد التنفيذ"},
   "undetermined": {fr:"indéterminé", ar:"غير محدد"},
+  "generated": {fr:"généré", ar:"تم الإنشاء"}, "nominal": {fr:"nominal", ar:"اسمي"}, "Nominal": {fr:"Nominal", ar:"اسمي"},
 };
 
 
