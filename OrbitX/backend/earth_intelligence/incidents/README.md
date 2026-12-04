@@ -1,3 +1,7 @@
-# Incidents
+# Legacy / Parallel (not canonical P01)
 
-Implement the responsibilities assigned to this module in the Pair 1 / Pair 2 task PDFs. See the root README and docs.
+This folder contains early/parallel incident code.
+
+**Canonical P01 FireFingerprint implementation is:** `OrbitX/intelligence/fire/`.
+
+Use `intelligence/fire/` for P01 clustering, temporal, investigation, and scoring work.
