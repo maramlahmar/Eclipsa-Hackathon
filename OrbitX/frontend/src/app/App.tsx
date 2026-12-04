@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
-import { Check } from "lucide-react";
 import { HeaderBar, type UserRole } from "../components/layout/HeaderBar";
 import { Sidebar } from "../components/layout/Sidebar";
-import { MissionModal } from "../components/uav/MissionModal";
 import { OverviewPage } from "../features/overview/OverviewPage";
 import { LiveMapPage } from "../features/map/LiveMapPage";
 import { DetectionsPage } from "../features/satellite/DetectionsPage";
@@ -31,10 +29,7 @@ export default function App() {
   const [selectedCluster, setSelectedCluster] = useState("CL-024");
   const [flightTarget, setFlightTarget] = useState<Detection | null>(null);
   const [missions, setMissions] = useState(initialMissions);
-  const [missionModal, setMissionModal] = useState(false);
-  const [missionTarget, setMissionTarget] = useState<string | undefined>();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [toast, setToast] = useState("");
   const [backendStatus, setBackendStatus] = useState<"checking"|"ok"|"down">("checking");
   const [role, setRole] = useState<UserRole>(() => (localStorage.getItem('vigifeu_role') as UserRole) || 'operator');
   useEffect(() => { localStorage.setItem('vigifeu_role', role); }, [role]);
@@ -61,19 +56,6 @@ export default function App() {
     setSelectedDetection(null);
   }
 
-  function openMission(target?: string) {
-    setMissionTarget(target);
-    setMissionModal(true);
-  }
-
-  function createMission(item: Mission) {
-    setMissions((current) => [item, ...current]);
-    setMissionModal(false);
-    setActivePage("missions");
-    setToast("Mission added to the local sample queue");
-    window.setTimeout(() => setToast(""), 3600);
-  }
-
   function selectCluster(item: IncidentCluster) {
     setSelectedCluster(item.id);
     setFocus(item.coordinate);
@@ -92,13 +74,13 @@ export default function App() {
           {activePage === "clusters" && <ClustersPage focus={focus} onSelectCluster={selectCluster} selectedCluster={selectedCluster} />}
           {activePage === "spread" && <SpreadPage focus={focus} selectedDetection={selectedDetection} onDetectionSelect={selectDetection} />}
           {activePage === "priorities" && <PrioritiesPage onAlertSelect={selectAlert} />}
-          {activePage === "missions" && <MissionsPage missions={missions} onPlan={() => openMission()} />}
+          {activePage === "missions" && <MissionsPage missions={missions} />}
           {activePage === "flight" && <FlightReplayPage target={flightTarget} onChooseTarget={() => setActivePage("map")} />}
           {activePage === "authority" && <AuthorityPage selectedAlertId={selectedAlert} onOpenAlertCenter={() => setActivePage("priorities")} role={role} />}
         </main>
       </div>
-      {missionModal && <MissionModal onClose={() => setMissionModal(false)} onCreate={createMission} initialTarget={missionTarget} />}
-      {toast && <div className="toast-message"><span><Check size={15} /></span>{toast}</div>}
+
+
     </div>
   );
 }

@@ -1224,3 +1224,21 @@ html, body { min-height: 100%; background: #07111d url("/assets/orbit-earth-back
 .map-visual .leaflet-pane { z-index: 1; }
 .map-visual .leaflet-control-container .leaflet-top,
 .map-visual .leaflet-control-container .leaflet-bottom { z-index: 4; }
+
+/* Layout stability fixes */
+.main-column, main, .page-content, .panel, .overview-content, .subpage-content, .cluster-detail-column, .forecast-side, .mission-main, .mission-module-grid, .priority-page-grid, .forecast-layout, .authority-layout, .full-map-layout { min-width: 0; }
+.panel { overflow: hidden; }
+.panel h1, .panel h2, .panel h3, .panel p, .panel span, .panel b, .panel small, .panel strong, .panel td, .panel th, .panel div { overflow-wrap: anywhere; word-break: break-word; }
+.metric-grid, .priority-summary-grid, .cluster-page-grid, .forecast-layout, .priority-page-grid, .authority-layout, .mission-module-grid, .profile-metrics, .certificate-grid, .forecast-stat, .input-status-row { min-width: 0; }
+.metric-grid > *, .priority-summary-grid > *, .cluster-page-grid > *, .forecast-layout > *, .priority-page-grid > *, .authority-layout > *, .mission-module-grid > * { min-width: 0; }
+.table-scroll, .missions-table-wrap { overflow-x: auto; max-width: 100%; }
+table { max-width: 100%; }
+.map-panel, .map-wrapper, .leaflet-container { min-width: 0; max-width: 100%; }
+@media (max-width: 1200px) {
+  .cluster-page-grid, .forecast-layout, .priority-page-grid, .authority-layout, .mission-module-grid, .full-map-layout { grid-template-columns: 1fr !important; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .metric-grid, .priority-summary-grid, .profile-metrics, .certificate-grid { grid-template-columns: 1fr !important; }
+  .page-heading, .panel-heading, .autopilot-actions { flex-direction: column; align-items: flex-start; }
+}
