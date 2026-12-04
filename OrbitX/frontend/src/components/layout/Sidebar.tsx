@@ -12,7 +12,7 @@ export function Sidebar({ active, onChange, mobileOpen, onClose }: { active: App
         <nav className="main-nav" aria-label="Main navigation">
           {navGroups.map((group) => <div className="nav-group" key={group.title}><div className="nav-group-title">{group.title}</div>{group.items.map(({ id, label, icon: Icon }) => <button key={id} className={"nav-item " + (active === id ? "nav-item-active" : "")} onClick={() => { onChange(id); onClose(); }}><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{id === "priorities" && <span className="nav-count">04</span>}</button>)}</div>)}
         </nav>
-        <div className="sidebar-bottom"><div className="system-status"><span className="status-indicator" /><span><b>Scenario replay</b><small>External data not connected</small></span><MoreHorizontal size={17} /></div><div className="sidebar-footer"><span>VIGIFEU DZ · EOC</span><span>v0.1</span></div></div>
+        <div className="sidebar-bottom"><div className="system-status"><span className="status-indicator" /><span><b>VIGIFEU DZ</b><small>Operations console</small></span><MoreHorizontal size={17} /></div><div className="sidebar-footer"><span>VIGIFEU DZ · EOC</span><span>v0.1</span></div></div>
       </aside>
     </>
   );

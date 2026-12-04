@@ -28,13 +28,13 @@ export function AuthorityPage({ selectedAlertId, onOpenAlertCenter, role = "oper
 
   return (
     <div className="page-content subpage-content authority-page">
-      <PageHeading eyebrow="EOC · AUTHORITY COORDINATION" title="Authority coordination" description="" right={<span className="sample-tag sample-tag-large">DEMONSTRATION WORKFLOW</span>} />
+      <PageHeading eyebrow="EOC · AUTHORITY COORDINATION" title="Authority coordination" description="" right={<span className="sample-tag sample-tag-large">AUTHORITY</span>} />
       <div className="authority-boundary"><ShieldAlert size={16} /><span><b>Human authorization required.</b> VIGIFEU DZ prepares institutional information; it never sends citizen SMS, publishes evacuation instructions, or contacts an authority account automatically. Current role: <b>{role}</b>{!canCoordinate ? ' (read-only for coordination actions)' : ''}.</span></div>
       <div className="authority-layout">
         <section className="panel authority-incident-panel">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><BellRing size={16} /></span><h2>Selected incident</h2></div><p>Shared reference from the alert and incident records</p></div><button className="text-link" onClick={onOpenAlertCenter}>Open alert history <ArrowUpRight size={14} /></button></div>
           <div className="authority-incident-card"><div className="authority-incident-top"><span className={"authority-severity authority-severity-" + selectedAlert.priority.toLowerCase()}>{selectedAlert.priority}</span><b>{selectedAlert.id}</b><span>{selectedAlert.latest}</span></div><h3>{selectedAlert.region} · {selectedAlert.municipality}</h3><p>{selectedAlert.reason}</p><div className="authority-incident-meta"><span><MessageSquare size={13} />{selectedAlert.cluster}</span><span><Clock3 size={13} />{selectedAlert.count} linked observations</span></div></div>
-          <div className="authority-share-note"><Check size={14} /><span>This same incident identifier is reused by the map, alert center and UAV workflow. No second incident record is created here.</span></div>
+          
         </section>
         <section className="panel authority-status-panel">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><ShieldCheck size={16} /></span><h2>Coordination status</h2></div><p>Registered responsibility model · {acknowledgedCount}/3 acknowledged</p></div><span className="sample-tag">SIMULATED</span></div>

@@ -151,7 +151,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
             return { color, weight: 1.5, fillColor: color, fillOpacity: 0.10, dashArray: '6 4' };
           }} onEachFeature={(feature: any, layer: any) => {
             const pr = feature?.properties || {};
-            layer.bindPopup(`<div class="lf-popup"><div class="lf-popup-eyebrow">GEOFENCE (DEMO)</div><b>${pr.name || pr.zone_id || 'Zone'}</b><div class="lf-popup-grid"><span>ID</span><span>${pr.zone_id || '-'}</span><span>Category</span><span>${pr.category || '-'}</span><span>Priority</span><span>${pr.priority || '-'}</span></div></div>`);
+            layer.bindPopup(`<div class="lf-popup"><div class="lf-popup-eyebrow">GEOFENCE</div><b>${pr.name || pr.zone_id || 'Zone'}</b><div class="lf-popup-grid"><span>ID</span><span>${pr.zone_id || '-'}</span><span>Category</span><span>${pr.category || '-'}</span><span>Priority</span><span>${pr.priority || '-'}</span></div></div>`);
           }} />}
 
           {showClusters && clusters.filter(c=>isValidCoord(c.coordinate)).map((cluster) => {
@@ -190,14 +190,14 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
             <CircleMarker center={[routeLatLngs[0][0], routeLatLngs[0][1]]} radius={5} pathOptions={{color:'#36C5D9',fillColor:'#36C5D9',fillOpacity:1,weight:2}}><Popup><div className="lf-popup"><b>Depot / return point</b></div></Popup></CircleMarker>
             {routeLatLngs.slice(1,-1).map((p,i)=>(<CircleMarker key={i} center={[p[0],p[1]]} radius={5} pathOptions={{color:i===0?'#FF8733':'#E8EEF5',fillColor:i===0?'#FF8733':'#E8EEF5',fillOpacity:0.9,weight:2}}><Popup><div className="lf-popup"><b>{i===0?'Incident target':'Inspection waypoint'}</b></div></Popup></CircleMarker>))}
           </>}
-          {drone && routeFeasible && <Marker position={[drone.pos[0], drone.pos[1]]} icon={makeIcon('drone', '#36C5D9', undefined, drone.heading)}><Popup><div className="lf-popup"><div className="lf-popup-eyebrow">UAV SIMULATION</div><b>Atlas-Recon-X1</b><div className="lf-popup-grid"><span>Phase</span><span>{routePhase || 'In flight'}</span><span>Progress</span><span>{Math.round(routeProgress*100)}%</span></div><small className="lf-note">Simulated position only. No live aircraft link.</small></div></Popup></Marker>}
+          {drone && routeFeasible && <Marker position={[drone.pos[0], drone.pos[1]]} icon={makeIcon('drone', '#36C5D9', undefined, drone.heading)}><Popup><div className="lf-popup"><div className="lf-popup-eyebrow">UAV</div><b>Atlas-Recon-X1</b><div className="lf-popup-grid"><span>Phase</span><span>{routePhase || 'In flight'}</span><span>Progress</span><span>{Math.round(routeProgress*100)}%</span></div><small className="lf-note">Simulated position only. No live aircraft link.</small></div></Popup></Marker>}
 
           {spread && isValidCoord(spread.coordinate) && <Circle center={[spread.coordinate[0], spread.coordinate[1]]} radius={(spread.horizon || 3) * 1800} pathOptions={{ color:'#FF8733', weight:1.5, fillColor:'#FF8733', fillOpacity:0.08, dashArray:'6 4' }} />}
         </MapContainer>
       </div>
 
       <div className="map-overlay-grid" />
-      {!full && selectedItem && onSendDrone && <aside className="map-selection-card"><div className="map-selection-top"><div><small>CANDIDATE HOTSPOT</small><b>{selectedItem.region}</b></div>{onClearSelection && <button className="map-selection-close" onClick={onClearSelection} aria-label="Close selected hotspot"><X size={14} /></button>}</div><div className="map-selection-meta"><PriorityBadge level={selectedItem.priority} /><span>{selectedItem.frp.toFixed(1)} MW · {selectedItem.confidence}</span></div><button className="primary-button" onClick={() => onSendDrone(selectedItem)}><Plane size={15} />Send demo drone</button><small className="map-selection-note">Starts a mission simulation after the P04 safety check.</small></aside>}
+      {!full && selectedItem && onSendDrone && <aside className="map-selection-card"><div className="map-selection-top"><div><small>SELECTED INCIDENT</small><b>{selectedItem.region}</b></div>{onClearSelection && <button className="map-selection-close" onClick={onClearSelection} aria-label="Close selected hotspot"><X size={14} /></button>}</div><div className="map-selection-meta"><PriorityBadge level={selectedItem.priority} /><span>{selectedItem.frp.toFixed(1)} MW · {selectedItem.confidence}</span></div><button className="primary-button" onClick={() => onSendDrone(selectedItem)}><Plane size={15} />Send demo drone</button><small className="map-selection-note">Starts a mission simulation after the P04 safety check.</small></aside>}
 
       <div className="map-layer-switcher" aria-label="Map layers">
         <button className={showDetections ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDetections(!showDetections)} aria-pressed={showDetections}><span className="layer-dot layer-orange" />Thermal observations</button>
@@ -207,7 +207,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
         <button className={showGeofences ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowGeofences(!showGeofences)} aria-pressed={showGeofences}><span className="layer-dot layer-red" />Geofences</button>
       </div>
       <div className="map-scale">ALGERIA <span /> OSM</div>
-      <div className="map-caption"><span className="map-caption-pulse" />Scenario replay · OpenStreetMap</div>
+      <div className="map-caption"><span className="map-caption-pulse" />OpenStreetMap · OpenStreetMap</div>
     </div>
   );
 }
