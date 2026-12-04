@@ -15,9 +15,9 @@ export function AlertCard({ item, active, onSelect, onPlan, onContact }: {
         <div className="alert-priority-row"><PriorityBadge level={item.priority} /><span className="alert-id">{item.id}</span></div>
         <div className="alert-place">{item.region}<span>{item.municipality}</span></div>
         <p className="alert-reason">{item.reason}</p>
-        <div className="alert-meta"><span><CircleDot size={12} />{item.count} observations</span><span><Clock3 size={12} />{item.latest}</span></div>
+        <div className="alert-meta"><span><CircleDot size={12} />{item.count}</span><span><Clock3 size={12} />{item.latest}</span></div>
       </button>
-      <div className="alert-actions"><span className="cluster-link"><Layers2 size={12} />{item.cluster}</span><div className="alert-action-buttons"><button onClick={onContact} className="alert-contact"><ShieldCheck size={13} />Authorities</button><button onClick={onPlan} className="alert-plan"><Plane size={13} />Send demo drone</button></div></div>
+      <div className="alert-actions"><span className="cluster-link"><Layers2 size={12} />{item.cluster}</span><div className="alert-action-buttons"><button onClick={onContact} className="alert-contact"><ShieldCheck size={13} />Authorities</button><button onClick={onPlan} className="alert-plan"><Plane size={13} />Open mission</button></div></div>
     </article>
   );
 }
