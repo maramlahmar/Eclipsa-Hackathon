@@ -29,6 +29,7 @@ function buildFrp(detections: Detection[]) {
 }
 
 function ActivityChart({ series }: { series: {day:string; observations:number}[] }) {
+  const { t } = useI18n();
   const width = 640; const height = 188; const left = 42; const right = 14; const top = 12; const bottom = 30;
   const plotHeight = height - top - bottom; const plotWidth = width - left - right;
   const maxY = Math.max(10, ...series.map(s=>s.observations));
@@ -42,7 +43,7 @@ function ActivityChart({ series }: { series: {day:string; observations:number}[]
   const areaPath = points.length ? (linePath + " L " + points[points.length - 1].x + " " + (height - bottom) + " L " + points[0].x + " " + (height - bottom) + " Z") : "";
   const ticks = [0, Math.round(yMax/3), Math.round((2*yMax)/3), yMax];
   return (
-    <svg className="chart-svg" viewBox="0 0 640 188" role="img" aria-label="Observation activity">
+    <svg className="chart-svg" viewBox="0 0 640 188" role="img" aria-label={t("map.satObs")}>
       <defs><linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e99552" stopOpacity=".27" /><stop offset="100%" stopColor="#e99552" stopOpacity=".015" /></linearGradient></defs>
       {ticks.map((tick) => { const y = top + ((yMax - tick) / yMax) * plotHeight; return <g key={tick}><line x1={left} y1={y} x2={width - right} y2={y} stroke="rgba(161, 169, 158, .15)" strokeDasharray="3 5" /><text x={left - 10} y={y + 4} textAnchor="end" className="chart-axis-label">{tick}</text></g>; })}
       {areaPath && <path d={areaPath} fill="url(#activityFill)" />}
@@ -59,7 +60,7 @@ function FrpChart({ series }: { series: {range:string;count:number;color:string}
   const yMax = Math.ceil(maxCount / 10) * 10;
   const ticks = [0, Math.round(yMax/4), Math.round(yMax/2), Math.round(3*yMax/4), yMax];
   return (
-    <svg className="chart-svg" viewBox="0 0 640 188" role="img" aria-label="FRP distribution">
+    <svg className="chart-svg" viewBox="0 0 640 188" role="img" aria-label="FRP">
       {ticks.map((tick) => { const y = top + ((yMax - tick) / yMax) * plotHeight; return <g key={tick}><line x1={left} y1={y} x2={width - right} y2={y} stroke="rgba(161, 169, 158, .15)" strokeDasharray="3 5" /><text x={left - 10} y={y + 4} textAnchor="end" className="chart-axis-label">{tick}</text></g>; })}
       {series.map((item, index) => { const barHeight = (item.count / yMax) * plotHeight; const x = left + gap + index * (barWidth + gap * 2); const y = height - bottom - barHeight; return <g key={item.range}><rect x={x} y={y} width={barWidth} height={Math.max(0, barHeight)} rx="6" fill={item.color} fillOpacity=".72" stroke={item.color} strokeWidth="1"><title>{item.range} MW: {item.count}</title></rect><text x={x + barWidth / 2} y={y - 7} textAnchor="middle" className="chart-value-label">{item.count}</text><text x={x + barWidth / 2} y={height - 7} textAnchor="middle" className="chart-axis-label">{item.range}</text></g>; })}
     </svg>

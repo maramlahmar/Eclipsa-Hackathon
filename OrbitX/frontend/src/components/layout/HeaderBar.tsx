@@ -10,7 +10,7 @@ export function HeaderBar({ page, onMenu, onNewMission, backendStatus = "checkin
   const labels = pageLabels(t);
   return (
     <header className="topbar">
-      <div className="topbar-left"><button className="mobile-menu" onClick={onMenu} aria-label="Open navigation"><Menu size={19} /></button><div className="breadcrumb"><span>{t("header.breadcrumb.root")}</span><ChevronRight size={13} /><b>{labels[page]}</b></div></div>
+      <div className="topbar-left"><button className="mobile-menu" onClick={onMenu} aria-label={t("nav.open")}><Menu size={19} /></button><div className="breadcrumb"><span>{t("header.breadcrumb.root")}</span><ChevronRight size={13} /><b>{labels[page]}</b></div></div>
       <div className="topbar-controls">
         <label className="scope-select" style={{display:"inline-flex",gap:8,alignItems:"center"}}>
           <span>{t("header.language")}</span>
