@@ -1,0 +1,19 @@
+{
+  "sha256": {
+    "normalized_csv": "5ba0a1168c4ed0f12d414749992e48d99d2529e1c99686be69dae6c3a24ded0d",
+    "dbscan_assignments": "febffbfda5f6f9bc603b94fa8c2843762736188f29b03bd839aa78e89835b930",
+    "dbscan_cluster_summary": "e8d54d392c487f946ed426caf551dd6680acf8b81ddbe228768435892ba04a83",
+    "dbscan_experiment_metadata": "c2cbb443c4c5eb4043e1722e74179f003f7b0f016830434869d2b6eca38bceb9",
+    "phase1_organizer": "6374afda52c811ffba55ccecea2500ca7827953f8fdc1662f8a53343366abdca",
+    "phase2_clustering": "a08cdbdb9051002f85ac179692ddde41e2faced4e342cb0f61b8655ee4d6597e"
+  },
+  "matches_phase2_closeout_baseline": {
+    "normalized_csv": true,
+    "dbscan_assignments": true,
+    "dbscan_cluster_summary": true,
+    "dbscan_experiment_metadata": true,
+    "phase1_organizer": true,
+    "phase2_clustering": true
+  },
+  "all_protected_inputs_unchanged": true
+}
