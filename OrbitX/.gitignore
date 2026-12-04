@@ -49,3 +49,9 @@ data/03_MODULE_DATA/P01_FIREFINGERPRINT/runs/
 # Runtime P2 forecast artifacts
 data/03_MODULE_DATA/P02_FIREFUTURE/runs/
 
+
+# Runtime P4/P5/P6 mission artifacts
+data/03_MODULE_DATA/P04_DRONEGUARDIAN/runs/
+data/03_MODULE_DATA/P05_SMARTSWEEP/runs/
+data/03_MODULE_DATA/P06_MISSIONAUTOPILOT/runs/
+
