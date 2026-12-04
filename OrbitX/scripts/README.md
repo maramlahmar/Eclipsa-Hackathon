@@ -40,3 +40,26 @@ python scripts/fetch_nasa_power_weather.py --start 2024-01-01 --end 2024-01-02
 
 Code: `intelligence/weather/`. See `data/04_DOCUMENTATION/DATA_SOURCES/NASA_POWER.md`.
 
+## Geofabrik / OpenStreetMap context layers
+
+`audit_geofabrik.py` inspects organizer-provided Geofabrik/OSM files without
+modifying them and writes `data/04_DOCUMENTATION/DATA_SOURCES/GEOFABRIK_AUDIT.md`.
+
+`process_geofabrik.py` extracts VIGIFEU DZ context layers (settlements,
+healthcare, emergency services, forests/vegetation, transportation, water,
+protected areas, buildings, and land-use context) into a shared GeoPackage
+under `data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/`.
+
+`validate_geofabrik.py` displays available layers, feature counts, geographic
+coverage, geometry types, and output paths.
+
+```bash
+python scripts/audit_geofabrik.py
+python scripts/process_geofabrik.py
+python scripts/validate_geofabrik.py
+```
+
+Code: `intelligence/geofabrik/`. OSM data is © OpenStreetMap contributors,
+licensed under ODbL 1.0. Missing OSM features are not proof of real-world
+absence.
+

@@ -6,6 +6,9 @@ numpy
 scikit-learn
 shapely
 pyproj
+geopandas
+pyogrio
+osmium
 httpx
 pytest
 

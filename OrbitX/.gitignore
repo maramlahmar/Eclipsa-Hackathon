@@ -21,3 +21,18 @@ data/01_RAW_DATA/04_WEATHER/ERA5/**/*.grb2
 # Processed ERA5 weather tables are committed so the team can use them directly.
 # Rebuild them with: python scripts/ingest_era5_grib.py --all
 
+# Geofabrik/OSM raw extracts are large and must not be committed.
+data/01_RAW_DATA/06_GEOFABRIK/*.pbf
+data/01_RAW_DATA/06_GEOFABRIK/*.osm
+data/01_RAW_DATA/06_GEOFABRIK/*.osm.pbf
+data/01_RAW_DATA/06_GEOFABRIK/*.zip
+data/01_RAW_DATA/06_GEOFABRIK/*.gpkg
+data/01_RAW_DATA/06_GEOFABRIK/*.shp
+data/01_RAW_DATA/06_GEOFABRIK/*.shx
+data/01_RAW_DATA/06_GEOFABRIK/*.dbf
+data/01_RAW_DATA/06_GEOFABRIK/*.prj
+data/01_RAW_DATA/06_GEOFABRIK/*.cpg
+
+# Processed Geofabrik GeoPackages can be very large; regenerate with scripts.
+data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/*.gpkg
+data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/*.gpkg-*

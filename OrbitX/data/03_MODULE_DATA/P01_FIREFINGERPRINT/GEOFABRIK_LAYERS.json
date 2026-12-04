@@ -1,0 +1,18 @@
+{
+  "module": "P01_FIREFINGERPRINT",
+  "purpose": "Fire context: nearby forests, settlements and land use.",
+  "layers": [
+    "forests_vegetation",
+    "settlements",
+    "landuse_context"
+  ],
+  "unavailable_layers": [
+    "forests_vegetation",
+    "settlements",
+    "landuse_context"
+  ],
+  "output_gpkg": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+  "note": "Forest, vegetation, settlement and land-use context supports incident classification. It does not independently confirm a wildfire.",
+  "license": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors"
+}
