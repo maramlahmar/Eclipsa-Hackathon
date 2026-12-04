@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Activity, AlertTriangle, ArrowUpRight, Check, CircleDot, Layers2, Plane, Play, Radio, RefreshCw, Route, Shield, ShieldCheck, Wind } from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { candidateDepots } from "./missionData";
@@ -29,21 +29,48 @@ function MissionFeasibility() {
   });
   const selected = rows[0];
 
-  async function runRealAssessment() {
+  async function runRealAssessment(incidentId = "SCN-DEMO-01", lat = targetLat, lon = targetLon) {
     setLoading(true); setError(null);
     try {
       const result = await api.p4Evaluate({
-        incident_id: "SCN-DEMO-01",
-        target_latitude: targetLat,
-        target_longitude: targetLon,
+        incident_id: incidentId,
+        target_latitude: lat,
+        target_longitude: lon,
         inspection_duration_min: inspectionMin,
         uav_profile: { max_crosswind_kmh: crosswindLimit, crosswind_limit_is_assumption: true },
       });
       setCert(result);
     } catch (e: any) {
-      setError(e.message || "Backend unavailable");
+      setError(e.message || "Unavailable");
     } finally { setLoading(false); }
   }
+
+  useEffect(() => {
+    (async () => {
+      try {
+        let p1 = await api.p1Incidents?.(10);
+        if (!p1 || p1.status !== "ok" || !(p1.items||[]).length) {
+          await api.p1Run(1000).catch(()=>{});
+          p1 = await api.p1Incidents?.(10);
+        }
+        const items = (p1?.items || []);
+        const chosen = items.find((it:any) => {
+          const cat = String(it?.priority?.priority_category || "").toUpperCase();
+          return cat.includes("HIGH") || cat.includes("CRITICAL") || cat.includes("MEDIUM");
+        }) || items[0];
+        if (chosen && (chosen.latitude != null && chosen.longitude != null || chosen.centroid_latitude != null && chosen.centroid_longitude != null)) {
+          const lat = Number(chosen.latitude ?? chosen.centroid_latitude);
+          const lon = Number(chosen.longitude ?? chosen.centroid_longitude);
+          setTargetLat(lat); setTargetLon(lon);
+          await runRealAssessment(chosen.incident_id || "P1-INCIDENT", lat, lon);
+        } else {
+          await runRealAssessment();
+        }
+      } catch {
+        await runRealAssessment();
+      }
+    })();
+  }, []);
 
   const liveRows = cert?.depots_evaluated || null;
   const liveSelected = cert?.depots_evaluated?.[0] || null;
@@ -51,7 +78,7 @@ function MissionFeasibility() {
   return <div className="mission-module-grid"><div className="mission-main"><section className="panel mission-parameters"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Plane size={16} /></span><h2>Atlas-Recon-X1 — simulation profile</h2></div><p>Candidate incident: Tizi Ouzou — scenario coordinates</p></div><span className="sample-tag">P04 — DRONE GUARDIAN</span></div><div className="profile-metrics"><div><b>55 min</b><small>Maximum endurance</small></div><div><b>65 km/h</b><small>Cruise airspeed</small></div><div><b>450 m</b><small>Sensor swath</small></div><div><b>42 km/h</b><small>Maximum safe wind</small></div><div><b>20%</b><small>Mandatory RTB reserve</small></div></div>
       <div className="crosswind-control"><label>Configured crosswind assumption <b>{crosswindLimit} km/h</b><input type="range" min="10" max="42" value={crosswindLimit} onChange={(event) => setCrosswindLimit(Number(event.target.value))} /></label><small>No manufacturer-certified crosswind limit is defined for this simulation profile.</small></div>
       <div className="form-row"><label>Target lat<input value={targetLat} onChange={(e)=>setTargetLat(Number(e.target.value)||0)} /></label><label>Target lon<input value={targetLon} onChange={(e)=>setTargetLon(Number(e.target.value)||0)} /></label><label>Inspection min<input value={inspectionMin} onChange={(e)=>setInspectionMin(Number(e.target.value)||0)} /></label></div>
-      <div className="autopilot-actions"><button className="primary-button" onClick={runRealAssessment} disabled={loading}><Play size={14} />{loading ? "Assessing..." : "Run real P4 assessment"}</button>{error && <span className="danger-text">{error} (showing local demo fallback)</span>}{cert && <span className="sample-tag">LIVE BACKEND RESULT</span>}</div>
+      <div className="autopilot-actions"><button className="primary-button" onClick={() => runRealAssessment()} disabled={loading}><Play size={14} />{loading ? "Assessing..." : "Run real P4 assessment"}</button>{error && <span className="danger-text">{error} (showing local demo fallback)</span>}{cert && <span className="sample-tag">LIVE BACKEND RESULT</span>}</div>
       <div className="table-scroll"><table className="feasibility-table"><thead><tr><th>Candidate depot — unverified</th><th>Round trip</th><th>Outbound / inspect / return</th><th>Wind / note</th><th>Reserve</th><th>Model result</th></tr></thead><tbody>{(liveRows || rows).map((row: any) => liveRows ? <tr key={row.depot_id}><td><b>{row.depot_name}</b><small>{row.depot_id}</small></td><td>{(row.distance_km * 2).toFixed(1)} km</td><td>{(row.outbound?.duration_min ?? "-")} / {row.inspection_duration_min} / {(row.return_leg?.duration_min ?? "-")} min</td><td>{row.outbound?.wind?.coverage_status || "-"}{row.outbound?.wind?.headwind_kmh != null ? ` H${row.outbound.wind.headwind_kmh}` : ""}</td><td>{row.remaining_energy_pct ?? "-"}%</td><td><span className={row.decision === "GO" ? "model-go" : "model-no-go"}>{row.decision}</span></td></tr> : <tr key={row.id}><td><b>{row.name}</b><small>{row.id} — {row.coord[0].toFixed(4)}, {row.coord[1].toFixed(4)}</small></td><td>{(row.distance * 2).toFixed(1)} km</td><td>{row.outbound.toFixed(1)} / 12 / {row.returning.toFixed(1)} min</td><td>{Math.max(0,-row.along).toFixed(0)} / {Math.max(0,row.along).toFixed(0)} / {row.crosswind.toFixed(0)} km/h</td><td>{row.reserve.toFixed(0)}%</td><td><span className={row.feasible ? "model-go" : "model-no-go"}>{row.feasible ? "GO — model" : "NO-GO"}</span></td></tr>)}</tbody></table></div><div className="mission-assumption"><Wind size={15} />{cert ? (cert.decision_reasons?.[0] || "Real backend assessment.") : "Wind scenario NW 24 km/h; outbound and return legs evaluated separately. Depot availability is unknown."}</div></section>
       <section className="panel certificate"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><ShieldCheck size={16} /></span><h2>Mission Feasibility Certificate</h2></div><p>Decision record — {cert ? "backend P04" : "illustrative scenario"}</p></div><span className="certificate-state">{cert?.selected_decision || (selected.feasible ? "CONDITIONAL" : "NO-GO")}</span></div><div className="certificate-grid"><div><small>Profile / version</small><b>{cert?.uav_profile?.uav_model || "Atlas-Recon-X1"} / {cert?.certificate_version || "1.0"}</b></div><div><small>Target / incident</small><b>{cert ? `${cert.target?.latitude?.toFixed?.(4)}, ${cert.target?.longitude?.toFixed?.(4)} — ${cert.incident_id}` : "Tizi Ouzou — SCN-DEMO-01"}</b></div><div><small>Depots evaluated</small><b>{cert ? cert.depots_evaluated?.map((d:any)=>d.depot_id).join(" + ") : "DEPOT-TIZI + DEPOT-TARF"}</b></div><div><small>Selected candidate</small><b>{cert?.selected_depot_id || selected.id} — unverified</b></div><div><small>Route distance</small><b>{liveSelected ? (liveSelected.distance_km*2).toFixed(1) : (selected.distance * 2).toFixed(1)} km round trip</b></div><div><small>Outbound / inspection / return</small><b>{liveSelected ? `${liveSelected.outbound?.duration_min ?? "-"} / ${liveSelected.inspection_duration_min} / ${liveSelected.return_leg?.duration_min ?? "-"} min` : `${selected.outbound.toFixed(1)} / 12 / ${selected.returning.toFixed(1)} min`}</b></div><div><small>Wind analysis</small><b>{liveSelected ? (liveSelected.outbound?.wind?.note || liveSelected.outbound?.wind?.coverage_status || "n/a") : `${Math.max(0,-selected.along).toFixed(0)} / ${Math.max(0,selected.along).toFixed(0)} / ${selected.crosswind.toFixed(0)} km/h`}</b></div><div><small>Energy / reserve remaining</small><b>{liveSelected ? `${liveSelected.total_energy_pct ?? "-"}% used / ${liveSelected.remaining_energy_pct ?? "-"}% — min ${liveSelected.required_reserve_pct}%` : `${(100-selected.reserve).toFixed(0)}% used / ${selected.reserve.toFixed(0)}% — minimum 20%`}</b></div><div><small>Constraints</small><b>{liveSelected ? (liveSelected.constraints||[]).slice(0,3).map((c:any)=>`${c.name}:${c.passed?"ok":"fail"}`).join(" — ") : `Wind ≤42 — X-wind ≤${crosswindLimit} — reserve ≥20`}</b></div><div><small>Limitations</small><b>{cert?.limitations?.[0] || "Weather simulated — depot authorization unknown"}</b></div></div><div className="human-review"><Shield size={15} /><span>{cert?.human_review_note || "Model feasibility is not flight authorization. Human review of weather, depot status, route and permissions is required."}</span></div></section></div><aside className="panel mission-gate"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon violet-icon"><Route size={16} /></span><h2>Mission workflow</h2></div><p>P04 gates downstream actions</p></div></div><div className="gate-row"><Check size={14} /><span><b>Candidate selected</b><small>Scenario record</small></span></div><div className="gate-row gate-current"><CircleDot size={14} /><span><b>Feasibility checked</b><small>{cert ? cert.selected_decision : (selected.feasible ? "Model passes; depot unverified" : "No candidate passes")}</small></span></div><div className="gate-row"><CircleDot size={14} /><span><b>P05 route generated</b><small>Coverage tab</small></span></div><div className="gate-row"><CircleDot size={14} /><span><b>P06 simulation</b><small>Rule-first adaptation</small></span></div></aside></div>;
 }
@@ -136,7 +163,7 @@ function MissionAutopilot() {
           <button className="secondary-button" onClick={() => { setIncidentExpansion(false); setWindShift((value) => !value); }}><Wind size={14} />{windShift ? "Clear wind shift" : "Simulate wind shift"}</button>
           <button className="secondary-button" onClick={() => { setWindShift(false); setIncidentExpansion((value) => !value); }}><Layers2 size={14} />{incidentExpansion ? "Clear expansion" : "Simulate incident expansion"}</button>
           <button className="secondary-button" onClick={() => { setStep(0); setWindShift(false); setIncidentExpansion(false); setP6(null); }}><RefreshCw size={14} />Reset</button>
-          <button className="primary-button" onClick={runP6}><Play size={14} />Run real P6 assess</button>
+          {p6 && <span className="sample-tag">ADAPTATION READY</span>}
           {p6 && <span className="sample-tag">LIVE BACKEND RESULT</span>}
           {p6err && <span className="danger-text">{p6err}</span>}
         </div>
@@ -168,5 +195,5 @@ function MissionAutopilot() {
 
 export function MissionsPage({ missions, onPlan }: { missions: Mission[]; onPlan: () => void }) {
   const [tab, setTab] = useState<"P04" | "P05" | "P06">("P04");
-  return <div className="page-content subpage-content"><PageHeading eyebrow="OPERATIONS — SIMULATION ONLY" title="UAV mission workflow" description="Feasibility gates coverage planning and simulated flight adaptation." right={<span className="sample-tag sample-tag-large">NOT A FLIGHT AUTHORIZATION</span>} /><div className="module-tabs">{[{ id: "P04" as const, title: "Feasibility", detail: "Drone Guardian" }, { id: "P05" as const, title: "Coverage route", detail: "SmartSweep" }, { id: "P06" as const, title: "Adaptation", detail: "Mission Autopilot" }].map((item) => <button key={item.id} className={tab === item.id ? "module-tab module-tab-active" : "module-tab"} onClick={() => setTab(item.id)}><small>{item.id}</small><b>{item.title}</b><span>{item.detail}</span></button>)}</div>{tab === "P04" && <MissionFeasibility />}{tab === "P05" && <MissionCoverage />}{tab === "P06" && <MissionAutopilot />}<section className="panel mission-history"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Plane size={16} /></span><h2>Local mission queue</h2><span className="sample-tag">{missions.length} DEMO RECORDS</span></div><p>Scenario records only — no UAV dispatch or hardware control</p></div><button className="text-link" onClick={onPlan}>Add planning note <ArrowUpRight size={14} /></button></div><div className="missions-table-wrap"><table className="missions-table"><thead><tr><th>Scenario mission</th><th>Target</th><th>Profile</th><th>Objective</th><th>State</th></tr></thead><tbody>{missions.map((mission) => <tr key={mission.id}><td>{mission.name}<small>{mission.id}</small></td><td>{mission.target}</td><td>Atlas-Recon-X1</td><td>{mission.objective}</td><td>SIMULATED — {mission.status.toUpperCase()}</td></tr>)}</tbody></table></div></section></div>;
+  return <div className="page-content subpage-content"><PageHeading eyebrow="OPERATIONS — SIMULATION ONLY" title="UAV mission workflow" description="Feasibility, coverage planning, and mission adaptation." right={<span className="sample-tag sample-tag-large">UAV OPERATIONS</span>} /><div className="module-tabs">{[{ id: "P04" as const, title: "Feasibility", detail: "Drone Guardian" }, { id: "P05" as const, title: "Coverage route", detail: "SmartSweep" }, { id: "P06" as const, title: "Adaptation", detail: "Mission Autopilot" }].map((item) => <button key={item.id} className={tab === item.id ? "module-tab module-tab-active" : "module-tab"} onClick={() => setTab(item.id)}><small>{item.id}</small><b>{item.title}</b><span>{item.detail}</span></button>)}</div>{tab === "P04" && <MissionFeasibility />}{tab === "P05" && <MissionCoverage />}{tab === "P06" && <MissionAutopilot />}<section className="panel mission-history"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Plane size={16} /></span><h2>Local mission queue</h2><span className="sample-tag">{missions.length} DEMO RECORDS</span></div><p>Scenario records only — no UAV dispatch or hardware control</p></div><span className="sample-tag">AUTO</span></div><div className="missions-table-wrap"><table className="missions-table"><thead><tr><th>Scenario mission</th><th>Target</th><th>Profile</th><th>Objective</th><th>State</th></tr></thead><tbody>{missions.map((mission) => <tr key={mission.id}><td>{mission.name}<small>{mission.id}</small></td><td>{mission.target}</td><td>Atlas-Recon-X1</td><td>{mission.objective}</td><td>SIMULATED — {mission.status.toUpperCase()}</td></tr>)}</tbody></table></div></section></div>;
 }
