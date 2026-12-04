@@ -1,0 +1,101 @@
+"""ERA5 GRIB weather ingestion for VIGIFEU DZ.
+
+This package validates ECMWF ERA5 GRIB fields, normalises temperature,
+wind and precipitation, and writes deterministic processed outputs with
+provenance metadata. It does not interpolate to a point, build forecasts or
+compute fire-risk indices.
+"""
+
+from .exceptions import (
+    EmptyGribError,
+    Era5DependencyError,
+    Era5Error,
+    InvalidGribError,
+    InvalidGridError,
+    InvalidTimeAxisError,
+    MissingVariablesError,
+    MultiplePeriodsError,
+    MultipleRawFilesError,
+    NoWeatherValuesError,
+    PeriodMismatchError,
+    RawFileNotFoundError,
+)
+from .loader import Era5GribLoader, LoadedEra5
+from .schemas import (
+    ColumnDefinition,
+    DatasetMetadata,
+    GridDefinition,
+    IngestionResult,
+    LoadStats,
+    ProcessedFileReference,
+    RawFileReference,
+    TemporalRange,
+    ValueRange,
+)
+from .service import Era5IngestionService
+from .settings import (
+    ATTRIBUTION_NOTE,
+    COLUMN_FORMATS,
+    DATA_NATURE_NOTE,
+    DEFAULT_DATASET,
+    DEFAULT_NOTES,
+    DEFAULT_SOURCE,
+    FORECAST_LIMITATION_NOTE,
+    GRID_RESOLUTION_DEGREES,
+    NORMALIZED_COLUMNS,
+    PRECIPITATION_NOTE,
+    REQUIRED_GRIB_VARIABLES,
+    SCHEMA_VERSION,
+    TEMPORAL_CLASSIFICATION_NOTE,
+    WIND_NOTE,
+    Era5Config,
+    normalise_period,
+    period_from_path,
+)
+from .storage import Era5Store, sha256_file
+
+__all__ = [
+    "ATTRIBUTION_NOTE",
+    "COLUMN_FORMATS",
+    "ColumnDefinition",
+    "DATA_NATURE_NOTE",
+    "DEFAULT_DATASET",
+    "DEFAULT_NOTES",
+    "DEFAULT_SOURCE",
+    "DatasetMetadata",
+    "EmptyGribError",
+    "Era5Config",
+    "Era5DependencyError",
+    "Era5Error",
+    "Era5GribLoader",
+    "Era5IngestionService",
+    "Era5Store",
+    "FORECAST_LIMITATION_NOTE",
+    "GRID_RESOLUTION_DEGREES",
+    "GridDefinition",
+    "IngestionResult",
+    "InvalidGribError",
+    "InvalidGridError",
+    "InvalidTimeAxisError",
+    "LoadStats",
+    "LoadedEra5",
+    "MissingVariablesError",
+    "MultiplePeriodsError",
+    "MultipleRawFilesError",
+    "NORMALIZED_COLUMNS",
+    "NoWeatherValuesError",
+    "PRECIPITATION_NOTE",
+    "PeriodMismatchError",
+    "ProcessedFileReference",
+    "REQUIRED_GRIB_VARIABLES",
+    "RawFileNotFoundError",
+    "RawFileReference",
+    "SCHEMA_VERSION",
+    "TEMPORAL_CLASSIFICATION_NOTE",
+    "TemporalRange",
+    "ValueRange",
+    "WIND_NOTE",
+    "normalise_period",
+    "period_from_path",
+    "sha256_file",
+]

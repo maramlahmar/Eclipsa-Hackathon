@@ -1,0 +1,1504 @@
+{
+  "data_source": "NASA EONET v3",
+  "dataset_name": "NASA EONET events",
+  "endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events",
+  "query_parameters": {
+    "category": "wildfires",
+    "status": "all",
+    "bbox": "-8.7,37.1,12,18.9",
+    "limit": "100"
+  },
+  "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+  "event_count": 26,
+  "api_event_count": 26,
+  "local_event_count": 26,
+  "local_filtered_out_count": 0,
+  "events": [
+    {
+      "event_id": "EONET_24338",
+      "title": "Wildfire in Spain 1031998",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_24338",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-09-12T19:00:00Z",
+      "last_observation_at": "2026-09-12T19:00:00Z",
+      "closed_at": "2026-09-15T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-09-12T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            -5.0617757268976,
+            36.520269905592
+          ],
+          "magnitude_value": 1121.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1031998"
+        }
+      ],
+      "magnitude_value": 1121.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-09-12T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_24338",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "ec3856268e430e35ad7cd915212f3b6b4a17559068a956116826cf7e3292e8bb"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_23398",
+      "title": "Wildfire in Algeria 1031194",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_23398",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-08-25T19:00:00Z",
+      "last_observation_at": "2026-08-25T19:00:00Z",
+      "closed_at": "2026-08-26T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-08-25T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            6.2096800241617,
+            36.684905932549
+          ],
+          "magnitude_value": 6816.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1031194"
+        }
+      ],
+      "magnitude_value": 6816.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-08-25T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_23398",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "359d13eace0cd56446b8cfdedd326d96f2db67b183e3fe3bcf8ca1e9c6e2642c"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_23399",
+      "title": "Wildfire in Algeria 1031196",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_23399",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-08-25T19:00:00Z",
+      "last_observation_at": "2026-08-25T19:00:00Z",
+      "closed_at": "2026-08-26T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-08-25T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            5.8015059427358,
+            36.693619649039
+          ],
+          "magnitude_value": 7982.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1031196"
+        }
+      ],
+      "magnitude_value": 7982.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-08-25T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_23399",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "4483bb428b251f986d5d9310150a5cb3eb4614820872f1fe4b8ec1b4d471a8b3"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_23400",
+      "title": "Wildfire in Algeria 1031182",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_23400",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-08-25T19:00:00Z",
+      "last_observation_at": "2026-08-25T19:00:00Z",
+      "closed_at": "2026-08-26T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-08-25T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            7.3818128396939,
+            36.706511586386
+          ],
+          "magnitude_value": 6516.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1031182"
+        }
+      ],
+      "magnitude_value": 6516.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-08-25T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_23400",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "c02c3d9a6fcab28b739810e3a21c89d2e48f8470fa8bfd600047ca1df83f8860"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_23402",
+      "title": "Wildfire in Algeria 1031162",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_23402",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-08-25T19:00:00Z",
+      "last_observation_at": "2026-08-25T19:00:00Z",
+      "closed_at": "2026-08-26T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-08-25T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            7.4707468689258,
+            36.666193307156
+          ],
+          "magnitude_value": 7520.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1031162"
+        }
+      ],
+      "magnitude_value": 7520.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-08-25T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_23402",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "eac0c1fe68b28437c97077d8d0ab56024d080d6ce6d67fbf5bc821c51bd711a9"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_23473",
+      "title": "Wildfire in Algeria 1031247",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_23473",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-08-25T19:00:00Z",
+      "last_observation_at": "2026-08-25T19:00:00Z",
+      "closed_at": "2026-08-27T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-08-25T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            6.5736416961366,
+            36.734197701596
+          ],
+          "magnitude_value": 6933.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1031247"
+        }
+      ],
+      "magnitude_value": 6933.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-08-25T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_23473",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "fed7d179d53c179adb881166ab6c3c6712494c6bf82c3e0579afa0e96505db2c"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_23538",
+      "title": "Wildfire in Algeria 1031278",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_23538",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-08-25T19:00:00Z",
+      "last_observation_at": "2026-08-25T19:00:00Z",
+      "closed_at": "2026-08-28T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-08-25T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            5.6398650284317,
+            36.616852147101
+          ],
+          "magnitude_value": 6671.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1031278"
+        }
+      ],
+      "magnitude_value": 6671.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-08-25T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_23538",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "cd8fd89e1a25462da7cd9464259f8ba7f50589220ae6b0c44ab1c5d96563ba60"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_23407",
+      "title": "Wildfire in Algeria 1031197",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_23407",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-08-23T19:00:00Z",
+      "last_observation_at": "2026-08-23T19:00:00Z",
+      "closed_at": "2026-08-26T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-08-23T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            6.0477006430912,
+            36.749833966162
+          ],
+          "magnitude_value": 16236.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1031197"
+        }
+      ],
+      "magnitude_value": 16236.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-08-23T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_23407",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "64400f2c14f4750695757ab8b73c5da6bc381b86dcaa9e222e7a4fd63488edeb"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_23493",
+      "title": "Wildfire in Algeria 1031227",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_23493",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-08-22T19:00:00Z",
+      "last_observation_at": "2026-08-22T19:00:00Z",
+      "closed_at": "2026-08-27T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-08-22T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            5.4595119613859,
+            36.602065117421
+          ],
+          "magnitude_value": 15381.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1031227"
+        }
+      ],
+      "magnitude_value": 15381.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-08-22T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_23493",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "07dffb8345ae58b32c71edfd009f8eb3f380465f248e2e7d8545b6664d08b3ad"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21605",
+      "title": "Wildfire in Algeria 1029645",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21605",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-21T19:00:00Z",
+      "last_observation_at": "2026-07-21T19:00:00Z",
+      "closed_at": "2026-07-22T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-21T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            6.8157239353699,
+            36.399218038114
+          ],
+          "magnitude_value": 5377.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029645"
+        }
+      ],
+      "magnitude_value": 5377.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-21T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21605",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "0721b093614e8b6745181ca44b4f270d958f4263a26e76b737443cc168307e59"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21608",
+      "title": "Wildfire in Tunisia 1029644",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21608",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-21T19:00:00Z",
+      "last_observation_at": "2026-07-21T19:00:00Z",
+      "closed_at": "2026-07-23T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-21T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            8.4060701225206,
+            36.258522048155
+          ],
+          "magnitude_value": 5546.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029644"
+        }
+      ],
+      "magnitude_value": 5546.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-21T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21608",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "ca57bec50d77016ddb3921130a85a1bf835a2ec0ef6f55fc8d1eb8162a1a0b49"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21541",
+      "title": "Wildfire in Algeria 1029618",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21541",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-20T19:00:00Z",
+      "last_observation_at": "2026-07-20T19:00:00Z",
+      "closed_at": "2026-07-22T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-20T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            -1.4525255850291,
+            34.630531205298
+          ],
+          "magnitude_value": 12377.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029618"
+        }
+      ],
+      "magnitude_value": 12377.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-20T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21541",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "b61936e45ace22eb1c7e3f499bb356021ad415371e70f377a9c54cfdb8dd50fd"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21612",
+      "title": "Wildfire in Tunisia 1029649",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21612",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-20T19:00:00Z",
+      "last_observation_at": "2026-07-20T19:00:00Z",
+      "closed_at": "2026-07-23T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-20T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            8.5339704792539,
+            36.276960015533
+          ],
+          "magnitude_value": 8213.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029649"
+        }
+      ],
+      "magnitude_value": 8213.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-20T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21612",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "be06e2fe582546ace1117a414babf183f046ca0c3071a8b35453703216cc8095"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21547",
+      "title": "Wildfire in Algeria 1029606",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21547",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-19T19:00:00Z",
+      "last_observation_at": "2026-07-19T19:00:00Z",
+      "closed_at": "2026-07-22T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-19T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            -1.565768571381,
+            34.524969810843
+          ],
+          "magnitude_value": 7054.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029606"
+        }
+      ],
+      "magnitude_value": 7054.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-19T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21547",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "813a5ebf2e036b7fb42b44e068a3e6e7030a22a684b210f7f1058eddd266cf29"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21453",
+      "title": "Wildfire in Algeria 1029519",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21453",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-18T19:00:00Z",
+      "last_observation_at": "2026-07-18T19:00:00Z",
+      "closed_at": "2026-07-20T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-18T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            0.34646139771137,
+            35.222483198869
+          ],
+          "magnitude_value": 5645.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029519"
+        }
+      ],
+      "magnitude_value": 5645.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-18T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21453",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "1761c067caaee6063f68520a614a2068a7c3c61c4b6fcda8a9c8307ad33e2ebc"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21460",
+      "title": "Wildfire in Algeria 1029525",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21460",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-18T19:00:00Z",
+      "last_observation_at": "2026-07-18T19:00:00Z",
+      "closed_at": "2026-07-21T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-18T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            7.2392503409187,
+            36.804778379684
+          ],
+          "magnitude_value": 5177.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029525"
+        }
+      ],
+      "magnitude_value": 5177.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-18T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21460",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "28b1ee9d8b0940c871e5bb722e56b5c55b70fe4a7a9d1356d8fb93645e4dedb6"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21462",
+      "title": "Wildfire in Algeria 1029529",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21462",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-18T19:00:00Z",
+      "last_observation_at": "2026-07-18T19:00:00Z",
+      "closed_at": "2026-07-21T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-18T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            3.8707891164095,
+            36.159043558524
+          ],
+          "magnitude_value": 5135.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029529"
+        }
+      ],
+      "magnitude_value": 5135.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-18T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21462",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "da7a96ea224ff3c354dcbceca9829a4f663c673256906710988b22521947f049"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21512",
+      "title": "Wildfire in Algeria 1029560",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21512",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-17T19:00:00Z",
+      "last_observation_at": "2026-07-17T19:00:00Z",
+      "closed_at": "2026-07-21T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-17T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            7.5954422224432,
+            36.888018252332
+          ],
+          "magnitude_value": 9700.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029560"
+        }
+      ],
+      "magnitude_value": 9700.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-17T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21512",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "bf78266f621a7c730dc20900c6cdb195c42c159e766e5f4c4225f4e0142ac86f"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21534",
+      "title": "Wildfire in Algeria 1029601",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21534",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-17T19:00:00Z",
+      "last_observation_at": "2026-07-17T19:00:00Z",
+      "closed_at": "2026-07-21T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-17T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            7.2211121006722,
+            36.659496612574
+          ],
+          "magnitude_value": 11068.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029601"
+        }
+      ],
+      "magnitude_value": 11068.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-17T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21534",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "50695e780a4cdf6f573723941f044820e1720fcfa2d50e9840a2c47aa9efea8a"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21562",
+      "title": "Wildfire in Algeria 1029625",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21562",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-17T19:00:00Z",
+      "last_observation_at": "2026-07-17T19:00:00Z",
+      "closed_at": "2026-07-22T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-17T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            0.096864206180004,
+            34.928470183416
+          ],
+          "magnitude_value": 8941.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029625"
+        }
+      ],
+      "magnitude_value": 8941.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-17T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21562",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "eb2755a0c359abd4e0e0e7a663ae4f09c683e83a0889fce02129b505724ffddd"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_21569",
+      "title": "Wildfire in Algeria 1029611",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_21569",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2026-07-17T19:00:00Z",
+      "last_observation_at": "2026-07-17T19:00:00Z",
+      "closed_at": "2026-07-22T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2026-07-17T19:00:00Z",
+          "type": "Point",
+          "coordinates": [
+            7.5846897815264,
+            36.910261092237
+          ],
+          "magnitude_value": 13846.0,
+          "magnitude_unit": "hectare",
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1029611"
+        }
+      ],
+      "magnitude_value": 13846.0,
+      "magnitude_unit": "hectare",
+      "magnitude_description": null,
+      "magnitude_observation_date": "2026-07-17T19:00:00Z",
+      "original_event_reference": {
+        "event_id": "EONET_21569",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "9d99e0536159a25591dd124104914addb57e9b0342355f815733605a29ec10c9"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_5828",
+      "title": "Wildfire - W of Bejaia, Bjaa - Algeria",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_5828",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2021-08-12T17:27:00Z",
+      "last_observation_at": "2021-08-12T17:27:00Z",
+      "closed_at": "2021-12-31T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2021-08-12T17:27:00Z",
+          "type": "Point",
+          "coordinates": [
+            4.84825,
+            36.70731
+          ],
+          "magnitude_value": null,
+          "magnitude_unit": null,
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "PDC",
+          "url": "http://emops.pdc.org/emops/?hazard_id=128344"
+        }
+      ],
+      "magnitude_value": null,
+      "magnitude_unit": null,
+      "magnitude_description": null,
+      "magnitude_observation_date": null,
+      "original_event_reference": {
+        "event_id": "EONET_5828",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "2fc9c9aa031af30cf3dd8de4bf701d8508d2be6e8fef8e40dc2f1702fe0d5caf"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_5822",
+      "title": "Wildfire - SE of Tizi-Ouzou, Tizi Ouzou - Algeria",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_5822",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2021-08-10T13:55:00Z",
+      "last_observation_at": "2021-08-10T13:55:00Z",
+      "closed_at": "2021-12-31T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2021-08-10T13:55:00Z",
+          "type": "Point",
+          "coordinates": [
+            4.32671,
+            36.59086
+          ],
+          "magnitude_value": null,
+          "magnitude_unit": null,
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "PDC",
+          "url": "http://emops.pdc.org/emops/?hazard_id=128143"
+        }
+      ],
+      "magnitude_value": null,
+      "magnitude_unit": null,
+      "magnitude_description": null,
+      "magnitude_observation_date": null,
+      "original_event_reference": {
+        "event_id": "EONET_5822",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "8eff190bd2352631f16ae062f13622de86c4d75697bf878853139d24349bbe5c"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_5733",
+      "title": "Wildfire - Kef and Jendouba  Governorates, Tunisia",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_5733",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2021-07-30T16:50:00Z",
+      "last_observation_at": "2021-07-30T16:50:00Z",
+      "closed_at": "2021-12-31T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2021-07-30T16:50:00Z",
+          "type": "Point",
+          "coordinates": [
+            8.67799,
+            36.52297
+          ],
+          "magnitude_value": null,
+          "magnitude_unit": null,
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "PDC",
+          "url": "http://emops.pdc.org/emops/?hazard_id=127499"
+        }
+      ],
+      "magnitude_value": null,
+      "magnitude_unit": null,
+      "magnitude_description": null,
+      "magnitude_observation_date": null,
+      "original_event_reference": {
+        "event_id": "EONET_5733",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "c074c286276a0f10fbc23a809a44e94340fcf651128d82130144c2a502a2e63b"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_5152",
+      "title": "Wildfires - Tipaza Province, Algeria",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_5152",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2020-11-09T19:31:00Z",
+      "last_observation_at": "2020-11-09T19:31:00Z",
+      "closed_at": "2020-11-11T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2020-11-09T19:31:00Z",
+          "type": "Point",
+          "coordinates": [
+            2.43675,
+            36.57732
+          ],
+          "magnitude_value": null,
+          "magnitude_unit": null,
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "PDC",
+          "url": "http://emops.pdc.org/emops/?hazard_id=116336"
+        }
+      ],
+      "magnitude_value": null,
+      "magnitude_unit": null,
+      "magnitude_description": null,
+      "magnitude_observation_date": null,
+      "original_event_reference": {
+        "event_id": "EONET_5152",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "2c35131f1fbf3ff1108b8e353358b84a2db6996ff2eb4a126b0fd366052e0c89"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    },
+    {
+      "event_id": "EONET_4265",
+      "title": "Wildfire - Sierra de Gador, Spain",
+      "description": null,
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_4265",
+      "categories": [
+        {
+          "id": "wildfires",
+          "title": "Wildfires",
+          "link": null,
+          "description": null,
+          "layers": null
+        }
+      ],
+      "status": "closed",
+      "created_at": null,
+      "first_observation_at": "2019-07-15T16:03:00Z",
+      "last_observation_at": "2019-07-15T16:03:00Z",
+      "closed_at": "2019-07-18T00:00:00Z",
+      "geometry": [
+        {
+          "date": "2019-07-15T16:03:00Z",
+          "type": "Point",
+          "coordinates": [
+            -2.43157,
+            36.93784
+          ],
+          "magnitude_value": null,
+          "magnitude_unit": null,
+          "magnitude_description": null,
+          "is_valid_geometry": true,
+          "validation_errors": [],
+          "validation_warnings": [],
+          "additional_fields": {}
+        }
+      ],
+      "sources": [
+        {
+          "id": "PDC",
+          "url": "http://emops.pdc.org/emops/?hazard_id=94796"
+        }
+      ],
+      "magnitude_value": null,
+      "magnitude_unit": null,
+      "magnitude_description": null,
+      "magnitude_observation_date": null,
+      "original_event_reference": {
+        "event_id": "EONET_4265",
+        "api_endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+        "raw_response_path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+        "source_event_sha256": "e1385b86c753334a6474193fa3633ff03332ea846aa94be7f9c03bb07ff66ef3"
+      },
+      "data_source": "NASA EONET v3",
+      "retrieval_timestamp": "2026-12-04T04:48:25.453256Z",
+      "additional_fields": {}
+    }
+  ],
+  "duplicate_event_ids": [],
+  "bounding_box": {
+    "min_lon": -8.7,
+    "min_lat": 18.9,
+    "max_lon": 12.0,
+    "max_lat": 37.1,
+    "eonet_order": [
+      -8.7,
+      37.1,
+      12.0,
+      18.9
+    ],
+    "eonet_order_name": "min_lon,max_lat,max_lon,min_lat"
+  },
+  "geometry_filter": "algeria_bbox",
+  "bbox_filter_note": "Algeria filtering uses the requested bounding box as an initial spatial filter. A bounding-box match does not prove that an event intersects Algeria's exact national boundary. No verified national-boundary dataset is currently wired into this integration.",
+  "exact_national_boundary_supported": false,
+  "national_boundary_note": "Algeria filtering uses the requested bounding box as an initial spatial filter. A bounding-box match does not prove that an event intersects Algeria's exact national boundary. No verified national-boundary dataset is currently wired into this integration.",
+  "usage_notes": [
+    "NASA EONET is a curated natural-event catalogue. It is not a thermal detection feed, not a fire-perimeter product, and not a replacement for NASA FIRMS.",
+    "An EONET event with open status means the catalogue entry has not been closed. It does NOT prove that a fire is actively burning at the current moment or at the API retrieval time.",
+    "EONET geometry locates or describes an event. Unless the original source explicitly provides a perimeter, treat Polygon geometry as a contextual footprint, not a precise fire perimeter."
+  ],
+  "raw_response_reference": {
+    "kind": "raw_json",
+    "path": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+    "sha256": "4317a4e9a40a98259e01f61eb9a7799631a85364011c774366aa68eb293fc90f",
+    "size_bytes": 17938,
+    "stored_at_utc": "2026-12-04T04:48:25.456068Z"
+  }
+}

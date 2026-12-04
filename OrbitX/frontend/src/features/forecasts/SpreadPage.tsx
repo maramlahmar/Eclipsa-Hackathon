@@ -1,0 +1,21 @@
+import { useState } from "react";
+import { Activity, AlertTriangle, Database, Navigation, Wind } from "lucide-react";
+import { PageHeading } from "../../components/layout/PageHeading";
+import { HorizonSelector, type ForecastHorizon } from "../../components/forecasts/HorizonSelector";
+import { MapPanel } from "../../components/map/MapPanel";
+import { mapPositions } from "../../components/map/mapLocations";
+import { clusterData, detections } from "../incidents/scenarioData";
+import type { Coordinate, Detection } from "../../types";
+
+export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void }) {
+  const [horizon, setHorizon] = useState<ForecastHorizon>(3);
+  const active = detections.find((item) => item.id === selectedDetection) || detections[0];
+  const point = mapPositions[active.region] || { x: 58, y: 47 };
+  const scenarios: Record<number, { area: string; exposed: string }> = { 1: { area: "2.4", exposed: "No intersection" }, 3: { area: "5.7", exposed: "1 illustrative zone" }, 6: { area: "9.1", exposed: "2 illustrative zones" } };
+  return <div className="page-content subpage-content"><PageHeading eyebrow="P02 · FIREFUTURE" title="Fire spread scenarios" description="Compare 1, 3 and 6 hour directional scenarios with their inputs and uncertainty." right={<span className="sample-tag sample-tag-large">SIMULATED INPUTS</span>} />
+    <div className="scenario-banner"><Wind size={16} /><b>Wind assumption</b><span>NW · 24 km/h · scenario only</span><i />Terrain, land cover and validated geofences are unavailable.</div>
+    <HorizonSelector value={horizon} onChange={setHorizon} />
+    <div className="forecast-layout"><section className="panel forecast-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Navigation size={16} /></span><h2>Directional scenario area</h2></div><p>{active.region} · illustrative projection · not a fire perimeter</p></div><span className="sample-tag">T+{horizon}H</span></div><div className="spread-map-wrap"><MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={detections} clusters={clusterData} /><span className={"spread-ring spread-ring-" + horizon} style={{ left: point.x + "%", top: point.y + "%" }}><b>{horizon}h</b></span></div><div className="map-footer"><span><span className="legend-symbol legend-detection" />Candidate location</span><span><span className="legend-symbol legend-priority" />Scenario area</span><span className="map-footer-right">Schematic geography · verify before use</span></div></section>
+      <aside className="forecast-side"><section className="panel forecast-result"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={16} /></span><h2>Scenario output</h2></div><p>Derived demonstration values</p></div></div><div className="forecast-area"><strong>{scenarios[horizon].area}</strong><span>km²</span><small>Illustrative spread area</small></div><div className="forecast-stat"><span>Protected-zone intersection</span><b>{scenarios[horizon].exposed}</b></div><div className="forecast-stat"><span>Estimated time of impact</span><b className="unknown-state">Undetermined</b></div><div className="forecast-stat"><span>Scenario uncertainty</span><b>High · inputs incomplete</b></div></section><section className="panel forecast-inputs"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Database size={16} /></span><h2>Input status</h2></div></div></div><div className="input-status-row"><span>Wind</span><b>Simulated · 24 km/h NW</b></div><div className="input-status-row"><span>Terrain / land cover</span><b>Unavailable</b></div><div className="input-status-row"><span>Geofence layer</span><b>Illustrative only</b></div><div className="input-status-row"><span>Data freshness</span><b>Replay timeline</b></div><div className="forecast-caution"><AlertTriangle size={14} />ETI stays undetermined when inputs are insufficient. Direction and reach are not guaranteed.</div></section></aside></div>
+  </div>;
+}

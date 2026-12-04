@@ -1,0 +1,38 @@
+{
+  "depots": [
+    {
+      "depot_id": "DEPOT-TIZI",
+      "name": "Tizi Ouzou Civil Protection Airfield",
+      "latitude": 36.7118,
+      "longitude": 4.0459,
+      "uav_model": "Atlas-Recon-X1",
+      "max_battery_min": 55,
+      "cruise_airspeed_kmh": 65.0,
+      "sensor_swath_m": 450,
+      "max_safe_wind_kmh": 42.0,
+      "mandatory_rtb_reserve_pct": 20.0,
+      "source_file": "geofences_and_uav_depots.json",
+      "coordinate_confidence": "organizer_provided_unverified",
+      "availability_status": "unknown",
+      "authorization_status": "not_authorized_for_real_flight",
+      "is_simulation_depot": true
+    },
+    {
+      "depot_id": "DEPOT-TARF",
+      "name": "El Tarf Forestry Recon Base",
+      "latitude": 36.7672,
+      "longitude": 8.3138,
+      "uav_model": "Atlas-Recon-X1",
+      "max_battery_min": 55,
+      "cruise_airspeed_kmh": 65.0,
+      "sensor_swath_m": 450,
+      "max_safe_wind_kmh": 42.0,
+      "mandatory_rtb_reserve_pct": 20.0,
+      "source_file": "geofences_and_uav_depots.json",
+      "coordinate_confidence": "organizer_provided_unverified",
+      "availability_status": "unknown",
+      "authorization_status": "not_authorized_for_real_flight",
+      "is_simulation_depot": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "data_source": "NASA EONET v3",
+  "resource": "events",
+  "endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events",
+  "request_url": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&bbox=-8.7%2C37.1%2C12%2C18.9&limit=100",
+  "query_parameters": {
+    "category": "wildfires",
+    "status": "all",
+    "bbox": "-8.7,37.1,12,18.9",
+    "limit": "100"
+  },
+  "retrieved_at_utc": "2026-12-04T04:48:25.453256Z",
+  "status_code": 200,
+  "event_count": 26,
+  "category_count": null,
+  "api_event_count": 26,
+  "unique_event_count": 26,
+  "local_event_count": 26,
+  "local_filtered_out_count": 0,
+  "duplicate_event_ids": [],
+  "raw_response_file": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_limit-100_bbox_retrieved_20261204T044825453256Z_4317a4e9a40a.json",
+  "raw_response_sha256": "4317a4e9a40a98259e01f61eb9a7799631a85364011c774366aa68eb293fc90f",
+  "normalized_file": "02_PROCESSED_DATA/GEOSPATIAL/EONET/eonet_events_normalized_category-wildfires_status-all_limit-100_bbox_algeria_bbox_retrieved_20261204T044825453256Z_3a49d1cb29d9.json",
+  "normalized_sha256": "3a49d1cb29d99ce5b8018ec22bb8caf90fb4fff2fc29a6872557d824cb4c5865",
+  "sync_state_file": "02_PROCESSED_DATA/GEOSPATIAL/EONET/sync_state.json",
+  "bounding_box": {
+    "min_lon": -8.7,
+    "min_lat": 18.9,
+    "max_lon": 12.0,
+    "max_lat": 37.1,
+    "eonet_order": [
+      -8.7,
+      37.1,
+      12.0,
+      18.9
+    ],
+    "eonet_order_name": "min_lon,max_lat,max_lon,min_lat"
+  },
+  "geometry_filter": "algeria_bbox",
+  "bbox_filter_note": "Algeria filtering uses the requested bounding box as an initial spatial filter. A bounding-box match does not prove that an event intersects Algeria's exact national boundary. No verified national-boundary dataset is currently wired into this integration.",
+  "exact_national_boundary_supported": false,
+  "national_boundary_note": "Algeria filtering uses the requested bounding box as an initial spatial filter. A bounding-box match does not prove that an event intersects Algeria's exact national boundary. No verified national-boundary dataset is currently wired into this integration.",
+  "response_content_type": "application/json; charset=utf-8"
+}

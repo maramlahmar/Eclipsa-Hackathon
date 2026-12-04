@@ -1,3 +1,3 @@
-# Incidents
+# Incident components
 
-Implement the responsibilities assigned to this module in the Pair 1 / Pair 2 task PDFs. See the root README and docs.
+Shared incident UI belongs here: priority badges, observation tables, and observation detail cards. Feature pages provide their data and event handlers through props.

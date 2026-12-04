@@ -1,0 +1,14 @@
+{
+  "dataset": "organizer_eonet_curated_events",
+  "source_file": "data\\01_RAW_DATA\\08_ORGANIZER_DATA\\TRACK2_EARTHWATCH\\eonet_curated_events_5000.json",
+  "source_sha256": "3e84a33d5e23b2fe62206c4e0838152377e66fa6d72a6bb7dcc79f972f5eec91",
+  "generated_at_utc": "2026-12-04T06:34:13.117988Z",
+  "events_raw": 5000,
+  "events_normalized": 5000,
+  "flag_counts": {},
+  "notes": [
+    "Organizer-provided curated/simulated EONET-like events; not a live NASA EONET feed.",
+    "Geometry dates normalized to UTC ISO where parseable; raw dates preserved."
+  ],
+  "normalized_file": "data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\eonet_curated_events_normalized.json"
+}

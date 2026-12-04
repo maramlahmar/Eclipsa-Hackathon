@@ -5,3 +5,35 @@ __pycache__/
 node_modules/
 dist/
 .pytest_cache/
+
+# Large NASA FIRMS archive data: download the archive CSVs separately.
+data/01_RAW_DATA/01_NASA_FIRMS/**/*.csv
+
+# Large ERA5 GRIB archives: download the source files separately.
+data/01_RAW_DATA/04_WEATHER/ERA5/**/*.grib
+data/01_RAW_DATA/04_WEATHER/ERA5/**/*.grib2
+data/01_RAW_DATA/04_WEATHER/ERA5/**/*.grb
+data/01_RAW_DATA/04_WEATHER/ERA5/**/*.grb2
+
+# Processed FIRMS detections are committed so the team can use them directly.
+# Rebuild them with: python scripts/ingest_nasa_firms.py --all
+
+# Processed ERA5 weather tables are committed so the team can use them directly.
+# Rebuild them with: python scripts/ingest_era5_grib.py --all
+
+# Geofabrik/OSM raw extracts are large and must not be committed.
+data/01_RAW_DATA/06_GEOFABRIK/*.pbf
+data/01_RAW_DATA/06_GEOFABRIK/*.osm
+data/01_RAW_DATA/06_GEOFABRIK/*.osm.pbf
+data/01_RAW_DATA/06_GEOFABRIK/*.zip
+data/01_RAW_DATA/06_GEOFABRIK/*.gpkg
+data/01_RAW_DATA/06_GEOFABRIK/*.shp
+data/01_RAW_DATA/06_GEOFABRIK/*.shx
+data/01_RAW_DATA/06_GEOFABRIK/*.dbf
+data/01_RAW_DATA/06_GEOFABRIK/*.prj
+data/01_RAW_DATA/06_GEOFABRIK/*.cpg
+
+# Processed Geofabrik GeoPackages can be very large; regenerate with scripts.
+data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/*.gpkg
+data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/*.gpkg-*
+!data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/*_sample.gpkg

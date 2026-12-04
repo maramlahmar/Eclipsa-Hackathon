@@ -1,0 +1,768 @@
+{
+  "generated_at_utc": "2026-12-04T05:48:20.723914Z",
+  "source_files": [
+    {
+      "filename": "algeria-latest.osm.pbf",
+      "relative_path": "algeria-latest.osm.pbf",
+      "format": "OSM PBF",
+      "size_bytes": 302388281,
+      "sha256": null,
+      "modified_at_utc": "2026-12-04T05:36:32.054310Z",
+      "source_date": "2026-12-04T05:36:32.054310Z",
+      "source_date_note": "File modification time only; it is not an authoritative Geofabrik publication date.",
+      "is_archive": false,
+      "archive_members": [],
+      "readable": true,
+      "error": null,
+      "layers": [
+        {
+          "layer_name": "points",
+          "feature_count": 575223,
+          "geometry_types": {
+            "Point": 10000
+          },
+          "crs": "EPSG:4326",
+          "fields": [
+            "osm_id",
+            "name",
+            "barrier",
+            "highway",
+            "ref",
+            "address",
+            "is_in",
+            "place",
+            "man_made",
+            "other_tags"
+          ],
+          "tag_fields": [
+            "name",
+            "barrier",
+            "highway",
+            "ref",
+            "address",
+            "is_in",
+            "place",
+            "man_made",
+            "other_tags"
+          ],
+          "total_bounds": [
+            -8.704895,
+            18.928737,
+            12.035975,
+            38.018304
+          ],
+          "bounds_intersect_algeria": true,
+          "bounds_contain_algeria_bbox": false,
+          "coverage_note": "The source layer bounds intersect the supplied Algeria bounding box but do not contain it. Some Algerian territory is outside the source bounds.",
+          "audited_features": 10000,
+          "audit_sampled": true,
+          "invalid_geometry_count": 0,
+          "invalid_coordinate_count": 0,
+          "missing_geometry_count": 0,
+          "duplicate_count": 0,
+          "notes": [
+            "Audit sampled 10,000 of 575,223 features."
+          ]
+        },
+        {
+          "layer_name": "lines",
+          "feature_count": 859377,
+          "geometry_types": {
+            "LineString": 10000
+          },
+          "crs": "EPSG:4326",
+          "fields": [
+            "osm_id",
+            "name",
+            "highway",
+            "waterway",
+            "aerialway",
+            "barrier",
+            "man_made",
+            "railway",
+            "z_order",
+            "other_tags"
+          ],
+          "tag_fields": [
+            "name",
+            "highway",
+            "waterway",
+            "aerialway",
+            "barrier",
+            "man_made",
+            "railway",
+            "z_order",
+            "other_tags"
+          ],
+          "total_bounds": [
+            -8.704895,
+            18.928737,
+            12.035975,
+            38.018304
+          ],
+          "bounds_intersect_algeria": true,
+          "bounds_contain_algeria_bbox": false,
+          "coverage_note": "The source layer bounds intersect the supplied Algeria bounding box but do not contain it. Some Algerian territory is outside the source bounds.",
+          "audited_features": 10000,
+          "audit_sampled": true,
+          "invalid_geometry_count": 0,
+          "invalid_coordinate_count": 0,
+          "missing_geometry_count": 0,
+          "duplicate_count": 0,
+          "notes": [
+            "Audit sampled 10,000 of 859,377 features."
+          ]
+        },
+        {
+          "layer_name": "multilinestrings",
+          "feature_count": 570,
+          "geometry_types": {
+            "MultiLineString": 570
+          },
+          "crs": "EPSG:4326",
+          "fields": [
+            "osm_id",
+            "name",
+            "type",
+            "other_tags"
+          ],
+          "tag_fields": [
+            "name",
+            "type",
+            "other_tags"
+          ],
+          "total_bounds": [
+            -8.704895,
+            18.928737,
+            12.035975,
+            38.018304
+          ],
+          "bounds_intersect_algeria": true,
+          "bounds_contain_algeria_bbox": false,
+          "coverage_note": "The source layer bounds intersect the supplied Algeria bounding box but do not contain it. Some Algerian territory is outside the source bounds.",
+          "audited_features": 570,
+          "audit_sampled": false,
+          "invalid_geometry_count": 0,
+          "invalid_coordinate_count": 0,
+          "missing_geometry_count": 0,
+          "duplicate_count": 0,
+          "notes": []
+        },
+        {
+          "layer_name": "multipolygons",
+          "feature_count": 4343936,
+          "geometry_types": {
+            "MultiPolygon": 10000
+          },
+          "crs": "EPSG:4326",
+          "fields": [
+            "osm_id",
+            "osm_way_id",
+            "name",
+            "type",
+            "aeroway",
+            "amenity",
+            "admin_level",
+            "barrier",
+            "boundary",
+            "building",
+            "craft",
+            "geological",
+            "historic",
+            "land_area",
+            "landuse",
+            "leisure",
+            "man_made",
+            "military",
+            "natural",
+            "office",
+            "place",
+            "shop",
+            "sport",
+            "tourism",
+            "other_tags"
+          ],
+          "tag_fields": [
+            "name",
+            "type",
+            "aeroway",
+            "amenity",
+            "admin_level",
+            "barrier",
+            "boundary",
+            "building",
+            "craft",
+            "geological",
+            "historic",
+            "land_area",
+            "landuse",
+            "leisure",
+            "man_made",
+            "military",
+            "natural",
+            "office",
+            "place",
+            "shop",
+            "sport",
+            "tourism",
+            "other_tags"
+          ],
+          "total_bounds": [
+            -8.704895,
+            18.928737,
+            12.035975,
+            38.018304
+          ],
+          "bounds_intersect_algeria": true,
+          "bounds_contain_algeria_bbox": false,
+          "coverage_note": "The source layer bounds intersect the supplied Algeria bounding box but do not contain it. Some Algerian territory is outside the source bounds.",
+          "audited_features": 10000,
+          "audit_sampled": true,
+          "invalid_geometry_count": 78,
+          "invalid_coordinate_count": 0,
+          "missing_geometry_count": 0,
+          "duplicate_count": 3390,
+          "notes": [
+            "Audit sampled 10,000 of 4,343,936 features.",
+            "Invalid geometry count is from the audited sample.",
+            "Duplicate count uses OSM IDs when available and exact geometry/tag identity otherwise."
+          ]
+        },
+        {
+          "layer_name": "other_relations",
+          "feature_count": 6822,
+          "geometry_types": {
+            "GeometryCollection": 6822
+          },
+          "crs": "EPSG:4326",
+          "fields": [
+            "osm_id",
+            "name",
+            "type",
+            "other_tags"
+          ],
+          "tag_fields": [
+            "name",
+            "type",
+            "other_tags"
+          ],
+          "total_bounds": [
+            -8.704895,
+            18.928737,
+            12.035975,
+            38.018304
+          ],
+          "bounds_intersect_algeria": true,
+          "bounds_contain_algeria_bbox": false,
+          "coverage_note": "The source layer bounds intersect the supplied Algeria bounding box but do not contain it. Some Algerian territory is outside the source bounds.",
+          "audited_features": 6822,
+          "audit_sampled": false,
+          "invalid_geometry_count": 0,
+          "invalid_coordinate_count": 0,
+          "missing_geometry_count": 0,
+          "duplicate_count": 0,
+          "notes": []
+        }
+      ]
+    }
+  ],
+  "output_gpkg": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+  "output_sha256": "938550a3b3b0f763abba8235f0bd68cd1537f5f61da449cf4d0c89a0e320b8c5",
+  "total_input_features": 10168382,
+  "total_output_features": 5025435,
+  "layers": [
+    {
+      "category": "settlements",
+      "layer_name": "settlements",
+      "title": "Settlements",
+      "description": "Mapped cities, towns, villages and hamlets.",
+      "target_modules": [
+        "P01",
+        "P02",
+        "P05"
+      ],
+      "input_features": 15298,
+      "output_features": 15283,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 15,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "Point": 15080,
+        "Polygon": 203
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_areas",
+        "osm_nodes"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Forest, vegetation, settlement and land-use context supports incident classification. It does not independently confirm a wildfire.",
+        "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
+        "Geographical context can inform reconnaissance planning. The existing coverage-planning algorithm is deliberately not modified.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    },
+    {
+      "category": "healthcare",
+      "layer_name": "healthcare",
+      "title": "Healthcare infrastructure",
+      "description": "Mapped hospitals, clinics and doctors' facilities.",
+      "target_modules": [
+        "P02"
+      ],
+      "input_features": 5656,
+      "output_features": 5656,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 0,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "MultiPolygon": 1,
+        "Point": 3505,
+        "Polygon": 2150
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_areas",
+        "osm_nodes"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    },
+    {
+      "category": "emergency_services",
+      "layer_name": "emergency_services",
+      "title": "Emergency services",
+      "description": "Mapped fire stations and other relevant emergency facilities.",
+      "target_modules": [
+        "P02"
+      ],
+      "input_features": 2361,
+      "output_features": 2361,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 0,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "Point": 1282,
+        "Polygon": 1079
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_areas",
+        "osm_nodes"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    },
+    {
+      "category": "forests_vegetation",
+      "layer_name": "forests_vegetation",
+      "title": "Forests and vegetation",
+      "description": "Mapped forests, woods and relevant vegetation classes.",
+      "target_modules": [
+        "P01",
+        "P02",
+        "P04",
+        "P05"
+      ],
+      "input_features": 58206,
+      "output_features": 58206,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 0,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "MultiPolygon": 135,
+        "Polygon": 58071
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_areas"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Forest, vegetation, settlement and land-use context supports incident classification. It does not independently confirm a wildfire.",
+        "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
+        "Geographical context can inform reconnaissance planning. The existing coverage-planning algorithm is deliberately not modified.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    },
+    {
+      "category": "roads",
+      "layer_name": "roads",
+      "title": "Roads and access infrastructure",
+      "description": "All mapped highway classes, retained with their original geometry.",
+      "target_modules": [
+        "P02",
+        "P04",
+        "P05"
+      ],
+      "input_features": 706787,
+      "output_features": 706787,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 0,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "LineString": 706787
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_ways"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
+        "Roads and mapped airfields are geographical context only. An airport or open mapped area is not an authorised UAV launch site, and this pipeline does not perform flight authorisation.",
+        "Geographical context can inform reconnaissance planning. The existing coverage-planning algorithm is deliberately not modified.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    },
+    {
+      "category": "air_transport",
+      "layer_name": "air_transport",
+      "title": "Air transport infrastructure",
+      "description": "Mapped aerodromes, runways and related airfield features.",
+      "target_modules": [
+        "P04",
+        "P05"
+      ],
+      "input_features": 5138,
+      "output_features": 3980,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 1158,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "LineString": 3899,
+        "Point": 78,
+        "Polygon": 3
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_areas",
+        "osm_nodes",
+        "osm_ways"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Roads and mapped airfields are geographical context only. An airport or open mapped area is not an authorised UAV launch site, and this pipeline does not perform flight authorisation.",
+        "Geographical context can inform reconnaissance planning. The existing coverage-planning algorithm is deliberately not modified.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    },
+    {
+      "category": "water_bodies",
+      "layer_name": "water_bodies",
+      "title": "Water bodies",
+      "description": "Mapped inland water polygons and reservoirs.",
+      "target_modules": [
+        "P02",
+        "P04",
+        "P05"
+      ],
+      "input_features": 7251,
+      "output_features": 7250,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 1,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "MultiPolygon": 6,
+        "Polygon": 7244
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_areas"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
+        "Roads and mapped airfields are geographical context only. An airport or open mapped area is not an authorised UAV launch site, and this pipeline does not perform flight authorisation.",
+        "Geographical context can inform reconnaissance planning. The existing coverage-planning algorithm is deliberately not modified.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    },
+    {
+      "category": "waterways",
+      "layer_name": "waterways",
+      "title": "Waterways",
+      "description": "Mapped rivers, streams, canals and other waterway lines.",
+      "target_modules": [
+        "P05"
+      ],
+      "input_features": 47485,
+      "output_features": 47485,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 0,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "LineString": 47485
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_ways"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Geographical context can inform reconnaissance planning. The existing coverage-planning algorithm is deliberately not modified.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    },
+    {
+      "category": "protected_areas",
+      "layer_name": "protected_areas",
+      "title": "Protected areas",
+      "description": "Mapped protected areas, national parks and nature reserves.",
+      "target_modules": [
+        "P02",
+        "P04",
+        "P05"
+      ],
+      "input_features": 26,
+      "output_features": 26,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 0,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "Polygon": 26
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_areas"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
+        "Roads and mapped airfields are geographical context only. An airport or open mapped area is not an authorised UAV launch site, and this pipeline does not perform flight authorisation.",
+        "Geographical context can inform reconnaissance planning. The existing coverage-planning algorithm is deliberately not modified.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    },
+    {
+      "category": "buildings",
+      "layer_name": "buildings",
+      "title": "Buildings",
+      "description": "All mapped building footprints, retained as original polygons.",
+      "target_modules": [
+        "P02",
+        "P04",
+        "P05"
+      ],
+      "input_features": 4116577,
+      "output_features": 4116571,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 6,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "MultiPolygon": 99,
+        "Polygon": 4116472
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_areas"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
+        "Roads and mapped airfields are geographical context only. An airport or open mapped area is not an authorised UAV launch site, and this pipeline does not perform flight authorisation.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    },
+    {
+      "category": "landuse_context",
+      "layer_name": "landuse_context",
+      "title": "Land-use context",
+      "description": "Mapped non-forest land-use classes useful as incident context. This is not a fire-risk classification.",
+      "target_modules": [
+        "P01",
+        "P02",
+        "P05"
+      ],
+      "input_features": 61832,
+      "output_features": 61830,
+      "invalid_or_excluded": 0,
+      "spatial_filtered_out": 0,
+      "duplicates_removed": 2,
+      "repaired_geometries": 0,
+      "geometry_types": {
+        "MultiPolygon": 22,
+        "Polygon": 61808
+      },
+      "source_files": [
+        "algeria-latest.osm.pbf"
+      ],
+      "source_layers": [
+        "osm_areas"
+      ],
+      "source_crs": [
+        "EPSG:4326"
+      ],
+      "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "available": true,
+      "notes": [
+        "Forest, vegetation, settlement and land-use context supports incident classification. It does not independently confirm a wildfire.",
+        "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
+        "Geographical context can inform reconnaissance planning. The existing coverage-planning algorithm is deliberately not modified.",
+        "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist."
+      ]
+    }
+  ],
+  "unavailable_categories": [],
+  "module_index": [
+    {
+      "module": "P01_FIREFINGERPRINT",
+      "purpose": "Fire context: nearby forests, settlements and land use.",
+      "layers": [
+        "forests_vegetation",
+        "settlements",
+        "landuse_context"
+      ],
+      "unavailable_layers": [],
+      "output_gpkg": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "note": "Forest, vegetation, settlement and land-use context supports incident classification. It does not independently confirm a wildfire."
+    },
+    {
+      "module": "P02_FIREFUTURE",
+      "purpose": "Exposure context: settlements, healthcare, emergency services, roads, forests, protected areas, water and buildings.",
+      "layers": [
+        "settlements",
+        "healthcare",
+        "emergency_services",
+        "roads",
+        "forests_vegetation",
+        "protected_areas",
+        "water_bodies",
+        "buildings"
+      ],
+      "unavailable_layers": [],
+      "output_gpkg": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "note": "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment."
+    },
+    {
+      "module": "P04_DRONE_GUARDIAN",
+      "purpose": "Geographical context for drone operations: roads, mapped airfields, buildings, water and protected areas.",
+      "layers": [
+        "roads",
+        "air_transport",
+        "buildings",
+        "water_bodies",
+        "protected_areas",
+        "forests_vegetation"
+      ],
+      "unavailable_layers": [],
+      "output_gpkg": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "note": "Roads and mapped airfields are geographical context only. An airport or open mapped area is not an authorised UAV launch site, and this pipeline does not perform flight authorisation."
+    },
+    {
+      "module": "P05_SMARTSWEEP",
+      "purpose": "Geographical context for reconnaissance planning.",
+      "layers": [
+        "settlements",
+        "roads",
+        "water_bodies",
+        "waterways",
+        "forests_vegetation",
+        "protected_areas",
+        "air_transport"
+      ],
+      "unavailable_layers": [],
+      "output_gpkg": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+      "note": "Geographical context can inform reconnaissance planning. The existing coverage-planning algorithm is deliberately not modified."
+    }
+  ],
+  "processing_operations": [
+    "discovered source files read-only",
+    "detected format, layers and original CRS with pyogrio",
+    "streamed OSM PBF/XML with pyosmium or read tabular layers in bounded chunks",
+    "normalized coordinates to EPSG:4326",
+    "validated geometries and repaired invalid geometries with shapely.make_valid where possible",
+    "excluded empty, unsupported or out-of-range geometries and recorded counts",
+    "removed exact duplicate OSM IDs and exact geometry/tag duplicates",
+    "classified features with declarative OSM tag and Geofabrik fclass rules",
+    "preserved Point, LineString, Polygon and MultiPolygon geometry",
+    "wrote one shared GeoPackage with geometry type Unknown for mixed layers",
+    "wrote per-layer provenance metadata, processing manifest and module layer index",
+    "applied ODbL attribution and source/licence metadata"
+  ],
+  "notes": [
+    "Source files are read-only; organizer files were not modified.",
+    "OpenStreetMap data is community-maintained and may be incomplete or positionally inaccurate.",
+    "Missing features are not proof that infrastructure does not exist."
+  ],
+  "data_source": "Geofabrik / OpenStreetMap",
+  "license": "Open Database License (ODbL) 1.0",
+  "attribution": "© OpenStreetMap contributors"
+}

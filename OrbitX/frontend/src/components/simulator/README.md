@@ -1,3 +1,3 @@
-# Simulator
+# Simulator components
 
-Implement the responsibilities assigned to this module in the Pair 1 / Pair 2 task PDFs. See the root README and docs.
+`FlightEventFeed` renders the timed local alerts and replay controls used by `features/simulator/FlightReplayPage`.

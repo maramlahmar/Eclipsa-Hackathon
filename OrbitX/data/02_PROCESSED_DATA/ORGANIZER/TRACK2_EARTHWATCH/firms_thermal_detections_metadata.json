@@ -1,0 +1,40 @@
+{
+  "dataset": "organizer_firms_thermal_detections",
+  "source_file": "data\\01_RAW_DATA\\08_ORGANIZER_DATA\\TRACK2_EARTHWATCH\\firms_thermal_detections_15000.csv",
+  "source_sha256": "9e3ebf6e39916212370f6a6a8a005f1bedac62c47b7452a8450983a77c0ba043",
+  "generated_at_utc": "2026-12-04T06:34:13.117988Z",
+  "rows_raw": 15205,
+  "rows_clean": 15200,
+  "rows_rejected": 5,
+  "time_range_utc": {
+    "min": "2026-11-26T23:07:30Z",
+    "max": "2026-11-30T23:59:56Z"
+  },
+  "flag_counts": {
+    "confidence_missing": 607,
+    "negative_frp": 124,
+    "latitude_out_of_range": 5,
+    "longitude_out_of_range": 5,
+    "timestamp_unparseable": 5
+  },
+  "confidence_formats": {
+    "numeric": 2957,
+    "text": 11641,
+    "missing": 607
+  },
+  "timestamp_formats": {
+    "%Y-%m-%d %H:%M": 1346,
+    "%Y-%m-%dT%H:%M:%SZ": 10952,
+    "%Y/%m/%d %H:%M:%S": 2270,
+    "unix": 632,
+    "unparseable": 5
+  },
+  "notes": [
+    "Organizer-provided simulation/demo file; not live NASA FIRMS feed.",
+    "acq_time_raw had mixed formats (unix/ISO/local-like); normalized to acq_datetime_utc assuming UTC when timezone absent.",
+    "Confidence values are mixed (text and numeric); confidence_score is ordinal only, not calibrated probability.",
+    "Rows with invalid coordinates or unparseable timestamps are in rejected file; raw file unchanged."
+  ],
+  "clean_file": "data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\firms_thermal_detections_normalized.csv",
+  "rejected_file": "data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\firms_thermal_detections_rejected.csv"
+}

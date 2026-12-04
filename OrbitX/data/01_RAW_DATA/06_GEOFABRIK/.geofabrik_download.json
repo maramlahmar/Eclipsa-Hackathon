@@ -1,0 +1,13 @@
+﻿{
+    "download_url":  "https://download.geofabrik.de/africa/algeria/algeria-latest.osm.pbf",
+    "downloaded_at_utc":  "2026-12-04T05:37:54Z",
+    "http_last_modified":  "Fri, 04 Dec 2026 01:30:14 GMT",
+    "etag":  "\"12061439-661c4d15db28a\"",
+    "size_bytes":  302388281,
+    "md5":  "6fe7babf07245a234d337e4a9f0267eb",
+    "md5_expected":  "6fe7babf07245a234d337e4a9f0267eb",
+    "md5_verified":  true,
+    "sha256":  "683c02b1e2ae9cf0b5b5fc544b0d9bde40e7eb06b06584fd4f808d95699100e7",
+    "initial_audit_result":  "No organizer-provided Geofabrik/OSM file was found in the repository or Git history.",
+    "note":  "Post-audit download for pipeline verification. Not organizer-provided. Original organizer files were not modified."
+}

@@ -1,0 +1,33 @@
+{
+  "data_source": "NASA EONET v3",
+  "resource": "events",
+  "endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events",
+  "request_url": "https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=all&start=2026-11-01&end=2026-12-04&limit=100",
+  "query_parameters": {
+    "category": "wildfires",
+    "status": "all",
+    "start": "2026-11-01",
+    "end": "2026-12-04",
+    "limit": "100"
+  },
+  "retrieved_at_utc": "2026-12-04T04:48:27.478759Z",
+  "status_code": 200,
+  "event_count": 100,
+  "category_count": null,
+  "api_event_count": 100,
+  "unique_event_count": 100,
+  "local_event_count": 100,
+  "local_filtered_out_count": 0,
+  "duplicate_event_ids": [],
+  "raw_response_file": "01_RAW_DATA/02_NASA_EONET/DYNAMIC/eonet_events_category-wildfires_status-all_start-2026-11-01_end-2026-12-0_retrieved_20261204T044827478759Z_09c9b3482ac7.json",
+  "raw_response_sha256": "09c9b3482ac77e0add1caa2e149fa32f834790137ae1b3df68b6948603b1f83b",
+  "normalized_file": "02_PROCESSED_DATA/GEOSPATIAL/EONET/eonet_events_normalized_category-wildfires_status-all_start-2026-11-01_end-2026-12-0_retrieved_20261204T044827478759Z_75ed6eebbcbb.json",
+  "normalized_sha256": "75ed6eebbcbbeb799bbaad3dec64beb49466bc1eb20cf74ace40e8939655570b",
+  "sync_state_file": "02_PROCESSED_DATA/GEOSPATIAL/EONET/sync_state.json",
+  "bounding_box": null,
+  "geometry_filter": "none",
+  "bbox_filter_note": null,
+  "exact_national_boundary_supported": false,
+  "national_boundary_note": null,
+  "response_content_type": "application/json; charset=utf-8"
+}

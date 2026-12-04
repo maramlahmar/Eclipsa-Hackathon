@@ -1,0 +1,17 @@
+{
+  "module": "P04_DRONE_GUARDIAN",
+  "purpose": "Geographical context for drone operations: roads, mapped airfields, buildings, water and protected areas.",
+  "layers": [
+    "roads",
+    "air_transport",
+    "buildings",
+    "water_bodies",
+    "protected_areas",
+    "forests_vegetation"
+  ],
+  "unavailable_layers": [],
+  "output_gpkg": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+  "note": "Roads and mapped airfields are geographical context only. An airport or open mapped area is not an authorised UAV launch site, and this pipeline does not perform flight authorisation.",
+  "license": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors"
+}

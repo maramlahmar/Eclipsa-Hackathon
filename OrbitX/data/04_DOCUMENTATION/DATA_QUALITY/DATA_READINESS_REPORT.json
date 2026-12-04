@@ -1,0 +1,106 @@
+{
+  "generated_at_utc": "2026-12-04T06:34:13.117988Z",
+  "scope": "data-only preparation; no backend/frontend implementation",
+  "collected_plus_organizer_only": true,
+  "datasets": [
+    {
+      "name": "NASA FIRMS archive (processed)",
+      "status": "ready",
+      "path": "data/02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/",
+      "use": "direct"
+    },
+    {
+      "name": "ERA5 2025-08 grid (processed)",
+      "status": "ready",
+      "path": "data/02_PROCESSED_DATA/WEATHER/ERA5/2025-08/",
+      "use": "direct"
+    },
+    {
+      "name": "NASA POWER sample",
+      "status": "sample_only",
+      "path": "data/02_PROCESSED_DATA/WEATHER/HISTORICAL/",
+      "use": "limited"
+    },
+    {
+      "name": "Organizer track2_earthwatch (normalized)",
+      "status": "ready_with_caveats",
+      "path": "data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/",
+      "use": "direct_with_validation_flags",
+      "caveats": [
+        "Organizer/simulated data, not live operational feeds.",
+        "FIRMS organizer rows with invalid coords/unparseable timestamps moved to rejected file.",
+        "Wind grid does not cover DEPOT-TIZI/DEPOT-TARF latitudes; handle explicitly.",
+        "Geofences are 4 demo geofences only."
+      ]
+    },
+    {
+      "name": "Geofabrik/OSM sample GeoPackage",
+      "status": "ready_sample",
+      "path": "data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik_sample.gpkg",
+      "use": "direct_sample_only",
+      "reason": "Algiers bbox sample only (3.05,36.75,3.09,36.79), 10 layers, 9315 features; full Algeria not available locally."
+    }
+  ],
+  "organizer_validation": {
+    "firms_thermal_detections_15000.csv": {
+      "raw_rows": 15205,
+      "clean_rows": 15200,
+      "rejected_rows": 5,
+      "confidence_formats": {
+        "numeric": 2957,
+        "text": 11641,
+        "missing": 607
+      },
+      "timestamp_formats": {
+        "%Y-%m-%d %H:%M": 1346,
+        "%Y-%m-%dT%H:%M:%SZ": 10952,
+        "%Y/%m/%d %H:%M:%S": 2270,
+        "unix": 632,
+        "unparseable": 5
+      },
+      "flags": {},
+      "flag_counts": {
+        "confidence_missing": 607,
+        "negative_frp": 124,
+        "latitude_out_of_range": 5,
+        "longitude_out_of_range": 5,
+        "timestamp_unparseable": 5
+      },
+      "time_range_utc": {
+        "min": "2026-11-26T23:07:30Z",
+        "max": "2026-11-30T23:59:56Z"
+      }
+    },
+    "eonet_curated_events_5000.json": {
+      "events": 5000,
+      "flag_counts": {}
+    },
+    "geofences_and_uav_depots.json": {
+      "geofences": 4,
+      "depots": 2
+    },
+    "wind_and_terrain_grid_6000.csv": {
+      "rows": 6000,
+      "timestamp_formats": {
+        "%Y/%m/%d %H:%M:%S": 872,
+        "%Y-%m-%dT%H:%M:%SZ": 4336,
+        "%Y-%m-%d %H:%M": 556,
+        "unix": 236
+      },
+      "depot_coverage": [
+        {
+          "depot_id": "DEPOT-TIZI",
+          "lat": 36.7118,
+          "lon": 4.0459,
+          "inside_wind_grid_bbox": false
+        },
+        {
+          "depot_id": "DEPOT-TARF",
+          "lat": 36.7672,
+          "lon": 8.3138,
+          "inside_wind_grid_bbox": false
+        }
+      ]
+    }
+  }
+}
