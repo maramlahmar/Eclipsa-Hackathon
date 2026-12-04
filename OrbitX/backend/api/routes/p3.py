@@ -177,3 +177,52 @@ def evaluate(limit: int = Query(20, ge=1, le=200)):
     if not rows:
         return {"status": "no_data", "module": "P3 AlertBrain", "message": "No processed FIRMS detections found.", "path": str(FIRMS_CSV)}
     return _evaluate_rows(rows)
+
+
+@router.post("/evaluate-from-p1")
+def evaluate_from_p1(limit: int = Query(20, ge=1, le=200)):
+    """End-to-end P1->P2->P3: take top P1 cluster incidents and evaluate alerts."""
+    try:
+        from backend.api.routes import p1 as p1_route
+        last = p1_route._LAST_RUN
+        if not last or not last.get("incidents"):
+            # Auto-run P1 clustering so the chain is end-to-end.
+            last = p1_route.run_pipeline(limit=1500, eps_km=5.0, min_samples=3, window_hours=24)
+    except Exception as e:
+        return {
+            "status": "p1_error",
+            "module": "P3 AlertBrain",
+            "message": f"Could not obtain P1 incidents: {e}",
+            "items": [],
+        }
+    if not last or not last.get("incidents"):
+        return {
+            "status": "no_p1_incidents",
+            "module": "P3 AlertBrain",
+            "message": "P1 run produced no incidents.",
+            "items": [],
+        }
+    incidents = (last.get("incidents") or [])[:limit]
+    rows: list[dict[str, Any]] = []
+    for inc in incidents:
+        lat = inc.get("centroid_latitude")
+        lon = inc.get("centroid_longitude")
+        if lat is None or lon is None:
+            continue
+        rows.append({
+            "detection_id": inc.get("incident_id"),
+            "_lat": float(lat),
+            "_lon": float(lon),
+            "_frp": float(inc.get("mean_frp_mw") or 0),
+            "confidence_class": inc.get("confidence_summary") or "nominal",
+            "satellite": "P1_CLUSTER",
+            "source_file": "P1_on_demand_run",
+            "acq_datetime_utc": inc.get("start_time_utc"),
+        })
+    if not rows:
+        return {"status": "no_valid_incidents", "module": "P3 AlertBrain", "message": "P1 run had no incidents with coordinates."}
+    result = _evaluate_rows(rows)
+    result["source"] = "P1_on_demand_incidents"
+    result["p1_config"] = last.get("config")
+    result["notes"] = (result.get("notes") or []) + ["Incidents sourced from last P1 on-demand clustering run (P1->P2->P3 chain)."]
+    return result
