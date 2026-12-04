@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "source": "NASA_FIRMS",
+  "dataset": "fire_detections",
+  "product": "VIIRS_SNPP",
+  "product_label": "VIIRS Suomi NPP Collection 2",
+  "confidence_scale": "viirs_l_n_h",
+  "is_operational": false,
+  "requires_human_review": true,
+  "raw_file": {
+    "path": "01_RAW_DATA/01_NASA_FIRMS/VIIRS_SNPP/fire_archive_SV-C2_43565.csv",
+    "sha256": "e5718471041c80356b832da46c270bedc04cbf75538ddb67281f4931bc8d6e16",
+    "size_bytes": 59867731,
+    "modified_at_utc": "2026-12-04T04:44:58.157079Z",
+    "product": "VIIRS_SNPP"
+  },
+  "processed_file": {
+    "path": "02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/VIIRS_SNPP/nasa_firms_viirs_snpp_normalized.csv.gz",
+    "sha256": "402af7c96f9e413662593a0a33ca403d98c52c565654e2fe3d64e44e4be86e60",
+    "size_bytes": 25011246,
+    "generated_at_utc": "2026-12-04T04:54:59.356834Z"
+  },
+  "stats": {
+    "rows_read": 755084,
+    "rows_written": 755084,
+    "rows_rejected": 0,
+    "duplicates_removed": 0,
+    "is_partial": false,
+    "rejected_reasons": {},
+    "date_range": {
+      "start": "2018-01-01",
+      "end": "2025-12-31"
+    },
+    "bounding_box": {
+      "min_latitude": 19.59123,
+      "min_longitude": -8.15606,
+      "max_latitude": 37.08276,
+      "max_longitude": 9.89983
+    },
+    "confidence_class_counts": {
+      "low": 46673,
+      "nominal": 690735,
+      "high": 17676,
+      "unknown": 0
+    },
+    "daynight_counts": {
+      "N": 556715,
+      "D": 198369
+    },
+    "fire_type_counts": {
+      "other_static_land_source": 618919,
+      "presumed_vegetation_fire": 132486,
+      "offshore": 3679
+    },
+    "unexpected_confidence_values": 0
+  },
+  "columns": [
+    {
+      "name": "detection_id",
+      "unit": null,
+      "description": "Stable 16-hex fingerprint of one raw detection."
+    },
+    {
+      "name": "product",
+      "unit": null,
+      "description": "FIRMS product code."
+    },
+    {
+      "name": "acq_datetime_utc",
+      "unit": "ISO 8601 UTC",
+      "description": "Acquisition timestamp built from acq_date and acq_time."
+    },
+    {
+      "name": "acq_date",
+      "unit": "YYYY-MM-DD",
+      "description": "Original FIRMS acquisition date (UTC)."
+    },
+    {
+      "name": "acq_time_utc",
+      "unit": "HHMM",
+      "description": "Original FIRMS acquisition time (UTC)."
+    },
+    {
+      "name": "latitude",
+      "unit": "decimal degrees",
+      "description": "Detection latitude, WGS84."
+    },
+    {
+      "name": "longitude",
+      "unit": "decimal degrees",
+      "description": "Detection longitude, WGS84."
+    },
+    {
+      "name": "satellite",
+      "unit": null,
+      "description": "Platform code."
+    },
+    {
+      "name": "instrument",
+      "unit": null,
+      "description": "Sensor code."
+    },
+    {
+      "name": "confidence_raw",
+      "unit": null,
+      "description": "Confidence exactly as supplied by FIRMS."
+    },
+    {
+      "name": "confidence_scale",
+      "unit": null,
+      "description": "Either modis_0_100 or viirs_l_n_h."
+    },
+    {
+      "name": "confidence_score",
+      "unit": "0-100 ordinal",
+      "description": "MODIS confidence value, or the ordinal VIIRS mapping l=30, n=60, h=90. Never a calibrated probability."
+    },
+    {
+      "name": "confidence_class",
+      "unit": null,
+      "description": "low, nominal, high or unknown."
+    },
+    {
+      "name": "brightness_k",
+      "unit": "K",
+      "description": "Brightness temperature."
+    },
+    {
+      "name": "bright_t31_k",
+      "unit": "K",
+      "description": "Brightness temperature at 31 micrometres."
+    },
+    {
+      "name": "frp_mw",
+      "unit": "MW",
+      "description": "Fire Radiative Power."
+    },
+    {
+      "name": "scan_km",
+      "unit": "km",
+      "description": "Along-scan pixel size."
+    },
+    {
+      "name": "track_km",
+      "unit": "km",
+      "description": "Along-track pixel size."
+    },
+    {
+      "name": "daynight",
+      "unit": null,
+      "description": "D for daytime, N for nighttime."
+    },
+    {
+      "name": "fire_type_code",
+      "unit": "integer",
+      "description": "FIRMS type code."
+    },
+    {
+      "name": "fire_type_label",
+      "unit": null,
+      "description": "presumed_vegetation_fire, active_volcano, other_static_land_source, offshore or unknown."
+    },
+    {
+      "name": "is_presumed_vegetation_fire",
+      "unit": null,
+      "description": "True when the FIRMS type code is 0."
+    },
+    {
+      "name": "firms_version",
+      "unit": null,
+      "description": "FIRMS processing version."
+    },
+    {
+      "name": "source_product",
+      "unit": null,
+      "description": "Original product code."
+    }
+  ],
+  "notes": [
+    "NASA FIRMS archive values are satellite thermal-anomaly detections, not confirmed wildfires. A detection may come from agriculture, industry or another heat source. P01 must cluster observations, check temporal persistence and evaluate competing hypotheses before any incident is described as a potential wildfire.",
+    "FIRMS archive files are historical observations. They are not a current fire perimeter, a future spread forecast or live telemetry. Archive latency differs by product and must be stated alongside any use.",
+    "MODIS confidence is a 0-100 value. VIIRS confidence is the ordinal class l/n/h. The numeric score stored for VIIRS (30/60/90) is an ordinal mapping for sorting only, never a calibrated probability.",
+    "Source: NASA FIRMS (Fire Information for Resource Management System), NASA Earth Science Data and Information System. See https://firms.modaps.eosdis.nasa.gov/ for terms and citation guidance."
+  ],
+  "generated_at_utc": "2026-12-04T04:54:59.356834Z"
+}
