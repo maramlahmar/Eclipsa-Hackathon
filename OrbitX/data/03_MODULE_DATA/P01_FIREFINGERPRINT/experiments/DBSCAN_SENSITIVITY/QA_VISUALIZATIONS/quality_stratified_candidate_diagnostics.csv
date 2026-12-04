@@ -1,0 +1,19 @@
+candidate_set,config_id,eps_km,min_samples,temporal_window_hours,cohort,cohort_observations,temporal_windows,total_clusters,clustered_observations,noise_observations,clustered_pct,noise_pct,min_cluster_size,median_cluster_size,max_cluster_size
+Initial audit (1h/6h/24h),eps5km_ms3_win1h,5.0,3,1,all_canonical,15000,97,583,11962,3038,79.74666666666667,20.253333333333334,3,12.0,57
+Initial audit (1h/6h/24h),eps5km_ms3_win1h,5.0,3,1,exclude_outside_reference_bbox,14016,97,583,11962,2054,85.3453196347032,14.654680365296803,3,12.0,57
+Initial audit (1h/6h/24h),eps5km_ms3_win1h,5.0,3,1,exclude_investigation_required,12384,97,583,11657,727,94.12952196382429,5.870478036175711,3,12.0,55
+Initial audit (1h/6h/24h),eps5km_ms3_win6h,5.0,3,6,all_canonical,15000,17,101,11997,3003,79.98,20.02,4,70.0,282
+Initial audit (1h/6h/24h),eps5km_ms3_win6h,5.0,3,6,exclude_outside_reference_bbox,14016,17,101,11997,2019,85.59503424657534,14.404965753424657,4,70.0,282
+Initial audit (1h/6h/24h),eps5km_ms3_win6h,5.0,3,6,exclude_investigation_required,12384,17,101,11692,692,94.41214470284238,5.587855297157622,4,70.0,263
+Initial audit (1h/6h/24h),eps5km_ms3_win24h,5.0,3,24,all_canonical,15000,5,26,11997,3003,79.98,20.02,4,246.0,1070
+Initial audit (1h/6h/24h),eps5km_ms3_win24h,5.0,3,24,exclude_outside_reference_bbox,14016,5,26,11997,2019,85.59503424657534,14.404965753424657,4,246.0,1070
+Initial audit (1h/6h/24h),eps5km_ms3_win24h,5.0,3,24,exclude_investigation_required,12384,5,26,11692,692,94.41214470284238,5.587855297157622,4,246.0,999
+Requested close-out (A/B/C),eps2km_ms3_win3h,2.0,3,3,all_canonical,15000,33,233,11979,3021,79.86,20.14,3,23.0,147
+Requested close-out (A/B/C),eps2km_ms3_win3h,2.0,3,3,exclude_outside_reference_bbox,14016,33,233,11979,2037,85.4666095890411,14.533390410958905,3,23.0,147
+Requested close-out (A/B/C),eps2km_ms3_win3h,2.0,3,3,exclude_investigation_required,12384,33,233,11672,712,94.25064599483204,5.749354005167959,3,23.0,145
+Requested close-out (A/B/C),eps5km_ms3_win3h,5.0,3,3,all_canonical,15000,33,201,11997,3003,79.98,20.02,4,33.0,147
+Requested close-out (A/B/C),eps5km_ms3_win3h,5.0,3,3,exclude_outside_reference_bbox,14016,33,201,11997,2019,85.59503424657534,14.404965753424657,4,33.0,147
+Requested close-out (A/B/C),eps5km_ms3_win3h,5.0,3,3,exclude_investigation_required,12384,33,201,11692,692,94.41214470284238,5.587855297157622,4,33.0,145
+Requested close-out (A/B/C),eps5km_ms3_win6h,5.0,3,6,all_canonical,15000,17,101,11997,3003,79.98,20.02,4,70.0,282
+Requested close-out (A/B/C),eps5km_ms3_win6h,5.0,3,6,exclude_outside_reference_bbox,14016,17,101,11997,2019,85.59503424657534,14.404965753424657,4,70.0,282
+Requested close-out (A/B/C),eps5km_ms3_win6h,5.0,3,6,exclude_investigation_required,12384,17,101,11692,692,94.41214470284238,5.587855297157622,4,70.0,263

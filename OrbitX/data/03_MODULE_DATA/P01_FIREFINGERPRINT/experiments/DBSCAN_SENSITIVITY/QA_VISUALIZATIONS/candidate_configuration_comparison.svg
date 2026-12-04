@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="560" viewBox="0 0 1050 560">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<text x="40" y="38" font-family="Arial" font-size="22" font-weight="bold">Candidate configuration comparison</text>
+<text x="40" y="85" font-family="Arial" font-size="16" font-weight="bold">Total clusters</text>
+<text x="40" y="125" font-family="Arial" font-size="13">eps5km_ms3_win1h</text>
+<rect x="250" y="110" width="710.0" height="20" rx="3" fill="#146C94"/>
+<text x="968.0" y="125" font-family="Arial" font-size="13">583</text>
+<text x="40" y="156" font-family="Arial" font-size="13">eps5km_ms3_win6h</text>
+<rect x="250" y="141" width="123.0" height="20" rx="3" fill="#146C94"/>
+<text x="381.0" y="156" font-family="Arial" font-size="13">101</text>
+<text x="40" y="187" font-family="Arial" font-size="13">eps5km_ms3_win24h</text>
+<rect x="250" y="172" width="31.7" height="20" rx="3" fill="#146C94"/>
+<text x="289.7" y="187" font-family="Arial" font-size="13">26</text>
+<text x="40" y="235" font-family="Arial" font-size="16" font-weight="bold">Noise observations</text>
+<text x="40" y="275" font-family="Arial" font-size="13">eps5km_ms3_win1h</text>
+<rect x="250" y="260" width="710.0" height="20" rx="3" fill="#9ca3af"/>
+<text x="968.0" y="275" font-family="Arial" font-size="13">3,038</text>
+<text x="40" y="306" font-family="Arial" font-size="13">eps5km_ms3_win6h</text>
+<rect x="250" y="291" width="701.8" height="20" rx="3" fill="#9ca3af"/>
+<text x="959.8" y="306" font-family="Arial" font-size="13">3,003</text>
+<text x="40" y="337" font-family="Arial" font-size="13">eps5km_ms3_win24h</text>
+<rect x="250" y="322" width="701.8" height="20" rx="3" fill="#9ca3af"/>
+<text x="959.8" y="337" font-family="Arial" font-size="13">3,003</text>
+<text x="40" y="385" font-family="Arial" font-size="16" font-weight="bold">Largest cluster</text>
+<text x="40" y="425" font-family="Arial" font-size="13">eps5km_ms3_win1h</text>
+<rect x="250" y="410" width="37.8" height="20" rx="3" fill="#EF6F6C"/>
+<text x="295.8" y="425" font-family="Arial" font-size="13">57</text>
+<text x="40" y="456" font-family="Arial" font-size="13">eps5km_ms3_win6h</text>
+<rect x="250" y="441" width="187.1" height="20" rx="3" fill="#EF6F6C"/>
+<text x="445.1" y="456" font-family="Arial" font-size="13">282</text>
+<text x="40" y="487" font-family="Arial" font-size="13">eps5km_ms3_win24h</text>
+<rect x="250" y="472" width="710.0" height="20" rx="3" fill="#EF6F6C"/>
+<text x="968.0" y="487" font-family="Arial" font-size="13">1,070</text>
+</svg>

@@ -1,0 +1,71 @@
+{
+  "normalized_rows": 15200,
+  "canonical_observations": 15000,
+  "duplicate_groups": 200,
+  "conflicting_duplicate_groups": 0,
+  "input_sha256": "5ba0a1168c4ed0f12d414749992e48d99d2529e1c99686be69dae6c3a24ded0d",
+  "metadata_sha256_match": true,
+  "configurations_declared": 36,
+  "configurations_independently_recomputed": 36,
+  "assignment_rows": 540000,
+  "assignment_partitions_matching_sklearn_haversine": 36,
+  "traceability_rows": 15200,
+  "cluster_summary_rows": 8736,
+  "outside_reference_bbox_canonical": 984,
+  "cluster_summary_geometry_temporal_checks": 8736,
+  "candidate_configurations": [
+    "eps5km_ms3_win1h",
+    "eps5km_ms3_win6h",
+    "eps5km_ms3_win24h"
+  ],
+  "candidate_comparison": [
+    {
+      "config_id": "eps5km_ms3_win1h",
+      "eps_km": 5.0,
+      "min_samples": 3,
+      "temporal_window_hours": 1,
+      "total_clusters": 583,
+      "total_clustered_observations": 11962,
+      "total_noise_observations": 3038,
+      "noise_pct": 20.253333333333334,
+      "max_cluster_size": 57,
+      "p95_cluster_centroid_radius_km": 4.949606951505508,
+      "max_cluster_centroid_radius_km": 6.846187879771033,
+      "max_approx_bbox_width_km": 10.767618094565485,
+      "max_approx_bbox_height_km": 10.68918306284914,
+      "clusters_with_outside_bbox_observations": 0
+    },
+    {
+      "config_id": "eps5km_ms3_win6h",
+      "eps_km": 5.0,
+      "min_samples": 3,
+      "temporal_window_hours": 6,
+      "total_clusters": 101,
+      "total_clustered_observations": 11997,
+      "total_noise_observations": 3003,
+      "noise_pct": 20.02,
+      "max_cluster_size": 282,
+      "p95_cluster_centroid_radius_km": 5.874671974885418,
+      "max_cluster_centroid_radius_km": 6.8467402953275185,
+      "max_approx_bbox_width_km": 11.20213547532006,
+      "max_approx_bbox_height_km": 10.871542994432424,
+      "clusters_with_outside_bbox_observations": 0
+    },
+    {
+      "config_id": "eps5km_ms3_win24h",
+      "eps_km": 5.0,
+      "min_samples": 3,
+      "temporal_window_hours": 24,
+      "total_clusters": 26,
+      "total_clustered_observations": 11997,
+      "total_noise_observations": 3003,
+      "noise_pct": 20.02,
+      "max_cluster_size": 1070,
+      "p95_cluster_centroid_radius_km": 7.503903232349648,
+      "max_cluster_centroid_radius_km": 8.464983450537108,
+      "max_approx_bbox_width_km": 12.99710442088254,
+      "max_approx_bbox_height_km": 13.341185726419557,
+      "clusters_with_outside_bbox_observations": 0
+    }
+  ]
+}
