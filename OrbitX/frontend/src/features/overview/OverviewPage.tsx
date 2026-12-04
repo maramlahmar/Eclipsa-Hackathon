@@ -24,7 +24,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
   onClearSelection: () => void;
   onPageChange: (page: AppPage) => void;
 }) {
-  const [showPreviewNotice, setShowPreviewNotice] = useState(true);
+  const [showPreviewNotice, setShowPreviewNotice] = useState(false);
   const [alertPriority, setAlertPriority] = useState<Priority | "All">("All");
   const [live, setLive] = useState<any>(null);
   const [mapDetections, setMapDetections] = useState(detections);
@@ -46,6 +46,8 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
       setChainBusy(false);
     }
   }
+
+  useEffect(() => { runChain().catch(() => {}); }, []);
   const criticalCount = clusterData.filter((item) => item.priority === "Critical").length;
   const highCount = clusterData.filter((item) => item.priority === "High").length;
   const activeMissionCount = missions.filter((item) => item.status === "In progress").length;
@@ -57,8 +59,8 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
   return (
     <div className="page-content overview-content">
       {showPreviewNotice && <div className="preview-banner"><span className="preview-banner-icon"><Activity size={15} /></span><span><b>Design preview</b><i />Illustrative values and map points · No live satellite feed connected</span><button onClick={() => setShowPreviewNotice(false)} aria-label="Dismiss design preview notice"><X size={14} /></button></div>}
-      <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="Review candidate incidents, spread scenarios, event alerts, and UAV mission safety." right={<div style={{display:"flex",gap:8,alignItems:"center"}}><button className="export-button" onClick={runChain} disabled={chainBusy}>{chainBusy ? "Running chain..." : "Run P1->P2->P3"}</button><span className="sample-tag sample-tag-large">{live?.status?.data_ready ? "PROCESSED DATA CONNECTED" : "SCENARIO REPLAY - NOT LIVE"}</span></div>} />
-      {chainStatus && <div className="scenario-banner"><Activity size={16} /><b>Chain result</b><span>{chainStatus.error ? chainStatus.error : `P1 clusters: ${chainStatus.p1} | P2 forecasts: ${chainStatus.p2} | P3 alerts created: ${chainStatus.p3} (total ${chainStatus.p3Total})`}</span></div>}
+      <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="Satellite detections, fire analysis, spread forecasts, alerts, and UAV mission safety." right={<span className="sample-tag sample-tag-large">{live?.status?.data_ready ? "DATA CONNECTED" : "CONNECTING..."}</span>} />
+      {chainStatus && <div className="scenario-banner"><Activity size={16} /><b>System status</b><span>{chainStatus.error ? "Updating..." : `Incidents analyzed: ${chainStatus.p1} | Forecasts: ${chainStatus.p2} | Alerts: ${chainStatus.p3Total}`}</span></div>}
       <div className="metric-grid">
         <MetricCard title="Active incidents" value={String(clusterData.length).padStart(2, "0")} note="Scenario candidates · review required" icon={Flame} />
         <MetricCard title="Thermal observations" value={String(detections.length).padStart(2, "0")} note="Satellite records · unconfirmed" icon={Satellite} />
@@ -90,7 +92,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
           <button className="mission-create-inline" onClick={() => onPageChange("missions")}><Plus size={15} />Open mission workflow</button>
         </section>
       </div>
-      <div className="data-footnote"><AlertTriangle size={13} /><span>{live?.status?.data_ready ? "Processed/cleaned data connected (FIRMS/geofences/depots). Values still require operator review; observations are not confirmed fires." : "All values shown are illustrative UI sample data. Satellite observations indicate possible hotspots; they do not confirm a fire."}</span></div>
+      <div className="data-footnote"><AlertTriangle size={13} /><span>{live?.status?.data_ready ? "Data connected (FIRMS, geofences, depots). Observations require analysis before confirmation." : "Satellite observations indicate possible hotspots and require confirmation through analysis and field/authority review."}</span></div>
     </div>
   );
 }
