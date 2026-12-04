@@ -1275,3 +1275,7 @@ body { padding: 12px !important; }
 .metric-card, .card, .mission-preview-card, .alert-card, .authority-record, .audit-item { margin-bottom: 12px !important; }
 .autopilot-actions { margin: 10px 0 !important; gap: 10px; }
 table th, table td { padding: 8px 10px !important; }
+
+
+/* Map title */
+.map-heading h2 { color: #5f7488 !important; }
