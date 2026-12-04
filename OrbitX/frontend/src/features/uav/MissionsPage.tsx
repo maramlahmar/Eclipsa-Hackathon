@@ -69,7 +69,7 @@ function MissionFeasibility() {
           <div className="profile-metrics">
             <div><b>{incident?.incident_id ? String(incident.incident_id).slice(-16) : "—"}</b><small>Incident</small></div>
             <div><b>{incident?.latitude != null ? `${Number(incident.latitude).toFixed(3)}, ${Number(incident.longitude).toFixed(3)}` : "—"}</b><small>Target</small></div>
-            <div><b>{decision}</b><small>Decision</small></div>
+            <div><b>{decision}</b><small>{t("common.decision")}</small></div>
             <div><b>{metric(cert?.uav_profile?.max_wind_kmh ?? cert?.uav_profile?.max_wind_speed_kmh, " km/h")}</b><small>Wind limit</small></div>
             <div><b>{metric(cert?.uav_profile?.endurance_min, " min")}</b><small>Endurance</small></div>
           </div>
@@ -83,7 +83,7 @@ function MissionFeasibility() {
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon green-icon"><Layers2 size={16} /></span><h2>{t("missions.depots")}</h2></div></div></div>
           <div className="table-scroll">
             <table className="feasibility-table">
-              <thead><tr><th>Depot</th><th>Distance</th><th>Wind</th><th>Reserve</th><th>Result</th></tr></thead>
+              <thead><tr><th>{t("common.depot")}</th><th>{t("common.distance")}</th><th>{t("common.wind")}</th><th>{t("common.reserve")}</th><th>{t("common.result")}</th></tr></thead>
               <tbody>
                 {rows.length ? rows.map((r: any) => (
                   <tr key={r.depot_id || r.name} className={r.depot_id === cert?.selected_depot_id ? "row-selected" : ""}>
@@ -93,7 +93,7 @@ function MissionFeasibility() {
                     <td>{metric(r.battery_reserve_pct, "%")}</td>
                     <td>{r.decision || "—"}</td>
                   </tr>
-                )) : <tr><td colSpan={5}>No data</td></tr>}
+                )) : <tr><td colSpan={5}>{t("common.noDataShort")}</td></tr>}
               </tbody>
             </table>
           </div>
@@ -199,13 +199,13 @@ function MissionAutopilot() {
     <div className="mission-module-grid">
       <section className="panel telemetry-panel">
         <div className="panel-heading">
-          <div><div className="panel-title-row"><Activity size={16} /><h2>Mission adaptation</h2></div></div>
+          <div><div className="panel-title-row"><Activity size={16} /><h2>{t("missions.adaptation")}</h2></div></div>
           <span className="sample-tag">Adaptation</span>
         </div>
         <div className="profile-metrics">
           <div><b>{p6?.decision || "—"}</b><small>Decision</small></div>
           <div><b>{p6?.p4_decision || "—"}</b><small>P4</small></div>
-          <div><b>{p6?.route_regenerated ? "Yes" : "No"}</b><small>Route regenerated</small></div>
+          <div><b>{p6?.route_regenerated ? "Yes" : "No"}</b><small>{t("common.routeRegenerated")}</small></div>
         </div>
         {error && <div className="autopilot-actions"><span className="danger-text">{t("common.unavailable")}</span></div>}
       </section>

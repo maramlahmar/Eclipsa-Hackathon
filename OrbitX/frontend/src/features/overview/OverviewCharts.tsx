@@ -1,5 +1,6 @@
 import { Activity } from "lucide-react";
 import type { Detection } from "../../types";
+import { useI18n } from "../../i18n/I18nContext";
 
 function buildActivity(detections: Detection[]) {
   const byDay = new Map<string, number>();
@@ -66,6 +67,7 @@ function FrpChart({ series }: { series: {range:string;count:number;color:string}
 }
 
 export function OverviewCharts({ detections = [] as Detection[] }: { detections?: Detection[] }) {
+  const { t } = useI18n();
   const activity = buildActivity(detections);
   const frp = buildFrp(detections);
   const observationTotal = activity.reduce((sum, item) => sum + item.observations, 0) || detections.length;
@@ -73,12 +75,12 @@ export function OverviewCharts({ detections = [] as Detection[] }: { detections?
   return (
     <div className="charts-grid">
       <section className="panel chart-panel">
-        <div className="panel-heading chart-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={17} /></span><h2>Observation activity</h2></div></div><div className="chart-statline"><strong>{observationTotal}</strong><span>observations</span></div></div>
-        {activity.length ? <ActivityChart series={activity} /> : <div className="alert-empty">No data</div>}
+        <div className="panel-heading chart-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={17} /></span><h2>{t("map.satObs")}</h2></div></div><div className="chart-statline"><strong>{observationTotal}</strong><span>{t("common.observations")}</span></div></div>
+        {activity.length ? <ActivityChart series={activity} /> : <div className="alert-empty">{t("common.noData")}</div>}
       </section>
       <section className="panel chart-panel">
-        <div className="panel-heading chart-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={17} /></span><h2>FRP distribution</h2></div></div><div className="chart-statline"><strong>{frpRecordTotal}</strong><span>records</span></div></div>
-        {frpRecordTotal ? <FrpChart series={frp} /> : <div className="alert-empty">No data</div>}
+        <div className="panel-heading chart-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={17} /></span><h2>FRP</h2></div></div><div className="chart-statline"><strong>{frpRecordTotal}</strong><span>{t("common.records")}</span></div></div>
+        {frpRecordTotal ? <FrpChart series={frp} /> : <div className="alert-empty">{t("common.noData")}</div>}
       </section>
     </div>
   );
