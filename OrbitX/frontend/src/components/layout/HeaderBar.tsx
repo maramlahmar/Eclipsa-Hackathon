@@ -6,8 +6,8 @@ type BackendStatus = "checking" | "ok" | "down";
 export type UserRole = "operator" | "supervisor" | "admin";
 
 export function HeaderBar({ page, onMenu, onNewMission, backendStatus = "checking", role = "operator", onRoleChange }: { page: AppPage; onMenu: () => void; onNewMission: () => void; backendStatus?: BackendStatus; role?: UserRole; onRoleChange?: (r: UserRole) => void }) {
-  const statusLabel = backendStatus === "ok" ? "Backend connected" : backendStatus === "down" ? "Backend offline" : "Checking backend";
-  const statusDetail = backendStatus === "ok" ? "Live data connected" : backendStatus === "down" ? "Offline" : "Connecting...";
+  const statusLabel = backendStatus === "ok" ? "Online" : backendStatus === "down" ? "Offline" : "Connecting";
+  const statusDetail = "";
 
   return (
     <header className="topbar">

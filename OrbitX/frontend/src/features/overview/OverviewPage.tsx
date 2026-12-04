@@ -57,7 +57,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
 
   return (
     <div className="page-content overview-content">
-      <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="" right={<span className="sample-tag sample-tag-large">{live?.status?.data_ready ? "DATA CONNECTED" : "CONNECTING..."}</span>} />
+      <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="" right={<span className="sample-tag sample-tag-large">{live?.status?.data_ready ? "ONLINE" : "CONNECTING"}</span>} />
   
       <div className="metric-grid">
         <MetricCard title="Active incidents" value={String(clusterData.length).padStart(2, "0")} note="" icon={Flame} />
@@ -90,7 +90,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
           <button className="mission-create-inline" onClick={() => onPageChange("missions")}><Plus size={15} />Open mission workflow</button>
         </section>
       </div>
-      <div className="data-footnote"><AlertTriangle size={13} /><span>{live?.status?.data_ready ? "Data connected (FIRMS, geofences, depots). Observations require analysis before confirmation." : "Satellite observations indicate possible hotspots and require confirmation through analysis and field/authority review."}</span></div>
+      
     </div>
   );
 }

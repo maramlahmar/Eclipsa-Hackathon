@@ -26,7 +26,7 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
       const result = await api.p2Forecast(active.id);
       setForecast(result);
     } catch (e: any) {
-      setError(e.message || "Backend unavailable");
+      setError(e.message || "Unavailable");
     } finally { setLoading(false); }
   }
 
