@@ -3,7 +3,6 @@ import { Crosshair, Layers2, Map, MapPin, MoreHorizontal, Navigation, Plane } fr
 import { PageHeading } from "../../components/layout/PageHeading";
 import { DetectionDetail } from "../../components/incidents/DetectionDetail";
 import { MapPanel } from "../../components/map/MapPanel";
-import { fallbackDetections } from "../../services/data";
 import { api } from "../../services/api";
 import type { Coordinate, Detection, Priority } from "../../types";
 
@@ -17,7 +16,7 @@ function toPriority(conf?: string | null, frp?: number | null): Priority {
 
 export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSendDrone }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void; onSendDrone: (item: Detection) => void }) {
   const [region, setRegion] = useState("Northern Algeria");
-  const [rows, setRows] = useState<Detection[]>(fallbackDetections);
+  const [rows, setRows] = useState<Detection[]>([]);
   const [depots, setDepots] = useState<{id:string;name:string;coord:Coordinate}[]>([]);
   const [geofences, setGeofences] = useState<any>(null);
   const [source, setSource] = useState("demo");

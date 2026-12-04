@@ -1,6 +1,5 @@
 import { api } from "./api";
 import type { Detection, Priority } from "../types";
-import { detections as fallbackDetections, alerts as fallbackAlerts, clusterData as fallbackClusters } from "../features/incidents/scenarioData";
 
 function toPriority(conf?: string | null, frp?: number | null): Priority {
   const c = (conf || "").toLowerCase();
@@ -27,23 +26,12 @@ export async function loadDetections(limit = 200): Promise<Detection[]> {
       acquired: d.acq_datetime_utc || "-",
       priority: toPriority(d.confidence_label, d.frp_mw),
     }));
-    if (items.length) { cache.detections = items; return items; }
-  } catch {}
-  return fallbackDetections;
+    cache.detections = items;
+    return items;
+  } catch {
+    return [];
+  }
 }
-
-export async function loadDepots() {
-  if (cache.depots) return cache.depots;
-  try { const res = await api.depots(); const items = (res?.depots || []).map((d:any)=>({id:d.depot_id,name:d.name,coord:[Number(d.latitude),Number(d.longitude)]})); if(items.length){cache.depots=items; return items;} } catch {}
-  return [];
-}
-
-export async function loadGeofences() {
-  if (cache.geofences) return cache.geofences;
-  try { const res = await api.geofences(); const items = res?.geofences || res?.features || []; if(items.length){cache.geofences=items; return items;} } catch {}
-  return [];
-}
-
 
 export async function loadAlerts(): Promise<any[]> {
   try {
@@ -61,11 +49,8 @@ export async function loadAlerts(): Promise<any[]> {
         cluster: a.incident_id || a.cluster_id || a.event_id || "-",
       };
     });
-    return items.length ? items : (fallbackAlerts as any[]);
+    return items;
   } catch {
-    return fallbackAlerts as any[];
+    return [];
   }
 }
-
-export { fallbackAlerts, fallbackClusters, fallbackDetections };
-

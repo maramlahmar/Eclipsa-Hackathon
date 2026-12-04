@@ -13,13 +13,10 @@ import { FlightReplayPage } from "../features/simulator/FlightReplayPage";
 import { AuthorityPage } from "../features/response/AuthorityPage";
 import { initialMissions } from "../features/uav/missionData";
 import { distanceKm } from "../features/uav/missionAssessment";
-import { fallbackDetections as detections } from "../services/data";
+import { loadDetections } from "../services/data";
 import type { AlertItem, AppPage, Coordinate, Detection, IncidentCluster, Mission } from "../types";
 import "./app.css";
 
-function nearestDetectionTo(coordinate: Coordinate) {
-  return detections.reduce((best, item) => distanceKm(item.coordinate, coordinate) < distanceKm(best.coordinate, coordinate) ? item : best, detections[0]);
-}
 
 export default function App() {
   const [activePage, setActivePage] = useState<AppPage>("overview");
@@ -66,7 +63,7 @@ export default function App() {
       <div className="main-column">
         <HeaderBar page={activePage} onMenu={() => setMobileOpen(true)} onNewMission={() => setActivePage("missions")} backendStatus={backendStatus} />
         <main>
-          {activePage === "overview" && <OverviewPage missions={missions} focus={focus} selectedDetection={selectedDetection} selectedAlert={selectedAlert} onDetectionSelect={selectDetection} onAlertSelect={selectAlert} onSendDrone={startMissionReplay} onPlanAlert={(item) => startMissionReplay(nearestDetectionTo(item.coordinate))} onContactAuthorities={(item) => { selectAlert(item); setActivePage("authority"); }} onClearSelection={() => setSelectedDetection(null)} onPageChange={setActivePage} />}
+          {activePage === "overview" && <OverviewPage missions={missions} focus={focus} selectedDetection={selectedDetection} selectedAlert={selectedAlert} onDetectionSelect={selectDetection} onAlertSelect={selectAlert} onSendDrone={startMissionReplay} onPlanAlert={(item) => { loadDetections().then((items)=>{ if(items.length){ const nearest = items.reduce((best:any,it:any)=> distanceKm(it.coordinate,item.coordinate)<distanceKm(best.coordinate,item.coordinate)?it:best, items[0]); startMissionReplay(nearest);} else { setActivePage("map"); setFocus(item.coordinate);} }).catch(()=>{ setActivePage("map"); setFocus(item.coordinate); }); }} onContactAuthorities={(item) => { selectAlert(item); setActivePage("authority"); }} onClearSelection={() => setSelectedDetection(null)} onPageChange={setActivePage} />}
           {activePage === "map" && <LiveMapPage focus={focus} selectedDetection={selectedDetection} onDetectionSelect={selectDetection} onSendDrone={startMissionReplay} />}
           {activePage === "detections" && <DetectionsPage onSelect={(item) => { selectDetection(item); setActivePage("map"); }} />}
           {activePage === "clusters" && <ClustersPage focus={focus} onSelectCluster={selectCluster} selectedCluster={selectedCluster} />}
