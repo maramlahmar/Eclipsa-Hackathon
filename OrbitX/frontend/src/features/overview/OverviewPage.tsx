@@ -90,7 +90,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
         </section>
         <section className="panel alerts-panel">
           <div className="panel-heading alerts-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><AlertTriangle size={16} /></span><h2>{t("overview.priorityAlerts")}</h2><span className="alert-total">{String(alerts.length).padStart(2, "0")}</span></div></div><button className="panel-action" onClick={() => onPageChange("priorities")}>{t("overview.openAlerts")} <ArrowUpRight size={14} /></button></div>
-          <div className="alert-list">{visibleAlerts.length ? visibleAlerts.map((item: any) => <AlertCard key={item.id} item={item} active={selectedAlert === item.id} onSelect={() => onAlertSelect(item)} onPlan={() => onPlanAlert(item)} onContact={() => onContactAuthorities(item)} />) : <div className="alert-empty">{t("overview.noAlerts")}.</div>}</div>
+          <div className="alert-list">{visibleAlerts.length ? visibleAlerts.map((item: any, idx: number) => <AlertCard key={item.id || item.alert_id || `alert-${idx}`} item={item} active={selectedAlert === item.id} onSelect={() => onAlertSelect(item)} onPlan={() => onPlanAlert(item)} onContact={() => onContactAuthorities(item)} />) : <div className="alert-empty">{t("overview.noAlerts")}.</div>}</div>
         </section>
       </div>
       <OverviewCharts detections={mapDetections} />
