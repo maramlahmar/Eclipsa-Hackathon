@@ -2,11 +2,16 @@ import { Bell, ChevronDown, ChevronRight, MapPin, Menu, Plus } from "lucide-reac
 import { pageLabels } from "./navigation";
 import type { AppPage } from "../../types";
 
-export function HeaderBar({ page, onMenu, onNewMission }: { page: AppPage; onMenu: () => void; onNewMission: () => void }) {
+type BackendStatus = "checking" | "ok" | "down";
+
+export function HeaderBar({ page, onMenu, onNewMission, backendStatus = "checking" }: { page: AppPage; onMenu: () => void; onNewMission: () => void; backendStatus?: BackendStatus }) {
+  const statusLabel = backendStatus === "ok" ? "Backend connected" : backendStatus === "down" ? "Backend offline" : "Checking backend";
+  const statusDetail = backendStatus === "ok" ? "Processed data available" : backendStatus === "down" ? "Demo fallback mode" : "Connecting...";
+
   return (
     <header className="topbar">
       <div className="topbar-left"><button className="mobile-menu" onClick={onMenu} aria-label="Open navigation"><Menu size={19} /></button><div className="breadcrumb"><span>VIGIFEU DZ</span><ChevronRight size={13} /><b>{pageLabels[page]}</b></div></div>
-      <div className="topbar-controls"><div className="data-freshness"><span className="freshness-dot" /><span><b>Scenario replay</b><small>Static demo · not live</small></span></div><div className="topbar-divider" /><button className="scope-select"><MapPin size={14} /><span>Algeria</span><ChevronDown size={14} /></button><button className="top-icon-button notification-button" aria-label="Notifications"><Bell size={17} /><i /></button><div className="user-chip"><span><b>Unified EOC</b><small>Operations desk</small></span><ChevronDown size={13} /></div><button className="top-new-mission" onClick={onNewMission}><Plus size={15} />Mission planner</button></div>
+      <div className="topbar-controls"><div className="data-freshness" title={statusDetail}><span className={`freshness-dot ${backendStatus === "ok" ? "live" : backendStatus === "down" ? "offline" : ""}`} /><span><b>{statusLabel}</b><small>{statusDetail}</small></span></div><div className="topbar-divider" /><button className="scope-select"><MapPin size={14} /><span>Algeria</span><ChevronDown size={14} /></button><button className="top-icon-button notification-button" aria-label="Notifications"><Bell size={17} /><i /></button><div className="user-chip"><span><b>Unified EOC</b><small>Operations desk</small></span><ChevronDown size={13} /></div><button className="top-new-mission" onClick={onNewMission}><Plus size={15} />Mission planner</button></div>
     </header>
   );
 }

@@ -82,7 +82,7 @@ export default function App() {
     <div className="app-shell">
       <Sidebar active={activePage} onChange={setActivePage} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className="main-column">
-        <HeaderBar page={activePage} onMenu={() => setMobileOpen(true)} onNewMission={() => setActivePage("missions")} />
+        <HeaderBar page={activePage} onMenu={() => setMobileOpen(true)} onNewMission={() => setActivePage("missions")} backendStatus={backendStatus} />
         <main>
           {activePage === "overview" && <OverviewPage missions={missions} focus={focus} selectedDetection={selectedDetection} selectedAlert={selectedAlert} onDetectionSelect={selectDetection} onAlertSelect={selectAlert} onSendDrone={startMissionReplay} onPlanAlert={(item) => startMissionReplay(nearestDetectionTo(item.coordinate))} onContactAuthorities={(item) => { selectAlert(item); setActivePage("authority"); }} onClearSelection={() => setSelectedDetection(null)} onPageChange={setActivePage} />}
           {activePage === "map" && <LiveMapPage focus={focus} selectedDetection={selectedDetection} onDetectionSelect={selectDetection} onSendDrone={startMissionReplay} />}
