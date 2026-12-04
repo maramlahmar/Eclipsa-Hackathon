@@ -23,18 +23,26 @@ import {
   MoreHorizontal,
   Navigation,
   Plane,
+  Play,
   Plus,
+  Radio,
+  RefreshCw,
   Search,
   Satellite,
+  Shield,
   ShieldAlert,
   SlidersHorizontal,
   Target,
+  Wind,
+  Route,
+  ShieldCheck,
+  Flame,
   X,
 } from "lucide-react";
 import "./app.css";
 
 type Coordinate = [number, number];
-type Page = "overview" | "map" | "detections" | "clusters" | "priorities" | "missions";
+type Page = "overview" | "map" | "detections" | "clusters" | "priorities" | "spread" | "missions";
 type Priority = "Critical" | "High" | "Medium" | "Low";
 
 type Detection = {
@@ -72,20 +80,21 @@ type Mission = {
 };
 
 const detections: Detection[] = [
-  { id: "VJ1-AL-04281", region: "Tizi Ouzou", coordinate: [36.712, 4.052], satellite: "NOAA-20", frp: 18.4, confidence: "High", brightness: 336.8, acquired: "09:42 UTC", priority: "High" },
-  { id: "VJ2-AL-04276", region: "Bejaia", coordinate: [36.748, 5.064], satellite: "NOAA-21", frp: 12.1, confidence: "Nominal", brightness: 329.1, acquired: "09:38 UTC", priority: "Medium" },
-  { id: "VJ1-AL-04269", region: "Bouira", coordinate: [36.375, 3.902], satellite: "NOAA-20", frp: 27.6, confidence: "High", brightness: 342.7, acquired: "09:31 UTC", priority: "Critical" },
-  { id: "VJ2-AL-04251", region: "Jijel", coordinate: [36.811, 5.768], satellite: "NOAA-21", frp: 8.6, confidence: "Nominal", brightness: 321.4, acquired: "09:21 UTC", priority: "Medium" },
-  { id: "VJ1-AL-04239", region: "Batna", coordinate: [35.554, 6.168], satellite: "NOAA-20", frp: 31.8, confidence: "High", brightness: 348.2, acquired: "09:08 UTC", priority: "High" },
-  { id: "VJ2-AL-04224", region: "Tizi Ouzou", coordinate: [36.684, 4.119], satellite: "NOAA-21", frp: 14.2, confidence: "Nominal", brightness: 331.6, acquired: "08:54 UTC", priority: "High" },
-  { id: "VJ1-AL-04211", region: "Medea", coordinate: [36.268, 2.754], satellite: "NOAA-20", frp: 6.9, confidence: "Low", brightness: 316.3, acquired: "08:32 UTC", priority: "Low" },
-  { id: "VJ2-AL-04197", region: "Skikda", coordinate: [36.872, 6.901], satellite: "NOAA-21", frp: 16.7, confidence: "High", brightness: 334.5, acquired: "08:16 UTC", priority: "Medium" },
+  { id: "OBS-DEMO-01", region: "Tizi Ouzou", coordinate: [36.712, 4.052], satellite: "Scenario replay", frp: 18.4, confidence: "High", brightness: 336.8, acquired: "T+00:18", priority: "High" },
+  { id: "OBS-DEMO-02", region: "Bejaia", coordinate: [36.748, 5.064], satellite: "Scenario replay", frp: 12.1, confidence: "Nominal", brightness: 329.1, acquired: "T+00:22", priority: "Medium" },
+  { id: "OBS-DEMO-03", region: "Bouira", coordinate: [36.375, 3.902], satellite: "Scenario replay", frp: 27.6, confidence: "High", brightness: 342.7, acquired: "T+00:31", priority: "Critical" },
+  { id: "OBS-DEMO-04", region: "Jijel", coordinate: [36.811, 5.768], satellite: "Scenario replay", frp: 8.6, confidence: "Nominal", brightness: 321.4, acquired: "T+00:39", priority: "Medium" },
+  { id: "OBS-DEMO-05", region: "Batna", coordinate: [35.554, 6.168], satellite: "Scenario replay", frp: 31.8, confidence: "High", brightness: 348.2, acquired: "T+00:46", priority: "High" },
+  { id: "OBS-DEMO-06", region: "Tizi Ouzou", coordinate: [36.684, 4.119], satellite: "Scenario replay", frp: 14.2, confidence: "Nominal", brightness: 331.6, acquired: "T+00:52", priority: "High" },
+  { id: "OBS-DEMO-07", region: "Medea", coordinate: [36.268, 2.754], satellite: "Scenario replay", frp: 6.9, confidence: "Low", brightness: 316.3, acquired: "T+00:58", priority: "Low" },
+  { id: "OBS-DEMO-08", region: "Skikda", coordinate: [36.872, 6.901], satellite: "Scenario replay", frp: 16.7, confidence: "High", brightness: 334.5, acquired: "T+01:04", priority: "Medium" },
 ];
 
 const alerts: AlertItem[] = [
-  { id: "ALT-028", region: "Tizi Ouzou", municipality: "Ain El Hammam sector", coordinate: [36.712, 4.052], priority: "High", count: 11, latest: "09:42 UTC", reason: "Repeated detections across two overpasses", cluster: "CL-028" },
-  { id: "ALT-024", region: "Bouira", municipality: "Tikjda forest edge", coordinate: [36.375, 3.902], priority: "Critical", count: 8, latest: "09:31 UTC", reason: "High FRP with dense nearby observations", cluster: "CL-024" },
-  { id: "ALT-019", region: "Bejaia", municipality: "Akbou corridor", coordinate: [36.748, 5.064], priority: "Medium", count: 6, latest: "09:38 UTC", reason: "New group of nominal-confidence detections", cluster: "CL-019" },
+  { id: "ALT-028", region: "Tizi Ouzou", municipality: "Ain El Hammam sector", coordinate: [36.712, 4.052], priority: "High", count: 11, latest: "T+00:18", reason: "Repeated detections across two overpasses", cluster: "CL-028" },
+  { id: "ALT-024", region: "Bouira", municipality: "Tikjda forest edge", coordinate: [36.375, 3.902], priority: "Critical", count: 8, latest: "T+00:31", reason: "High sample FRP with dense nearby observations", cluster: "CL-024" },
+  { id: "ALT-019", region: "Bejaia", municipality: "Akbou corridor", coordinate: [36.748, 5.064], priority: "Medium", count: 6, latest: "T+00:42", reason: "New group of scenario observations", cluster: "CL-019" },
+  { id: "ALT-014", region: "Batna", municipality: "Aurès ridge", coordinate: [35.554, 6.168], priority: "High", count: 5, latest: "T+01:08", reason: "Illustrative perimeter expanded beyond its previous scenario area", cluster: "CL-014" },
 ];
 
 const clusterData = [
@@ -96,24 +105,24 @@ const clusterData = [
 ];
 
 const initialMissions: Mission[] = [
-  { id: "MSN-014", name: "Eastern ridge reconnaissance", target: "Tizi Ouzou · CL-028", asset: "UAV-03 · Atlas", planned: "Today, 11:30", status: "In progress", objective: "Visual perimeter check" },
-  { id: "MSN-013", name: "Bouira perimeter check", target: "Bouira · CL-024", asset: "UAV-01 · Aurès", planned: "Today, 12:15", status: "Approved", objective: "Assess access and smoke direction" },
-  { id: "MSN-012", name: "Akbou follow-up", target: "Bejaia · CL-019", asset: "Unassigned", planned: "Today, 14:00", status: "Pending", objective: "Confirm repeat observations" },
+  { id: "DEMO-MSN-014", name: "Eastern ridge reconnaissance", target: "Tizi Ouzou · CL-028", asset: "Atlas-Recon-X1", planned: "Scenario replay", status: "In progress", objective: "Visual perimeter check" },
+  { id: "MSN-013", name: "Bouira perimeter check", target: "Bouira · CL-024", asset: "Atlas-Recon-X1", planned: "Scenario T+01:15", status: "Pending", objective: "Assess access and smoke direction" },
+  { id: "MSN-012", name: "Akbou follow-up", target: "Bejaia · CL-019", asset: "Atlas-Recon-X1", planned: "Scenario T+02:00", status: "Pending", objective: "Confirm repeat observations" },
 ];
 
 const pageLabels: Record<Page, string> = {
   overview: "Overview",
-  map: "Live map",
-  detections: "Detections",
-  clusters: "Clusters",
-  priorities: "Priority analysis",
+  map: "National map",
+  detections: "Observations",
+  clusters: "Incident intelligence",
+  priorities: "Alert center",
+  spread: "Fire spread",
   missions: "UAV missions",
 };
 
 const navGroups: { title: string; items: { id: Page; label: string; icon: ComponentType<{ size?: number; strokeWidth?: number }> }[] }[] = [
-  { title: "Workspace", items: [{ id: "overview", label: "Overview", icon: LayoutDashboard }] },
-  { title: "Monitoring", items: [{ id: "map", label: "Live map", icon: Map }, { id: "detections", label: "Detections", icon: Satellite }, { id: "clusters", label: "Clusters", icon: Layers2 }] },
-  { title: "Intelligence", items: [{ id: "priorities", label: "Priority analysis", icon: ShieldAlert }] },
+  { title: "Command", items: [{ id: "overview", label: "Overview", icon: LayoutDashboard }, { id: "map", label: "National map", icon: Map }] },
+  { title: "Intelligence", items: [{ id: "clusters", label: "Incidents", icon: Layers2 }, { id: "spread", label: "Fire spread", icon: Navigation }, { id: "priorities", label: "Alert center", icon: ShieldAlert }] },
   { title: "Operations", items: [{ id: "missions", label: "UAV missions", icon: Plane }] },
 ];
 
@@ -121,7 +130,7 @@ const priorityColors: Record<Priority, string> = {
   Critical: "#ff625f",
   High: "#ff963d",
   Medium: "#e9bf56",
-  Low: "#70bba0",
+  Low: "#20aee7",
 };
 
 const activitySeries = [
@@ -156,6 +165,21 @@ const cityLabels = [
   { name: "Sétif", x: 71, y: 57 },
   { name: "Batna", x: 68, y: 77 },
 ];
+
+function distanceKm(from: Coordinate, to: Coordinate) {
+  const radians = (value: number) => value * Math.PI / 180;
+  const dLat = radians(to[0] - from[0]);
+  const dLon = radians(to[1] - from[1]);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(radians(from[0])) * Math.cos(radians(to[0])) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function routeBearing(from: Coordinate, to: Coordinate) {
+  const radians = (value: number) => value * Math.PI / 180;
+  const y = Math.sin(radians(to[1] - from[1])) * Math.cos(radians(to[0]));
+  const x = Math.cos(radians(from[0])) * Math.sin(radians(to[0])) - Math.sin(radians(from[0])) * Math.cos(radians(to[0])) * Math.cos(radians(to[1] - from[1]));
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
 
 function PriorityBadge({ level }: { level: Priority }) {
   return <span className={"priority-badge priority-" + level.toLowerCase()}><span className="priority-dot" />{level}</span>;
@@ -205,7 +229,7 @@ function MapPanel({ focus, selectedDetection, onDetectionSelect, full = false }:
   return (
     <div className={"map-visual " + (full ? "map-visual-full" : "")}>
       <div className="map-art" style={{ transform: "scale(" + zoom + ")" }}>
-        <img className="map-image" src="/assets/northern-algeria-map.svg" alt="Schematic map of northern Algeria and the Mediterranean coast" />
+        <img className="map-image" src="/assets/algeria-schematic.svg" alt="Schematic national map of Algeria; boundaries are illustrative" />
         <div className="map-region-tint" />
         {showPriority && clusterData.map((cluster) => {
           const point = mapPositions[cluster.region];
@@ -235,7 +259,7 @@ function MapPanel({ focus, selectedDetection, onDetectionSelect, full = false }:
         <button aria-label="Expand map" title="Expand map" onClick={(event) => { const mapElement = event.currentTarget.closest(".map-visual"); if (mapElement && !document.fullscreenElement) void mapElement.requestFullscreen(); else if (document.fullscreenElement) void document.exitFullscreen(); }}><Maximize2 size={15} /></button>
       </div>
       <div className="map-scale">NORTH ALGERIA <span /> 100 KM</div>
-      <div className="map-caption"><span className="map-caption-pulse" />Schematic map · sample points</div>
+      <div className="map-caption"><span className="map-caption-pulse" />Scenario replay · schematic boundary</div>
     </div>
   );
 }
@@ -314,7 +338,7 @@ function AlertCard({ item, active, onSelect, onPlan }: { item: AlertItem; active
         <p className="alert-reason">{item.reason}</p>
         <div className="alert-meta"><span><CircleDot size={12} />{item.count} observations</span><span><Clock3 size={12} />{item.latest}</span></div>
       </button>
-      <div className="alert-actions"><span className="cluster-link"><Layers2 size={12} />{item.cluster}</span><button onClick={onPlan} className="alert-plan">Plan recon <ChevronRight size={13} /></button></div>
+      <div className="alert-actions"><span className="cluster-link"><Layers2 size={12} />{item.cluster}</span><button onClick={onPlan} className="alert-plan">Assess mission <ChevronRight size={13} /></button></div>
     </article>
   );
 }
@@ -323,7 +347,7 @@ function DetectionsTable({ rows, onSelect, compact = false }: { rows: Detection[
   return (
     <div className="table-scroll">
       <table className="detection-table">
-        <thead><tr><th>Observation</th><th>Location</th><th>Satellite</th><th>Confidence</th><th>FRP</th><th>Acquired</th><th>Priority</th>{!compact && <th />}</tr></thead>
+        <thead><tr><th>Observation</th><th>Location</th><th>Input source</th><th>Confidence</th><th>FRP</th><th>Replay time</th><th>Priority</th>{!compact && <th />}</tr></thead>
         <tbody>{rows.map((item) => (
           <tr key={item.id} onClick={() => onSelect(item)}>
             <td><span className="id-cell"><span className="table-observation-dot" style={{ background: priorityColors[item.priority] }} />{item.id}</span></td>
@@ -338,7 +362,7 @@ function DetectionsTable({ rows, onSelect, compact = false }: { rows: Detection[
 function MissionModal({ onClose, onCreate, initialTarget }: { onClose: () => void; onCreate: (mission: Mission) => void; initialTarget?: string }) {
   const [name, setName] = useState("");
   const [target, setTarget] = useState(initialTarget || "Tizi Ouzou · CL-028");
-  const [asset, setAsset] = useState("UAV-03 · Atlas");
+  const [asset, setAsset] = useState("Atlas-Recon-X1");
   const [objective, setObjective] = useState("Visual perimeter check");
   const [planned, setPlanned] = useState("Today, 15:00");
 
@@ -353,10 +377,10 @@ function MissionModal({ onClose, onCreate, initialTarget }: { onClose: () => voi
         <div className="modal-header"><div><span className="section-eyebrow">OPERATIONS · SIMULATED</span><h2 id="mission-modal-title">Create reconnaissance mission</h2><p>Plan a follow-up for an area that needs closer review.</p></div><button className="icon-button" onClick={onClose} aria-label="Close dialog"><X size={18} /></button></div>
         <form onSubmit={submit} className="mission-form">
           <label>Mission name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Eastern ridge check" /></label>
-          <div className="form-row"><label>Target cluster<select value={target} onChange={(e) => setTarget(e.target.value)}>{clusterData.map((cluster) => <option key={cluster.id}>{cluster.region} · {cluster.id}</option>)}</select></label><label>Assign resource<select value={asset} onChange={(e) => setAsset(e.target.value)}><option>UAV-03 · Atlas</option><option>UAV-01 · Aurès</option><option>Unassigned</option></select></label></div>
+          <div className="form-row"><label>Target candidate<select value={target} onChange={(e) => setTarget(e.target.value)}>{clusterData.map((cluster) => <option key={cluster.id}>{cluster.region} · {cluster.id}</option>)}</select></label><label>Simulation profile<select value={asset} onChange={(e) => setAsset(e.target.value)}><option>Atlas-Recon-X1</option><option>Unassigned</option></select></label></div>
           <div className="form-row"><label>Objective<select value={objective} onChange={(e) => setObjective(e.target.value)}><option>Visual perimeter check</option><option>Assess access and smoke direction</option><option>Confirm repeat observations</option></select></label><label>Planned time<input value={planned} onChange={(e) => setPlanned(e.target.value)} /></label></div>
-          <div className="sim-notice"><Plane size={16} /><span><strong>Planning preview</strong> This creates a local sample mission. It does not dispatch or control a UAV.</span></div>
-          <div className="modal-footer"><button type="button" className="secondary-button" onClick={onClose}>Cancel</button><button type="submit" className="primary-button"><Plus size={16} />Create mission</button></div>
+          <div className="sim-notice"><Plane size={16} /><span><strong>Planning record only</strong> Feasibility assessment is required before simulated route generation. This does not dispatch or control an aircraft.</span></div>
+          <div className="modal-footer"><button type="button" className="secondary-button" onClick={onClose}>Cancel</button><button type="submit" className="primary-button"><Plus size={16} />Add planning record</button></div>
         </form>
       </section>
     </div>
@@ -368,12 +392,12 @@ function Sidebar({ active, onChange, mobileOpen, onClose }: { active: Page; onCh
     <>
       {mobileOpen && <button className="sidebar-scrim" aria-label="Close navigation" onClick={onClose} />}
       <aside className={"sidebar " + (mobileOpen ? "sidebar-open" : "")}>
-        <div className="brand-wrap"><img className="brand-logo" src="/assets/tafihalogo-lockup.png" alt="TAFIHA — Detect, Alert, Protect" /><button className="mobile-close" onClick={onClose} aria-label="Close menu"><X size={17} /></button></div>
-        <div className="workspace-selector"><span className="workspace-mark">DZ</span><span><b>Algeria workspace</b><small>Environmental monitoring</small></span><ChevronDown size={14} /></div>
+        <div className="brand-wrap"><img className="brand-logo" src="/assets/vigifeu-logo-lockup.png" alt="VIGIFEU DZ — Detect, Alert, Protect" /><button className="mobile-close" onClick={onClose} aria-label="Close menu"><X size={17} /></button></div>
+        <div className="workspace-selector"><span className="workspace-mark">DZ</span><span><b>Algeria EOC</b><small>National coordination</small></span><ChevronDown size={14} /></div>
         <nav className="main-nav" aria-label="Main navigation">
-          {navGroups.map((group) => <div className="nav-group" key={group.title}><div className="nav-group-title">{group.title}</div>{group.items.map(({ id, label, icon: Icon }) => <button key={id} className={"nav-item " + (active === id ? "nav-item-active" : "")} onClick={() => { onChange(id); onClose(); }}><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{id === "priorities" && <span className="nav-count">06</span>}</button>)}</div>)}
+          {navGroups.map((group) => <div className="nav-group" key={group.title}><div className="nav-group-title">{group.title}</div>{group.items.map(({ id, label, icon: Icon }) => <button key={id} className={"nav-item " + (active === id ? "nav-item-active" : "")} onClick={() => { onChange(id); onClose(); }}><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{id === "priorities" && <span className="nav-count">04</span>}</button>)}</div>)}
         </nav>
-        <div className="sidebar-bottom"><div className="system-status"><span className="status-indicator" /><span><b>Workspace ready</b><small>Local design preview</small></span><MoreHorizontal size={17} /></div><div className="sidebar-footer"><span>TAFIHA · MVP</span><span>v0.1</span></div></div>
+        <div className="sidebar-bottom"><div className="system-status"><span className="status-indicator" /><span><b>Scenario replay</b><small>External data not connected</small></span><MoreHorizontal size={17} /></div><div className="sidebar-footer"><span>VIGIFEU DZ · EOC</span><span>v0.1</span></div></div>
       </aside>
     </>
   );
@@ -382,8 +406,8 @@ function Sidebar({ active, onChange, mobileOpen, onClose }: { active: Page; onCh
 function HeaderBar({ page, onMenu, onNewMission }: { page: Page; onMenu: () => void; onNewMission: () => void }) {
   return (
     <header className="topbar">
-      <div className="topbar-left"><button className="mobile-menu" onClick={onMenu} aria-label="Open navigation"><Menu size={19} /></button><div className="breadcrumb"><span>TAFIHA</span><ChevronRight size={13} /><b>{pageLabels[page]}</b></div></div>
-      <div className="topbar-controls"><div className="data-freshness"><span className="freshness-dot" /><span><b>Sample snapshot</b><small>Not a live feed</small></span></div><div className="topbar-divider" /><button className="scope-select"><MapPin size={14} /><span>Algeria</span><ChevronDown size={14} /></button><button className="top-icon-button notification-button" aria-label="Notifications"><Bell size={17} /><i /></button><div className="user-chip"><span className="user-avatar">AM</span><span><b>Analyst</b><small>Operations desk</small></span><ChevronDown size={13} /></div><button className="top-new-mission" onClick={onNewMission}><Plus size={15} />New mission</button></div>
+      <div className="topbar-left"><button className="mobile-menu" onClick={onMenu} aria-label="Open navigation"><Menu size={19} /></button><div className="breadcrumb"><span>VIGIFEU DZ</span><ChevronRight size={13} /><b>{pageLabels[page]}</b></div></div>
+      <div className="topbar-controls"><div className="data-freshness"><span className="freshness-dot" /><span><b>Scenario replay</b><small>Static demo · not live</small></span></div><div className="topbar-divider" /><button className="scope-select"><MapPin size={14} /><span>Algeria</span><ChevronDown size={14} /></button><button className="top-icon-button notification-button" aria-label="Notifications"><Bell size={17} /><i /></button><div className="user-chip"><span><b>Unified EOC</b><small>Operations desk</small></span><ChevronDown size={13} /></div><button className="top-new-mission" onClick={onNewMission}><Plus size={15} />Mission planner</button></div>
     </header>
   );
 }
@@ -392,44 +416,44 @@ function PageHeading({ eyebrow, title, description, right }: { eyebrow: string; 
   return <div className="page-heading"><div><div className="section-eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{right && <div className="heading-actions">{right}</div>}</div>;
 }
 
-function OverviewPage({ focus, selectedDetection, selectedAlert, onDetectionSelect, onAlertSelect, onPlanMission, onPageChange }: {
+function OverviewPage({ focus, selectedDetection, selectedAlert, onDetectionSelect, onAlertSelect, onPageChange }: {
   focus: Coordinate | null; selectedDetection: string | null; selectedAlert: string | null;
   onDetectionSelect: (item: Detection) => void; onAlertSelect: (item: AlertItem) => void;
-  onPlanMission: (target?: string) => void; onPageChange: (page: Page) => void;
+  onPageChange: (page: Page) => void;
 }) {
   const [showPreviewNotice, setShowPreviewNotice] = useState(true);
   return (
     <div className="page-content overview-content">
       {showPreviewNotice && <div className="preview-banner"><span className="preview-banner-icon"><Activity size={15} /></span><span><b>Design preview</b><i />Illustrative values and map points · No live satellite feed connected</span><button onClick={() => setShowPreviewNotice(false)} aria-label="Dismiss design preview notice"><X size={14} /></button></div>}
-      <PageHeading eyebrow="Monitoring center · Algeria" title="Environmental overview" description="Review satellite observations, emerging clusters, and areas to investigate." right={<><button className="date-filter"><Clock3 size={14} /><span>Recent sample</span><ChevronDown size={14} /></button><button className="export-button"><SlidersHorizontal size={14} />Filters</button></>} />
+      <PageHeading eyebrow="Unified EOC · Algeria" title="National operations overview" description="Review candidate incidents, spread scenarios, event alerts, and UAV mission safety." right={<span className="sample-tag sample-tag-large">SCENARIO REPLAY · NOT LIVE</span>} />
       <div className="metric-grid">
-        <MetricCard title="Satellite observations" value="1,284" note="Illustrative VIIRS sample" icon={Satellite} />
-        <MetricCard title="Detection clusters" value="28" note="Potential groups · not confirmed fires" icon={Layers2} />
-        <MetricCard title="Priority areas" value="06" note="1 critical · 2 high priority" icon={ShieldAlert} />
-        <MetricCard title="UAV missions" value="03" note="1 in progress · simulated" icon={Plane} />
+        <MetricCard title="Candidate incidents" value="03" note="All require operator review" icon={Satellite} />
+        <MetricCard title="Event alerts" value="04" note="Illustrative event history" icon={Layers2} />
+        <MetricCard title="Zone intersections" value="01" note="Scenario geofence only" icon={ShieldAlert} />
+        <MetricCard title="Candidate depots" value="02" note="Status unverified · simulation" icon={Plane} />
       </div>
       <div className="primary-grid">
         <section className="panel map-panel">
-          <div className="panel-heading map-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><MapPinned size={16} /></span><h2>Detection map</h2></div><p>Northern Algeria <span className="title-separator">·</span> Satellite observations and related clusters</p></div><button className="panel-action" onClick={() => onPageChange("map")}>Open map <ArrowUpRight size={14} /></button></div>
+          <div className="panel-heading map-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><MapPinned size={16} /></span><h2>National situation map</h2></div><p>Algeria <span className="title-separator">·</span> Illustrative scenario locations</p></div><button className="panel-action" onClick={() => onPageChange("map")}>Open map <ArrowUpRight size={14} /></button></div>
           <MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} />
-          <div className="map-footer"><span><span className="legend-symbol legend-detection" />Observation</span><span><span className="legend-symbol legend-cluster" />Cluster extent</span><span><span className="legend-symbol legend-priority" />Higher investigation priority</span><span className="map-footer-right"><Database size={12} />VIIRS sample · illustrative</span></div>
+          <div className="map-footer"><span><span className="legend-symbol legend-detection" />Candidate event</span><span><span className="legend-symbol legend-cluster" />Illustrative cluster</span><span><span className="legend-symbol legend-priority" />Scenario area</span><span className="map-footer-right"><Database size={12} />Organizer / external feeds disconnected</span></div>
         </section>
         <section className="panel alerts-panel">
-          <div className="panel-heading alerts-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><AlertTriangle size={16} /></span><h2>Priority alerts</h2><span className="alert-total">03</span></div><p>Areas suggested for operator review</p></div><button className="icon-button subtle-button" aria-label="More alert options"><MoreHorizontal size={18} /></button></div>
-          <div className="alert-list">{alerts.map((item) => <AlertCard key={item.id} item={item} active={selectedAlert === item.id} onSelect={() => onAlertSelect(item)} onPlan={() => onPlanMission(item.region + " · " + item.cluster)} />)}</div>
-          <button className="text-link alert-list-link" onClick={() => onPageChange("priorities")}>Review priority analysis <ArrowUpRight size={14} /></button>
+          <div className="panel-heading alerts-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><AlertTriangle size={16} /></span><h2>Priority alerts</h2><span className="alert-total">04</span></div><p>Areas suggested for operator review</p></div><button className="icon-button subtle-button" aria-label="More alert options"><MoreHorizontal size={18} /></button></div>
+          <div className="alert-list">{alerts.map((item) => <AlertCard key={item.id} item={item} active={selectedAlert === item.id} onSelect={() => onAlertSelect(item)} onPlan={() => onPageChange("missions")} />)}</div>
+          <button className="text-link alert-list-link" onClick={() => onPageChange("priorities")}>Review alert history <ArrowUpRight size={14} /></button>
         </section>
       </div>
       <ChartRow />
       <div className="secondary-grid">
         <section className="panel detections-panel">
-          <div className="panel-heading table-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Satellite size={16} /></span><h2>Recent observations</h2><span className="table-count">08 sample rows</span></div><p>Raw satellite measurements · selected period</p></div><button className="text-link" onClick={() => onPageChange("detections")}>All detections <ArrowUpRight size={14} /></button></div>
+          <div className="panel-heading table-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Satellite size={16} /></span><h2>Recent observations</h2><span className="table-count">08 sample rows</span></div><p>Illustrative hotspot measurements · selected replay</p></div><button className="text-link" onClick={() => onPageChange("detections")}>All detections <ArrowUpRight size={14} /></button></div>
           <DetectionsTable rows={detections.slice(0, 5)} onSelect={onDetectionSelect} compact />
         </section>
         <section className="panel mission-preview-panel">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon violet-icon"><Plane size={16} /></span><h2>Reconnaissance</h2></div><p>Operational follow-up · simulated</p></div><button className="text-link" onClick={() => onPageChange("missions")}>View missions <ArrowUpRight size={14} /></button></div>
-          <div className="mission-preview-card"><div className="mission-preview-top"><span className="mission-state-dot" /><span className="mission-status">IN PROGRESS</span><span className="mission-id">MSN-014</span></div><h3>Eastern ridge reconnaissance</h3><div className="mission-target"><MapPin size={13} />Tizi Ouzou <span>·</span> CL-028</div><div className="mission-progress"><span style={{ width: "58%" }} /></div><div className="mission-preview-bottom"><span><Plane size={13} />UAV-03 · Atlas</span><span>58% simulated</span></div></div>
-          <button className="mission-create-inline" onClick={() => onPlanMission()}><Plus size={15} />Plan a reconnaissance mission</button>
+          <div className="mission-preview-card"><div className="mission-preview-top"><span className="mission-state-dot" /><span className="mission-status">SIMULATED · IN PROGRESS</span><span className="mission-id">DEMO-MSN-014</span></div><h3>Eastern ridge reconnaissance</h3><div className="mission-target"><MapPin size={13} />Tizi Ouzou <span>·</span> CL-028</div><div className="mission-progress"><span style={{ width: "58%" }} /></div><div className="mission-preview-bottom"><span><Plane size={13} />Atlas-Recon-X1</span><span>58% simulated</span></div></div>
+          <button className="mission-create-inline" onClick={() => onPageChange("missions")}><Plus size={15} />Open mission workflow</button>
         </section>
       </div>
       <div className="data-footnote"><AlertTriangle size={13} /><span>All values shown are illustrative UI sample data. Satellite observations indicate possible hotspots; they do not confirm a fire.</span></div>
@@ -441,7 +465,7 @@ function LiveMapPage({ focus, selectedDetection, onDetectionSelect }: { focus: C
   const [region, setRegion] = useState("Northern Algeria");
   return (
     <div className="page-content subpage-content">
-      <PageHeading eyebrow="MONITORING · GEOSPATIAL VIEW" title="Live map" description="Explore observations and clusters while keeping geographic context." right={<span className="sample-tag sample-tag-large">SAMPLE DATA · NOT LIVE</span>} />
+      <PageHeading eyebrow="COMMAND · GEOSPATIAL VIEW" title="National map" description="Explore illustrative candidate locations with geographic context." right={<span className="sample-tag sample-tag-large">SCENARIO DATA · NOT LIVE</span>} />
       <div className="filter-bar"><label className="search-control"><Search size={15} /><input placeholder="Search region or observation ID" /></label><select value={region} onChange={(e) => setRegion(e.target.value)}><option>Northern Algeria</option><option>All Algeria</option><option>Tell Atlas</option></select><button className="filter-pill"><Clock3 size={14} />Sample period <ChevronDown size={13} /></button><button className="filter-pill"><SlidersHorizontal size={14} />Confidence <ChevronDown size={13} /></button><button className="export-button"><Layers2 size={14} />Layers</button></div>
       <div className="full-map-layout"><section className="panel map-panel full-map-card"><div className="panel-heading map-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Map size={16} /></span><h2>{region}</h2><span className="sample-tag">8 DISPLAYED</span></div><p>Click an observation to inspect its satellite measurements</p></div><button className="icon-button subtle-button" aria-label="More map options"><MoreHorizontal size={18} /></button></div><MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} full /><div className="map-footer"><span><span className="legend-symbol legend-detection" />Observation</span><span><span className="legend-symbol legend-cluster" />Cluster extent</span><span><span className="legend-symbol legend-priority" />Priority area</span><span className="map-footer-right"><Navigation size={12} />Map attribution shown on map</span></div></section>
         <aside className="panel map-details-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Crosshair size={16} /></span><h2>Selected observation</h2></div><p>{selectedDetection || "Select a map marker"}</p></div></div>{selectedDetection ? <DetectionDetail item={detections.find((d) => d.id === selectedDetection) || detections[0]} /> : <div className="empty-detail"><span className="empty-detail-icon"><MapPin size={20} /></span><b>Choose a point on the map</b><p>Observation details will appear here while the map stays in view.</p></div>}<div className="map-detail-separator" /><div className="layer-summary"><div className="section-eyebrow">VISIBLE LAYERS</div><div><span className="layer-dot layer-orange" />Satellite observations <b>08</b></div><div><span className="layer-dot layer-cyan" />Related clusters <b>04</b></div><div><span className="layer-dot layer-red" />Priority zones <b>06</b></div></div></aside></div>
@@ -450,7 +474,7 @@ function LiveMapPage({ focus, selectedDetection, onDetectionSelect }: { focus: C
 }
 
 function DetectionDetail({ item }: { item: Detection }) {
-  return <div className="detection-detail"><div className="detail-region"><span className="detail-pulse" /><div><b>{item.region}</b><small>{item.id}</small></div><PriorityBadge level={item.priority} /></div><div className="detail-coordinate"><MapPin size={13} />{item.coordinate[0].toFixed(3)}° N, {item.coordinate[1].toFixed(3)}° E</div><div className="detail-measurements"><div><span>FRP</span><b>{item.frp.toFixed(1)} <small>MW</small></b></div><div><span>Bright TI4</span><b>{item.brightness.toFixed(1)} <small>K</small></b></div><div><span>Confidence</span><b>{item.confidence}</b></div><div><span>Satellite</span><b>{item.satellite}</b></div></div><div className="detail-time"><Clock3 size={13} />Acquired today at {item.acquired}<span>Sample</span></div><div className="detail-disclaimer">Satellite observation for investigation. This record is not a confirmed incident.</div></div>;
+  return <div className="detection-detail"><div className="detail-region"><span className="detail-pulse" /><div><b>{item.region}</b><small>{item.id}</small></div><PriorityBadge level={item.priority} /></div><div className="detail-coordinate"><MapPin size={13} />{item.coordinate[0].toFixed(3)}° N, {item.coordinate[1].toFixed(3)}° E</div><div className="detail-measurements"><div><span>FRP</span><b>{item.frp.toFixed(1)} <small>MW</small></b></div><div><span>Bright TI4</span><b>{item.brightness.toFixed(1)} <small>K</small></b></div><div><span>Confidence</span><b>{item.confidence}</b></div><div><span>Input source</span><b>{item.satellite}</b></div></div><div className="detail-time"><Clock3 size={13} />Replay time {item.acquired}<span>Illustrative</span></div><div className="detail-disclaimer">Illustrative observation for investigation. This record is not a confirmed incident.</div></div>;
 }
 
 function DetectionsPage({ onSelect }: { onSelect: (item: Detection) => void }) {
@@ -460,20 +484,138 @@ function DetectionsPage({ onSelect }: { onSelect: (item: Detection) => void }) {
     const matchQuery = (item.id + " " + item.region + " " + item.satellite).toLowerCase().includes(query.toLowerCase());
     return matchQuery && (priorityFilter === "All priorities" || item.priority === priorityFilter);
   }), [query, priorityFilter]);
-  return <div className="page-content subpage-content"><PageHeading eyebrow="MONITORING · RAW OBSERVATIONS" title="Detections" description="Inspect satellite measurements separately from analytical interpretation." right={<span className="sample-tag sample-tag-large">ILLUSTRATIVE SAMPLE</span>} /><div className="panel detections-full-panel"><div className="table-toolbar"><label className="search-control"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by ID, location, satellite" /></label><select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}><option>All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><button className="filter-pill"><Filter size={14} />More filters</button><span className="table-result-count">{visible.length} of {detections.length} sample records</span></div><DetectionsTable rows={visible} onSelect={onSelect} /><div className="table-bottom-note"><Database size={13} />Showing sample observations only. Connect the VIIRS dataset to populate this view.</div></div></div>;
+  return <div className="page-content subpage-content"><PageHeading eyebrow="INTELLIGENCE · OBSERVATION INPUTS" title="Scenario observations" description="Inspect illustrative measurements separately from candidate incident analysis." right={<span className="sample-tag sample-tag-large">SYNTHETIC DEMO</span>} /><div className="panel detections-full-panel"><div className="table-toolbar"><label className="search-control"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by ID, location, scenario source" /></label><select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}><option>All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><button className="filter-pill"><Filter size={14} />More filters</button><span className="table-result-count">{visible.length} of {detections.length} scenario records</span></div><DetectionsTable rows={visible} onSelect={onSelect} /><div className="table-bottom-note"><Database size={13} />Organizer observations and external satellite feeds are not connected. These values are illustrative only.</div></div></div>;
 }
 
 function ClustersPage({ focus, onSelectCluster, selectedCluster }: { focus: Coordinate | null; onSelectCluster: (cluster: typeof clusterData[number]) => void; selectedCluster: string }) {
   const active = clusterData.find((item) => item.id === selectedCluster) || clusterData[0];
-  return <div className="page-content subpage-content"><PageHeading eyebrow="ANALYSIS · SPATIAL GROUPING" title="Detection clusters" description="Groups of geographically related observations for operator review." right={<span className="sample-tag sample-tag-large">DBSCAN · SAMPLE OUTPUT</span>} /><div className="cluster-page-grid"><section className="panel cluster-list-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Layers2 size={16} /></span><h2>Potential groups</h2></div><p>Clusters are not confirmed fire incidents</p></div><span className="alert-total">04</span></div><div className="cluster-list">{clusterData.map((item) => <button key={item.id} className={"cluster-list-item " + (selectedCluster === item.id ? "cluster-list-active" : "")} onClick={() => onSelectCluster(item)}><div className="cluster-list-top"><span className="cluster-id"><span className="cluster-small-dot" style={{ background: priorityColors[item.priority] }} />{item.id}</span><PriorityBadge level={item.priority} /></div><strong>{item.region}</strong><div className="cluster-list-meta"><span><CircleDot size={12} />{item.count} detections</span><span>{item.period}</span></div></button>)}</div></section><div className="cluster-detail-column"><section className="panel map-panel cluster-map-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><MapPinned size={16} /></span><h2>{active.region} cluster</h2><span className="sample-tag">{active.id}</span></div><p>Geographic context · illustrative map points</p></div></div><MapPanel focus={focus || active.coordinate} selectedDetection={null} onDetectionSelect={() => {}} /></section><section className="panel cluster-stats-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Activity size={16} /></span><h2>Cluster summary</h2></div><p>{active.id} · derived sample statistics</p></div><PriorityBadge level={active.priority} /></div><div className="cluster-stat-grid"><div><span>Observations</span><b>{active.count}</b></div><div><span>Geographic extent</span><b>{active.extent}</b></div><div><span>Observation window</span><b>{active.period}</b></div><div><span>Average FRP</span><b>{active.avgFrp} <small>MW</small></b></div><div><span>Density</span><b>{active.density}</b></div><div><span>Center</span><b>{active.coordinate[0].toFixed(3)}° N, {active.coordinate[1].toFixed(3)}° E</b></div></div><div className="cluster-explainer"><CircleDot size={14} /><span>This group summarizes related satellite observations. It does not confirm one fire or determine its severity.</span></div></section></div></div></div>;
+  const scores = active.id === "CL-028" ? [72, 38, 12, 19] : active.id === "CL-024" ? [64, 43, 10, 34] : [49, 46, 14, 41];
+  const hypotheses = [
+    { name: "Potential wildfire", evidence: "Persistence + nearby thermal observations" },
+    { name: "Agricultural burn", evidence: "Land use / permit context unavailable" },
+    { name: "Persistent industrial heat", evidence: "Facility context unavailable" },
+    { name: "Isolated anomaly", evidence: "Short observation history" },
+  ];
+  return <div className="page-content subpage-content"><PageHeading eyebrow="P01 · FIREFINGERPRINT" title="Incident intelligence" description="Review candidate incidents, spatial grouping and four independent hypotheses." right={<span className="sample-tag sample-tag-large">ILLUSTRATIVE RULE OUTPUT</span>} /><div className="cluster-page-grid"><section className="panel cluster-list-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Layers2 size={16} /></span><h2>Candidate incidents</h2></div><p>Potential events · not confirmed fires</p></div><span className="alert-total">04</span></div><div className="cluster-list">{clusterData.map((item) => <button key={item.id} className={"cluster-list-item " + (selectedCluster === item.id ? "cluster-list-active" : "")} onClick={() => onSelectCluster(item)}><div className="cluster-list-top"><span className="cluster-id"><span className="cluster-small-dot" style={{ background: priorityColors[item.priority] }} />{item.id}</span><PriorityBadge level={item.priority} /></div><strong>{item.region}</strong><div className="cluster-list-meta"><span><CircleDot size={12} />{item.count} observations</span><span>{item.period}</span></div></button>)}</div></section><div className="cluster-detail-column"><section className="panel map-panel cluster-map-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><MapPinned size={16} /></span><h2>{active.region}</h2><span className="sample-tag">{active.id}</span></div><p>Scenario location · schematic map</p></div></div><MapPanel focus={focus || active.coordinate} selectedDetection={null} onDetectionSelect={() => {}} /></section><section className="panel cluster-stats-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Activity size={16} /></span><h2>Hypothesis assessment</h2></div><p>Four explainable signals · calibration and reference data unavailable</p></div><PriorityBadge level={active.priority} /></div><div className="cluster-stat-grid"><div><span>Observations</span><b>{active.count} <small>sample</small></b></div><div><span>Extent</span><b>{active.extent} <small>demo</small></b></div><div><span>Observation window</span><b>{active.period}</b></div><div><span>Mean FRP</span><b>{active.avgFrp} <small>MW · sample</small></b></div></div><div className="hypothesis-list">{hypotheses.map((item, i) => <div className="hypothesis-row" key={item.name}><div className="hypothesis-label"><b>{item.name}</b><small>{item.evidence}</small></div><div className="hypothesis-track"><i style={{ width: scores[i] + "%" }} /></div><strong>{scores[i]}<small>/100</small></strong></div>)}</div><div className="cluster-explainer"><AlertTriangle size={14} /><span>Rule scores are a reproducible demo only, not calibrated probabilities. Missing context is unknown, not evidence of no fire.</span></div></section></div></div></div>;
 }
 
-function PrioritiesPage({ focus, selectedDetection, onDetectionSelect, onAlertSelect, selectedAlert }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void; onAlertSelect: (item: AlertItem) => void; selectedAlert: string | null }) {
-  return <div className="page-content subpage-content"><PageHeading eyebrow="INTELLIGENCE · OPERATOR REVIEW" title="Priority analysis" description="See which areas are suggested for attention and the factors behind each assessment." right={<span className="sample-tag sample-tag-large">EXPLAINABLE SAMPLE SCORE</span>} /><div className="priority-summary-grid"><article className="priority-summary-card"><span className="summary-level summary-critical">Critical</span><b>01</b><small>Sample priority area</small></article><article className="priority-summary-card"><span className="summary-level summary-high">High</span><b>02</b><small>Sample priority areas</small></article><article className="priority-summary-card"><span className="summary-level summary-medium">Medium</span><b>03</b><small>Sample priority areas</small></article><article className="priority-summary-card"><span className="summary-level summary-low">Low</span><b>04</b><small>Sample priority areas</small></article></div><div className="priority-page-grid"><section className="panel map-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Target size={16} /></span><h2>Areas for review</h2></div><p>Priority overlays and related satellite observations</p></div></div><MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} /></section><section className="panel priority-explainer-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><SlidersHorizontal size={16} /></span><h2>Why these areas?</h2></div><p>Illustrative contributing factors</p></div></div><div className="factor-list"><div className="factor-item"><span className="factor-number">01</span><div><b>Observation concentration</b><p>More nearby detections can raise review priority.</p><div className="factor-meter"><span style={{ width: "76%" }} /></div></div><strong>High</strong></div><div className="factor-item"><span className="factor-number">02</span><div><b>Repeated observations</b><p>Recurrence across observation times adds context.</p><div className="factor-meter"><span style={{ width: "61%" }} /></div></div><strong>Medium</strong></div><div className="factor-item"><span className="factor-number">03</span><div><b>FRP and confidence</b><p>Measurements inform review; they are not fire severity.</p><div className="factor-meter"><span style={{ width: "68%" }} /></div></div><strong>Medium</strong></div></div><div className="priority-alerts-mini"><div className="section-eyebrow">PRIORITY AREAS</div>{alerts.map((item) => <button key={item.id} onClick={() => onAlertSelect(item)} className="priority-mini-row"><span className="priority-mini-dot" style={{ background: priorityColors[item.priority] }} /><span><b>{item.region}</b><small>{item.count} observations · {item.latest}</small></span><PriorityBadge level={item.priority} />{selectedAlert === item.id && <Check size={14} className="selected-check" />}</button>)}</div><p className="method-note"><AlertTriangle size={13} />Sample score only. Use “investigation priority” until the method is defined and validated against suitable reference data.</p></section></div></div>;
+function PrioritiesPage({ onAlertSelect, selectedAlert }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void; onAlertSelect: (item: AlertItem) => void; selectedAlert: string | null }) {
+  const triggers = ["ESCALATION", "THREAT", "NEW", "EXPANSION"];
+  return <div className="page-content subpage-content"><PageHeading eyebrow="P03 · ALERT BRAIN" title="Event alert history" description="Review deduplicated NEW, ESCALATION, EXPANSION, THREAT and URGENT triggers with evidence and prior state." right={<span className="sample-tag sample-tag-large">SCENARIO HISTORY</span>} /><div className="priority-summary-grid"><article className="priority-summary-card"><span className="summary-level summary-high">Escalation</span><b>01</b><small>Persistence changed</small></article><article className="priority-summary-card"><span className="summary-level summary-critical">Threat</span><b>01</b><small>Geofence intersection</small></article><article className="priority-summary-card"><span className="summary-level summary-medium">New</span><b>01</b><small>Candidate added</small></article><article className="priority-summary-card"><span className="summary-level summary-low">Urgent</span><b>—</b><small>ETI undetermined</small></article></div><div className="priority-page-grid"><section className="panel event-history-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Bell size={16} /></span><h2>Incident state timeline</h2></div><p>Identical unchanged state is suppressed; material changes remain in history.</p></div><span className="sample-tag">4 EVENTS</span></div>{alerts.map((item, index) => <article key={item.id} className="event-history-row"><div className="event-history-time"><span>{item.latest}</span><i /></div><div className="event-history-content"><div><PriorityBadge level={item.priority} /><span className="event-trigger">{triggers[index]}</span><span className="event-ref">{item.id} · {item.cluster}</span></div><h3>{item.region} <small>{item.municipality}</small></h3><p>{item.reason}</p><div className="event-state"><span>{index === 0 ? "Monitoring" : index === 1 ? "No intersection" : index === 2 ? "—" : "Previous area"}</span><ChevronRight size={13} /><b>{index === 0 ? "Persistent" : index === 1 ? "Threatened zone" : index === 2 ? "New candidate" : "Expanded area"}</b></div><button className="text-link" onClick={() => onAlertSelect(item)}>Focus this event <ArrowUpRight size={13} /></button></div></article>)}<div className="eti-unavailable"><AlertTriangle size={15} /><span><b>URGENT not generated.</b> Estimated time of impact is undetermined because validated forecast inputs are unavailable.</span></div></section><section className="panel bulletin-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><ShieldCheck size={16} /></span><h2>Authority review</h2></div><p>Draft output · not distributed</p></div><span className="draft-state">DRAFT</span></div><div className="authority-steps"><span>Candidate assessed</span><i /><b>Institutional review required</b><i /><span>Authority approval</span><i /><span>Existing public channels</span></div><div className="bulletin-preview"><small>SAMPLE BULLETIN · INTERNAL REVIEW</small><h3>Potential wildfire activity near {alerts[0].region}</h3><p>Illustrative scenario information requires location, source, time and affected area validation by the competent authority before publication.</p><div><AlertTriangle size={14} />No direct citizen, SMS or broadcast integration.</div></div><p className="method-note"><ShieldAlert size={14} />The platform prepares decision support. It does not issue evacuation orders or contact the public.</p></section></div></div>;
 }
 
+function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void }) {
+  const [horizon, setHorizon] = useState(3);
+  const active = detections.find((item) => item.id === selectedDetection) || detections[0];
+  const point = mapPositions[active.region] || { x: 58, y: 47 };
+  const scenarios: Record<number, { area: string; exposed: string }> = { 1: { area: "2.4", exposed: "No intersection" }, 3: { area: "5.7", exposed: "1 illustrative zone" }, 6: { area: "9.1", exposed: "2 illustrative zones" } };
+  return <div className="page-content subpage-content"><PageHeading eyebrow="P02 · FIREFUTURE" title="Fire spread scenarios" description="Compare 1, 3 and 6 hour directional scenarios with their inputs and uncertainty." right={<span className="sample-tag sample-tag-large">SIMULATED INPUTS</span>} />
+    <div className="scenario-banner"><Wind size={16} /><b>Wind assumption</b><span>NW · 24 km/h · scenario only</span><i />Terrain, land cover and validated geofences are unavailable.</div>
+    <div className="horizon-switch">{[1, 3, 6].map((hours) => <button key={hours} className={horizon === hours ? "horizon-active" : ""} onClick={() => setHorizon(hours)}>{hours} hour{hours > 1 ? "s" : ""}<small>scenario</small></button>)}</div>
+    <div className="forecast-layout"><section className="panel forecast-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Navigation size={16} /></span><h2>Directional scenario area</h2></div><p>{active.region} · illustrative projection · not a fire perimeter</p></div><span className="sample-tag">T+{horizon}H</span></div><div className="spread-map-wrap"><MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} /><span className={"spread-ring spread-ring-" + horizon} style={{ left: point.x + "%", top: point.y + "%" }}><b>{horizon}h</b></span></div><div className="map-footer"><span><span className="legend-symbol legend-detection" />Candidate location</span><span><span className="legend-symbol legend-priority" />Scenario area</span><span className="map-footer-right">Schematic geography · verify before use</span></div></section>
+      <aside className="forecast-side"><section className="panel forecast-result"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={16} /></span><h2>Scenario output</h2></div><p>Derived demonstration values</p></div></div><div className="forecast-area"><strong>{scenarios[horizon].area}</strong><span>km²</span><small>Illustrative spread area</small></div><div className="forecast-stat"><span>Protected-zone intersection</span><b>{scenarios[horizon].exposed}</b></div><div className="forecast-stat"><span>Estimated time of impact</span><b className="unknown-state">Undetermined</b></div><div className="forecast-stat"><span>Scenario uncertainty</span><b>High · inputs incomplete</b></div></section><section className="panel forecast-inputs"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Database size={16} /></span><h2>Input status</h2></div></div></div><div className="input-status-row"><span>Wind</span><b>Simulated · 24 km/h NW</b></div><div className="input-status-row"><span>Terrain / land cover</span><b>Unavailable</b></div><div className="input-status-row"><span>Geofence layer</span><b>Illustrative only</b></div><div className="input-status-row"><span>Data freshness</span><b>Replay timeline</b></div><div className="forecast-caution"><AlertTriangle size={14} />ETI stays undetermined when inputs are insufficient. Direction and reach are not guaranteed.</div></section></aside></div>
+  </div>;
+}
+
+function MissionFeasibility() {
+  const [crosswindLimit, setCrosswindLimit] = useState(30);
+  const target: Coordinate = [36.712, 4.052];
+  const rows = [
+    { id: "DEPOT-TIZI", name: "Tizi candidate", coord: [36.7118, 4.0459] as Coordinate },
+    { id: "DEPOT-TARF", name: "El Tarf candidate", coord: [36.7672, 8.3138] as Coordinate },
+  ].map((depot) => {
+    const distance = distanceKm(depot.coord, target);
+    const bearing = routeBearing(depot.coord, target);
+    const along = 24 * Math.cos((135 - bearing) * Math.PI / 180);
+    const crosswind = Math.abs(24 * Math.sin((135 - bearing) * Math.PI / 180));
+    const outbound = distance / Math.max(18, 65 + along) * 60;
+    const returning = distance / Math.max(18, 65 - along) * 60;
+    const total = outbound + 12 + returning;
+    const reserve = Math.max(0, 100 - total / 55 * 100);
+    return { ...depot, distance, along, crosswind, outbound, returning, total, reserve, feasible: 24 <= 42 && crosswind <= crosswindLimit && reserve >= 20 };
+  });
+  const selected = rows[0];
+  return <div className="mission-module-grid"><div className="mission-main"><section className="panel mission-parameters"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Plane size={16} /></span><h2>Atlas-Recon-X1 · simulation profile</h2></div><p>Candidate incident: Tizi Ouzou · scenario coordinates</p></div><span className="sample-tag">P04 · DRONE GUARDIAN</span></div><div className="profile-metrics"><div><b>55 min</b><small>Maximum endurance</small></div><div><b>65 km/h</b><small>Cruise airspeed</small></div><div><b>450 m</b><small>Sensor swath</small></div><div><b>42 km/h</b><small>Maximum safe wind</small></div><div><b>20%</b><small>Mandatory RTB reserve</small></div></div><div className="crosswind-control"><label>Configured crosswind assumption <b>{crosswindLimit} km/h</b><input type="range" min="10" max="42" value={crosswindLimit} onChange={(event) => setCrosswindLimit(Number(event.target.value))} /></label><small>No manufacturer-certified crosswind limit is defined for this simulation profile.</small></div><div className="table-scroll"><table className="feasibility-table"><thead><tr><th>Candidate depot · unverified</th><th>Round trip</th><th>Outbound / inspect / return</th><th>Wind H / T / X</th><th>Reserve</th><th>Model result</th></tr></thead><tbody>{rows.map((row) => <tr key={row.id}><td><b>{row.name}</b><small>{row.id} · {row.coord[0].toFixed(4)}, {row.coord[1].toFixed(4)}</small></td><td>{(row.distance * 2).toFixed(1)} km</td><td>{row.outbound.toFixed(1)} / 12 / {row.returning.toFixed(1)} min</td><td>{Math.max(0,-row.along).toFixed(0)} / {Math.max(0,row.along).toFixed(0)} / {row.crosswind.toFixed(0)} km/h</td><td>{row.reserve.toFixed(0)}%</td><td><span className={row.feasible ? "model-go" : "model-no-go"}>{row.feasible ? "GO · model" : "NO-GO"}</span></td></tr>)}</tbody></table></div><div className="mission-assumption"><Wind size={15} />Wind scenario NW 24 km/h; outbound and return legs evaluated separately. Depot availability is unknown.</div></section>
+      <section className="panel certificate"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><ShieldCheck size={16} /></span><h2>Mission Feasibility Certificate</h2></div><p>Decision record · illustrative scenario</p></div><span className="certificate-state">{selected.feasible ? "CONDITIONAL" : "NO-GO"}</span></div><div className="certificate-grid"><div><small>Profile / version</small><b>Atlas-Recon-X1 / 1.0</b></div><div><small>Target / incident</small><b>Tizi Ouzou · SCN-DEMO-01</b></div><div><small>Depots evaluated</small><b>DEPOT-TIZI + DEPOT-TARF</b></div><div><small>Selected candidate</small><b>{selected.id} · unverified</b></div><div><small>Route distance</small><b>{(selected.distance * 2).toFixed(1)} km round trip</b></div><div><small>Outbound / inspection / return</small><b>{selected.outbound.toFixed(1)} / 12 / {selected.returning.toFixed(1)} min</b></div><div><small>Wind analysis · H / T / X</small><b>{Math.max(0,-selected.along).toFixed(0)} / {Math.max(0,selected.along).toFixed(0)} / {selected.crosswind.toFixed(0)} km/h</b></div><div><small>Energy / reserve remaining</small><b>{(100-selected.reserve).toFixed(0)}% used / {selected.reserve.toFixed(0)}% · minimum 20%</b></div><div><small>Constraints</small><b>Wind ≤42 · X-wind ≤{crosswindLimit} · reserve ≥20</b></div><div><small>Limitations</small><b>Weather simulated · depot authorization unknown</b></div></div><div className="human-review"><Shield size={15} /><span>Model feasibility is not flight authorization. Human review of weather, depot status, route and permissions is required.</span></div></section></div><aside className="panel mission-gate"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon violet-icon"><Route size={16} /></span><h2>Mission workflow</h2></div><p>P04 gates downstream actions</p></div></div><div className="gate-row"><Check size={14} /><span><b>Candidate selected</b><small>Scenario record</small></span></div><div className="gate-row gate-current"><CircleDot size={14} /><span><b>Feasibility checked</b><small>{selected.feasible ? "Model passes; depot unverified" : "No candidate passes"}</small></span></div><div className="gate-row"><CircleDot size={14} /><span><b>P05 route generated</b><small>Coverage tab</small></span></div><div className="gate-row"><CircleDot size={14} /><span><b>P06 simulation</b><small>Rule-first adaptation</small></span></div></aside></div>;
+}
+
+function MissionCoverage() {
+  const [overlap, setOverlap] = useState(20);
+  const spacing = Math.round(450 * (1 - overlap / 100));
+  const coverage = Math.min(97, 91 + Math.round(overlap / 5) * 0.5);
+  return <div className="mission-module-grid"><section className="panel coverage-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Route size={16} /></span><h2>Boustrophedon coverage path</h2></div><p>Repeatable lawnmower route · synthetic target polygon</p></div><span className="sample-tag">P05 · SMARTSWEEP</span></div><div className="coverage-art"><span className="coverage-target-label">Target polygon · 3.6 km² · demo</span><svg viewBox="0 0 760 360" role="img" aria-label="Illustrative Boustrophedon UAV coverage route"><path d="M105 65h540l-16 230H120z" className="coverage-target"/><path d="M142 82v190h65V82h65v190h65V82h65v190h65V82h65v190h65V82h66" className="coverage-route-line"/><circle cx="142" cy="82" r="7" className="coverage-start"/><circle cx="603" cy="82" r="7" className="coverage-end"/><text x="125" y="58">START</text><text x="586" y="58">END</text></svg><span className="coverage-replay-label">Deterministic preview · same inputs produce the same route</span></div><div className="overlap-control"><label>Side overlap <b>{overlap}%</b><input type="range" min="0" max="60" step="5" value={overlap} onChange={(event) => setOverlap(Number(event.target.value))} /></label><span>Spacing formula: S = W × (1 − overlap) = <b>{spacing} m</b></span></div></section><section className="panel coverage-stats"><div className="panel-heading"><div><div className="panel-title-row"><Activity size={16} /><h2>Coverage report</h2></div><p>Scenario estimates</p></div></div><div className="coverage-percent"><strong>{coverage}%</strong><span>planned coverage</span><i><b style={{ width: coverage + "%" }} /></i></div><div><span>Sensor swath</span><b>450 m</b></div><div><span>Overlap</span><b>{overlap}%</b></div><div><span>Line spacing</span><b>{spacing} m</b></div><div><span>Uncovered gaps</span><b>Illustrative estimate</b></div><div className="coverage-note"><AlertTriangle size={14} />Terrain, no-fly zones and operational clearance are unavailable.</div></section></div>;
+}
+
+function MissionAutopilot() {
+  const [windShift, setWindShift] = useState(false);
+  const [incidentExpansion, setIncidentExpansion] = useState(false);
+  const [step, setStep] = useState(0);
+  const blocked = windShift;
+  const adviceClass = windShift ? "advice-danger" : incidentExpansion ? "advice-review" : "";
+
+  return (
+    <div className="mission-module-grid">
+      <section className="panel telemetry-panel">
+        <div className="panel-heading">
+          <div>
+            <div className="panel-title-row"><Activity size={16} /><h2>Mission telemetry</h2></div>
+            <p>Deterministic simulation · no physical aircraft connection</p>
+          </div>
+          <span className="sample-tag">P06 · AUTOPILOT</span>
+        </div>
+        <div className="telemetry-grid">
+          <div><small>Mission phase</small><b>{windShift ? "Return to base" : incidentExpansion ? "Route replan" : step ? "Survey pass" : "Ready"}</b></div>
+          <div><small>Position</small><b>Scenario replay</b></div>
+          <div><small>Speed</small><b>{windShift ? "—" : step || incidentExpansion ? "61 km/h" : "0 km/h"}</b></div>
+          <div><small>Battery</small><b>{windShift ? "76%" : incidentExpansion ? "78%" : step ? "83%" : "100%"}</b></div>
+          <div><small>Wind</small><b className={windShift ? "danger-text" : "blue-text"}>{windShift ? "46 km/h" : "24 km/h"}</b></div>
+          <div><small>Coverage state</small><b>{windShift ? "Paused" : incidentExpansion ? "Route regenerated" : step ? "18%" : "0%"}</b></div>
+        </div>
+        <div className={"autopilot-advice " + adviceClass}>
+          <ShieldCheck size={17} />
+          <span>
+            <small>RULE-FIRST RECOMMENDATION</small>
+            <b>{windShift ? "Return to base" : incidentExpansion ? "Replan · operator review" : "Continue within configured limits"}</b>
+            <p>{windShift
+              ? "Wind is above the 42 km/h profile limit. P04 reassessment fails; the safety rule blocks continuation."
+              : incidentExpansion
+                ? "Material incident growth triggered P04 reassessment. The scenario remains feasible, so P05 regenerated the coverage route; depot status is still unverified."
+                : "No material change in this replay. Preserve the return reserve and reassess when conditions change."}</p>
+          </span>
+        </div>
+        <div className="autopilot-actions">
+          <button className="primary-button" onClick={() => setStep((value) => value + 1)} disabled={blocked}><Play size={14} />Advance replay step</button>
+          <button className="secondary-button" onClick={() => { setIncidentExpansion(false); setWindShift((value) => !value); }}><Wind size={14} />{windShift ? "Clear wind shift" : "Simulate wind shift"}</button>
+          <button className="secondary-button" onClick={() => { setWindShift(false); setIncidentExpansion((value) => !value); }}><Layers2 size={14} />{incidentExpansion ? "Clear expansion" : "Simulate incident expansion"}</button>
+          <button className="secondary-button" onClick={() => { setStep(0); setWindShift(false); setIncidentExpansion(false); }}><RefreshCw size={14} />Reset</button>
+        </div>
+      </section>
+      <section className="panel adaptation-log">
+        <div className="panel-heading">
+          <div>
+            <div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Layers2 size={16} /></span><h2>Adaptation audit log</h2></div>
+            <p>Trigger · state change · decision · explanation</p>
+          </div>
+        </div>
+        <div className="audit-item"><time>T+00:00</time><b>Simulation monitoring started</b><p>Watching mission phase, position, battery, wind and incident updates.</p></div>
+        {step > 0 && !blocked && <div className="audit-item"><time>T+00:04</time><b>Telemetry step advanced</b><p>Position, speed, battery and coverage progress updated deterministically.</p><span>Continue · reserve protected</span></div>}
+        {incidentExpansion && <>
+          <div className="audit-item"><time>T+00:09</time><b>Incident extent changed · material update</b><p>P06 requested a P04 feasibility reassessment for the expanded scenario target.</p></div>
+          <div className="audit-item"><time>T+00:09</time><b>P04 reassessment · feasible with conditions</b><p>The modeled mission still meets endurance and reserve checks. Depot availability remains unverified.</p><span>CONDITIONAL · operator review</span></div>
+          <div className="audit-item"><time>T+00:10</time><b>P05 coverage route regenerated</b><p>The deterministic coverage path was recalculated for the changed target; gaps remain scenario estimates.</p><span>REPLAN · route changed</span></div>
+        </>}
+        {windShift && <>
+          <div className="audit-item audit-alert"><time>T+00:12</time><b>Wind threshold crossed · 46 km/h</b><p>P06 requested P04 feasibility reassessment. The 42 km/h profile limit is exceeded.</p><span>NO-GO · hard constraint</span></div>
+          <div className="audit-item audit-alert"><time>T+00:12</time><b>Return-to-base recommendation</b><p>P04 blocks continuation. P05 route regeneration is skipped because the mission is infeasible.</p><span>Return · reserve protected</span></div>
+        </>}
+        <div className="websocket-status"><Radio size={14} />Local replay only · no aircraft telemetry connection</div>
+      </section>
+    </div>
+  );
+}
 function MissionsPage({ missions, onPlan }: { missions: Mission[]; onPlan: () => void }) {
-  return <div className="page-content subpage-content"><PageHeading eyebrow="OPERATIONS · SIMULATED RECONNAISSANCE" title="UAV missions" description="Plan and track closer inspection of selected clusters and priority areas." right={<button className="primary-button" onClick={onPlan}><Plus size={15} />Create mission</button>} /><div className="mission-summary-grid"><div><span>Total missions</span><b>{String(missions.length).padStart(2, "0")}</b></div><div><span>Pending approval</span><b>{String(missions.filter((m) => m.status === "Pending").length).padStart(2, "0")}</b></div><div><span>In progress</span><b>{String(missions.filter((m) => m.status === "In progress").length).padStart(2, "0")}</b></div><div><span>Completed</span><b>{String(missions.filter((m) => m.status === "Completed").length).padStart(2, "0")}</b></div></div><section className="panel missions-list-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon violet-icon"><Plane size={16} /></span><h2>Mission queue</h2></div><p>Status and reconnaissance planning details</p></div><button className="filter-pill"><Filter size={14} />All statuses <ChevronDown size={13} /></button></div><div className="missions-table-wrap"><table className="missions-table"><thead><tr><th>MISSION</th><th>TARGET AREA</th><th>RESOURCE</th><th>PLANNED TIME</th><th>OBJECTIVE</th><th>STATUS</th></tr></thead><tbody>{missions.map((mission) => <tr key={mission.id}><td><span className="mission-table-name"><span className="mission-table-icon"><Plane size={14} /></span><span><b>{mission.name}</b><small>{mission.id}</small></span></span></td><td>{mission.target}</td><td>{mission.asset}</td><td>{mission.planned}</td><td>{mission.objective}</td><td><span className={"mission-state state-" + mission.status.toLowerCase().replace(" ", "-")}><span />{mission.status}</span></td></tr>)}</tbody></table></div><div className="sim-notice missions-notice"><Plane size={16} /><span><strong>Simulation only</strong> Mission statuses and telemetry are local design-preview data. This interface does not connect to or control UAV hardware.</span></div></section></div>;
+  const [tab, setTab] = useState<"P04" | "P05" | "P06">("P04");
+  return <div className="page-content subpage-content"><PageHeading eyebrow="OPERATIONS · SIMULATION ONLY" title="UAV mission workflow" description="Feasibility gates coverage planning and simulated flight adaptation." right={<span className="sample-tag sample-tag-large">NOT A FLIGHT AUTHORIZATION</span>} /><div className="module-tabs">{[{ id: "P04" as const, title: "Feasibility", detail: "Drone Guardian" }, { id: "P05" as const, title: "Coverage route", detail: "SmartSweep" }, { id: "P06" as const, title: "Adaptation", detail: "Mission Autopilot" }].map((item) => <button key={item.id} className={tab === item.id ? "module-tab module-tab-active" : "module-tab"} onClick={() => setTab(item.id)}><small>{item.id}</small><b>{item.title}</b><span>{item.detail}</span></button>)}</div>{tab === "P04" && <MissionFeasibility />}{tab === "P05" && <MissionCoverage />}{tab === "P06" && <MissionAutopilot />}<section className="panel mission-history"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Plane size={16} /></span><h2>Local mission queue</h2><span className="sample-tag">{missions.length} DEMO RECORDS</span></div><p>Scenario records only · no UAV dispatch or hardware control</p></div><button className="text-link" onClick={onPlan}>Add planning note <ArrowUpRight size={14} /></button></div><div className="missions-table-wrap"><table className="missions-table"><thead><tr><th>Scenario mission</th><th>Target</th><th>Profile</th><th>Objective</th><th>State</th></tr></thead><tbody>{missions.map((mission) => <tr key={mission.id}><td>{mission.name}<small>{mission.id}</small></td><td>{mission.target}</td><td>Atlas-Recon-X1</td><td>{mission.objective}</td><td>SIMULATED · {mission.status.toUpperCase()}</td></tr>)}</tbody></table></div></section></div>;
 }
 
 export default function App() {
@@ -523,12 +665,13 @@ export default function App() {
     <div className="app-shell">
       <Sidebar active={activePage} onChange={setActivePage} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className="main-column">
-        <HeaderBar page={activePage} onMenu={() => setMobileOpen(true)} onNewMission={() => openMission()} />
+        <HeaderBar page={activePage} onMenu={() => setMobileOpen(true)} onNewMission={() => setActivePage("missions")} />
         <main>
-          {activePage === "overview" && <OverviewPage focus={focus} selectedDetection={selectedDetection} selectedAlert={selectedAlert} onDetectionSelect={selectDetection} onAlertSelect={selectAlert} onPlanMission={openMission} onPageChange={setActivePage} />}
+          {activePage === "overview" && <OverviewPage focus={focus} selectedDetection={selectedDetection} selectedAlert={selectedAlert} onDetectionSelect={selectDetection} onAlertSelect={selectAlert} onPageChange={setActivePage} />}
           {activePage === "map" && <LiveMapPage focus={focus} selectedDetection={selectedDetection} onDetectionSelect={selectDetection} />}
           {activePage === "detections" && <DetectionsPage onSelect={(item) => { selectDetection(item); setActivePage("map"); }} />}
           {activePage === "clusters" && <ClustersPage focus={focus} onSelectCluster={selectCluster} selectedCluster={selectedCluster} />}
+          {activePage === "spread" && <SpreadPage focus={focus} selectedDetection={selectedDetection} onDetectionSelect={selectDetection} />}
           {activePage === "priorities" && <PrioritiesPage focus={focus} selectedDetection={selectedDetection} onDetectionSelect={selectDetection} onAlertSelect={selectAlert} selectedAlert={selectedAlert} />}
           {activePage === "missions" && <MissionsPage missions={missions} onPlan={() => openMission()} />}
         </main>
