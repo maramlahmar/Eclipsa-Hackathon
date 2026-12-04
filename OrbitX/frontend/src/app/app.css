@@ -1574,7 +1574,8 @@ th, td { padding: 10px 12px !important; }
 [dir="rtl"] .sidebar { inset: 0 0 0 auto; border-right: 0; border-left: 1px solid rgba(101, 137, 168, .15); }
 [dir="rtl"] .main-column { margin-left: 0; margin-right: 252px; width: auto; min-width: 0; }
 [dir="rtl"] .topbar { direction: rtl; }
-[dir="rtl"] .topbar-left, [dir="rtl"] .topbar-controls, [dir="rtl"] .breadcrumb, [dir="rtl"] .workspace-selector, [dir="rtl"] .nav-item, [dir="rtl"] .panel-title-row, [dir="rtl"] .map-legend span { flex-direction: row-reverse; }
+[dir="rtl"] .topbar-left, [dir="rtl"] .topbar-controls, [dir="rtl"] .breadcrumb, [dir="rtl"] .workspace-selector, [dir="rtl"] .panel-title-row, [dir="rtl"] .map-legend span { flex-direction: row-reverse; }
+[dir="rtl"] .nav-item { flex-direction: row; justify-content:center; }
 [dir="rtl"] .breadcrumb { justify-content: flex-start; }
 [dir="rtl"] .breadcrumb svg { transform: scaleX(-1); }
 [dir="rtl"] .brand-wrap { flex-direction: row-reverse; }
@@ -1589,5 +1590,11 @@ th, td { padding: 10px 12px !important; }
 /* legend/readability safeguards */
 .map-legend, .flight-map-legend { overflow-x:auto; overflow-y:hidden; white-space:nowrap; flex-wrap:nowrap; max-width:100%; }
 .map-legend > span, .flight-map-legend > span { flex:0 0 auto; white-space:nowrap; }
-.sidebar .nav-item span, .sidebar .workspace-selector b, .sidebar .workspace-selector small, .sidebar .system-status b, .sidebar .system-status small { white-space:normal; overflow:visible; text-overflow:clip; line-height:1.25; }
-.sidebar .nav-item { align-items:flex-start; min-height:40px; }
+.sidebar .workspace-selector b, .sidebar .workspace-selector small, .sidebar .system-status b, .sidebar .system-status small { white-space:normal; overflow:visible; text-overflow:clip; line-height:1.25; }
+
+/* Sidebar nav alignment */
+.nav-group-title { text-align:center; padding: 0 11px 8px; }
+.nav-item { justify-content:center; align-items:center; text-align:center; padding:0 12px; }
+.nav-item span { display:inline-block; white-space:nowrap; line-height:1.2; }
+.nav-item svg { flex:0 0 auto; }
+
