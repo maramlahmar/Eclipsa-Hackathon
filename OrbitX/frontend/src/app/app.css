@@ -1515,3 +1515,28 @@ th, td { padding: 10px 12px !important; }
 .cluster-link { min-width: 0 !important; max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; flex: 1 1 120px !important; }
 .alert-contact, .alert-plan { white-space: nowrap !important; flex: 0 0 auto !important; }
 .alert-id { white-space: nowrap; }
+
+
+/* Map legend only */
+.map-layer-switcher {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  max-width: calc(100% - 24px) !important;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+}
+.map-layer-switcher::-webkit-scrollbar { height: 4px; }
+.map-layer-switcher::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 4px; }
+.layer-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  min-width: max-content !important;
+}
+.layer-dot { flex: 0 0 auto !important; }
