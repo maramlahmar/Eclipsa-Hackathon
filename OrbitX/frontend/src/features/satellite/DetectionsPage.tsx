@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Database, Filter, Search } from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { DetectionsTable } from "../../components/incidents/DetectionsTable";
-import { detections as fallbackDetections } from "../incidents/scenarioData";
+import { fallbackDetections } from "../../services/data";
 import { api } from "../../services/api";
 import type { Detection, Priority } from "../../types";
 

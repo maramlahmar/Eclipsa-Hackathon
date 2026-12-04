@@ -5,7 +5,7 @@ import { MapPanel } from "../../components/map/MapPanel";
 import { FlightEventFeed } from "../../components/simulator/FlightEventFeed";
 import { mapPositions } from "../../components/map/mapLocations";
 import { assessCandidateDepots, UAV_SIMULATION_CONFIG } from "../uav/missionAssessment";
-import { clusterData, detections } from "../incidents/scenarioData";
+import { fallbackClusters as clusterData, fallbackDetections as detections } from "../../services/data";
 import type { Detection, MapRoute } from "../../types";
 import type { FlightEvent, MissionAssessmentRow } from "../uav/types";
 

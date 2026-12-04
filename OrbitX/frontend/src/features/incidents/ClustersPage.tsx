@@ -4,7 +4,7 @@ import { PageHeading } from "../../components/layout/PageHeading";
 import { api } from "../../services/api";
 import { PriorityBadge } from "../../components/incidents/PriorityBadge";
 import { MapPanel } from "../../components/map/MapPanel";
-import { clusterData, detections } from "./scenarioData";
+import { fallbackClusters as clusterData, fallbackDetections as detections } from "../../services/data";
 import { priorityColors, sortByPriority } from "./priority";
 import type { Coordinate, IncidentCluster } from "../../types";
 

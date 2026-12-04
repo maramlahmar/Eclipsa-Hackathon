@@ -3,7 +3,7 @@ import { ChevronDown, Clock3, Crosshair, Layers2, Map, MapPin, MoreHorizontal, N
 import { PageHeading } from "../../components/layout/PageHeading";
 import { DetectionDetail } from "../../components/incidents/DetectionDetail";
 import { MapPanel } from "../../components/map/MapPanel";
-import { clusterData, detections as fallbackDetections } from "../incidents/scenarioData";
+import { fallbackClusters as clusterData, fallbackDetections } from "../../services/data";
 import { api } from "../../services/api";
 import type { Coordinate, Detection, Priority } from "../../types";
 

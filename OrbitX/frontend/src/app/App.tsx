@@ -15,7 +15,7 @@ import { FlightReplayPage } from "../features/simulator/FlightReplayPage";
 import { AuthorityPage } from "../features/response/AuthorityPage";
 import { initialMissions } from "../features/uav/missionData";
 import { distanceKm } from "../features/uav/missionAssessment";
-import { detections } from "../features/incidents/scenarioData";
+import { fallbackDetections as detections } from "../services/data";
 import type { AlertItem, AppPage, Coordinate, Detection, IncidentCluster, Mission } from "../types";
 import "./app.css";
 

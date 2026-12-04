@@ -3,7 +3,7 @@ import { Activity, AlertTriangle, Database, Navigation, Play, Wind } from "lucid
 import { PageHeading } from "../../components/layout/PageHeading";
 import { HorizonSelector, type ForecastHorizon } from "../../components/forecasts/HorizonSelector";
 import { MapPanel } from "../../components/map/MapPanel";
-import { clusterData, detections as fallbackDetections } from "../incidents/scenarioData";
+import { fallbackClusters as clusterData, fallbackDetections } from "../../services/data";
 import { api } from "../../services/api";
 import { loadDetections } from "../../services/data";
 import type { Coordinate, Detection } from "../../types";

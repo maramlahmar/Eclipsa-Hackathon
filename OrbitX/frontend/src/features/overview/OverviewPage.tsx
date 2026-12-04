@@ -6,7 +6,7 @@ import { MapPanel } from "../../components/map/MapPanel";
 import { MetricCard } from "../../components/dashboard/MetricCard";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { sortByPriority } from "../incidents/priority";
-import { alerts, clusterData, detections } from "../incidents/scenarioData";
+import { fallbackAlerts as alerts, fallbackClusters as clusterData, fallbackDetections as detections } from "../../services/data";
 import { OverviewCharts } from "./OverviewCharts";
 import type { AlertItem, AppPage, Detection, Mission, Priority } from "../../types";
 

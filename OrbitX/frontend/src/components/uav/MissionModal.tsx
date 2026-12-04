@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Plane, Plus, X } from "lucide-react";
-import { clusterData } from "../../features/incidents/scenarioData";
+import { fallbackClusters as clusterData } from "../../services/data";
 import type { Mission } from "../../types";
 
 export function MissionModal({ onClose, onCreate, initialTarget }: { onClose: () => void; onCreate: (mission: Mission) => void; initialTarget?: string }) {

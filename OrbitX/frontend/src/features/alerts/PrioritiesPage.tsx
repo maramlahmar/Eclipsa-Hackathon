@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AlertTriangle, ArrowUpRight, Bell, ChevronRight, ShieldAlert, ShieldCheck } from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { PriorityBadge } from "../../components/incidents/PriorityBadge";
-import { alerts as fallbackAlerts } from "../incidents/scenarioData";
+import { fallbackAlerts } from "../../services/data";
 import { api } from "../../services/api";
 import type { AlertItem } from "../../types";
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, ArrowUpRight, BellRing, Check, ChevronRight, Clock3, MessageSquare, ShieldAlert, ShieldCheck } from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
-import { alerts } from "../incidents/scenarioData";
+import { fallbackAlerts as alerts } from "../../services/data";
 import type { AlertItem, NotificationState, PublicWarningState } from "../../types";
 import { demonstrationAuthorities } from "./authorityData";
 
