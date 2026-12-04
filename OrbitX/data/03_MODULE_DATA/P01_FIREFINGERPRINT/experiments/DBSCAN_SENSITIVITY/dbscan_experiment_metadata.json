@@ -1,0 +1,137 @@
+{
+  "experiment": "P01_FIREFINGERPRINT_DBSCAN_SENSITIVITY",
+  "generated_at_utc": "2026-12-04T09:03:32Z",
+  "input_dataset_path": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\firms_thermal_detections_normalized.csv",
+  "input_sha256": "5ba0a1168c4ed0f12d414749992e48d99d2529e1c99686be69dae6c3a24ded0d",
+  "software_versions": {
+    "python": "3.14.7",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1",
+    "dbscan_implementation": "pure_numpy_haversine_dbscan (sklearn DBSCAN unavailable in runtime)"
+  },
+  "earth_radius_km": 6371.0088,
+  "distance_metric": {
+    "name": "haversine",
+    "coordinate_order": "[latitude_radians, longitude_radians]",
+    "eps_conversion": "eps_rad = eps_km / earth_radius_km",
+    "note": "Euclidean distance on lat/lon degrees is never used."
+  },
+  "parameters": {
+    "eps_km": [
+      2.0,
+      5.0,
+      10.0
+    ],
+    "min_samples": [
+      2,
+      3,
+      5
+    ],
+    "temporal_window_hours": [
+      1,
+      3,
+      6,
+      24
+    ],
+    "config_count": 36,
+    "config_ids": [
+      "eps2km_ms2_win1h",
+      "eps2km_ms2_win3h",
+      "eps2km_ms2_win6h",
+      "eps2km_ms2_win24h",
+      "eps2km_ms3_win1h",
+      "eps2km_ms3_win3h",
+      "eps2km_ms3_win6h",
+      "eps2km_ms3_win24h",
+      "eps2km_ms5_win1h",
+      "eps2km_ms5_win3h",
+      "eps2km_ms5_win6h",
+      "eps2km_ms5_win24h",
+      "eps5km_ms2_win1h",
+      "eps5km_ms2_win3h",
+      "eps5km_ms2_win6h",
+      "eps5km_ms2_win24h",
+      "eps5km_ms3_win1h",
+      "eps5km_ms3_win3h",
+      "eps5km_ms3_win6h",
+      "eps5km_ms3_win24h",
+      "eps5km_ms5_win1h",
+      "eps5km_ms5_win3h",
+      "eps5km_ms5_win6h",
+      "eps5km_ms5_win24h",
+      "eps10km_ms2_win1h",
+      "eps10km_ms2_win3h",
+      "eps10km_ms2_win6h",
+      "eps10km_ms2_win24h",
+      "eps10km_ms3_win1h",
+      "eps10km_ms3_win3h",
+      "eps10km_ms3_win6h",
+      "eps10km_ms3_win24h",
+      "eps10km_ms5_win1h",
+      "eps10km_ms5_win3h",
+      "eps10km_ms5_win6h",
+      "eps10km_ms5_win24h"
+    ]
+  },
+  "temporal_windows": {
+    "type": "fixed_non_overlapping_utc",
+    "anchor": "00:00:00Z",
+    "rule": "[window_start, window_start + window_hours) UTC; 24h means UTC calendar day",
+    "boundary_limitation": "Detections near temporal window boundaries may be separated; no cross-window cluster merging in this phase."
+  },
+  "duplicate_policy": {
+    "inspection": "All duplicate detection_id groups reinspected before clustering.",
+    "identical_payload_groups": 200,
+    "conflicting_payload_groups": 0,
+    "conflicting_detection_ids": [],
+    "canonical_selection": "lowest source_row_number; deterministic tie-break by source_row_number",
+    "source_preservation": "No source records deleted; traceability mapping preserves all original source_row_number references."
+  },
+  "observation_eligibility": {
+    "clustered_if": "valid finite geographic coordinates and parseable UTC timestamp",
+    "retained_with_flags": [
+      "investigation_required",
+      "missing_frp",
+      "negative_frp_sentinel",
+      "missing_confidence",
+      "low_confidence",
+      "UNKNOWN_satellite",
+      "missing_daynight",
+      "outside_algeria_reference_bbox"
+    ],
+    "excluded_from_spatial_clustering": [
+      "invalid_coordinates",
+      "invalid_timestamp"
+    ],
+    "excluded_recorded": true
+  },
+  "reference_bbox": [
+    -8.75,
+    18.9,
+    12.05,
+    37.15
+  ],
+  "reference_bbox_note": "The Algeria reference bbox is an approximate spatial sanity check only. It is not an official national boundary, and points outside it are kept as investigation-required observations.",
+  "observation_counts": {
+    "normalized_rows": 15200,
+    "canonical_observations": 15000,
+    "eligible_canonical_observations": 15000,
+    "excluded_canonical_observations": 0,
+    "investigation_required_canonical": 2616,
+    "outside_reference_bbox_canonical": 984,
+    "duplicate_groups": 200,
+    "identical_duplicate_groups": 200,
+    "conflicting_duplicate_groups": 0
+  },
+  "traceability_mapping_path": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_canonical_traceability.csv",
+  "output_files": {
+    "summary_csv": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_sensitivity_summary.csv",
+    "cluster_summary_csv": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_cluster_summary.csv",
+    "assignments_csv": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_assignments.csv",
+    "metadata_json": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_experiment_metadata.json",
+    "report_md": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\DBSCAN_SENSITIVITY_REPORT.md",
+    "traceability_csv": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_canonical_traceability.csv",
+    "duplicate_inspection_csv": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_duplicate_inspection.csv"
+  }
+}

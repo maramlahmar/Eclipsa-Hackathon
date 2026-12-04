@@ -1,0 +1,90 @@
+{
+  "phase1_phase2_sha256": {
+    "normalized_csv": "5ba0a1168c4ed0f12d414749992e48d99d2529e1c99686be69dae6c3a24ded0d",
+    "dbscan_assignments": "febffbfda5f6f9bc603b94fa8c2843762736188f29b03bd839aa78e89835b930",
+    "dbscan_cluster_summary": "e8d54d392c487f946ed426caf551dd6680acf8b81ddbe228768435892ba04a83",
+    "dbscan_experiment_metadata": "c2cbb443c4c5eb4043e1722e74179f003f7b0f016830434869d2b6eca38bceb9"
+  },
+  "phase1_phase2_matches_closeout": {
+    "normalized_csv": true,
+    "dbscan_assignments": true,
+    "dbscan_cluster_summary": true,
+    "dbscan_experiment_metadata": true
+  },
+  "phase3_input_sha256_before": {
+    "temporal_event_summaries.csv": "a7f8a3e05c5c1b024eb09d3f50f5cbf723931481dd8eb47c125ee655b61e0903",
+    "temporal_cluster_nodes.csv": "a8fa137895daf9e77947e734ca7104fcb67686bb18b0bd04ee5f7d9d2b0d7436",
+    "temporal_observation_membership.csv": "667ee6bd5f5e5c05a4d58725ae26b75d3bc3556e0a3efa25a062f3a3e4f8e604",
+    "temporal_noise_observations.csv": "5d63e96a875c7db09cb66d8855990248e3679b3e6930d1741aa40cf40c425ac8",
+    "temporal_event_windows.csv": "200d7529763981903b4756f8e240c3a89c64e593de0c1d943b405475e6a56045",
+    "phase3_input_integrity.json": "f1c7540a61dd1c0a7af728039fb5c8b33e906acab2b9f0f4f439a746d10120d7"
+  },
+  "phase3_input_sha256_after": {
+    "temporal_event_summaries.csv": "a7f8a3e05c5c1b024eb09d3f50f5cbf723931481dd8eb47c125ee655b61e0903",
+    "temporal_cluster_nodes.csv": "a8fa137895daf9e77947e734ca7104fcb67686bb18b0bd04ee5f7d9d2b0d7436",
+    "temporal_observation_membership.csv": "667ee6bd5f5e5c05a4d58725ae26b75d3bc3556e0a3efa25a062f3a3e4f8e604",
+    "temporal_noise_observations.csv": "5d63e96a875c7db09cb66d8855990248e3679b3e6930d1741aa40cf40c425ac8",
+    "temporal_event_windows.csv": "200d7529763981903b4756f8e240c3a89c64e593de0c1d943b405475e6a56045",
+    "phase3_input_integrity.json": "f1c7540a61dd1c0a7af728039fb5c8b33e906acab2b9f0f4f439a746d10120d7"
+  },
+  "phase3_inputs_unchanged_during_run": true,
+  "all_protected_inputs_unchanged": true,
+  "geofabrik_context": {
+    "path": "data\\02_PROCESSED_DATA\\GEOSPATIAL\\algeria_geofabrik_processed.gpkg",
+    "file_size_bytes": 451813376,
+    "metadata_path": "data\\02_PROCESSED_DATA\\GEOSPATIAL\\algeria_geofabrik_processed.metadata.json",
+    "source": "Geofabrik GmbH",
+    "documented_input_sha256": "b1e3087a55f6018e7771dd005c28eea954cc01655addfa607f26520386667017",
+    "layers_used": [
+      "forests",
+      "landuse",
+      "settlements"
+    ],
+    "layer_coverage_wgs84": {
+      "forests": {
+        "features": 22466,
+        "bounds_lon_lat": [
+          -8.732286,
+          19.542122,
+          9.921832,
+          37.088883
+        ]
+      },
+      "landuse": {
+        "features": 106130,
+        "bounds_lon_lat": [
+          -8.696033,
+          19.141519,
+          11.493086,
+          37.085828
+        ]
+      },
+      "settlements": {
+        "features": 17330,
+        "bounds_lon_lat": [
+          -8.677829,
+          19.16667,
+          11.851152,
+          37.082161
+        ]
+      }
+    },
+    "coverage_note": "Bounds show the observed extent, not complete national coverage; missing features remain unknown."
+  },
+  "eonet_context": {
+    "path": "data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\eonet_curated_events_normalized.json",
+    "events": 5000,
+    "curated_or_simulated": true,
+    "geometry_date_range_utc": [
+      "2026-11-27 00:00:00+00:00",
+      "2026-12-01 00:00:00+00:00"
+    ]
+  },
+  "normalized_thermal": {
+    "rows": 15200,
+    "observation_date_range_utc": [
+      "2026-11-26 23:07:30+00:00",
+      "2026-11-30 23:59:56+00:00"
+    ]
+  }
+}

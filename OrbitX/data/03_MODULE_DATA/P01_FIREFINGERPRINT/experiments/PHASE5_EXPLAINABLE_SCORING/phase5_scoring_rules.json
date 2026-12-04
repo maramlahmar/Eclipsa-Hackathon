@@ -1,0 +1,185 @@
+{
+  "scale": {
+    "minimum": 0,
+    "maximum": 100,
+    "label": "experimental heuristic evidence points; not probability"
+  },
+  "source_reliability": {
+    "phase1_phase3_validated_observations": 0.75,
+    "phase3_temporal_summaries": 0.75,
+    "phase4_rule_assessment": 0.7,
+    "processed_osm_context": 0.55,
+    "curated_eonet_context": 0.2,
+    "missing_or_unavailable": 0.0
+  },
+  "rule_specs": {
+    "THERMAL-PERSISTENCE-001": {
+      "family": "thermal_activity",
+      "base_weight": 12,
+      "reliability_key": "phase3_temporal_summaries"
+    },
+    "THERMAL-FRP-001": {
+      "family": "thermal_activity",
+      "base_weight": 12,
+      "reliability_key": "phase1_phase3_validated_observations"
+    },
+    "CONTEXT-FOREST-NEAR-001": {
+      "family": "mapped_vegetation",
+      "base_weight": 20,
+      "reliability_key": "processed_osm_context"
+    },
+    "CONTEXT-AGRICULTURE-NEAR-001": {
+      "family": "mapped_agriculture",
+      "base_weight": 14,
+      "reliability_key": "processed_osm_context"
+    },
+    "CONTEXT-INDUSTRIAL-LANDUSE-NEAR-001": {
+      "family": "mapped_industry",
+      "base_weight": 14,
+      "reliability_key": "processed_osm_context"
+    },
+    "EONET-CURATED-WILDFIRE-001": {
+      "family": "curated_external_context",
+      "base_weight": 8,
+      "reliability_key": "curated_eonet_context"
+    },
+    "QUALITY-INVESTIGATION-001": {
+      "family": "quality_review",
+      "base_weight": 10,
+      "reliability_key": "phase1_phase3_validated_observations"
+    },
+    "QUALITY-CONFIDENCE-UNKNOWN-001": {
+      "family": "quality_review",
+      "base_weight": 6,
+      "reliability_key": "phase1_phase3_validated_observations"
+    },
+    "QUALITY-FRP-MISSING-001": {
+      "family": "quality_review",
+      "base_weight": 6,
+      "reliability_key": "phase1_phase3_validated_observations"
+    },
+    "QUALITY-FRP-NEGATIVE-001": {
+      "family": "quality_review",
+      "base_weight": 7,
+      "reliability_key": "phase1_phase3_validated_observations"
+    },
+    "QUALITY-DUPLICATE-CONFLICT-001": {
+      "family": "quality_review",
+      "base_weight": 8,
+      "reliability_key": "phase1_phase3_validated_observations"
+    },
+    "QUALITY-DUPLICATE-PRESERVED-001": {
+      "family": "quality_review",
+      "base_weight": 0,
+      "reliability_key": "phase1_phase3_validated_observations"
+    },
+    "ISOLATION-PERSISTENCE-COUNTER-001": {
+      "family": "temporal_isolation",
+      "base_weight": 18,
+      "reliability_key": "phase3_temporal_summaries"
+    },
+    "ISOLATION-SPARSE-SIGNAL-001": {
+      "family": "temporal_isolation",
+      "base_weight": 14,
+      "reliability_key": "phase3_temporal_summaries"
+    },
+    "P5-FRP-INTENSITY-001": {
+      "family": "thermal_activity",
+      "base_weight": 6,
+      "reliability_key": "phase1_phase3_validated_observations"
+    },
+    "P5-FRP-TREND-001": {
+      "family": "thermal_activity",
+      "base_weight": 4,
+      "reliability_key": "phase1_phase3_validated_observations"
+    },
+    "P5-OBSERVATION-FREQUENCY-001": {
+      "family": "thermal_activity",
+      "base_weight": 4,
+      "reliability_key": "phase3_temporal_summaries"
+    },
+    "P5-FOOTPRINT-CHANGE-001": {
+      "family": "temporal_activity",
+      "base_weight": 10,
+      "reliability_key": "phase3_temporal_summaries"
+    },
+    "P5-UNCERTAIN-ASSOCIATION-001": {
+      "family": "association_uncertainty",
+      "base_weight": 8,
+      "reliability_key": "phase3_temporal_summaries"
+    },
+    "P5-MISSING-FRP-001": {
+      "family": "missing_information",
+      "base_weight": 0,
+      "reliability_key": "missing_or_unavailable"
+    }
+  },
+  "family_caps": {
+    "thermal_activity": 18,
+    "mapped_vegetation": 14,
+    "mapped_agriculture": 10,
+    "mapped_industry": 10,
+    "curated_external_context": 4,
+    "quality_review": 12,
+    "temporal_isolation": 14,
+    "temporal_activity": 10,
+    "association_uncertainty": 8,
+    "missing_information": 0
+  },
+  "scoring": {
+    "maximum_single_contribution": 8,
+    "frp_reference_mw": 100,
+    "supported_min_net_score": 38,
+    "supported_min_completeness_percent": 60
+  },
+  "completeness_domains": [
+    "thermal_measurements",
+    "temporal_coverage",
+    "quality_review",
+    "hypothesis_specific_context",
+    "independent_validation"
+  ],
+  "priority": {
+    "quality_component_max": 30,
+    "quality_rate_reference": 0.1,
+    "missing_context_points_each": 5,
+    "missing_context_component_max": 15,
+    "conflict_points_each": 15,
+    "conflict_component_max": 30,
+    "expansion_points_each": 2,
+    "dynamics_component_max": 15,
+    "uncertain_association_points_each": 1.5,
+    "uncertainty_component_max": 10,
+    "conditional_frp_component_max": 5,
+    "high_min": 60,
+    "medium_min": 30,
+    "conditional_frp_reference_mw": 100
+  },
+  "method_notes": [
+    "Supporting and contradicting contributions are computed separately; net score is max(0, support minus contradiction).",
+    "Evidence within the same family is proportionally scaled to one family cap per event and hypothesis to limit correlated double-counting.",
+    "Each individual evidence contribution is capped before family aggregation.",
+    "Missing evidence has zero score contribution and reduces completeness only; unavailable geography never becomes negative evidence.",
+    "Priority is human-investigation triage, not fire severity. FRP intensity contributes at most five priority points and only with a separate quality or expansion signal.",
+    "Weights, reliability values and thresholds are demonstrator defaults; they are not calibrated or operationally validated."
+  ],
+  "hypotheses": [
+    "H1_WILDFIRE",
+    "H2_AGRICULTURAL_BURNING",
+    "H3_INDUSTRIAL_HEAT",
+    "H4_ISOLATED_ANOMALY"
+  ],
+  "assessment_statuses": [
+    "SUPPORTED_BY_EVIDENCE",
+    "WEAK_EVIDENCE",
+    "CONFLICTING_EVIDENCE",
+    "CONTRADICTED_BY_EVIDENCE",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "priority_categories": [
+    "HIGH_PRIORITY",
+    "MEDIUM_PRIORITY",
+    "LOW_PRIORITY",
+    "INSUFFICIENT_INFORMATION"
+  ]
+}

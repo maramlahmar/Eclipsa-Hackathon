@@ -1,0 +1,8 @@
+{
+  "config_id": "eps5km_ms3_win6h",
+  "max_association_gap_hours": 48,
+  "max_centroid_distance_km": 15,
+  "max_footprint_gap_km": 8,
+  "confirmed_max_observation_gap_hours": 12,
+  "expansion_tolerance_km2": 1
+}

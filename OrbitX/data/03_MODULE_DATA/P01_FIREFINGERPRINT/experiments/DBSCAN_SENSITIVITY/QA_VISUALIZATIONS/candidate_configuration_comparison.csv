@@ -1,0 +1,4 @@
+config_id,eps_km,min_samples,temporal_window_hours,total_clusters,total_clustered_observations,total_noise_observations,noise_pct,max_cluster_size,p95_cluster_centroid_radius_km,max_cluster_centroid_radius_km,max_approx_bbox_width_km,max_approx_bbox_height_km,clusters_with_outside_bbox_observations
+eps5km_ms3_win1h,5.0,3,1,583,11962,3038,20.253333333333334,57,4.949606951505508,6.846187879771033,10.767618094565485,10.68918306284914,0
+eps5km_ms3_win6h,5.0,3,6,101,11997,3003,20.02,282,5.874671974885418,6.8467402953275185,11.20213547532006,10.871542994432424,0
+eps5km_ms3_win24h,5.0,3,24,26,11997,3003,20.02,1070,7.503903232349648,8.464983450537108,12.99710442088254,13.341185726419557,0

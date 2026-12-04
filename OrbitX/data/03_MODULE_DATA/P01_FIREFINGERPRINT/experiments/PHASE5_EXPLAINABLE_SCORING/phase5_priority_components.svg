@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="480" viewBox="0 0 1050 480">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="28" y="32" font-family="sans-serif" font-size="20" font-weight="bold">Investigation priority components</text>
+<text x="28" y="55" font-family="sans-serif" font-size="12">Human-review information priority, not fire severity; FRP is conditional and capped at five points.</text>
+<text x="233" y="106" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00001</text>
+<rect x="245.0" y="91" width="171.0" height="20" fill="#7652a3"><title>quality_review_component: 30.00</title></rect>
+<rect x="416.0" y="91" width="85.5" height="20" fill="#c66b4b"><title>conflicting_evidence_component: 15.00</title></rect>
+<rect x="501.5" y="91" width="85.5" height="20" fill="#4d8c75"><title>footprint_dynamics_component: 15.00</title></rect>
+<rect x="587.0" y="91" width="57.0" height="20" fill="#d1a642"><title>uncertain_association_component: 10.00</title></rect>
+<rect x="644.0" y="91" width="28.5" height="20" fill="#487aa8"><title>conditional_frp_component: 5.00</title></rect>
+<text x="680.5" y="106" font-family="sans-serif" font-size="11">75.0 HIGH_PRIORITY</text>
+<text x="233" y="161" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00002</text>
+<rect x="245.0" y="146" width="85.5" height="20" fill="#73899a"><title>missing_context_component: 15.00</title></rect>
+<text x="338.5" y="161" font-family="sans-serif" font-size="11">15.0 LOW_PRIORITY</text>
+<text x="233" y="216" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00003</text>
+<rect x="245.0" y="201" width="28.5" height="20" fill="#73899a"><title>missing_context_component: 5.00</title></rect>
+<text x="281.5" y="216" font-family="sans-serif" font-size="11">5.0 LOW_PRIORITY</text>
+<text x="233" y="271" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00004</text>
+<rect x="245.0" y="256" width="57.0" height="20" fill="#73899a"><title>missing_context_component: 10.00</title></rect>
+<text x="310.0" y="271" font-family="sans-serif" font-size="11">10.0 LOW_PRIORITY</text>
+<text x="233" y="326" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00005</text>
+<text x="253.0" y="326" font-family="sans-serif" font-size="11">0.0 LOW_PRIORITY</text>
+<text x="233" y="381" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00006</text>
+<rect x="245.0" y="366" width="57.0" height="20" fill="#73899a"><title>missing_context_component: 10.00</title></rect>
+<rect x="302.0" y="366" width="57.0" height="20" fill="#4d8c75"><title>footprint_dynamics_component: 10.00</title></rect>
+<rect x="359.0" y="366" width="14.9" height="20" fill="#487aa8"><title>conditional_frp_component: 2.61</title></rect>
+<text x="381.9" y="381" font-family="sans-serif" font-size="11">22.6 LOW_PRIORITY</text>
+<text x="233" y="436" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00007</text>
+<rect x="245.0" y="421" width="28.5" height="20" fill="#73899a"><title>missing_context_component: 5.00</title></rect>
+<rect x="273.5" y="421" width="22.8" height="20" fill="#4d8c75"><title>footprint_dynamics_component: 4.00</title></rect>
+<rect x="296.3" y="421" width="10.7" height="20" fill="#487aa8"><title>conditional_frp_component: 1.87</title></rect>
+<text x="315.0" y="436" font-family="sans-serif" font-size="11">10.9 LOW_PRIORITY</text>
+<rect x="28" y="442" width="10" height="10" fill="#7652a3"/><text x="42" y="452" font-family="sans-serif" font-size="9">quality_review</text>
+<rect x="192" y="442" width="10" height="10" fill="#73899a"/><text x="206" y="452" font-family="sans-serif" font-size="9">missing_context</text>
+<rect x="356" y="442" width="10" height="10" fill="#c66b4b"/><text x="370" y="452" font-family="sans-serif" font-size="9">conflicting_evidence</text>
+<rect x="520" y="442" width="10" height="10" fill="#4d8c75"/><text x="534" y="452" font-family="sans-serif" font-size="9">footprint_dynamics</text>
+<rect x="684" y="442" width="10" height="10" fill="#d1a642"/><text x="698" y="452" font-family="sans-serif" font-size="9">uncertain_association</text>
+<rect x="848" y="442" width="10" height="10" fill="#487aa8"/><text x="862" y="452" font-family="sans-serif" font-size="9">conditional_frp</text>
+</svg>

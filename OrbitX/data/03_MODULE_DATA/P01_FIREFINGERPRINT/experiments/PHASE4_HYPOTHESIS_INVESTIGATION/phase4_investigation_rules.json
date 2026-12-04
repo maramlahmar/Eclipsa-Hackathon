@@ -1,0 +1,37 @@
+{
+  "rules": {
+    "context_proximity_km": 2.0,
+    "eonet_proximity_km": 5.0,
+    "eonet_temporal_tolerance_hours": 24.0,
+    "persistent_min_cluster_nodes": 3,
+    "persistent_min_observations": 10,
+    "isolated_max_cluster_nodes": 1,
+    "isolated_max_observations": 3
+  },
+  "hypotheses": [
+    "H1_WILDFIRE",
+    "H2_AGRICULTURAL_BURNING",
+    "H3_INDUSTRIAL_HEAT",
+    "H4_ISOLATED_ANOMALY"
+  ],
+  "statuses": [
+    "SUPPORTED_BY_EVIDENCE",
+    "WEAK_EVIDENCE",
+    "CONTRADICTED_BY_EVIDENCE",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "agricultural_landuse_categories": [
+    "allotments",
+    "farmland",
+    "farmyard",
+    "orchard",
+    "vineyard"
+  ],
+  "industrial_landuse_categories": [
+    "industrial"
+  ],
+  "geographic_method": "local UTM projection selected by event centroid; distances in kilometres; positive mapped matches only",
+  "missing_context_policy": "unknown; absence of an OSM feature is not evidence of real-world absence",
+  "eonet_policy": "curated/simulated evidence only; weak context, not live or independent confirmation",
+  "no_probability_or_ranking": true
+}

@@ -1,0 +1,68 @@
+Exact test: intelligence/fire/tests/test_service.py::test_ingest_all_discovers_products
+Sandbox command: .venv-geospatial/Scripts/python.exe -m pytest intelligence/fire/tests/test_service.py::test_ingest_all_discovers_products -q
+Result: failed in sandbox; the same command passed outside the sandbox (1 passed in 0.12s).
+
+=================================== FAILURES ===================================
+_____________________ test_ingest_all_discovers_products ______________________
+
+modis_root = WindowsPath('C:/Users/PC/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{a7ec2ec4-b318-4cd7-bc16-9ed09eceac62}/Temp/pytest-of-PC/pytest-0/test_ingest_all_discovers_prod0')
+viirs_root = WindowsPath('C:/Users/PC/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{a7ec2ec4-b318-4cd7-bc16-9ed09eceac62}/Temp/pytest-of-PC/pytest-0/test_ingest_all_discovers_prod0')
+config = FirmsConfig(data_root=WindowsPath('C:/Users/PC/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{a7ec2ec4-b318-4cd7-bc16-9ed09eceac62}/Temp/pytest-of-PC/pytest-0/test_ingest_all_discovers_prod0'), ...)
+
+    def test_ingest_all_discovers_products(
+        modis_root: Path, viirs_root: Path, config: FirmsConfig
+    ) -> None:
+        service = FirmsIngestionService(config=config)
+        available = service.available_raw_files()
+        assert set(available) == {"MODIS", "VIIRS_NOAA20"}
+    >
+        results = service.ingest_all()
+                  ^^^^^^^^^^^^^^^^^^^^
+
+intelligence\fire\tests\test_service.py:91:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+intelligence\fire\service.py:116: in ingest_all
+    self.ingest_product(product, force=force, limit=limit)
+intelligence\fire\service.py:83: in ingest_product
+    metadata = self.store.save_normalized(
+intelligence\fire\storage.py:151: in save_normalized
+    self._write_gzip_csv(frame, normalized_path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <intelligence.fire.storage.FirmsStore object at 0x0000014B20071A90>
+frame =        detection_id       product  ... firms_version source_product
+0  41410e9daacc778a  VIIRS_NOAA20  ...             2   VIIRS_NOAA20
+1  767ba8e939b1837a  VIIRS_NOAA20  ...             2   VIIRS_NOAA20
+
+[2 rows x 24 columns]
+target = WindowsPath('C:/Users/PC/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{a7ec2ec4-b318-4cd7-bc16-9ed09eceac62}/Temp/pytest-of-PC/pytest-0/test_ingest_all_discovers_prod0/02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/VIIRS_NOAA20/nasa_firms_viirs_noaa20_normalized.csv.gz')
+
+    def _write_gzip_csv(self, frame: pd.DataFrame, target: Path) -> None:
+        directory = target.parent
+        handle = tempfile.NamedTemporaryFile(
+            mode="wb", dir=directory, delete=False, suffix=".tmp"
+        )
+        temporary = Path(handle.name)
+        try:
+            with handle:
+                with gzip.GzipFile(
+                    fileobj=handle,
+                    mode="wb",
+                    compresslevel=self.config.gzip_compression_level,
+                    mtime=0,
+                    filename="",
+                ) as compressed:
+                    frame.to_csv(
+                        compressed,
+                        index=False,
+                        lineterminator="\n",
+                        na_rep="",
+                    )
+            os.replace(temporary, target)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\PC\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a7ec2ec4-b318-4cd7-bc16-9ed09eceac62}\\Temp\\pytest-of-PC\\pytest-0\\test_ingest_all_discovers_prod0\\02_PROCESSED_DATA\\SATELLITE\\NASA_FIRMS\\VIIRS_NOAA20\\tmpmq6ps9gw.tmp' -> 'C:\\Users\\PC\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a7ec2ec4-b318-4cd7-bc16-9ed09eceac62}\\Temp\\pytest-of-PC\\pytest-0\\test_ingest_all_discovers_prod0\\02_PROCESSED_DATA\\SATELLITE\\NASA_FIRMS\\VIIRS_NOAA20\\nasa_firms_viirs_noaa20_normalized.csv.gz'
+
+intelligence\fire\storage.py:208: FileNotFoundError
+
+=========================== short test summary info ===========================
+FAILED intelligence/fire/tests/test_service.py::test_ingest_all_discovers_products
+1 failed in 0.45s

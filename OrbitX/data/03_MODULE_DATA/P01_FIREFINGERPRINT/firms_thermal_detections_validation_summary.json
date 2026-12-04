@@ -1,0 +1,477 @@
+{
+  "summary_version": "1.0",
+  "module": "P01_FIREFINGERPRINT",
+  "phase": "thermal_observation_validation",
+  "dataset": "organizer_firms_thermal_detections",
+  "generated_at_utc": "2026-12-04T08:22:52Z",
+  "is_operational": false,
+  "requires_human_review": true,
+  "input_paths": {
+    "normalized": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\firms_thermal_detections_normalized.csv",
+    "rejected": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\firms_thermal_detections_rejected.csv",
+    "metadata": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\firms_thermal_detections_metadata.json",
+    "raw": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\01_RAW_DATA\\08_ORGANIZER_DATA\\TRACK2_EARTHWATCH\\firms_thermal_detections_15000.csv"
+  },
+  "source_sha256": {
+    "normalized": "5ba0a1168c4ed0f12d414749992e48d99d2529e1c99686be69dae6c3a24ded0d",
+    "rejected": "8d9936652ea2ada4032a97a93eed2821e7fdb57a04517348a1c1ed15b849101a",
+    "metadata": "6964030ef8a3a77d7dfcbf3a02906b26e2d32c477e2db70f4e1a24c3e2141fdc",
+    "raw": "9e3ebf6e39916212370f6a6a8a005f1bedac62c47b7452a8450983a77c0ba043"
+  },
+  "schema": {
+    "columns": [
+      "detection_id",
+      "acq_datetime_utc",
+      "acq_time_raw",
+      "latitude",
+      "longitude",
+      "frp_mw",
+      "confidence_raw",
+      "confidence_class",
+      "confidence_score",
+      "satellite",
+      "daynight",
+      "source_file",
+      "source_row_number",
+      "is_valid",
+      "quality_flags"
+    ],
+    "column_types": {
+      "detection_id": "string",
+      "acq_datetime_utc": "ISO 8601 UTC string",
+      "acq_time_raw": "string",
+      "latitude": "float",
+      "longitude": "float",
+      "frp_mw": "float | null",
+      "confidence_raw": "string | null",
+      "confidence_class": "enum low|nominal|high|unknown",
+      "confidence_score": "integer 0-100 | null",
+      "satellite": "string | null",
+      "daynight": "D | N | null",
+      "source_file": "string",
+      "source_row_number": "integer >= 2",
+      "is_valid": "boolean",
+      "quality_flags": "JSON array string"
+    },
+    "duplicate_payload_columns": [
+      "detection_id",
+      "acq_datetime_utc",
+      "acq_time_raw",
+      "latitude",
+      "longitude",
+      "frp_mw",
+      "confidence_raw",
+      "confidence_class",
+      "confidence_score",
+      "satellite",
+      "daynight",
+      "source_file",
+      "is_valid",
+      "quality_flags"
+    ]
+  },
+  "rules": {
+    "valid": "All hard contract checks pass and no investigation finding is present.",
+    "investigation_required": "Hard contract checks pass but at least one retained quality issue, duplicate or coverage concern needs review.",
+    "invalid": "At least one hard contract check fails.",
+    "rejected": "Row is in the organizer rejected file; the original quarantine decision is preserved.",
+    "confidence_note": "confidence_score is ordinal only and is never a calibrated probability.",
+    "reference_bbox": [
+      -8.75,
+      18.9,
+      12.05,
+      37.15
+    ],
+    "reference_bbox_note": "The Algeria reference bbox is an approximate spatial sanity check only. It is not an official national boundary, and points outside it are kept as investigation-required observations."
+  },
+  "totals": {
+    "raw_rows": 15205,
+    "normalized_rows": 15200,
+    "rejected_rows": 5,
+    "status_counts": {
+      "valid": 12384,
+      "investigation_required": 2816,
+      "invalid": 0,
+      "rejected": 5
+    },
+    "hard_issue_counts": {
+      "latitude_out_of_range": 5,
+      "longitude_out_of_range": 5,
+      "missing_acq_datetime_utc": 5,
+      "timestamp_unparseable": 5
+    },
+    "investigation_issue_counts": {
+      "confidence_missing": 607,
+      "daynight_missing": 1026,
+      "duplicate_detection_id": 400,
+      "duplicate_payload": 400,
+      "frp_missing": 122,
+      "negative_frp": 124,
+      "outside_algeria_reference_bbox": 984,
+      "satellite_missing": 5,
+      "satellite_unknown": 1008
+    },
+    "normalized_hard_issue_counts": {},
+    "normalized_investigation_issue_counts": {
+      "confidence_missing": 602,
+      "daynight_missing": 1021,
+      "duplicate_detection_id": 400,
+      "duplicate_payload": 400,
+      "frp_missing": 117,
+      "negative_frp": 124,
+      "outside_algeria_reference_bbox": 984,
+      "satellite_unknown": 1008
+    },
+    "rejected_hard_issue_counts": {
+      "latitude_out_of_range": 5,
+      "longitude_out_of_range": 5,
+      "missing_acq_datetime_utc": 5,
+      "timestamp_unparseable": 5
+    },
+    "rejected_investigation_issue_counts": {
+      "confidence_missing": 5,
+      "daynight_missing": 5,
+      "frp_missing": 5,
+      "satellite_missing": 5
+    },
+    "organizer_quality_flag_counts": {
+      "confidence_missing": 607,
+      "latitude_out_of_range": 5,
+      "longitude_out_of_range": 5,
+      "negative_frp": 124,
+      "timestamp_unparseable": 5
+    },
+    "contract_is_valid_counts": {
+      "true": 15200,
+      "false": 5,
+      "invalid": 0
+    }
+  },
+  "datasets": {
+    "normalized": {
+      "name": "normalized",
+      "path": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\firms_thermal_detections_normalized.csv",
+      "rows": 15200,
+      "status_counts": {
+        "valid": 12384,
+        "investigation_required": 2816,
+        "invalid": 0,
+        "rejected": 0
+      },
+      "hard_issue_counts": {},
+      "investigation_issue_counts": {
+        "confidence_missing": 602,
+        "daynight_missing": 1021,
+        "duplicate_detection_id": 400,
+        "duplicate_payload": 400,
+        "frp_missing": 117,
+        "negative_frp": 124,
+        "outside_algeria_reference_bbox": 984,
+        "satellite_unknown": 1008
+      },
+      "organizer_quality_flag_counts": {
+        "confidence_missing": 602,
+        "negative_frp": 124
+      },
+      "schema": {
+        "source_columns": [
+          "detection_id",
+          "acq_datetime_utc",
+          "acq_time_raw",
+          "latitude",
+          "longitude",
+          "frp_mw",
+          "confidence_raw",
+          "confidence_class",
+          "confidence_score",
+          "satellite",
+          "daynight",
+          "source_file",
+          "source_row_number",
+          "is_valid",
+          "quality_flags"
+        ],
+        "extra_source_columns": []
+      },
+      "missingness": {
+        "detection_id": 0,
+        "acq_datetime_utc": 0,
+        "acq_time_raw": 0,
+        "latitude": 0,
+        "longitude": 0,
+        "frp_mw": 117,
+        "confidence_raw": 602,
+        "confidence_class": 0,
+        "confidence_score": 602,
+        "satellite": 0,
+        "daynight": 1021,
+        "source_file": 0,
+        "source_row_number": 0,
+        "is_valid": 0,
+        "quality_flags": 0
+      },
+      "time_range_utc": {
+        "min": "2026-11-26T23:07:30Z",
+        "max": "2026-11-30T23:59:56Z",
+        "parse_failures": 0
+      },
+      "bounding_box": {
+        "min_latitude": 27.00367,
+        "min_longitude": -5.49305,
+        "max_latitude": 41.49941,
+        "max_longitude": 12.49832
+      },
+      "frp_mw": {
+        "available": 15083,
+        "missing": 117,
+        "negative": 124,
+        "sentinel_negative_999": 124,
+        "zero": 0,
+        "min": -999.0,
+        "max": 421.72,
+        "median": 45.1,
+        "mean": 49.473221507657634,
+        "positive_count": 14959,
+        "positive_min": 1.2,
+        "positive_max": 421.72,
+        "positive_median": 45.28,
+        "positive_mean": 58.164355906143456
+      },
+      "confidence": {
+        "class_counts": {
+          "high": 7968,
+          "nominal": 4581,
+          "low": 2049,
+          "unknown": 602
+        },
+        "raw_missing": 602,
+        "score_missing": 602,
+        "score_min": 25.0,
+        "score_max": 98.0,
+        "score_note": "Ordinal only; not a calibrated probability."
+      },
+      "satellite_counts": {
+        "VIIRS_NOAA20": 6490,
+        "VIIRS_SNPP": 5259,
+        "MODIS_AQUA": 1429,
+        "MODIS_TERRA": 1014,
+        "UNKNOWN": 1008
+      },
+      "daynight_counts": {
+        "D": 7838,
+        "N": 6341,
+        "": 1021
+      },
+      "source_file_counts": {
+        "firms_thermal_detections_15000.csv": 15200
+      },
+      "source_row_number": {
+        "min": 2,
+        "max": 15206,
+        "unique": 15200
+      },
+      "duplicates": {
+        "detection_id_groups": 200,
+        "detection_id_rows": 400,
+        "payload_groups": 200,
+        "payload_rows": 400,
+        "noncanonical_rows": 200
+      }
+    },
+    "rejected": {
+      "name": "rejected",
+      "path": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\firms_thermal_detections_rejected.csv",
+      "rows": 5,
+      "status_counts": {
+        "valid": 0,
+        "investigation_required": 0,
+        "invalid": 0,
+        "rejected": 5
+      },
+      "hard_issue_counts": {
+        "latitude_out_of_range": 5,
+        "longitude_out_of_range": 5,
+        "missing_acq_datetime_utc": 5,
+        "timestamp_unparseable": 5
+      },
+      "investigation_issue_counts": {
+        "confidence_missing": 5,
+        "daynight_missing": 5,
+        "frp_missing": 5,
+        "satellite_missing": 5
+      },
+      "organizer_quality_flag_counts": {
+        "confidence_missing": 5,
+        "latitude_out_of_range": 5,
+        "longitude_out_of_range": 5,
+        "timestamp_unparseable": 5
+      },
+      "schema": {
+        "source_columns": [
+          "detection_id",
+          "acq_datetime_utc",
+          "acq_time_raw",
+          "latitude",
+          "longitude",
+          "frp_mw",
+          "confidence_raw",
+          "confidence_class",
+          "confidence_score",
+          "satellite",
+          "daynight",
+          "source_file",
+          "source_row_number",
+          "is_valid",
+          "quality_flags"
+        ],
+        "extra_source_columns": []
+      },
+      "missingness": {
+        "detection_id": 0,
+        "acq_datetime_utc": 5,
+        "acq_time_raw": 0,
+        "latitude": 0,
+        "longitude": 0,
+        "frp_mw": 5,
+        "confidence_raw": 5,
+        "confidence_class": 0,
+        "confidence_score": 5,
+        "satellite": 5,
+        "daynight": 5,
+        "source_file": 0,
+        "source_row_number": 0,
+        "is_valid": 0,
+        "quality_flags": 0
+      },
+      "time_range_utc": {
+        "min": null,
+        "max": null,
+        "parse_failures": 5
+      },
+      "bounding_box": {
+        "min_latitude": 999.0,
+        "min_longitude": -999.0,
+        "max_latitude": 999.0,
+        "max_longitude": -999.0
+      },
+      "frp_mw": {
+        "available": 0,
+        "missing": 5,
+        "negative": 0,
+        "sentinel_negative_999": 0,
+        "zero": 0,
+        "min": null,
+        "max": null,
+        "median": null,
+        "mean": null,
+        "positive_count": 0,
+        "positive_min": null,
+        "positive_max": null,
+        "positive_median": null,
+        "positive_mean": null
+      },
+      "confidence": {
+        "class_counts": {
+          "unknown": 5
+        },
+        "raw_missing": 5,
+        "score_missing": 5,
+        "score_min": null,
+        "score_max": null,
+        "score_note": "Ordinal only; not a calibrated probability."
+      },
+      "satellite_counts": {
+        "": 5
+      },
+      "daynight_counts": {
+        "": 5
+      },
+      "source_file_counts": {
+        "firms_thermal_detections_15000.csv": 5
+      },
+      "source_row_number": {
+        "min": 6279,
+        "max": 10718,
+        "unique": 5
+      },
+      "duplicates": {
+        "detection_id_groups": 0,
+        "detection_id_rows": 0,
+        "payload_groups": 0,
+        "payload_rows": 0,
+        "noncanonical_rows": 0
+      }
+    }
+  },
+  "traceability": {
+    "raw_available": true,
+    "raw_rows": 15205,
+    "mapped_source_rows": 15205,
+    "unmapped_source_rows": 0,
+    "source_row_mismatches": 0,
+    "ids_missing_from_raw": 0,
+    "raw_ids_not_in_outputs": 0,
+    "source_row_numbers_unique": true
+  },
+  "metadata_check": {
+    "available": true,
+    "path": "C:\\Users\\PC\\Eclipsa-Hackathon\\OrbitX\\data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\firms_thermal_detections_metadata.json",
+    "consistent": true,
+    "checks": {
+      "rows_raw": {
+        "metadata": 15205,
+        "actual": 15205,
+        "ok": true
+      },
+      "rows_clean": {
+        "metadata": 15200,
+        "actual": 15200,
+        "ok": true
+      },
+      "rows_rejected": {
+        "metadata": 5,
+        "actual": 5,
+        "ok": true
+      },
+      "source_sha256": {
+        "metadata": "9e3ebf6e39916212370f6a6a8a005f1bedac62c47b7452a8450983a77c0ba043",
+        "actual": "9e3ebf6e39916212370f6a6a8a005f1bedac62c47b7452a8450983a77c0ba043",
+        "ok": true
+      },
+      "flag_counts.confidence_missing": {
+        "metadata": 607,
+        "actual": 607,
+        "ok": true
+      },
+      "flag_counts.latitude_out_of_range": {
+        "metadata": 5,
+        "actual": 5,
+        "ok": true
+      },
+      "flag_counts.longitude_out_of_range": {
+        "metadata": 5,
+        "actual": 5,
+        "ok": true
+      },
+      "flag_counts.negative_frp": {
+        "metadata": 124,
+        "actual": 124,
+        "ok": true
+      },
+      "flag_counts.timestamp_unparseable": {
+        "metadata": 5,
+        "actual": 5,
+        "ok": true
+      }
+    }
+  },
+  "warnings": [
+    "200 duplicate detection_id groups exist; one canonical row per group must be selected before clustering."
+  ],
+  "notes": [
+    "The raw organizer CSV and the existing normalized CSV were read only; neither was modified.",
+    "No rows were dropped. Rejected rows remain in the rejected dataset and every non-valid row has a recorded finding.",
+    "The organizer dataset is simulated/demo data, not a live operational feed.",
+    "Duplicate detection_id rows are preserved and marked; a canonical-row policy is a P01 clustering decision."
+  ]
+}

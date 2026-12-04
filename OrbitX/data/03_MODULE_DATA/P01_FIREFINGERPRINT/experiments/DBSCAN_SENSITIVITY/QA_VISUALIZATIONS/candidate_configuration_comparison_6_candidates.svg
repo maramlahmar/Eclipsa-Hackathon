@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="920" viewBox="0 0 1350 920">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<text x="40" y="42" font-family="Arial" font-size="24" font-weight="bold">Six candidate configurations</text>
+<text x="40" y="66" font-family="Arial" font-size="14" fill="#4b5563">The first three rows preserve the earlier comparison; the next three are the requested audit candidates.</text>
+<text x="40" y="105" font-family="Arial" font-size="17" font-weight="bold">Total clusters</text>
+<text x="40" y="144" font-family="Arial" font-size="12">eps5km_ms3_win1h</text>
+<rect x="370" y="129" width="850.0" height="20" rx="3" fill="#146C94"/>
+<text x="1228.0" y="144" font-family="Arial" font-size="12">583</text>
+<text x="40" y="174" font-family="Arial" font-size="12">eps5km_ms3_win6h</text>
+<rect x="370" y="159" width="147.3" height="20" rx="3" fill="#146C94"/>
+<text x="525.3" y="174" font-family="Arial" font-size="12">101</text>
+<text x="40" y="204" font-family="Arial" font-size="12">eps5km_ms3_win24h</text>
+<rect x="370" y="189" width="37.9" height="20" rx="3" fill="#146C94"/>
+<text x="415.9" y="204" font-family="Arial" font-size="12">26</text>
+<text x="40" y="234" font-family="Arial" font-size="12">eps2km_ms3_win3h</text>
+<rect x="370" y="219" width="339.7" height="20" rx="3" fill="#146C94"/>
+<text x="717.7" y="234" font-family="Arial" font-size="12">233</text>
+<text x="40" y="264" font-family="Arial" font-size="12">eps5km_ms3_win3h</text>
+<rect x="370" y="249" width="293.1" height="20" rx="3" fill="#146C94"/>
+<text x="671.1" y="264" font-family="Arial" font-size="12">201</text>
+<text x="40" y="294" font-family="Arial" font-size="12">eps5km_ms3_win6h</text>
+<rect x="370" y="279" width="147.3" height="20" rx="3" fill="#146C94"/>
+<text x="525.3" y="294" font-family="Arial" font-size="12">101</text>
+<text x="40" y="370" font-family="Arial" font-size="17" font-weight="bold">Noise observations</text>
+<text x="40" y="409" font-family="Arial" font-size="12">eps5km_ms3_win1h</text>
+<rect x="370" y="394" width="850.0" height="20" rx="3" fill="#9ca3af"/>
+<text x="1228.0" y="409" font-family="Arial" font-size="12">3,038</text>
+<text x="40" y="439" font-family="Arial" font-size="12">eps5km_ms3_win6h</text>
+<rect x="370" y="424" width="840.2" height="20" rx="3" fill="#9ca3af"/>
+<text x="1218.2" y="439" font-family="Arial" font-size="12">3,003</text>
+<text x="40" y="469" font-family="Arial" font-size="12">eps5km_ms3_win24h</text>
+<rect x="370" y="454" width="840.2" height="20" rx="3" fill="#9ca3af"/>
+<text x="1218.2" y="469" font-family="Arial" font-size="12">3,003</text>
+<text x="40" y="499" font-family="Arial" font-size="12">eps2km_ms3_win3h</text>
+<rect x="370" y="484" width="845.2" height="20" rx="3" fill="#9ca3af"/>
+<text x="1223.2" y="499" font-family="Arial" font-size="12">3,021</text>
+<text x="40" y="529" font-family="Arial" font-size="12">eps5km_ms3_win3h</text>
+<rect x="370" y="514" width="840.2" height="20" rx="3" fill="#9ca3af"/>
+<text x="1218.2" y="529" font-family="Arial" font-size="12">3,003</text>
+<text x="40" y="559" font-family="Arial" font-size="12">eps5km_ms3_win6h</text>
+<rect x="370" y="544" width="840.2" height="20" rx="3" fill="#9ca3af"/>
+<text x="1218.2" y="559" font-family="Arial" font-size="12">3,003</text>
+<text x="40" y="635" font-family="Arial" font-size="17" font-weight="bold">Largest cluster</text>
+<text x="40" y="674" font-family="Arial" font-size="12">eps5km_ms3_win1h</text>
+<rect x="370" y="659" width="45.3" height="20" rx="3" fill="#EF6F6C"/>
+<text x="423.3" y="674" font-family="Arial" font-size="12">57</text>
+<text x="40" y="704" font-family="Arial" font-size="12">eps5km_ms3_win6h</text>
+<rect x="370" y="689" width="224.0" height="20" rx="3" fill="#EF6F6C"/>
+<text x="602.0" y="704" font-family="Arial" font-size="12">282</text>
+<text x="40" y="734" font-family="Arial" font-size="12">eps5km_ms3_win24h</text>
+<rect x="370" y="719" width="850.0" height="20" rx="3" fill="#EF6F6C"/>
+<text x="1228.0" y="734" font-family="Arial" font-size="12">1,070</text>
+<text x="40" y="764" font-family="Arial" font-size="12">eps2km_ms3_win3h</text>
+<rect x="370" y="749" width="116.8" height="20" rx="3" fill="#EF6F6C"/>
+<text x="494.8" y="764" font-family="Arial" font-size="12">147</text>
+<text x="40" y="794" font-family="Arial" font-size="12">eps5km_ms3_win3h</text>
+<rect x="370" y="779" width="116.8" height="20" rx="3" fill="#EF6F6C"/>
+<text x="494.8" y="794" font-family="Arial" font-size="12">147</text>
+<text x="40" y="824" font-family="Arial" font-size="12">eps5km_ms3_win6h</text>
+<rect x="370" y="809" width="224.0" height="20" rx="3" fill="#EF6F6C"/>
+<text x="602.0" y="824" font-family="Arial" font-size="12">282</text>
+</svg>

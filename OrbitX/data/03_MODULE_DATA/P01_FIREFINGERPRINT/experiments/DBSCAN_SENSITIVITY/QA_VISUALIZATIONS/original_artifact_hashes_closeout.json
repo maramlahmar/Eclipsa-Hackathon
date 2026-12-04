@@ -1,0 +1,22 @@
+{
+  "sha256": {
+    "data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\firms_thermal_detections_normalized.csv": "5ba0a1168c4ed0f12d414749992e48d99d2529e1c99686be69dae6c3a24ded0d",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_assignments.csv": "febffbfda5f6f9bc603b94fa8c2843762736188f29b03bd839aa78e89835b930",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_sensitivity_summary.csv": "a2df0e8fc1867973123b7e5cd9b78c5e4e3b4681a52217b5237bdaee176be424",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_cluster_summary.csv": "e8d54d392c487f946ed426caf551dd6680acf8b81ddbe228768435892ba04a83",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_canonical_traceability.csv": "ad200e4572fa44245b156adad29677f18a2aa06e689924b70fafeb8fce45f410",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_duplicate_inspection.csv": "92f36f7a16b68d0dad4df94444d2bef89bc4e47fcfab814345d33e5bb9192c84",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\dbscan_experiment_metadata.json": "c2cbb443c4c5eb4043e1722e74179f003f7b0f016830434869d2b6eca38bceb9",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\DBSCAN_SENSITIVITY_REPORT.md": "91aca75b0ae3ea7fc4495a0085aa47b036575ae910ef99f52585c12bf5078648",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\QA_VISUALIZATIONS\\candidate_configuration_comparison.csv": "87a98ba81fe74b22c5a88ba9eced243fb86202c89cf10e4af66969f133f3947a",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\QA_VISUALIZATIONS\\candidate_configuration_comparison.svg": "416a86c736e7b01c92afa47334d09935fab352f1d4948155a53e1259f53d2040",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\QA_VISUALIZATIONS\\candidate_cluster_footprints.csv": "8f89e5da49acf2b1df553bacd600aabfe0a222f4f776b32e37b88396899050cd",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\QA_VISUALIZATIONS\\phase2_audit_results.json": "1612d86a50b689bb0cd3e0c73d633ec624944eea94c722e45a6958ce4cc9af1c",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\QA_VISUALIZATIONS\\eps5km_ms3_win1h_geographical_footprint.svg": "cd1c40a3d549492e64c0c62407b8369bbee9a7a278dfa070fb258cef4e7ce2b2",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\QA_VISUALIZATIONS\\eps5km_ms3_win6h_geographical_footprint.svg": "d2c5df21606c4982a8e734073597d7c46532f14e48a206e7375bc75176a5d953",
+    "data\\03_MODULE_DATA\\P01_FIREFINGERPRINT\\experiments\\DBSCAN_SENSITIVITY\\QA_VISUALIZATIONS\\eps5km_ms3_win24h_geographical_footprint.svg": "a6f47407d4682a910b64a4a354fa3ef023c3ce4ed44531832f4d460c15344c58",
+    "intelligence\\fire\\clustering.py": "a08cdbdb9051002f85ac179692ddde41e2faced4e342cb0f61b8655ee4d6597e",
+    "intelligence\\fire\\organizer.py": "6374afda52c811ffba55ccecea2500ca7827953f8fdc1662f8a53343366abdca"
+  },
+  "unchanged_during_closeout": true
+}

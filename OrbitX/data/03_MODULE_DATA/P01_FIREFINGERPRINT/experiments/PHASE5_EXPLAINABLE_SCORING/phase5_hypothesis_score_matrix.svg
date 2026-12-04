@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1075" height="501" viewBox="0 0 1075 501">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="28" y="32" font-family="sans-serif" font-weight="bold" font-size="20">P01 heuristic evidence scores by event and hypothesis</text>
+<text x="28" y="55" font-family="sans-serif" font-size="12">Points are not probabilities or confirmed wildfire predictions; statuses are independent.</text>
+<text x="305.0" y="85" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold">H1 WILDFIRE</text>
+<text x="505.0" y="85" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold">H2 AGRICULTURAL BURNING</text>
+<text x="705.0" y="85" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold">H3 INDUSTRIAL HEAT</text>
+<text x="905.0" y="85" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold">H4 ISOLATED ANOMALY</text>
+<text x="195" y="127" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00001</text>
+<rect x="208" y="103" width="194" height="42" rx="4" fill="#97d5a0" stroke="#667"/><text x="305.0" y="127" text-anchor="middle" font-family="sans-serif" font-size="10">39.5 / SUPPORTED</text>
+<rect x="408" y="103" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="505.0" y="127" text-anchor="middle" font-family="sans-serif" font-size="10">35.5 / WEAK</text>
+<rect x="608" y="103" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="705.0" y="127" text-anchor="middle" font-family="sans-serif" font-size="10">33.2 / WEAK</text>
+<rect x="808" y="103" width="194" height="42" rx="4" fill="#d8a5d8" stroke="#667"/><text x="905.0" y="127" text-anchor="middle" font-family="sans-serif" font-size="10">2.5 / CONFLICTING</text>
+<text x="195" y="175" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00002</text>
+<rect x="208" y="151" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="305.0" y="175" text-anchor="middle" font-family="sans-serif" font-size="10">18.0 / WEAK</text>
+<rect x="408" y="151" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="505.0" y="175" text-anchor="middle" font-family="sans-serif" font-size="10">18.0 / WEAK</text>
+<rect x="608" y="151" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="705.0" y="175" text-anchor="middle" font-family="sans-serif" font-size="10">18.0 / WEAK</text>
+<rect x="808" y="151" width="194" height="42" rx="4" fill="#e8a19a" stroke="#667"/><text x="905.0" y="175" text-anchor="middle" font-family="sans-serif" font-size="10">0.0 / CONTRADICTED</text>
+<text x="195" y="223" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00003</text>
+<rect x="208" y="199" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="305.0" y="223" text-anchor="middle" font-family="sans-serif" font-size="10">32.0 / WEAK</text>
+<rect x="408" y="199" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="505.0" y="223" text-anchor="middle" font-family="sans-serif" font-size="10">18.0 / WEAK</text>
+<rect x="608" y="199" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="705.0" y="223" text-anchor="middle" font-family="sans-serif" font-size="10">28.0 / WEAK</text>
+<rect x="808" y="199" width="194" height="42" rx="4" fill="#e8a19a" stroke="#667"/><text x="905.0" y="223" text-anchor="middle" font-family="sans-serif" font-size="10">0.0 / CONTRADICTED</text>
+<text x="195" y="271" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00004</text>
+<rect x="208" y="247" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="305.0" y="271" text-anchor="middle" font-family="sans-serif" font-size="10">18.0 / WEAK</text>
+<rect x="408" y="247" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="505.0" y="271" text-anchor="middle" font-family="sans-serif" font-size="10">18.0 / WEAK</text>
+<rect x="608" y="247" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="705.0" y="271" text-anchor="middle" font-family="sans-serif" font-size="10">28.0 / WEAK</text>
+<rect x="808" y="247" width="194" height="42" rx="4" fill="#e8a19a" stroke="#667"/><text x="905.0" y="271" text-anchor="middle" font-family="sans-serif" font-size="10">0.0 / CONTRADICTED</text>
+<text x="195" y="319" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00005</text>
+<rect x="208" y="295" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="305.0" y="319" text-anchor="middle" font-family="sans-serif" font-size="10">32.0 / WEAK</text>
+<rect x="408" y="295" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="505.0" y="319" text-anchor="middle" font-family="sans-serif" font-size="10">25.7 / WEAK</text>
+<rect x="608" y="295" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="705.0" y="319" text-anchor="middle" font-family="sans-serif" font-size="10">28.0 / WEAK</text>
+<rect x="808" y="295" width="194" height="42" rx="4" fill="#e8a19a" stroke="#667"/><text x="905.0" y="319" text-anchor="middle" font-family="sans-serif" font-size="10">0.0 / CONTRADICTED</text>
+<text x="195" y="367" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00006</text>
+<rect x="208" y="343" width="194" height="42" rx="4" fill="#97d5a0" stroke="#667"/><text x="305.0" y="367" text-anchor="middle" font-family="sans-serif" font-size="10">39.5 / SUPPORTED</text>
+<rect x="408" y="343" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="505.0" y="367" text-anchor="middle" font-family="sans-serif" font-size="10">25.5 / WEAK</text>
+<rect x="608" y="343" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="705.0" y="367" text-anchor="middle" font-family="sans-serif" font-size="10">25.5 / WEAK</text>
+<rect x="808" y="343" width="194" height="42" rx="4" fill="#e8a19a" stroke="#667"/><text x="905.0" y="367" text-anchor="middle" font-family="sans-serif" font-size="10">0.0 / CONTRADICTED</text>
+<text x="195" y="415" text-anchor="end" font-family="sans-serif" font-size="11">P01-TEMP-00007</text>
+<rect x="208" y="391" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="305.0" y="415" text-anchor="middle" font-family="sans-serif" font-size="10">35.0 / WEAK</text>
+<rect x="408" y="391" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="505.0" y="415" text-anchor="middle" font-family="sans-serif" font-size="10">28.7 / WEAK</text>
+<rect x="608" y="391" width="194" height="42" rx="4" fill="#f2d27b" stroke="#667"/><text x="705.0" y="415" text-anchor="middle" font-family="sans-serif" font-size="10">21.0 / WEAK</text>
+<rect x="808" y="391" width="194" height="42" rx="4" fill="#e8a19a" stroke="#667"/><text x="905.0" y="415" text-anchor="middle" font-family="sans-serif" font-size="10">0.0 / CONTRADICTED</text>
+<text x="28" y="478" font-family="sans-serif" font-size="11">Evidence completeness and uncertainty are reported separately and do not convert these points into likelihood.</text>
+</svg>
