@@ -1,0 +1,64 @@
+{
+  "layer_name": "emergency_services",
+  "category": "emergency_services",
+  "title": "Emergency services",
+  "description": "Mapped fire stations and other relevant emergency facilities.",
+  "target_modules": [
+    "P02"
+  ],
+  "data_source": "Geofabrik / OpenStreetMap",
+  "original_filenames": [
+    "algeria-latest.osm.pbf"
+  ],
+  "source_date": "2026-12-04T05:36:32.054310Z",
+  "source_date_note": "Derived from source file modification time(s); not an authoritative Geofabrik publication date.",
+  "processing_date_utc": "2026-12-04T05:48:20.723914Z",
+  "original_crs": [
+    "EPSG:4326"
+  ],
+  "output_crs": "EPSG:4326",
+  "metric_crs": "+proj=aea +lat_1=20 +lat_2=35 +lat_0=28 +lon_0=2 +datum=WGS84 +units=m +no_defs",
+  "input_features": 2361,
+  "output_features": 2361,
+  "invalid_or_excluded": 0,
+  "spatial_filtered_out": 0,
+  "duplicates_removed": 0,
+  "repaired_geometries": 0,
+  "geometry_types": {
+    "Point": 1282,
+    "Polygon": 1079
+  },
+  "relevant_osm_tags": [
+    "amenity",
+    "emergency",
+    "fclass",
+    "name",
+    "osm_id",
+    "osm_type",
+    "osm_way_id"
+  ],
+  "processing_operations": [
+    "discovered source files read-only",
+    "detected format, layers and original CRS with pyogrio",
+    "streamed OSM PBF/XML with pyosmium or read tabular layers in bounded chunks",
+    "normalized coordinates to EPSG:4326",
+    "validated geometries and repaired invalid geometries with shapely.make_valid where possible",
+    "excluded empty, unsupported or out-of-range geometries and recorded counts",
+    "removed exact duplicate OSM IDs and exact geometry/tag duplicates",
+    "classified features with declarative OSM tag and Geofabrik fclass rules",
+    "preserved Point, LineString, Polygon and MultiPolygon geometry",
+    "wrote one shared GeoPackage with geometry type Unknown for mixed layers",
+    "wrote per-layer provenance metadata, processing manifest and module layer index",
+    "applied ODbL attribution and source/licence metadata"
+  ],
+  "license": "Open Database License (ODbL) 1.0",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "attribution": "© OpenStreetMap contributors",
+  "output_path": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
+  "output_format": "GeoPackage",
+  "notes": [
+    "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
+    "OpenStreetMap is community-maintained. A missing feature means only that it is not mapped in this extract; it is not evidence that the real-world infrastructure does not exist.",
+    "Feature counts are extraction counts, not evidence of complete real-world coverage."
+  ]
+}

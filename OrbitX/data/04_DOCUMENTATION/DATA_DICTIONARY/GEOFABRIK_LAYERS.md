@@ -11,7 +11,7 @@ Data source: Geofabrik / OpenStreetMap. Licence: Open Database License (ODbL) 1.
 | `emergency_services` | Mapped fire stations and other relevant emergency facilities. | P02 | polygon, point |
 | `forests_vegetation` | Mapped forests, woods and relevant vegetation classes. | P01, P02, P04, P05 | polygon |
 | `roads` | All mapped highway classes, retained with their original geometry. | P02, P04, P05 | line |
-| `air_transport` | Mapped aerodromes, runways and related airfield features. | P04, P05 | line, polygon, point |
+| `air_transport` | Mapped aerodromes, runways and related airfield features. | P04, P05 | polygon, point, line |
 | `water_bodies` | Mapped inland water polygons and reservoirs. | P02, P04, P05 | polygon |
 | `waterways` | Mapped rivers, streams, canals and other waterway lines. | P05 | line |
 | `protected_areas` | Mapped protected areas, national parks and nature reserves. | P02, P04, P05 | polygon |

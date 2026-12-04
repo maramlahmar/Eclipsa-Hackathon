@@ -11,16 +11,7 @@
     "water_bodies",
     "buildings"
   ],
-  "unavailable_layers": [
-    "settlements",
-    "healthcare",
-    "emergency_services",
-    "roads",
-    "forests_vegetation",
-    "protected_areas",
-    "water_bodies",
-    "buildings"
-  ],
+  "unavailable_layers": [],
   "output_gpkg": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
   "note": "Settlements, healthcare, roads, forests, protected areas and other mapped assets are exposure context, not a validated threat assessment.",
   "license": "ODbL 1.0",

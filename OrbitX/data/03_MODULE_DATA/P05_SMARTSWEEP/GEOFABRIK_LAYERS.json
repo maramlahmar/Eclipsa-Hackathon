@@ -10,15 +10,7 @@
     "protected_areas",
     "air_transport"
   ],
-  "unavailable_layers": [
-    "settlements",
-    "roads",
-    "water_bodies",
-    "waterways",
-    "forests_vegetation",
-    "protected_areas",
-    "air_transport"
-  ],
+  "unavailable_layers": [],
   "output_gpkg": "02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik.gpkg",
   "note": "Geographical context can inform reconnaissance planning. The existing coverage-planning algorithm is deliberately not modified.",
   "license": "ODbL 1.0",
