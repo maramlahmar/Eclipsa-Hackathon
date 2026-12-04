@@ -1,0 +1,46 @@
+{
+  "dataset": "organizer_wind_terrain_grid",
+  "source_file": "data\\01_RAW_DATA\\08_ORGANIZER_DATA\\TRACK2_EARTHWATCH\\wind_and_terrain_grid_6000.csv",
+  "source_sha256": "8ab6e97ec507bd87ab80e7ea8eb73ad4c2397ee4d21a63c17bcd4564d97e4a37",
+  "generated_at_utc": "2026-12-04T06:34:13.117988Z",
+  "rows_raw": 6000,
+  "rows_normalized": 6000,
+  "timestamp_formats": {
+    "%Y/%m/%d %H:%M:%S": 872,
+    "%Y-%m-%dT%H:%M:%SZ": 4336,
+    "%Y-%m-%d %H:%M": 556,
+    "unix": 236
+  },
+  "lat_range": [
+    31.0,
+    36.6
+  ],
+  "lon_range": [
+    -1.0,
+    8.9
+  ],
+  "time_range_utc": {
+    "min": "2026-11-26T23:00:00Z",
+    "max": "2026-12-01T23:00:00Z"
+  },
+  "depot_coverage": [
+    {
+      "depot_id": "DEPOT-TIZI",
+      "lat": 36.7118,
+      "lon": 4.0459,
+      "inside_wind_grid_bbox": false
+    },
+    {
+      "depot_id": "DEPOT-TARF",
+      "lat": 36.7672,
+      "lon": 8.3138,
+      "inside_wind_grid_bbox": false
+    }
+  ],
+  "notes": [
+    "Organizer-provided simulation grid; not real-time forecast or station observations.",
+    "Mixed timestamp formats normalized to UTC ISO; raw timestamp preserved.",
+    "Wind grid does not cover all depot latitudes; see depot_coverage. Code must handle out-of-coverage explicitly (no silent guessing)."
+  ],
+  "normalized_file": "data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\wind_terrain_grid_normalized.csv"
+}

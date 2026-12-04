@@ -1,0 +1,15 @@
+{
+  "dataset": "organizer_geofences_uav_depots",
+  "source_file": "data\\01_RAW_DATA\\08_ORGANIZER_DATA\\TRACK2_EARTHWATCH\\geofences_and_uav_depots.json",
+  "source_sha256": "12a6ae79e7621231d7bf009a35eb43d4fc8359c8589b07e052e87269716d4445",
+  "generated_at_utc": "2026-12-04T06:34:13.117988Z",
+  "geofences_count": 4,
+  "depots_count": 2,
+  "notes": [
+    "Organizer-provided simulation geofences and depots; not verified operational infrastructure.",
+    "Geofence polygon coordinates converted from [lat,lon] to GeoJSON [lon,lat].",
+    "Depots are simulation depots only; authorization_status is not_authorized_for_real_flight."
+  ],
+  "geofences_file": "data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\geofences_normalized.geojson",
+  "depots_file": "data\\02_PROCESSED_DATA\\ORGANIZER\\TRACK2_EARTHWATCH\\uav_depots_normalized.json"
+}

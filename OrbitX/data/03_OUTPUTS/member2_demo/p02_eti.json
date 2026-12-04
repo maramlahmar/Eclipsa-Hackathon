@@ -1,0 +1,8 @@
+{
+  "eti_status": "bounded_interval",
+  "eti_hours_min": 0,
+  "eti_hours_max": 1,
+  "target_zone_id": null,
+  "method": "first_intersecting_discrete_forecast_horizon",
+  "reason": "This is a coarse forecast-horizon interval, not an exact arrival time."
+}
