@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
-import { HeaderBar, type UserRole } from "../components/layout/HeaderBar";
+import { HeaderBar } from "../components/layout/HeaderBar";
 import { Sidebar } from "../components/layout/Sidebar";
 import { OverviewPage } from "../features/overview/OverviewPage";
 import { LiveMapPage } from "../features/map/LiveMapPage";
@@ -31,8 +31,6 @@ export default function App() {
   const [missions, setMissions] = useState(initialMissions);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [backendStatus, setBackendStatus] = useState<"checking"|"ok"|"down">("checking");
-  const [role, setRole] = useState<UserRole>(() => (localStorage.getItem('vigifeu_role') as UserRole) || 'operator');
-  useEffect(() => { localStorage.setItem('vigifeu_role', role); }, [role]);
 
   useEffect(() => {
     api.health().then(() => setBackendStatus("ok")).catch(() => setBackendStatus("down"));
@@ -66,7 +64,7 @@ export default function App() {
     <div className="app-shell">
       <Sidebar active={activePage} onChange={setActivePage} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className="main-column">
-        <HeaderBar page={activePage} onMenu={() => setMobileOpen(true)} onNewMission={() => setActivePage("missions")} backendStatus={backendStatus} role={role} onRoleChange={setRole} />
+        <HeaderBar page={activePage} onMenu={() => setMobileOpen(true)} onNewMission={() => setActivePage("missions")} backendStatus={backendStatus} />
         <main>
           {activePage === "overview" && <OverviewPage missions={missions} focus={focus} selectedDetection={selectedDetection} selectedAlert={selectedAlert} onDetectionSelect={selectDetection} onAlertSelect={selectAlert} onSendDrone={startMissionReplay} onPlanAlert={(item) => startMissionReplay(nearestDetectionTo(item.coordinate))} onContactAuthorities={(item) => { selectAlert(item); setActivePage("authority"); }} onClearSelection={() => setSelectedDetection(null)} onPageChange={setActivePage} />}
           {activePage === "map" && <LiveMapPage focus={focus} selectedDetection={selectedDetection} onDetectionSelect={selectDetection} onSendDrone={startMissionReplay} />}
@@ -76,7 +74,7 @@ export default function App() {
           {activePage === "priorities" && <PrioritiesPage onAlertSelect={selectAlert} />}
           {activePage === "missions" && <MissionsPage missions={missions} />}
           {activePage === "flight" && <FlightReplayPage target={flightTarget} onChooseTarget={() => setActivePage("map")} />}
-          {activePage === "authority" && <AuthorityPage selectedAlertId={selectedAlert} onOpenAlertCenter={() => setActivePage("priorities")} role={role} />}
+          {activePage === "authority" && <AuthorityPage selectedAlertId={selectedAlert} onOpenAlertCenter={() => setActivePage("priorities")} />}
         </main>
       </div>
 
