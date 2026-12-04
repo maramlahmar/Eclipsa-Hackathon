@@ -57,13 +57,13 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
 
   return (
     <div className="page-content overview-content">
-      <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="Satellite detections, fire analysis, spread forecasts, alerts, and UAV mission safety." right={<span className="sample-tag sample-tag-large">{live?.status?.data_ready ? "DATA CONNECTED" : "CONNECTING..."}</span>} />
+      <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="" right={<span className="sample-tag sample-tag-large">{live?.status?.data_ready ? "DATA CONNECTED" : "CONNECTING..."}</span>} />
   
       <div className="metric-grid">
-        <MetricCard title="Active incidents" value={String(clusterData.length).padStart(2, "0")} note="Scenario candidates · review required" icon={Flame} />
-        <MetricCard title="Thermal observations" value={String(detections.length).padStart(2, "0")} note="Satellite records · unconfirmed" icon={Satellite} />
+        <MetricCard title="Active incidents" value={String(clusterData.length).padStart(2, "0")} note="" icon={Flame} />
+        <MetricCard title="Thermal observations" value={String(detections.length).padStart(2, "0")} note="" icon={Satellite} />
         <MetricCard title="Areas at risk" value={String(criticalCount + highCount).padStart(2, "0")} note={`${criticalCount} critical · ${highCount} high`} icon={AlertTriangle} />
-        <MetricCard title="Active UAV missions" value={String(activeMissionCount).padStart(2, "0")} note="Simulated · no aircraft link" icon={Plane} />
+        <MetricCard title="Active UAV missions" value={String(activeMissionCount).padStart(2, "0")} note="" icon={Plane} />
       </div>
       <div className="primary-grid">
         <section className="panel map-panel">

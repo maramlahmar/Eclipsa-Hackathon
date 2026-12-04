@@ -97,7 +97,7 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   }, [target?.id]);
 
   if (!target || !assessment) {
-    return <div className="page-content subpage-content"><PageHeading eyebrow="OPERATIONS" title="Drone mission replay" description="Select a detected incident to view feasibility, route, and telemetry." right={<span className="sample-tag sample-tag-large">P4 / P5 / P6</span>} /><section className="panel flight-empty"><span><Plane size={24} /></span><h2>No incident selected</h2><p>Select a detected incident from the map to view mission feasibility and route.</p><button className="primary-button" onClick={onChooseTarget}><MapPinned size={15} />Open map</button></section></div>;
+    return <div className="page-content subpage-content"><PageHeading eyebrow="OPERATIONS" title="Drone mission replay" description="" right={<span className="sample-tag sample-tag-large">P4 / P5 / P6</span>} /><section className="panel flight-empty"><span><Plane size={24} /></span><h2>No incident selected</h2><button className="primary-button" onClick={onChooseTarget}><MapPinned size={15} />Open map</button></section></div>;
   }
 
   const selected = assessment.selected;
@@ -112,7 +112,7 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
 
   return (
     <div className="page-content subpage-content flight-page">
-      <PageHeading eyebrow="OPERATIONS" title={`Drone mission - ${target.region}`} description={`${target.id} | ${target.priority} priority | P4 feasibility checked before route.`} right={<span className={assessment.feasible ? "flight-status flight-status-conditional" : "flight-status flight-status-blocked"}>{assessment.feasible ? "CONDITIONAL" : "NO-GO"}</span>} />
+      <PageHeading eyebrow="OPERATIONS" title={`Drone mission - ${target.region}`} description="" right={<span className={assessment.feasible ? "flight-status flight-status-conditional" : "flight-status flight-status-blocked"}>{assessment.feasible ? "CONDITIONAL" : "NO-GO"}</span>} />
       <div className="flight-metrics">
         <article><span>Mission phase</span><b>{routePhase}</b><small>Depot → incident → inspection → depot</small></article>
         <article><span>Battery</span><b>{batteryPct.toFixed(0)}%</b><small>P04 reserve {selected.reserve.toFixed(0)}% · threshold {UAV_SIMULATION_CONFIG.mandatoryReturnReservePct}%</small></article>
