@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../../services/api";
 import { loadDetections } from "../../services/data";
-import { Activity, AlertTriangle, ArrowUpRight, Database, Flame, MapPinned, MapPin, Plane, Plus, Satellite, ShieldCheck, X } from "lucide-react";
+import { Activity, AlertTriangle, ArrowUpRight, Database, Flame, MapPinned, MapPin, Plane, Plus, Satellite, ShieldCheck } from "lucide-react";
 import { AlertCard } from "../../components/alerts/AlertCard";
 import { MapPanel } from "../../components/map/MapPanel";
 import { MetricCard } from "../../components/dashboard/MetricCard";
@@ -24,7 +24,6 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
   onClearSelection: () => void;
   onPageChange: (page: AppPage) => void;
 }) {
-  const [showPreviewNotice, setShowPreviewNotice] = useState(false);
   const [alertPriority, setAlertPriority] = useState<Priority | "All">("All");
   const [live, setLive] = useState<any>(null);
   const [mapDetections, setMapDetections] = useState(detections);
@@ -58,9 +57,8 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
 
   return (
     <div className="page-content overview-content">
-      {showPreviewNotice && <div className="preview-banner"><span className="preview-banner-icon"><Activity size={15} /></span><span><b>Design preview</b><i />Illustrative values and map points · No live satellite feed connected</span><button onClick={() => setShowPreviewNotice(false)} aria-label="Dismiss design preview notice"><X size={14} /></button></div>}
       <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="Satellite detections, fire analysis, spread forecasts, alerts, and UAV mission safety." right={<span className="sample-tag sample-tag-large">{live?.status?.data_ready ? "DATA CONNECTED" : "CONNECTING..."}</span>} />
-      {chainStatus && <div className="scenario-banner"><Activity size={16} /><b>System status</b><span>{chainStatus.error ? "Updating..." : `Incidents analyzed: ${chainStatus.p1} | Forecasts: ${chainStatus.p2} | Alerts: ${chainStatus.p3Total}`}</span></div>}
+  
       <div className="metric-grid">
         <MetricCard title="Active incidents" value={String(clusterData.length).padStart(2, "0")} note="Scenario candidates · review required" icon={Flame} />
         <MetricCard title="Thermal observations" value={String(detections.length).padStart(2, "0")} note="Satellite records · unconfirmed" icon={Satellite} />

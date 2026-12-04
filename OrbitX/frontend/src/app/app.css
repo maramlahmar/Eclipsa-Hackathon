@@ -24,7 +24,10 @@
 * { box-sizing: border-box; }
 html { min-width: 320px; background: var(--bg); }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
+input, select, textarea { color: #f5f8fb !important; background-color: #111f2d; }
+input::placeholder, textarea::placeholder { color: #9aabba !important; opacity: 1; }
+select option { color: #111827; background: #f5f8fb; }
 button { color: inherit; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid rgba(54, 197, 217, .8); outline-offset: 2px; }
 ::selection { background: rgba(54, 197, 217, .25); color: white; }
