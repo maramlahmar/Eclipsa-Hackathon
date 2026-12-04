@@ -24,7 +24,66 @@ P01_OUTPUTS = ROOT / "data" / "03_MODULE_DATA" / "P01_FIREFINGERPRINT" / "experi
 P01_RUNS = ROOT / "data" / "03_MODULE_DATA" / "P01_FIREFINGERPRINT" / "runs"
 FIRMS_CSV = DATA_ROOT / "ORGANIZER" / "TRACK2_EARTHWATCH" / "firms_thermal_detections_normalized.csv"
 
+EONET_CURATED = ROOT / "data" / "02_PROCESSED_DATA" / "ORGANIZER" / "TRACK2_EARTHWATCH" / "eonet_curated_events_normalized.json"
 _LAST_RUN: dict[str, Any] | None = None
+_EONET_CACHE: list[dict[str, Any]] | None = None
+
+def _load_eonet_curated() -> list[dict[str, Any]]:
+    global _EONET_CACHE
+    if _EONET_CACHE is not None:
+        return _EONET_CACHE
+    if not EONET_CURATED.exists():
+        _EONET_CACHE = []
+        return _EONET_CACHE
+    try:
+        data = _load_json(EONET_CURATED)
+        items = data if isinstance(data, list) else data.get('events') or data.get('items') or []
+        out = []
+        for it in items:
+            # only wildfire-category events are relevant for P1 wildfire hypothesis
+            cat_ids = [str(c).lower() for c in (it.get('category_ids') or [])]
+            cats = [str(c.get('id','')).lower() for c in (it.get('categories') or []) if isinstance(c, dict)]
+            all_cats = set(cat_ids + cats)
+            if all_cats and not any('wildfire' in c or 'fire' in c for c in all_cats):
+                continue
+            lat = _safe_num(it.get('latitude') or it.get('lat'), None)
+            lon = _safe_num(it.get('longitude') or it.get('lon'), None)
+            geom = it.get('geometry')
+            # geometry can be a list of points or a dict
+            if (lat is None or lon is None) and isinstance(geom, list) and geom:
+                g0 = geom[-1] if isinstance(geom[-1], dict) else {}
+                coords = g0.get('coordinates')
+                if isinstance(coords, (list,tuple)) and len(coords)>=2 and isinstance(coords[0], (int,float)):
+                    lon = _safe_num(coords[0], lon); lat = _safe_num(coords[1], lat)
+            if (lat is None or lon is None) and isinstance(geom, dict):
+                coords = geom.get('coordinates')
+                if isinstance(coords, (list,tuple)) and len(coords)>=2 and isinstance(coords[0], (int,float)):
+                    lon = _safe_num(coords[0], lon); lat = _safe_num(coords[1], lat)
+            if lat is None or lon is None:
+                continue
+            out.append({'event_id': it.get('event_id') or it.get('id') or '', 'title': it.get('title') or it.get('name') or '', 'latitude': lat, 'longitude': lon, 'date': it.get('date') or it.get('closed') or it.get('updated') or ''})
+        _EONET_CACHE = out
+    except Exception:
+        _EONET_CACHE = []
+    return _EONET_CACHE
+
+def _haversine_km(lat1, lon1, lat2, lon2):
+    import math
+    R=6371.0088
+    p1,p2=math.radians(lat1),math.radians(lat2)
+    dphi=math.radians(lat2-lat1); dl=math.radians(lon2-lon1)
+    a=math.sin(dphi/2)**2+math.cos(p1)*math.cos(p2)*math.sin(dl/2)**2
+    return 2*R*math.asin(math.sqrt(a))
+
+def _eonet_matches_for(lat, lon, max_km=50.0):
+    if lat is None or lon is None: return []
+    matches=[]
+    for ev in _load_eonet_curated():
+        d=_haversine_km(lat,lon,ev['latitude'],ev['longitude'])
+        if d<=max_km:
+            matches.append({'event_id':ev['event_id'],'title':ev['title'],'distance_km':round(d,3),'cluster_id':'','category':'wildfires'})
+    matches.sort(key=lambda x:x['distance_km'])
+    return matches[:5]
 
 
 def _load_json(path: Path):
@@ -211,8 +270,22 @@ def _full_pipeline(limit: int, eps_km: float, min_samples: int, window_hours: in
             "positive_frp": tuple(),
             "positive_frp_rows": tuple(),
         }
-        # Investigation (canonical 4-hypothesis)
-        assessments = evaluate_event(event_id=event_id, metrics=metrics, contextual_matches=[], eonet_matches=[], trace=trace)
+        # representative location (needed for context matching)
+        lat = None
+        lon = None
+        if ev_nodes:
+            lats = [_safe_num(n.get("centroid_latitude"), None) for n in ev_nodes]
+            lons = [_safe_num(n.get("centroid_longitude"), None) for n in ev_nodes]
+            lats = [x for x in lats if x is not None]
+            lons = [x for x in lons if x is not None]
+            if lats and lons:
+                lat = sum(lats)/len(lats)
+                lon = sum(lons)/len(lons)
+
+        eonet_matches = _eonet_matches_for(lat, lon, max_km=50.0)
+        # OSM contextual layers not attached in quick run (no per-feature index loaded); EONET curated is attached when available.
+        contextual_matches: list[dict[str, Any]] = []
+        assessments = evaluate_event(event_id=event_id, metrics=metrics, contextual_matches=contextual_matches, eonet_matches=eonet_matches, trace=trace)
         # Build evidence rows for scoring
         evidence_rows: list[dict[str, Any]] = []
         for a in assessments:
@@ -229,14 +302,13 @@ def _full_pipeline(limit: int, eps_km: float, min_samples: int, window_hours: in
                         "strength": ev.strength,
                     })
         scored = score_ledger(evidence_rows)
-        # completeness: no context/eonet available in on-demand quick run -> context/independent false
         thermal_fraction = 1.0 if metrics.get("positive_frp_count", 0) > 0 else 0.0
         temporal_fraction = min(1.0, max(0.0, metrics.get("cluster_node_count", 0) / 3.0))
         comp = completeness_percent(
             thermal_fraction=thermal_fraction,
             temporal_fraction=temporal_fraction,
             quality_available=True,
-            hypothesis_context_available=False,
+            hypothesis_context_available=bool(eonet_matches) or bool(contextual_matches),
             independent_validation_available=False,
         )
         hypothesis_scores = [assess_hypothesis(event_id, h, scored, comp) for h in ["H1_WILDFIRE","H2_AGRICULTURAL_BURNING","H3_INDUSTRIAL_HEAT","H4_ISOLATED_ANOMALY"]]
@@ -244,17 +316,6 @@ def _full_pipeline(limit: int, eps_km: float, min_samples: int, window_hours: in
         uncertain_association = sum(1 for n in ev_nodes if str(n.get("event_node_role")) == "associated_activity")
         priority = prioritize_event(metrics, hypothesis_scores, missing_specific_context_count=missing_specific, uncertain_association_count=uncertain_association, completeness_percent_value=comp)
 
-        # representative location
-        lat = None
-        lon = None
-        if ev_nodes:
-            lats = [_safe_num(n.get("centroid_latitude"), None) for n in ev_nodes]
-            lons = [_safe_num(n.get("centroid_longitude"), None) for n in ev_nodes]
-            lats = [x for x in lats if x is not None]
-            lons = [x for x in lons if x is not None]
-            if lats and lons:
-                lat = sum(lats)/len(lats)
-                lon = sum(lons)/len(lons)
 
         incidents.append({
             "incident_id": event_id,
