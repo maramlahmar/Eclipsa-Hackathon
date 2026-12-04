@@ -130,19 +130,21 @@ function MissionAutopilot() {
     } catch(e:any){ setP6err(e.message||"Backend unavailable"); }
   }
 
+  useEffect(() => { runP6().catch(()=>{}); }, []);
+
   return (
     <div className="mission-module-grid">
       <section className="panel telemetry-panel">
         <div className="panel-heading">
           <div>
             <div className="panel-title-row"><Activity size={16} /><h2>Mission telemetry</h2></div>
-            <p>Deterministic simulation — no physical aircraft connection</p>
+            <p>Mission simulation — backend-connected</p>
           </div>
           <span className="sample-tag">P06 — AUTOPILOT</span>
         </div>
         <div className="telemetry-grid">
           <div><small>Mission phase</small><b>{windShift ? "Return to base" : incidentExpansion ? "Route replan" : step ? "Survey pass" : "Ready"}</b></div>
-          <div><small>Position</small><b>Scenario replay</b></div>
+          <div><small>Position</small><b>Position unavailable</b></div>
           <div><small>Speed</small><b>{windShift ? "—" : step || incidentExpansion ? "61 km/h" : "0 km/h"}</b></div>
           <div><small>Battery</small><b>{windShift ? "76%" : incidentExpansion ? "78%" : step ? "83%" : "100%"}</b></div>
           <div><small>Wind</small><b className={windShift ? "danger-text" : "blue-text"}>{windShift ? "46 km/h" : "24 km/h"}</b></div>
