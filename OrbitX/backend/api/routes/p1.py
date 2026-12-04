@@ -11,8 +11,11 @@ from intelligence.fire.clustering import (
     prepare_canonical_observations,
     run_sensitivity_experiment,
 )
+from intelligence.fire.investigation import evaluate_event
 from intelligence.fire.organizer import OrganizerFirmsValidator
+from intelligence.fire.scoring import assess_hypothesis, completeness_percent, prioritize_event, score_ledger
 from intelligence.fire.service import FirmsIngestionService
+from intelligence.fire.temporal import associate_clusters
 
 router = APIRouter()
 ROOT = Path(__file__).resolve().parents[3]
@@ -99,10 +102,48 @@ def candidates():
     }
 
 
-@router.post("/run")
-def run_pipeline(limit: int = Query(1500, ge=100, le=5000), eps_km: float = Query(5.0, ge=0.5, le=50.0), min_samples: int = Query(3, ge=2, le=20), window_hours: int = Query(24, ge=1, le=72)):
-    """Run canonical P01 clustering on processed FIRMS data (on-demand)."""
-    global _LAST_RUN
+def _safe_num(v, default=0.0):
+    try:
+        if v is None or v == "":
+            return default
+        return float(v)
+    except Exception:
+        return default
+
+
+def _event_metrics(summary: dict[str, Any], nodes: list[dict[str, Any]]) -> dict[str, Any]:
+    obs = sum(int(_safe_num(n.get("observation_count"), 0)) for n in nodes)
+    inv = sum(int(_safe_num(n.get("investigation_required_count"), 0)) for n in nodes)
+    unknown_conf = sum(int(_safe_num(n.get("unknown_confidence_count"), 0)) for n in nodes)
+    missing_frp = sum(int(_safe_num(n.get("missing_frp_count"), 0)) for n in nodes)
+    negative_frp = sum(int(_safe_num(n.get("negative_frp_count"), 0)) for n in nodes)
+    positive_frp = sum(int(_safe_num(n.get("positive_frp_count"), 0)) for n in nodes)
+    low_conf = sum(int(_safe_num(n.get("low_confidence_count"), 0)) for n in nodes)
+    dup_conflict = sum(int(_safe_num(n.get("duplicate_payload_conflict_count"), 0)) for n in nodes)
+    dup_groups = sum(int(_safe_num(n.get("duplicate_group_count"), 0)) for n in nodes)
+    # footprint expansion windows: count positive area deltas
+    areas = [_safe_num(n.get("approximate_footprint_area_km2"), 0.0) for n in sorted(nodes, key=lambda x: str(x.get("window_start_utc") or ""))]
+    expansions = sum(1 for a, b in zip(areas, areas[1:]) if (b - a) > 1.0)
+    # median frp from nodes
+    frps = [float(n.get("positive_frp_median") or n.get("positive_frp_mean") or 0.0) for n in nodes if (n.get("positive_frp_median") is not None or n.get("positive_frp_mean") is not None)]
+    median_frp = sorted(frps)[len(frps)//2] if frps else 0.0
+    return {
+        "cluster_node_count": int(_safe_num(summary.get("cluster_node_count"), len(nodes))),
+        "observation_count": obs or int(_safe_num(summary.get("observation_count"), 0)),
+        "investigation_required_count": inv or int(_safe_num(summary.get("investigation_required_observation_count"), 0)),
+        "unknown_confidence_count": unknown_conf,
+        "missing_frp_count": missing_frp,
+        "negative_frp_count": negative_frp,
+        "positive_frp_count": positive_frp,
+        "low_confidence_count": low_conf,
+        "duplicate_payload_conflict_count": dup_conflict,
+        "duplicate_group_count": dup_groups,
+        "footprint_expansion_windows": expansions,
+        "positive_frp_median_mw": median_frp,
+    }
+
+
+def _full_pipeline(limit: int, eps_km: float, min_samples: int, window_hours: int) -> dict[str, Any]:
     if not FIRMS_CSV.exists():
         return {"status": "no_data", "message": "Processed FIRMS CSV not found.", "path": str(FIRMS_CSV)}
 
@@ -113,44 +154,136 @@ def run_pipeline(limit: int = Query(1500, ge=100, le=5000), eps_km: float = Quer
 
     configs = build_experiment_configs(eps_km_values=[eps_km], min_samples_values=[min_samples], temporal_window_hours_values=[window_hours])
     result = run_sensitivity_experiment(canonical, configs=configs)
-
     clusters = result.get("cluster_summaries", []) if isinstance(result, dict) else []
     config_summaries = result.get("config_summaries", []) if isinstance(result, dict) else []
 
-    incidents = []
-    for c in clusters[:200]:
+    # Temporal association (canonical module)
+    try:
+        nodes, edges, event_summaries = associate_clusters(clusters)
+    except Exception:
+        nodes, edges, event_summaries = [], [], []
+        # fallback: one event per cluster
+        for i, c in enumerate(clusters):
+            event_summaries.append({
+                "event_id": c.get("cluster_id") or f"P01-EVT-{i+1:05d}",
+                "first_observation_utc": c.get("window_start_utc") or c.get("first_observation_utc"),
+                "last_observation_utc": c.get("window_end_utc") or c.get("last_observation_utc"),
+                "cluster_node_count": 1,
+                "observation_count": c.get("observation_count", 0),
+            })
+            nodes.append(dict(c, event_id=event_summaries[-1]["event_id"]))
+
+    nodes_by_event: dict[str, list[dict[str, Any]]] = {}
+    for n in nodes:
+        nodes_by_event.setdefault(str(n.get("event_id")), []).append(n)
+
+    incidents: list[dict[str, Any]] = []
+    for summary in event_summaries:
+        event_id = str(summary.get("event_id"))
+        ev_nodes = nodes_by_event.get(event_id, [])
+        metrics = _event_metrics(summary, ev_nodes)
+        trace = {
+            "event": (event_id,),
+            "rows": tuple(),
+            "clusters": tuple(str(n.get("cluster_id", "")) for n in ev_nodes),
+            "positive_frp": tuple(),
+            "positive_frp_rows": tuple(),
+        }
+        # Investigation (canonical 4-hypothesis)
+        assessments = evaluate_event(event_id=event_id, metrics=metrics, contextual_matches=[], eonet_matches=[], trace=trace)
+        # Build evidence rows for scoring
+        evidence_rows: list[dict[str, Any]] = []
+        for a in assessments:
+            for pol, items in [("supporting", a.supporting_evidence), ("contradicting", a.contradicting_evidence), ("missing", a.missing_evidence)]:
+                for ev in items:
+                    evidence_rows.append({
+                        "event_id": event_id,
+                        "hypothesis_id": a.hypothesis_id,
+                        "polarity": ev.polarity,
+                        "rule_id": ev.rule_id,
+                        "description": ev.description,
+                        "source": ev.source,
+                        "evidence_id": ev.evidence_id,
+                        "strength": ev.strength,
+                    })
+        scored = score_ledger(evidence_rows)
+        # completeness: no context/eonet available in on-demand quick run -> context/independent false
+        thermal_fraction = 1.0 if metrics.get("positive_frp_count", 0) > 0 else 0.0
+        temporal_fraction = min(1.0, max(0.0, metrics.get("cluster_node_count", 0) / 3.0))
+        comp = completeness_percent(
+            thermal_fraction=thermal_fraction,
+            temporal_fraction=temporal_fraction,
+            quality_available=True,
+            hypothesis_context_available=False,
+            independent_validation_available=False,
+        )
+        hypothesis_scores = [assess_hypothesis(event_id, h, scored, comp) for h in ["H1_WILDFIRE","H2_AGRICULTURAL_BURNING","H3_INDUSTRIAL_HEAT","H4_ISOLATED_ANOMALY"]]
+        missing_specific = sum(1 for r in scored if r.get("polarity") == "missing" and str(r.get("rule_id","")).startswith("MISSING-MAPPED-"))
+        uncertain_association = sum(1 for n in ev_nodes if str(n.get("event_node_role")) == "associated_activity")
+        priority = prioritize_event(metrics, hypothesis_scores, missing_specific_context_count=missing_specific, uncertain_association_count=uncertain_association, completeness_percent_value=comp)
+
+        # representative location
+        lat = None
+        lon = None
+        if ev_nodes:
+            lats = [_safe_num(n.get("centroid_latitude"), None) for n in ev_nodes]
+            lons = [_safe_num(n.get("centroid_longitude"), None) for n in ev_nodes]
+            lats = [x for x in lats if x is not None]
+            lons = [x for x in lons if x is not None]
+            if lats and lons:
+                lat = sum(lats)/len(lats)
+                lon = sum(lons)/len(lons)
+
         incidents.append({
-            "incident_id": c.get("cluster_id") or c.get("event_id") or f"CL-{len(incidents)+1}",
-            "window_id": c.get("window_id"),
-            "observation_count": c.get("observation_count"),
-            "centroid_latitude": c.get("centroid_latitude"),
-            "centroid_longitude": c.get("centroid_longitude"),
-            "start_time_utc": c.get("window_start_utc") or c.get("first_observation_utc"),
-            "end_time_utc": c.get("window_end_utc") or c.get("last_observation_utc"),
-            "mean_frp_mw": c.get("positive_frp_mean") or c.get("frp_mean_mw"),
-            "max_frp_mw": c.get("positive_frp_max"),
-            "confidence_summary": c.get("dominant_confidence_class") or c.get("confidence_summary"),
-            "status": "candidate_cluster",
-            "explanation": "DBSCAN cluster from canonical P01 clustering (processed FIRMS). Not confirmed fire.",
+            "incident_id": event_id,
+            "status": "candidate_incident",
+            "latitude": lat,
+            "longitude": lon,
+            "start_time_utc": summary.get("first_observation_utc"),
+            "end_time_utc": summary.get("last_observation_utc"),
+            "observation_count": metrics.get("observation_count"),
+            "cluster_node_count": metrics.get("cluster_node_count"),
+            "positive_frp_median_mw": metrics.get("positive_frp_median_mw"),
+            "priority": priority,
+            "hypotheses": hypothesis_scores,
+            "evidence_count": len(scored),
+            "metrics": metrics,
+            "explanation": "Canonical P01 on-demand pipeline: DBSCAN clustering -> temporal association -> 4-hypothesis investigation -> explainable scoring. Not confirmed fire.",
         })
+
+    # sort by priority score desc
+    incidents.sort(key=lambda x: (x.get("priority", {}).get("priority_score_0_100") or -1), reverse=True)
 
     payload = _json_safe({
         "status": "ok",
         "module": "P1 FireFingerprint",
         "canonical_code": "intelligence.fire",
+        "pipeline": ["clustering", "temporal", "investigation_4_hypotheses", "explainable_scoring"],
         "config": {"eps_km": eps_km, "min_samples": min_samples, "window_hours": window_hours, "rows_loaded": int(len(df))},
         "observation_counts": observation_counts,
         "validation_summary": getattr(validated, "summary", None),
         "config_summaries": config_summaries,
+        "cluster_count": len(clusters),
+        "event_count": len(event_summaries),
         "incident_count": len(incidents),
-        "incidents": incidents,
+        "incidents": incidents[:200],
         "notes": [
-            "On-demand canonical P01 clustering run (DBSCAN) over processed FIRMS data.",
-            "Clusters are candidate thermal groupings, not confirmed wildfire incidents.",
-            "Temporal/investigation/scoring full pipeline can be layered for deeper analysis.",
+            "On-demand canonical P01 full pipeline over processed FIRMS data.",
+            "Temporal association, 4-hypothesis investigation, and explainable scoring are computed.",
+            "No mapped context/EONET context is attached in this quick run; missing context is reported as unknown, not absent.",
+            "Outputs are candidate incidents, not confirmed wildfire incidents.",
         ],
     })
-    _LAST_RUN = payload
+    return payload
+
+
+@router.post("/run")
+def run_pipeline(limit: int = Query(1500, ge=100, le=5000), eps_km: float = Query(5.0, ge=0.5, le=50.0), min_samples: int = Query(3, ge=2, le=20), window_hours: int = Query(24, ge=1, le=72)):
+    """Run canonical P01 full pipeline on processed FIRMS data (on-demand)."""
+    global _LAST_RUN
+    payload = _full_pipeline(limit=limit, eps_km=eps_km, min_samples=min_samples, window_hours=window_hours)
+    if payload.get("status") == "ok":
+        _LAST_RUN = payload
     return payload
 
 
