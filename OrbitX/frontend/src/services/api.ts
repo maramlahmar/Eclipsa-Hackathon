@@ -27,6 +27,7 @@ export const api = {
   p1Priorities: (limit=50) => get<any>(`/api/p1/priorities?limit=${limit}`),
   p1Hypotheses: (limit=200) => get<any>(`/api/p1/hypotheses?limit=${limit}`),
   p2Forecast: (id: string) => get<any>(`/api/p2/forecast/${encodeURIComponent(id)}`),
+  p2ForecastFromP1: (limit = 10) => post<any>(`/api/p2/forecast-from-p1?limit=${limit}`, {}),
   p3Alerts: () => get<any>('/api/p3/alerts'),
   p3Evaluate: (limit = 20) => post<any>(`/api/p3/evaluate?limit=${limit}`, {}),
   p3EvaluateFromP1: (limit = 20) => post<any>(`/api/p3/evaluate-from-p1?limit=${limit}`, {}),
