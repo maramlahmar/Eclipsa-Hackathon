@@ -224,7 +224,7 @@ export function MissionsPage({ missions }: { missions: Mission[] }) {
   const [tab, setTab] = useState<"P04" | "P05" | "P06">("P04");
   return (
     <div className="page-content subpage-content">
-      <PageHeading eyebrow="OPERATIONS" title="UAV missions" description="" right={<span className="sample-tag sample-tag-large">UAV</span>} />
+      <PageHeading eyebrow="OPERATIONS" title="UAV missions" description="" />
       <div className="autopilot-actions" style={{ marginBottom: 12 }}>
         {([{k:"P04",l:"Feasibility"},{k:"P05",l:"Coverage plan"},{k:"P06",l:"Adaptation"}] as const).map((t) => (
           <button key={t.k} className={tab === t.k ? "primary-button" : "secondary-button"} onClick={() => setTab(t.k)}>{t.l}</button>

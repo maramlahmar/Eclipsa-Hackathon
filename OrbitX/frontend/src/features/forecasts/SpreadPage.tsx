@@ -1,34 +1,31 @@
 import { useEffect, useState } from "react";
-import { Activity, AlertTriangle, Database, Navigation, Play, Wind } from "lucide-react";
+import { Activity, AlertTriangle, Database, Navigation } from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { HorizonSelector, type ForecastHorizon } from "../../components/forecasts/HorizonSelector";
 import { MapPanel } from "../../components/map/MapPanel";
-import { fallbackClusters as clusterData, fallbackDetections } from "../../services/data";
 import { api } from "../../services/api";
 import { loadDetections } from "../../services/data";
-import type { Coordinate, Detection } from "../../types";
+import type { Coordinate, Detection, IncidentCluster } from "../../types";
+
+function toCluster(it: any): IncidentCluster {
+  const p = String(it?.priority?.priority_category || "MEDIUM").toUpperCase();
+  const priority = p.includes("CRIT") || p.includes("HIGH") ? "High" : p.includes("LOW") ? "Low" : "Medium";
+  const lat = Number(it.latitude ?? 0); const lon = Number(it.longitude ?? 0);
+  return { id: it.incident_id || "INC", region: String(it.incident_id||"").slice(-8), zone:"", priority: priority as any, confidence: (it.priority?.confidence_label||"Medium") as any, detections:Number(it.observation_count||0), count:Number(it.observation_count||0), extent:`${Number(it.metrics?.area_km2||0).toFixed(2)} km2`, period:"", avgFrp:Number(it.positive_frp_median_mw||0), frp:Number(it.positive_frp_median_mw||0), density:"", status:"Active", window:"", areaKm2:Number(it.metrics?.area_km2||0), center:[lat,lon], coordinate:[lat,lon] } as any;
+}
 
 export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void }) {
   const [horizon, setHorizon] = useState<ForecastHorizon>(3);
   const [forecast, setForecast] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [detections, setDetections] = useState<Detection[]>(fallbackDetections);
+  const [detections, setDetections] = useState<Detection[]>([]);
   const [p1Forecasts, setP1Forecasts] = useState<any[]>([]);
   const [selectedP1, setSelectedP1] = useState<string>("");
-  useEffect(() => { loadDetections(200).then(setDetections); }, []);
-  const active = detections.find((item) => item.id === selectedDetection) || detections[0];
-  const scenarios: Record<number, { area: string; exposed: string }> = { 1: { area: "-", exposed: "-" }, 3: { area: "-", exposed: "-" }, 6: { area: "-", exposed: "-" } };
+  const [clusters, setClusters] = useState<IncidentCluster[]>([]);
 
-  async function runForecast() {
-    setLoading(true); setError(null);
-    try {
-      const result = await api.p2Forecast(active.id);
-      setForecast(result);
-    } catch (e: any) {
-      setError(e.message || "Unavailable");
-    } finally { setLoading(false); }
-  }
+  useEffect(() => { loadDetections(200).then(setDetections).catch(()=>{}); }, []);
+  useEffect(() => { api.p1Incidents?.(50).then((r:any)=>{ if(r?.items) setClusters(r.items.map(toCluster)); }).catch(()=>{}); }, []);
 
   async function runFromP1() {
     setLoading(true); setError(null);
@@ -36,35 +33,34 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
       const res = await api.p2ForecastFromP1(10);
       const items = res?.items || [];
       setP1Forecasts(items);
-      if (items.length) {
-        setSelectedP1(items[0].incident_id);
-        setForecast(items[0]);
-      }
-    } catch (e: any) {
-      setError(e.message || "Forecast unavailable");
-    } finally { setLoading(false); }
+      if (items.length) { setSelectedP1(items[0].incident_id); setForecast(items[0]); }
+    } catch (e: any) { setError(e.message || "Unavailable"); }
+    finally { setLoading(false); }
   }
-
   useEffect(() => { runFromP1().catch(()=>{}); }, []);
 
-  const selectedP1Forecast = p1Forecasts.find((f:any) => f.incident_id === selectedP1) || null;
-  const activeForecast = selectedP1Forecast || forecast;
+  const activeForecast = p1Forecasts.find((f:any) => f.incident_id === selectedP1) || forecast;
   const real = (activeForecast?.forecasts || []).find((f: any) => Number(f.horizon_hours) === horizon);
-  const area = real ? (real.area_km2 ?? real.area_sq_km ?? real.area ?? scenarios[horizon].area) : scenarios[horizon].area;
-  const exposed = real ? (real.intersections?.length ? `${real.intersections.length} geofence(s)` : "No intersection") : scenarios[horizon].exposed;
+  const area = real ? (real.area_km2 ?? real.area_sq_km ?? real.area ?? "-") : "-";
+  const exposed = real ? (real.intersections?.length ? `${real.intersections.length} geofence(s)` : "No intersection") : "-";
   const activeCoord = (activeForecast?.origin_latitude != null && activeForecast?.origin_longitude != null)
     ? [Number(activeForecast.origin_latitude), Number(activeForecast.origin_longitude)] as [number, number]
-    : active.coordinate;
+    : (detections[0]?.coordinate || [36.75, 3.06] as [number, number]);
+  const active = detections.find((item) => item.id === selectedDetection) || detections[0];
 
-  return <div className="page-content subpage-content"><PageHeading eyebrow="FireFuture" title="Fire spread scenarios" description="" right={<span className="sample-tag sample-tag-large">FORECAST</span>} />
+  return <div className="page-content subpage-content"><PageHeading eyebrow="FireFuture" title="Fire spread scenarios" description="" />
     <div className="autopilot-actions">
-      {p1Forecasts.length > 0 && <select value={selectedP1} onChange={(e)=>{ setSelectedP1(e.target.value); const f=p1Forecasts.find((x:any)=>x.incident_id===e.target.value); if(f) setForecast(f); }}><option value="">Select incident</option>{p1Forecasts.map((f:any)=><option key={f.incident_id} value={f.incident_id}>{String(f.incident_id).slice(-18)} (obs:{f.p1_observation_count ?? "-"})</option>)}</select>}
+      {p1Forecasts.length > 0 && <select value={selectedP1} onChange={(e)=>{ setSelectedP1(e.target.value); const f=p1Forecasts.find((x:any)=>x.incident_id===e.target.value); if(f) setForecast(f); }}><option value="">Select incident</option>{p1Forecasts.map((f:any)=><option key={f.incident_id} value={f.incident_id}>{String(f.incident_id).slice(-18)}</option>)}</select>}
       {loading && <span className="sample-tag">UPDATING...</span>}
-      {error && <span className="danger-text">Update delayed</span>}
+      {error && <span className="danger-text">Unavailable</span>}
       {activeForecast && !loading && <span className="sample-tag">READY</span>}
     </div>
     <HorizonSelector value={horizon} onChange={setHorizon} />
-    <div className="forecast-layout"><section className="panel forecast-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Navigation size={16} /></span><h2>Directional scenario area</h2></div><p>{active.region} — illustrative projection — not a fire perimeter</p></div><span className="sample-tag">T+{horizon}H</span></div><div className="spread-map-wrap"><MapPanel focus={activeForecast?.origin_latitude ? activeCoord : focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={detections} clusters={clusterData} spread={{ coordinate: activeCoord, horizon }} /></div><div className="map-footer"><span><span className="legend-symbol legend-detection" />Candidate location</span><span><span className="legend-symbol legend-priority" />Scenario area</span><span className="map-footer-right">OpenStreetMap background — scenario overlay</span></div></section>
-      <aside className="forecast-side"><section className="panel forecast-result"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={16} /></span><h2>Scenario output</h2></div><p>{forecast ? "Backend P02 result" : "Derived demonstration values"}</p></div></div><div className="forecast-area"><strong>{String(area)}</strong><span>km²</span><small>Illustrative spread area</small></div><div className="forecast-stat"><span>Protected-zone intersection</span><b>{String(exposed)}</b></div><div className="forecast-stat"><span>Estimated time of impact</span><b className="unknown-state">Undetermined</b></div><div className="forecast-stat"><span>Scenario uncertainty</span><b>High — inputs incomplete</b></div></section><section className="panel forecast-inputs"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Database size={16} /></span><h2>Input status</h2></div></div></div><div className="input-status-row"><span>Wind</span><b>{forecast ? "Demo inputs (24 km/h)" : "Simulated — 24 km/h NW"}</b></div><div className="input-status-row"><span>Terrain / land cover</span><b>Unavailable</b></div><div className="input-status-row"><span>Geofence layer</span><b>Illustrative only</b></div><div className="input-status-row"><span>Data freshness</span><b>{forecast ? "Backend model run" : "Replay timeline"}</b></div><div className="forecast-caution"><AlertTriangle size={14} />{forecast?.limitations?.[0] || "ETI stays undetermined when inputs are insufficient. Direction and reach are not guaranteed."}</div></section></aside></div>
+    <div className="forecast-layout"><section className="panel forecast-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Navigation size={16} /></span><h2>Directional scenario area</h2></div></div><span className="sample-tag">T+{horizon}H</span></div>
+      <div className="spread-map-wrap"><MapPanel focus={activeForecast?.origin_latitude ? activeCoord : focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={detections} clusters={clusters} spread={{ coordinate: activeCoord, horizon }} /></div>
+      <div className="map-footer"><span><span className="legend-symbol legend-detection" />Observation</span><span><span className="legend-symbol legend-priority" />Scenario area</span></div>
+    </section>
+    <aside className="forecast-side"><section className="panel forecast-result"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={16} /></span><h2>Scenario output</h2></div></div></div><div className="forecast-area"><strong>{String(area)}</strong><span>km²</span></div><div className="forecast-stat"><span>Protected-zone intersection</span><b>{String(exposed)}</b></div><div className="forecast-stat"><span>Estimated time of impact</span><b className="unknown-state">{real?.eta_minutes != null ? `${real.eta_minutes} min` : "Undetermined"}</b></div><div className="forecast-stat"><span>Model status</span><b>{activeForecast?.status || (loading ? "Loading" : "-")}</b></div></section>
+      <section className="panel forecast-inputs"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Database size={16} /></span><h2>Inputs</h2></div></div></div><div className="input-status-row"><span>Wind</span><b>{activeForecast?.wind?.speed_kmh != null ? `${activeForecast.wind.speed_kmh} km/h` : (activeForecast ? "Model input" : "-")}</b></div><div className="input-status-row"><span>Origin</span><b>{activeCoord ? `${activeCoord[0].toFixed(3)}, ${activeCoord[1].toFixed(3)}` : "-"}</b></div><div className="input-status-row"><span>Data</span><b>{activeForecast ? "P1/P2 backend result" : "-"}</b></div><div className="forecast-caution"><AlertTriangle size={14} />{activeForecast?.limitations?.[0] || "ETI remains undetermined when inputs are insufficient."}</div></section></aside></div>
   </div>;
 }
