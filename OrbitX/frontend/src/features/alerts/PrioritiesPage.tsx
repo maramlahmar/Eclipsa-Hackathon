@@ -13,10 +13,23 @@ export function PrioritiesPage({ onAlertSelect }: { onAlertSelect: (item: AlertI
   const [source, setSource] = useState("demo");
 
   useEffect(() => {
-    api.p3Alerts().then((res) => {
-      const arr = res?.items || [];
-      if (arr.length) { setItems(arr); setSource(res?.status || "api"); }
-    }).catch(() => {});
+    const load = async () => {
+      try {
+        const res = await api.p3Alerts();
+        const arr = res?.items || [];
+        if (arr.length) { setItems(arr); setSource(res?.status || "api"); return; }
+        // No stored alerts yet: run real P3 evaluation on processed data.
+        const ev = await api.p3Evaluate(15);
+        if (ev?.status === "ok") {
+          const res2 = await api.p3Alerts();
+          const arr2 = res2?.items || [];
+          if (arr2.length) { setItems(arr2); setSource("real_engine"); }
+        }
+      } catch {
+        // fallback demo
+      }
+    };
+    load();
   }, []);
 
   const display: any[] = items.length ? items : fallbackAlerts.map((a, i) => ({ alert_id: a.id, incident_id: a.cluster, alert_type: ["ESCALATION","THREAT","NEW","EXPANSION"][i] || "NEW", priority: a.priority, trigger_reason: a.reason, previous_state: "previous", new_state: "new", timestamp_utc: a.latest }));

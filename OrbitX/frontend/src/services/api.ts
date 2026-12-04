@@ -28,6 +28,7 @@ export const api = {
   p1Hypotheses: (limit=200) => get<any>(`/api/p1/hypotheses?limit=${limit}`),
   p2Forecast: (id: string) => get<any>(`/api/p2/forecast/${encodeURIComponent(id)}`),
   p3Alerts: () => get<any>('/api/p3/alerts'),
+  p3Evaluate: (limit = 20) => post<any>(`/api/p3/evaluate?limit=${limit}`, {}),
   p4Evaluate: (body: any) => post<any>('/api/p4/evaluate', body),
   p5Plan: (body: any) => post<any>('/api/p5/plan', body),
   p5Simulate: (body: any) => post<any>('/api/p5/simulate', body),
