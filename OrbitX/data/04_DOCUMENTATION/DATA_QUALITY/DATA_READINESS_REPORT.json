@@ -34,11 +34,11 @@
       ]
     },
     {
-      "name": "Geofabrik/OSM",
-      "status": "not_ready_local",
-      "path": "data/01_RAW_DATA/06_GEOFABRIK/",
-      "use": "blocked",
-      "reason": "PBF/GPKG not present on this machine; collection restricted."
+      "name": "Geofabrik/OSM sample GeoPackage",
+      "status": "ready_sample",
+      "path": "data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik_sample.gpkg",
+      "use": "direct_sample_only",
+      "reason": "Algiers bbox sample only (3.05,36.75,3.09,36.79), 10 layers, 9315 features; full Algeria not available locally."
     }
   ],
   "organizer_validation": {

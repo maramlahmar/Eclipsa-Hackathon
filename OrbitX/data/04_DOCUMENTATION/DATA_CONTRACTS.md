@@ -187,6 +187,70 @@ Geometry: `Polygon`, coordinates `[ [ [lon,lat], ... ] ]`.
 **File:** `data/02_PROCESSED_DATA/WEATHER/HISTORICAL/nasa_power_hourly_normalized_*.json`  
 Use as schema/sample only, not sufficient coverage.
 
+## 9) Geofabrik/OSM sample GeoPackage (Algiers bbox, dev sample)
+
+**File:** `data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik_sample.gpkg`  
+**README:** `.../vigifeu_geofabrik_sample_README.md`  
+**CRS:** EPSG:4326. **Coverage:** sample bbox only (min_lon=3.05, min_lat=36.75, max_lon=3.09, max_lat=36.79), 9,315 features. **Not full Algeria.**
+
+Layers (same attribute schema):
+
+| Layer | Geometry | Count |
+|---|---|---:|
+| `roads` | LINESTRING | 2932 |
+| `buildings` | MULTIPOLYGON | 6065 |
+| `landuse_context` | MULTIPOLYGON | 126 |
+| `forests_vegetation` | MULTIPOLYGON | 53 |
+| `settlements` | POINT | 2 |
+| `healthcare` | GEOMETRY | 104 |
+| `emergency_services` | GEOMETRY | 18 |
+| `air_transport` | GEOMETRY | 4 |
+| `water_bodies` | MULTIPOLYGON | 8 |
+| `waterways` | LINESTRING | 3 |
+
+Common fields (all layers):
+
+| Field | Type | Nullable | Description |
+|---|---:|:---:|---|
+| `fid` | int | no | Feature id. |
+| `geom` | geometry | no | Layer geometry, EPSG:4326. |
+| `category` | string | yes | Normalized category. |
+| `osm_type` | string | yes | OSM element type. |
+| `osm_id` | string/int | yes | OSM id. |
+| `osm_way_id` | string/int | yes | OSM way id where applicable. |
+| `name` | string | yes | Name. |
+| `place` | string | yes | Place tag. |
+| `amenity` | string | yes | Amenity tag. |
+| `healthcare` | string | yes | Healthcare tag. |
+| `emergency` | string | yes | Emergency tag. |
+| `landuse` | string | yes | Landuse tag. |
+| `natural` | string | yes | Natural tag. |
+| `highway` | string | yes | Highway tag. |
+| `aeroway` | string | yes | Aeroway tag. |
+| `waterway` | string | yes | Waterway tag. |
+| `water` | string | yes | Water tag. |
+| `boundary` | string | yes | Boundary tag. |
+| `leisure` | string | yes | Leisure tag. |
+| `protect_class` | string | yes | Protection class. |
+| `protection_title` | string | yes | Protection title. |
+| `building` | string | yes | Building tag. |
+| `fclass` | string | yes | Feature class. |
+| `ref` | string | yes | Reference. |
+| `operator` | string | yes | Operator. |
+| `geometry_type` | string | yes | Geometry type label. |
+| `geometry_repaired` | bool/int | yes | Repair flag. |
+| `algeria_bbox_intersects` | bool/int | yes | BBox filter flag. |
+| `source_layer` | string | yes | Source layer. |
+| `source_file` | string | yes | Source file. |
+| `source_crs` | string | yes | Source CRS. |
+| `source_date` | string | yes | Source date. |
+| `osm_tags` | string/json | yes | Additional OSM tags. |
+| `data_source` | string | yes | Data source/provenance. |
+| `processed_at_utc` | string | yes | Processing timestamp. |
+| `attribution` | string | yes | ODbL / © OpenStreetMap contributors. |
+
+**Caveats:** sample only, not full Algeria; OSM completeness is not guaranteed; missing feature is not proof of absence; not for operational flight authorization.
+
 ## Integration rules (avoid team conflicts)
 
 - **Never merge organizer FIRMS and NASA FIRMS archive into one table without a `source` column.** They have different schemas.

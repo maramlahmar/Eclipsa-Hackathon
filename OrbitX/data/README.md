@@ -15,6 +15,7 @@ data/
 │   └── 08_ORGANIZER_DATA/
 │       └── TRACK2_EARTHWATCH/      # immutable organizer challenge files
 ├── 02_PROCESSED_DATA/
+│   ├── GEOSPATIAL/GEOFABRIK/       # Geofabrik sample GPKG (Algiers bbox, sample only)
 │   ├── ORGANIZER/
 │   │   └── TRACK2_EARTHWATCH/      # code-ready normalized organizer data
 │   ├── SATELLITE/NASA_FIRMS/       # normalized fire detections

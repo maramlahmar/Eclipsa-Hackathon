@@ -49,11 +49,20 @@ Machine-readable validation: `../DATA_QUALITY/DATA_READINESS_REPORT.json`
 - **Depots**: simulation depots, `authorization_status=not_authorized_for_real_flight`.
 - **EONET**: curated/simulated, not live NASA EONET.
 
+### Geofabrik/OSM sample GeoPackage (ready as sample)
+| Item | Value |
+|---|---|
+| Processed | `data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik_sample.gpkg` |
+| Coverage | Algiers bbox sample only (min_lon=3.05, min_lat=36.75, max_lon=3.09, max_lat=36.79) |
+| Contents | 10 layers, 9,315 features, EPSG:4326 |
+| Licence | ODbL 1.0, © OpenStreetMap contributors |
+| Use | Direct for dev/testing; not full Algeria coverage. |
+
 ## Not ready / unavailable locally
 
 | Dataset | Status | Notes |
 |---|---|---|
-| Geofabrik/OSM PBF+GPKG | Not ready locally | Only download metadata present; no PBF/GPKG on this machine. Module GEOFABRIK_LAYERS manifests remain unavailable. |
+| Geofabrik full Algeria PBF/GPKG | Not ready locally | Only sample GPKG present; full extract not on this machine. |
 | DEM / land cover / population / WDPA / admin boundaries / forecast weather | Not collected | No further collection. Code must expose unavailable/assumed state, not fake data. |
 
 ## Removed empty placeholders
