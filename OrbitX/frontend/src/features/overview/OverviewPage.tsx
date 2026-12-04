@@ -29,7 +29,23 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
   const [live, setLive] = useState<any>(null);
   const [mapDetections, setMapDetections] = useState(detections);
   const [mapGeofences, setMapGeofences] = useState<any>(null);
+  const [chainStatus, setChainStatus] = useState<any>(null);
+  const [chainBusy, setChainBusy] = useState(false);
   useEffect(() => { Promise.all([api.dataStatus().catch(()=>null), api.firms(5).catch(()=>null), api.geofences().catch(()=>null), api.depots().catch(()=>null)]).then(([status, firms, geofences, depots]) => { setLive({status,firms,geofences,depots}); if (geofences?.type === "FeatureCollection") setMapGeofences(geofences); }); loadDetections(200).then(setMapDetections); }, []);
+
+  async function runChain() {
+    setChainBusy(true);
+    try {
+      const p1 = await api.p1Run(1000);
+      const p2 = await api.p2ForecastFromP1(5);
+      const p3 = await api.p3EvaluateFromP1(10);
+      setChainStatus({ p1: p1?.incident_count ?? p1?.count ?? 0, p2: p2?.count ?? 0, p3: p3?.alerts_created ?? 0, p3Total: p3?.total_alerts_stored ?? 0 });
+    } catch (e: any) {
+      setChainStatus({ error: e?.message || "Chain failed" });
+    } finally {
+      setChainBusy(false);
+    }
+  }
   const criticalCount = clusterData.filter((item) => item.priority === "Critical").length;
   const highCount = clusterData.filter((item) => item.priority === "High").length;
   const activeMissionCount = missions.filter((item) => item.status === "In progress").length;
@@ -41,7 +57,8 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
   return (
     <div className="page-content overview-content">
       {showPreviewNotice && <div className="preview-banner"><span className="preview-banner-icon"><Activity size={15} /></span><span><b>Design preview</b><i />Illustrative values and map points · No live satellite feed connected</span><button onClick={() => setShowPreviewNotice(false)} aria-label="Dismiss design preview notice"><X size={14} /></button></div>}
-      <PageHeading eyebrow="Unified EOC · Algeria" title="National operations overview" description="Review candidate incidents, spread scenarios, event alerts, and UAV mission safety." right={<span className="sample-tag sample-tag-large">SCENARIO REPLAY · NOT LIVE</span>} />
+      <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="Review candidate incidents, spread scenarios, event alerts, and UAV mission safety." right={<div style={{display:"flex",gap:8,alignItems:"center"}}><button className="export-button" onClick={runChain} disabled={chainBusy}>{chainBusy ? "Running chain..." : "Run P1->P2->P3"}</button><span className="sample-tag sample-tag-large">{live?.status?.data_ready ? "PROCESSED DATA CONNECTED" : "SCENARIO REPLAY - NOT LIVE"}</span></div>} />
+      {chainStatus && <div className="scenario-banner"><Activity size={16} /><b>Chain result</b><span>{chainStatus.error ? chainStatus.error : `P1 clusters: ${chainStatus.p1} | P2 forecasts: ${chainStatus.p2} | P3 alerts created: ${chainStatus.p3} (total ${chainStatus.p3Total})`}</span></div>}
       <div className="metric-grid">
         <MetricCard title="Active incidents" value={String(clusterData.length).padStart(2, "0")} note="Scenario candidates · review required" icon={Flame} />
         <MetricCard title="Thermal observations" value={String(detections.length).padStart(2, "0")} note="Satellite records · unconfirmed" icon={Satellite} />
