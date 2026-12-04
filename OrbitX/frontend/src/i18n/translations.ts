@@ -139,6 +139,11 @@ export const translations: Record<Lang, Record<string, string>> = {
     "detections.medium": "Moyenne",
     "detections.low": "Faible",
     "detections.loaded": "Chargé depuis les observations FIRMS traitées.",
+
+    "detections.confidence": "Confiance",
+    "detections.inputSource": "Source d'entrée",
+    "detections.illustrative": "Illustratif",
+    "detections.illustrativeNote": "Observation illustrative pour investigation. Cet enregistrement n'est pas un incident confirmé.",
     "detections.unavailable": "Données d'observation indisponibles.",
     "clusters.candidateIncidents": "Incidents candidats",
     "clusters.hypothesisAssessment": "Évaluation des hypothèses",
@@ -370,6 +375,11 @@ export const translations: Record<Lang, Record<string, string>> = {
     "detections.medium": "متوسطة",
     "detections.low": "منخفضة",
     "detections.loaded": "تم التحميل من مشاهدات FIRMS المعالجة.",
+
+    "detections.confidence": "الثقة",
+    "detections.inputSource": "مصدر الإدخال",
+    "detections.illustrative": "توضيحي",
+    "detections.illustrativeNote": "رصد توضيحي لأغراض التحقيق. هذا السجل ليس حادثًا مؤكدًا.",
     "detections.unavailable": "بيانات المشاهدات غير متاحة.",
     "clusters.candidateIncidents": "الحوادث المرشحة",
     "clusters.hypothesisAssessment": "تقييم الفرضيات",

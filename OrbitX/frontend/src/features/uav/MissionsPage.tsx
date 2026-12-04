@@ -64,14 +64,14 @@ function MissionFeasibility() {
             <div>
               <div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Plane size={16} /></span><h2>{t("missions.missionAssessment")}</h2></div>
             </div>
-            <span className="sample-tag">Feasibility</span>
+            <span className="sample-tag">{t("missions.feasibility")}</span>
           </div>
           <div className="profile-metrics">
-            <div><b>{incident?.incident_id ? String(incident.incident_id).slice(-16) : "—"}</b><small>Incident</small></div>
-            <div><b>{incident?.latitude != null ? `${Number(incident.latitude).toFixed(3)}, ${Number(incident.longitude).toFixed(3)}` : "—"}</b><small>Target</small></div>
+            <div><b>{incident?.incident_id ? String(incident.incident_id).slice(-16) : "—"}</b><small>{t("common.incident")}</small></div>
+            <div><b>{incident?.latitude != null ? `${Number(incident.latitude).toFixed(3)}, ${Number(incident.longitude).toFixed(3)}` : "—"}</b><small>{t("common.target")}</small></div>
             <div><b>{decision}</b><small>{t("common.decision")}</small></div>
-            <div><b>{metric(cert?.uav_profile?.max_wind_kmh ?? cert?.uav_profile?.max_wind_speed_kmh, " km/h")}</b><small>Wind limit</small></div>
-            <div><b>{metric(cert?.uav_profile?.endurance_min, " min")}</b><small>Endurance</small></div>
+            <div><b>{metric(cert?.uav_profile?.max_wind_kmh ?? cert?.uav_profile?.max_wind_speed_kmh, " km/h")}</b><small>{t("common.windLimit")}</small></div>
+            <div><b>{metric(cert?.uav_profile?.endurance_min, " min")}</b><small>{t("common.endurance")}</small></div>
           </div>
           <div className="autopilot-actions">
             {loading && <span className="sample-tag">LOADING...</span>}
@@ -156,12 +156,12 @@ function MissionCoverage() {
       <section className="panel coverage-panel">
         <div className="panel-heading">
           <div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Route size={16} /></span><h2>{t("missions.coverage")}</h2></div></div>
-          <span className="sample-tag">Coverage plan</span>
+          <span className="sample-tag">{t("missions.coverage")}</span>
         </div>
         <div className="profile-metrics">
-          <div><b>{coverage != null ? `${Number(coverage).toFixed(1)}%` : "—"}</b><small>Coverage</small></div>
-          <div><b>{Array.isArray(route) ? route.length : "—"}</b><small>Waypoints</small></div>
-          <div><b>{plan?.incident_id || plan?.plan?.incident_id || "—"}</b><small>Incident</small></div>
+          <div><b>{coverage != null ? `${Number(coverage).toFixed(1)}%` : "—"}</b><small>{t("common.coverage")}</small></div>
+          <div><b>{Array.isArray(route) ? route.length : "—"}</b><small>{t("common.waypoints")}</small></div>
+          <div><b>{plan?.incident_id || plan?.plan?.incident_id || "—"}</b><small>{t("common.incident")}</small></div>
         </div>
         {loading && <div className="autopilot-actions"><span className="sample-tag">LOADING...</span></div>}
         {error && <div className="autopilot-actions"><span className="danger-text">{t("common.unavailable")}</span></div>}
@@ -200,10 +200,10 @@ function MissionAutopilot() {
       <section className="panel telemetry-panel">
         <div className="panel-heading">
           <div><div className="panel-title-row"><Activity size={16} /><h2>{t("missions.adaptation")}</h2></div></div>
-          <span className="sample-tag">Adaptation</span>
+          <span className="sample-tag">{t("missions.adaptation")}</span>
         </div>
         <div className="profile-metrics">
-          <div><b>{p6?.decision || "—"}</b><small>Decision</small></div>
+          <div><b>{p6?.decision || "—"}</b><small>{t("common.decision")}</small></div>
           <div><b>{p6?.p4_decision || "—"}</b><small>P4</small></div>
           <div><b>{p6?.route_regenerated ? "Yes" : "No"}</b><small>{t("common.routeRegenerated")}</small></div>
         </div>

@@ -75,7 +75,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
 
   return (
     <div className="overview-content">
-      <PageHeading eyebrow="Unified EOC - Algeria" title="National operations overview" description="" />
+      <PageHeading eyebrow={t("page.overview.eyebrow")} title={t("page.overview.title")} description="" />
       <div className="metric-grid">
         <MetricCard title={t("overview.activeIncidents")} value={String(p1Items.length || chainStatus?.p1 || 0).padStart(2, "0")} note="" icon={Flame} />
         <MetricCard title={t("overview.thermalObservations")} value={String(mapDetections.length || live?.firms?.count || 0).padStart(2, "0")} note="" icon={Satellite} />
@@ -84,12 +84,12 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
       </div>
       <div className="primary-grid">
         <section className="panel map-panel">
-          <div className="panel-heading map-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><MapPinned size={16} /></span><h2>National situation map</h2></div></div><button className="panel-action" onClick={() => onPageChange("map")}>Open map <ArrowUpRight size={14} /></button></div>
+          <div className="panel-heading map-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><MapPinned size={16} /></span><h2>{t("overview.nationalMap")}</h2></div></div><button className="panel-action" onClick={() => onPageChange("map")}>{t("common.openMap")} <ArrowUpRight size={14} /></button></div>
           <MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={mapDetections} clusters={p1Items.map((it: any, idx: number) => ({ id: it.incident_id || `INC-${idx}`, region: `${t("common.incident")} ${idx + 1}`, zone: "", priority: (it.priority?.priority_category || "Medium") as any, confidence: (it.priority?.confidence_label || "") as any, detections: it.observation_count || 0, count: it.observation_count || 0, extent: `${Number(it.metrics?.area_km2||0).toFixed(2)} km2`, period: `${(it.start_time_utc || "").slice(11, 16)}-${(it.end_time_utc || "").slice(11, 16)}`, avgFrp: Number(it.positive_frp_median_mw || 0), frp: Number(it.positive_frp_median_mw || 0), density: "" , color: "#f97316", status: "Active", window: `${(it.start_time_utc || "").slice(11, 16)}-${(it.end_time_utc || "").slice(11, 16)}`, areaKm2: it.metrics?.area_km2 || 0, center: [Number(it.latitude), Number(it.longitude)] as [number, number], coordinate: [Number(it.latitude), Number(it.longitude)] as [number, number] }))} onSendDrone={onSendDrone} onClearSelection={onClearSelection} geofences={mapGeofences} depots={(live?.depots?.items || []).map((d:any)=>({id:d.depot_id||d.id,name:d.name||d.depot_id,coord:[Number(d.latitude),Number(d.longitude)] as [number,number]}))} />
           <div className="map-footer"><span><span className="legend-symbol legend-detection" />{t("overview.thermalObs")}</span><span><span className="legend-symbol legend-cluster" />{t("overview.incident")}</span></div>
         </section>
         <section className="panel alerts-panel">
-          <div className="panel-heading alerts-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><AlertTriangle size={16} /></span><h2>Priority alerts</h2><span className="alert-total">{String(alerts.length).padStart(2, "0")}</span></div></div><button className="panel-action" onClick={() => onPageChange("priorities")}>{t("overview.openAlerts")} <ArrowUpRight size={14} /></button></div>
+          <div className="panel-heading alerts-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><AlertTriangle size={16} /></span><h2>{t("overview.priorityAlerts")}</h2><span className="alert-total">{String(alerts.length).padStart(2, "0")}</span></div></div><button className="panel-action" onClick={() => onPageChange("priorities")}>{t("overview.openAlerts")} <ArrowUpRight size={14} /></button></div>
           <div className="alert-list">{visibleAlerts.length ? visibleAlerts.map((item: any) => <AlertCard key={item.id} item={item} active={selectedAlert === item.id} onSelect={() => onAlertSelect(item)} onPlan={() => onPlanAlert(item)} onContact={() => onContactAuthorities(item)} />) : <div className="alert-empty">{t("overview.noAlerts")}.</div>}</div>
         </section>
       </div>
