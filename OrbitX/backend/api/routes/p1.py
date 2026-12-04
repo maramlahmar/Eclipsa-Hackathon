@@ -86,3 +86,32 @@ def investigation_summary():
         ],
     }
     return result
+
+
+def _load_csv(path: Path, limit: int = 200):
+    if not path.exists():
+        return []
+    import csv
+    with path.open(encoding="utf-8", newline="") as f:
+        rows = []
+        for i, row in enumerate(csv.DictReader(f)):
+            if i >= limit:
+                break
+            rows.append(row)
+        return rows
+
+
+@router.get("/priorities")
+def priorities(limit: int = 200):
+    """Real P01 Phase 5 investigation priorities (processed output)."""
+    p = P01_OUTPUTS / "PHASE5_EXPLAINABLE_SCORING" / "event_investigation_priorities.csv"
+    rows = _load_csv(p, limit=limit)
+    return {"status": "real_data", "module": "P1 FireFingerprint", "canonical_code": "intelligence.fire", "count": len(rows), "items": rows}
+
+
+@router.get("/hypotheses")
+def hypotheses(limit: int = 500):
+    """Real P01 Phase 5 hypothesis scores (processed output)."""
+    p = P01_OUTPUTS / "PHASE5_EXPLAINABLE_SCORING" / "event_hypothesis_scores.csv"
+    rows = _load_csv(p, limit=limit)
+    return {"status": "real_data", "module": "P1 FireFingerprint", "canonical_code": "intelligence.fire", "count": len(rows), "items": rows}
