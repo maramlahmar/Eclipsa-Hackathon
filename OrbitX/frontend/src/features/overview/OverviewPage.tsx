@@ -28,7 +28,8 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
   const [alertPriority, setAlertPriority] = useState<Priority | "All">("All");
   const [live, setLive] = useState<any>(null);
   const [mapDetections, setMapDetections] = useState(detections);
-  useEffect(() => { Promise.all([api.dataStatus().catch(()=>null), api.firms(5).catch(()=>null), api.geofences().catch(()=>null), api.depots().catch(()=>null)]).then(([status, firms, geofences, depots]) => setLive({status,firms,geofences,depots})); loadDetections(200).then(setMapDetections); }, []);
+  const [mapGeofences, setMapGeofences] = useState<any>(null);
+  useEffect(() => { Promise.all([api.dataStatus().catch(()=>null), api.firms(5).catch(()=>null), api.geofences().catch(()=>null), api.depots().catch(()=>null)]).then(([status, firms, geofences, depots]) => { setLive({status,firms,geofences,depots}); if (geofences?.type === "FeatureCollection") setMapGeofences(geofences); }); loadDetections(200).then(setMapDetections); }, []);
   const criticalCount = clusterData.filter((item) => item.priority === "Critical").length;
   const highCount = clusterData.filter((item) => item.priority === "High").length;
   const activeMissionCount = missions.filter((item) => item.status === "In progress").length;
@@ -50,7 +51,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
       <div className="primary-grid">
         <section className="panel map-panel">
           <div className="panel-heading map-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><MapPinned size={16} /></span><h2>National situation map</h2></div><p>Algeria <span className="title-separator">·</span> Thermal observations and candidate incidents</p></div><button className="panel-action" onClick={() => onPageChange("map")}>Open map <ArrowUpRight size={14} /></button></div>
-          <MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={mapDetections} clusters={clusterData} onSendDrone={onSendDrone} onClearSelection={onClearSelection} />
+          <MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={mapDetections} clusters={clusterData} onSendDrone={onSendDrone} onClearSelection={onClearSelection} geofences={mapGeofences} />
           <div className="map-footer"><span><span className="legend-symbol legend-detection" />Thermal observation · unconfirmed</span><span><span className="legend-symbol legend-cluster" />Candidate incident · simulated</span><span><span className="legend-symbol legend-priority" />Risk area</span><span className="map-footer-right"><Database size={12} />Organizer / external feeds disconnected</span></div>
         </section>
         <section className="panel alerts-panel">
