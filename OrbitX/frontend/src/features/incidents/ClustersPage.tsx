@@ -13,14 +13,23 @@ export function ClustersPage({ focus, onSelectCluster, selectedCluster }: { focu
   const orderedClusters = sortByPriority(clusterData);
   const [p1Status, setP1Status] = useState<string>("demo");
   const [liveDetections, setLiveDetections] = useState(detections);
-  useEffect(() => { api.p1Candidates().then((r)=>{ if(r?.status==="real_data") setP1Status("real_data"); }).catch(()=>{}); loadDetections(300).then(setLiveDetections); }, []);
+  const [p1Priorities, setP1Priorities] = useState<any[]>([]);
+  const [p1Hypotheses, setP1Hypotheses] = useState<any[]>([]);
+  useEffect(() => {
+    api.p1Candidates().then((r)=>{ if(r?.status==="real_data") setP1Status("real_data"); }).catch(()=>{});
+    api.p1Priorities?.(20).then((r:any)=>{ if(r?.items?.length) setP1Priorities(r.items); }).catch(()=>{});
+    api.p1Hypotheses?.(50).then((r:any)=>{ if(r?.items?.length) setP1Hypotheses(r.items); }).catch(()=>{});
+    loadDetections(300).then(setLiveDetections);
+  }, []);
   const active = clusterData.find((item) => item.id === selectedCluster) || orderedClusters[0];
   const scores = active.id === "CL-028" ? [72, 38, 12, 19] : active.id === "CL-024" ? [64, 43, 10, 34] : [49, 46, 14, 41];
-  const hypotheses = [
+  const defaultHypotheses = [
     { name: "Potential wildfire", evidence: "Persistence + nearby thermal observations" },
     { name: "Agricultural burn", evidence: "Land use / permit context unavailable" },
     { name: "Persistent industrial heat", evidence: "Facility context unavailable" },
     { name: "Isolated anomaly", evidence: "Short observation history" },
   ];
+  const hypotheses = p1Hypotheses.length ? p1Hypotheses.slice(0,4).map((h:any)=>({ name: h.hypothesis_label || h.hypothesis || h.name || "Hypothesis", evidence: h.evidence_summary || h.summary || `Score: ${h.score ?? h.hypothesis_score ?? "-"}` })) : defaultHypotheses;
+  const scoreVals = p1Hypotheses.length ? p1Hypotheses.slice(0,4).map((h:any)=>Number(h.score ?? h.hypothesis_score ?? 0)) : scores;
   return <div className="page-content subpage-content"><PageHeading eyebrow="P01 · FIREFINGERPRINT" title="Incident intelligence" description="Review candidate incidents, spatial grouping and four independent hypotheses." right={<span className="sample-tag sample-tag-large">{p1Status==="real_data" ? "P1 DATA CONNECTED" : "ILLUSTRATIVE RULE OUTPUT"}</span>} /><div className="cluster-page-grid"><section className="panel cluster-list-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Layers2 size={16} /></span><h2>Candidate incidents</h2></div><p>Potential events · not confirmed fires · critical first</p></div><span className="alert-total">04</span></div><div className="cluster-list">{orderedClusters.map((item) => <button key={item.id} className={"cluster-list-item " + (selectedCluster === item.id ? "cluster-list-active" : "")} onClick={() => onSelectCluster(item)}><div className="cluster-list-top"><span className="cluster-id"><span className="cluster-small-dot" style={{ background: priorityColors[item.priority] }} />{item.id}</span><PriorityBadge level={item.priority} /></div><strong>{item.region}</strong><div className="cluster-list-meta"><span><CircleDot size={12} />{item.count} observations</span><span>{item.period}</span></div></button>)}</div></section><div className="cluster-detail-column"><section className="panel map-panel cluster-map-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><MapPinned size={16} /></span><h2>{active.region}</h2><span className="sample-tag">{active.id}</span></div><p>Scenario location · schematic map</p></div></div><MapPanel focus={focus || active.coordinate} selectedDetection={null} onDetectionSelect={() => {}} detections={liveDetections} clusters={clusterData} /></section><section className="panel cluster-stats-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Activity size={16} /></span><h2>Hypothesis assessment</h2></div><p>Four explainable signals · calibration and reference data unavailable</p></div><PriorityBadge level={active.priority} /></div><div className="cluster-stat-grid"><div><span>Observations</span><b>{active.count} <small>sample</small></b></div><div><span>Extent</span><b>{active.extent} <small>demo</small></b></div><div><span>Observation window</span><b>{active.period}</b></div><div><span>Mean FRP</span><b>{active.avgFrp} <small>MW · sample</small></b></div></div><div className="hypothesis-list">{hypotheses.map((item, i) => <div className="hypothesis-row" key={item.name}><div className="hypothesis-label"><b>{item.name}</b><small>{item.evidence}</small></div><div className="hypothesis-track"><i style={{ width: scores[i] + "%" }} /></div><strong>{scores[i]}<small>/100</small></strong></div>)}</div><div className="cluster-explainer"><AlertTriangle size={14} /><span>Rule scores are a reproducible demo only, not calibrated probabilities. Missing context is unknown, not evidence of no fire.</span></div></section></div></div></div>;
 }
