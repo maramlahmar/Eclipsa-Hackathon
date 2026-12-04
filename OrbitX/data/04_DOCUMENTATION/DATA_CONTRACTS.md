@@ -3,8 +3,6 @@
 **Purpose:** single source of truth for data fields the team codes against.  
 **Rule:** code reads from **processed/normalized** files only, never raw. If a field is missing, handle as `null/unknown/unavailable` - do not invent values.
 
-> **NASA DATA NOT USED:** NASA FIRMS archive, ERA5, and NASA POWER are present in repo but **must not be integrated**. Use only Organizer track2_earthwatch + Geofabrik sample.
-
 ## Global conventions
 
 | Convention | Value |

@@ -5,24 +5,21 @@
   "datasets": [
     {
       "name": "NASA FIRMS archive (processed)",
-      "status": "do_not_use",
+      "status": "ready",
       "path": "data/02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/",
-      "use": "do_not_use",
-      "reason": "Team not using NASA data."
+      "use": "direct"
     },
     {
       "name": "ERA5 2025-08 grid (processed)",
-      "status": "do_not_use",
+      "status": "ready",
       "path": "data/02_PROCESSED_DATA/WEATHER/ERA5/2025-08/",
-      "use": "do_not_use",
-      "reason": "Team not using NASA data."
+      "use": "direct"
     },
     {
       "name": "NASA POWER sample",
-      "status": "do_not_use",
+      "status": "sample_only",
       "path": "data/02_PROCESSED_DATA/WEATHER/HISTORICAL/",
-      "use": "do_not_use",
-      "reason": "Team not using NASA data."
+      "use": "limited"
     },
     {
       "name": "Organizer track2_earthwatch (normalized)",

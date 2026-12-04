@@ -8,10 +8,11 @@ Scope: **data only**. No backend/frontend/module implementation.
 
 ## Use these datasets directly
 
-> **NASA data is NOT used.** Do not integrate NASA FIRMS, ERA5, or NASA POWER.
-
 | Dataset | Path | Format | Status | Notes |
 |---|---|---|---|---|
+| NASA FIRMS archive (normalized) | `data/02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/<PRODUCT>/nasa_firms_<product>_normalized.csv.gz` | gzip CSV + metadata JSON | **Ready** | 4 products: MODIS, VIIRS_NOAA20, VIIRS_NOAA21, VIIRS_SNPP. Historical detections, not confirmed wildfires. |
+| ERA5 hourly weather grid (normalized) | `data/02_PROCESSED_DATA/WEATHER/ERA5/2025-08/era5_hourly_grid_2025-08_normalized.csv.gz` | gzip CSV + metadata JSON | **Ready** | 744 hourly steps, 75x84 grid, Algeria bbox, 2025-08. Historical reanalysis, not forecast. |
+| NASA POWER point weather (normalized) | `data/02_PROCESSED_DATA/WEATHER/HISTORICAL/nasa_power_hourly_normalized_*.json` | JSON | **Sample only** | 1 point / 2 days. Schema usable, coverage not sufficient for full project. |
 | Organizer FIRMS detections (normalized) | `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/firms_thermal_detections_normalized.csv` | CSV + metadata JSON | **Ready with caveats** | 15,200 valid / 5 rejected. Mixed raw formats normalized; see quality flags. |
 | Organizer EONET curated events (normalized) | `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/eonet_curated_events_normalized.json` | JSON + metadata JSON | **Ready with caveats** | 5,000 curated/simulated events; not live EONET. |
 | Organizer geofences (normalized) | `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/geofences_normalized.geojson` | GeoJSON + metadata JSON | **Ready with caveats** | 4 demo geofences only. Coords converted to GeoJSON [lon,lat]. |
@@ -19,23 +20,14 @@ Scope: **data only**. No backend/frontend/module implementation.
 | Organizer wind/terrain grid (normalized) | `data/02_PROCESSED_DATA/ORGANIZER/TRACK2_EARTHWATCH/wind_terrain_grid_normalized.csv` | CSV + metadata JSON | **Ready with caveats** | 6,000 rows, 473 timestamps. **Does not cover depot latitudes**. |
 | Geofabrik OSM context (sample) | `data/02_PROCESSED_DATA/GEOSPATIAL/GEOFABRIK/vigifeu_geofabrik_sample.gpkg` | GeoPackage (EPSG:4326) | **Ready as sample** | Algiers bbox only (3.05,36.75,3.09,36.79), 10 layers, 9,315 features. Not full Algeria. ODbL/©OSM. |
 
-## Do not use
-
-| Dataset | Status | Reason |
-|---|---|---|
-| NASA FIRMS archive | **DO NOT USE** | Team not using NASA data. |
-| ERA5 weather grid | **DO NOT USE** | Team not using NASA data. |
-| NASA POWER | **DO NOT USE** | Team not using NASA data. |
-
 ## Do not use directly / not ready
 
 | Dataset | Path | Status | Reason |
 |---|---|---|---|
-| NASA FIRMS (raw or processed) | `01_RAW_DATA/01_NASA_FIRMS/`, `02_PROCESSED_DATA/SATELLITE/NASA_FIRMS/` | **DO NOT USE** | Team not using NASA data. |
-| ERA5 (raw or processed) | `01_RAW_DATA/04_WEATHER/ERA5/`, `02_PROCESSED_DATA/WEATHER/ERA5/` | **DO NOT USE** | Team not using NASA data. |
-| NASA POWER (raw or processed) | `01_RAW_DATA/04_WEATHER/NASA_POWER/`, `02_PROCESSED_DATA/WEATHER/HISTORICAL/` | **DO NOT USE** | Team not using NASA data. |
 | Geofabrik/OSM full Algeria | `data/01_RAW_DATA/06_GEOFABRIK/` | **Not ready locally** | Raw PBF/GPKG full extract not on this machine; no further collection. |
 | Raw organizer files | `data/01_RAW_DATA/08_ORGANIZER_DATA/TRACK2_EARTHWATCH/` | **Raw only** | Keep immutable. Use normalized processed outputs for code. |
+| NASA FIRMS raw archives | `data/01_RAW_DATA/01_NASA_FIRMS/` | **Raw only** | Use processed normalized outputs unless rebuilding. |
+| ERA5 raw GRIB | `data/01_RAW_DATA/04_WEATHER/ERA5/` | **Raw only** | Use processed normalized output unless rebuilding. |
 
 ## Canonical contracts (code should read these)
 
