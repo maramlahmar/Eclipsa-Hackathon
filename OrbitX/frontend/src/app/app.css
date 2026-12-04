@@ -1290,6 +1290,12 @@ table th, table td { padding: 8px 10px !important; }
 
 /* Mission layout */
 .mission-module-grid { gap: 16px; align-items: start; }
-.mission-parameters .table-scroll, .mission-gate .table-scroll { margin-top: 8px; }
-.mission-parameters th, .mission-parameters td, .mission-gate th, .mission-gate td { padding: 10px 12px !important; }
-.mission-decision-note { margin-top: 10px; line-height: 1.5; }
+.mission-parameters .table-scroll, .mission-gate .table-scroll { margin-top: 8px; overflow-x: auto; }
+.mission-parameters th, .mission-parameters td, .mission-gate th, .mission-gate td { padding: 10px 12px !important; white-space: nowrap; }
+.mission-parameters td:last-child, .mission-gate td:last-child { white-space: normal; }
+.mission-decision-note { margin-top: 10px; line-height: 1.5; color: #5f7488 !important; }
+.mission-parameters th, .mission-gate th, .mission-parameters td, .mission-gate td, .mission-parameters small, .mission-gate small, .mission-parameters span, .mission-gate span { color: #5f7488 !important; }
+.mission-parameters b, .mission-gate b { color: #8fa3b5 !important; }
+
+.mission-parameters .profile-metrics span, .mission-parameters .profile-metrics small, .mission-gate .profile-metrics span, .mission-gate .profile-metrics small { white-space: nowrap; color: #5f7488 !important; }
+.mission-parameters .profile-metrics b, .mission-gate .profile-metrics b { color: #8fa3b5 !important; white-space: nowrap; }
