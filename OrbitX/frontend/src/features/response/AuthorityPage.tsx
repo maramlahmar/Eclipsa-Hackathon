@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, ArrowUpRight, BellRing, Check, ChevronRight, Clock3, MessageSquare, ShieldAlert, ShieldCheck } from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
-import { api } from "../../services/api";
+import { loadAlerts } from "../../services/data";
 import type { AlertItem, NotificationState, PublicWarningState } from "../../types";
 import { demonstrationAuthorities } from "./authorityData";
 
@@ -22,7 +22,7 @@ export function AuthorityPage({ selectedAlertId, onOpenAlertCenter, role = "oper
   const canCoordinate = role === "supervisor" || role === "admin";
   const [alerts, setAlerts] = useState<any[]>([]);
   const [notificationStates, setNotificationStates] = useState<Record<string, NotificationState>>(() => Object.fromEntries(demonstrationAuthorities.map((authority) => [authority.id, authority.state])));
-  useEffect(() => { api.p3Alerts().then((r:any)=>setAlerts(r?.items||[])).catch(()=>{}); }, []);
+  useEffect(() => { loadAlerts().then(setAlerts).catch(()=>{}); }, []);
   const [warningState, setWarningState] = useState<PublicWarningState>("Not Issued");
   const selectedAlert: AlertItem = useMemo(() => alerts.find((item) => item.id === selectedAlertId) || alerts.find((item) => item.priority === "Critical") || alerts[0], [selectedAlertId]);
   const acknowledgedCount = Object.values(notificationStates).filter((state) => state === "Acknowledged").length;

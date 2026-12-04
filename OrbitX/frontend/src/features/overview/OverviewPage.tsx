@@ -5,7 +5,7 @@ import { MapPanel } from "../../components/map/MapPanel";
 import { MetricCard } from "../../components/dashboard/MetricCard";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { api } from "../../services/api";
-import { loadDetections } from "../../services/data";
+import { loadDetections, loadAlerts } from "../../services/data";
 import { OverviewCharts } from "./OverviewCharts";
 import type { AlertItem, AppPage, Detection, Mission, Priority } from "../../types";
 

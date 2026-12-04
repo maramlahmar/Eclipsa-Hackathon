@@ -44,4 +44,25 @@ export async function loadGeofences() {
   return [];
 }
 
+
+export async function loadAlerts(): Promise<any[]> {
+  try {
+    const res = await api.p3Alerts();
+    const items = (res?.items || []).map((a: any, i: number) => ({
+      id: a.alert_id || a.id || `AL-${i+1}`,
+      priority: (a.priority_category || a.priority || a.severity || "High") as any,
+      region: a.region || a.wilaya || a.area_name || a.zone_name || (a.latitude!=null ? `${Number(a.latitude).toFixed(3)}, ${Number(a.longitude).toFixed(3)}` : "Algeria"),
+      municipality: a.municipality || a.commune || a.alert_type || a.event_type || "",
+      reason: a.reason || a.message || a.summary || a.explanation || a.title || "Alert",
+      count: a.observation_count ?? a.count ?? a.detection_count ?? 0,
+      latest: a.latest || a.last_seen_utc || a.created_at || a.timestamp_utc || a.acq_datetime_utc || "-",
+      cluster: a.incident_id || a.cluster_id || a.event_id || "-",
+    }));
+    return items.length ? items : (fallbackAlerts as any[]);
+  } catch {
+    return fallbackAlerts as any[];
+  }
+}
+
 export { fallbackAlerts, fallbackClusters, fallbackDetections };
+
