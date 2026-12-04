@@ -37,28 +37,32 @@ def status():
 @router.get("/candidates")
 def candidates():
     # Real processed organizer FIRMS data (prepared). P1 scoring/clustering can be layered on top.
-    p = DATA_ROOT / "ORGANIZER" / "TRACK2_EARTHWATCH" / "firms_normalized.json"
-    data = _load_json(p) or {"detections": []}
-    items = (data.get("detections") or [])[:50]
+    p = DATA_ROOT / "ORGANIZER" / "TRACK2_EARTHWATCH" / "firms_thermal_detections_normalized.csv"
     mapped = []
-    for d in items:
-        mapped.append({
-            "incident_id": d.get("id"),
-            "latitude": d.get("latitude"),
-            "longitude": d.get("longitude"),
-            "acq_datetime_utc": d.get("acq_datetime_utc"),
-            "confidence_label": d.get("confidence_label"),
-            "frp_mw": d.get("frp_mw"),
-            "source": d.get("source"),
-            "footprint": None,
-            "explanation": "Processed organizer FIRMS detection (real data). Canonical P01 pipeline: intelligence.fire.",
-        })
+    total = 0
+    if p.exists():
+        import csv
+        with p.open(encoding="utf-8", newline="") as f:
+            for i, row in enumerate(csv.DictReader(f)):
+                total += 1
+                if i < 50:
+                    mapped.append({
+                        "incident_id": row.get("detection_id"),
+                        "latitude": float(row["latitude"]) if row.get("latitude") else None,
+                        "longitude": float(row["longitude"]) if row.get("longitude") else None,
+                        "acq_datetime_utc": row.get("acq_datetime_utc"),
+                        "confidence_label": row.get("confidence_class") or row.get("confidence_raw"),
+                        "frp_mw": float(row["frp_mw"]) if row.get("frp_mw") else None,
+                        "source": row.get("satellite") or row.get("source_file"),
+                        "footprint": None,
+                        "explanation": "Processed organizer FIRMS detection (real data). Canonical P01 pipeline: intelligence.fire.",
+                    })
     return {
         "status": "real_data",
         "module": "P1 FireFingerprint",
         "canonical_code": "intelligence.fire",
         "count": len(mapped),
-        "total_available": len(data.get("detections") or []),
+        "total_available": total,
         "items": mapped,
         "limitations": ["Real normalized detections shown; full clustering/scoring engine wiring can be added next."],
     }

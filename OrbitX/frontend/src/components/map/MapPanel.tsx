@@ -1,5 +1,5 @@
 ﻿import { useEffect, useMemo, useState } from 'react';
-import { Circle, CircleMarker, MapContainer, Marker, Polyline, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet';
+import { Circle, CircleMarker, GeoJSON, MapContainer, Marker, Polyline, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Crosshair, Maximize2, Minus, Plane, Plus, X } from 'lucide-react';
@@ -67,7 +67,7 @@ function bearing(from: Coordinate, to: Coordinate) {
   return (toDeg(Math.atan2(y,x))+360)%360;
 }
 
-export function MapPanel({ focus, selectedDetection, onDetectionSelect, detections, clusters, onSendDrone, onClearSelection, route, full = false, depots, routePath, spread }: {
+export function MapPanel({ focus, selectedDetection, onDetectionSelect, detections, clusters, onSendDrone, onClearSelection, route, full = false, depots, routePath, spread, geofences }: {
   focus: Coordinate | null;
   selectedDetection: string | null;
   onDetectionSelect: (item: Detection) => void;
@@ -80,11 +80,13 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
   depots?: DepotMarker[];
   routePath?: RouteLatLng;
   spread?: { coordinate: Coordinate; horizon: number } | null;
+  geofences?: any;
 }) {
   const [showDetections, setShowDetections] = useState(true);
   const [showClusters, setShowClusters] = useState(true);
   const [showPriority, setShowPriority] = useState(true);
   const [showDepots, setShowDepots] = useState(true);
+  const [showGeofences, setShowGeofences] = useState(true);
   const [resetKey, setResetKey] = useState(0);
   const depotList = useMemo(() => (depots && depots.length ? depots : candidateDepots).filter(d => isValidCoord(d.coord)), [depots]);
   const selectedItem = selectedDetection ? detections.find((item) => item.id === selectedDetection) : undefined;
@@ -143,6 +145,15 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
             return <Circle key={cluster.id + '-zone'} center={[cluster.coordinate[0], cluster.coordinate[1]]} radius={radius} pathOptions={{ color, weight: 1, fillColor: color, fillOpacity: 0.12, opacity: 0.6 }} />;
           })}
 
+          {showGeofences && geofences && <GeoJSON data={geofences} style={(feature: any) => {
+            const p = feature?.properties?.priority || '';
+            const color = p === 'CRITICAL' ? '#EF4444' : p === 'HIGH' ? '#FF8733' : '#36C5D9';
+            return { color, weight: 1.5, fillColor: color, fillOpacity: 0.10, dashArray: '6 4' };
+          }} onEachFeature={(feature: any, layer: any) => {
+            const pr = feature?.properties || {};
+            layer.bindPopup(`<div class="lf-popup"><div class="lf-popup-eyebrow">GEOFENCE (DEMO)</div><b>${pr.name || pr.zone_id || 'Zone'}</b><div class="lf-popup-grid"><span>ID</span><span>${pr.zone_id || '-'}</span><span>Category</span><span>${pr.category || '-'}</span><span>Priority</span><span>${pr.priority || '-'}</span></div></div>`);
+          }} />}
+
           {showClusters && clusters.filter(c=>isValidCoord(c.coordinate)).map((cluster) => {
             const color = priorityColors[cluster.priority];
             return <CircleMarker key={cluster.id} center={[cluster.coordinate[0], cluster.coordinate[1]]} radius={14} pathOptions={{ color, weight: 1.5, fillColor: color, fillOpacity: 0.10, dashArray: '4 3' }}>
@@ -193,6 +204,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
         <button className={showClusters ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowClusters(!showClusters)} aria-pressed={showClusters}><span className="layer-dot layer-gold" />Candidate incidents</button>
         <button className={showPriority ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowPriority(!showPriority)} aria-pressed={showPriority}><span className="layer-dot layer-red" />Risk areas</button>
         <button className={showDepots ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDepots(!showDepots)} aria-pressed={showDepots}><span className="layer-dot layer-cyan" />UAV depots</button>
+        <button className={showGeofences ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowGeofences(!showGeofences)} aria-pressed={showGeofences}><span className="layer-dot layer-red" />Geofences</button>
       </div>
       <div className="map-scale">ALGERIA <span /> OSM</div>
       <div className="map-caption"><span className="map-caption-pulse" />Scenario replay · OpenStreetMap</div>
