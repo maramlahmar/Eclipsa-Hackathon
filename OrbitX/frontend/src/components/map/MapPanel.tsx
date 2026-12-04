@@ -175,7 +175,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
             }
             const item = items[0]; const color = toneForPriority(item.priority);
             return <Marker key={item.id} position={[item.coordinate[0], item.coordinate[1]]} icon={makeIcon('detection', color)} eventHandlers={{ click: () => onDetectionSelect(item) }}>
-              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("map.thermalObs")}</div><b>{item.id}</b><div className="lf-popup-grid"><span>Location</span><span>{item.region}</span><span>Lat/Lng</span><span>{item.coordinate[0].toFixed(3)}, {item.coordinate[1].toFixed(3)}</span><span>Severity</span><span style={{color}}>{item.priority}</span><span>{t("common.status")}</span><span>{item.confidence} confidence</span><span>Acquired</span><span>{item.acquired}</span><span>FRP</span><span>{item.frp.toFixed(1)} MW</span></div>{onSendDrone && <button className="lf-popup-action" onClick={() => onSendDrone(item)}>{t("common.openMission")}</button>}</div></Popup>
+              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("map.thermalObs")}</div><b>{item.id}</b><div className="lf-popup-grid"><span>{t("map.location")}</span><span>{item.region}</span><span>Lat/Lng</span><span>{item.coordinate[0].toFixed(3)}, {item.coordinate[1].toFixed(3)}</span><span>{t("common.priority")}</span><span style={{color}}>{item.priority}</span><span>{t("common.status")}</span><span>{item.confidence} confidence</span><span>{t("map.acquired")}</span><span>{item.acquired}</span><span>FRP</span><span>{item.frp.toFixed(1)} MW</span></div>{onSendDrone && <button className="lf-popup-action" onClick={() => onSendDrone(item)}>{t("common.openMission")}</button>}</div></Popup>
               <Tooltip direction="top" offset={[0,-8]} opacity={0.95}><span className="lf-tooltip">{item.region} · {item.id}</span></Tooltip>
             </Marker>;
           })}
@@ -199,7 +199,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
       </div>
 
       <div className="map-overlay-grid" />
-      {!full && selectedItem && onSendDrone && <aside className="map-selection-card"><div className="map-selection-top"><div><small>SELECTED INCIDENT</small><b>{selectedItem.region}</b></div>{onClearSelection && <button className="map-selection-close" onClick={onClearSelection} aria-label="Close selected hotspot"><X size={14} /></button>}</div><div className="map-selection-meta"><PriorityBadge level={selectedItem.priority} /><span>{selectedItem.frp.toFixed(1)} MW · {selectedItem.confidence}</span></div><button className="primary-button" onClick={() => onSendDrone(selectedItem)}><Plane size={15} />{t("common.openMission")}</button><small className="map-selection-note">Starts a mission simulation after the P04 safety check.</small></aside>}
+      {!full && selectedItem && onSendDrone && <aside className="map-selection-card"><div className="map-selection-top"><div><small>{t("map.selectedIncident")}</small><b>{selectedItem.region}</b></div>{onClearSelection && <button className="map-selection-close" onClick={onClearSelection} aria-label="Close selected hotspot"><X size={14} /></button>}</div><div className="map-selection-meta"><PriorityBadge level={selectedItem.priority} /><span>{selectedItem.frp.toFixed(1)} MW · {selectedItem.confidence}</span></div><button className="primary-button" onClick={() => onSendDrone(selectedItem)}><Plane size={15} />{t("common.openMission")}</button><small className="map-selection-note">{t("map.simStartsAfterP4")}</small></aside>}
 
       <div className="map-layer-switcher" aria-label="Map layers">
         <button className={showDetections ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDetections(!showDetections)} aria-pressed={showDetections}><span className="layer-dot layer-orange" />{t("map.thermal")}</button>
@@ -208,8 +208,8 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
         <button className={showDepots ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDepots(!showDepots)} aria-pressed={showDepots}><span className="layer-dot layer-cyan" />{t("map.depots")}</button>
         <button className={showGeofences ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowGeofences(!showGeofences)} aria-pressed={showGeofences}><span className="layer-dot layer-red" />{t("map.geofences")}</button>
       </div>
-      <div className="map-scale">ALGERIA <span /> OSM</div>
-      <div className="map-caption"><span className="map-caption-pulse" />OpenStreetMap · OpenStreetMap</div>
+      <div className="map-scale">{t("map.algeria")} <span /> OSM</div>
+      <div className="map-caption"><span className="map-caption-pulse" />OpenStreetMap</div>
     </div>
   );
 }

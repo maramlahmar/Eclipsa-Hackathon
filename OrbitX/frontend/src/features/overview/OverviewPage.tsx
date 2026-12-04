@@ -97,7 +97,7 @@ export function OverviewPage({ missions, focus, selectedDetection, selectedAlert
       <div className="secondary-grid">
         
         <section className="panel mission-preview">
-          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon violet-icon"><Plane size={16} /></span><h2>Reconnaissance</h2></div></div><button className="panel-action" onClick={() => onPageChange("missions")}>{t("common.open")} <ArrowUpRight size={14} /></button></div>
+          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon violet-icon"><Plane size={16} /></span><h2>{t("overview.reconnaissance")}</h2></div></div><button className="panel-action" onClick={() => onPageChange("missions")}>{t("common.open")} <ArrowUpRight size={14} /></button></div>
           <div className="mission-preview-card">
             <div className="mission-preview-top"><span className="mission-state-dot" /><span className="mission-status">{t("overview.active")}</span></div>
             <h3>{p1Items[0]?.incident_id ? `Incident ${String(p1Items[0].incident_id).slice(-10)}` : "No incident"}</h3>

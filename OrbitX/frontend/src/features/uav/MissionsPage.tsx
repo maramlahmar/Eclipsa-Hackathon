@@ -74,7 +74,7 @@ function MissionFeasibility() {
             <div><b>{metric(cert?.uav_profile?.endurance_min, " min")}</b><small>{t("common.endurance")}</small></div>
           </div>
           <div className="autopilot-actions">
-            {loading && <span className="sample-tag">LOADING...</span>}
+            {loading && <span className="sample-tag">{t("common.loading")}</span>}
             {error && <span className="danger-text">{t("common.unavailable")}</span>}
           </div>
         </section>
@@ -163,7 +163,7 @@ function MissionCoverage() {
           <div><b>{Array.isArray(route) ? route.length : "—"}</b><small>{t("common.waypoints")}</small></div>
           <div><b>{plan?.incident_id || plan?.plan?.incident_id || "—"}</b><small>{t("common.incident")}</small></div>
         </div>
-        {loading && <div className="autopilot-actions"><span className="sample-tag">LOADING...</span></div>}
+        {loading && <div className="autopilot-actions"><span className="sample-tag">{t("common.loading")}</span></div>}
         {error && <div className="autopilot-actions"><span className="danger-text">{t("common.unavailable")}</span></div>}
       </section>
     </div>

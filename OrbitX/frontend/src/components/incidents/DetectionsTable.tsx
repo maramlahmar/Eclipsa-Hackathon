@@ -14,7 +14,7 @@ export function DetectionsTable({ rows, onSelect, compact = false }: {
   return (
     <div className="table-scroll">
       <table className="detection-table">
-        <thead><tr><th>Observation</th><th>{t("common.origin")}</th><th>Input source</th><th>Confidence</th><th>FRP</th><th>Replay time</th><th>{t("common.decision")}</th>{!compact && <th />}</tr></thead>
+        <thead><tr><th>{t("detections.observation")}</th><th>{t("common.origin")}</th><th>{t("detections.inputSource")}</th><th>{t("detections.confidence")}</th><th>FRP</th><th>{t("detections.replayTime")}</th><th>{t("common.decision")}</th>{!compact && <th />}</tr></thead>
         <tbody>{orderedRows.map((item) => (
           <tr key={item.id} onClick={() => onSelect(item)}>
             <td><span className="id-cell"><span className="table-observation-dot" style={{ background: priorityColors[item.priority] }} />{item.id}</span></td>
