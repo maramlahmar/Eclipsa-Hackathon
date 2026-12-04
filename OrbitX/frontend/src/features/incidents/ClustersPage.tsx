@@ -37,7 +37,7 @@ function toCluster(it: any): IncidentCluster {
 const priorityColors: Record<string,string> = { Critical: "#ef4444", High: "#f97316", Medium: "#eab308", Low: "#22c55e" };
 
 export function ClustersPage({ focus, onSelectCluster, selectedCluster }: { focus: Coordinate | null; onSelectCluster: (cluster: IncidentCluster) => void; selectedCluster: string }) {
-  const { t } = useI18n();
+  const { t, tStatus } = useI18n();
   const [detections, setDetections] = useState<Detection[]>([]);
   const [p1Items, setP1Items] = useState<any[]>([]);
   const [busy, setBusy] = useState(false);
@@ -59,9 +59,14 @@ export function ClustersPage({ focus, onSelectCluster, selectedCluster }: { focu
   const active = clusters.find((c) => c.id === selectedCluster) || clusters[0] || null;
   const realIncident = p1Items.find((it:any)=> it.incident_id === (active?.id)) || p1Items[0] || null;
 
-  const HN: Record<string,string> = {H1_WILDFIRE:'Potential wildfire', H2_AGRICULTURAL_BURNING:'Agricultural burn', H3_INDUSTRIAL_HEAT:'Persistent industrial heat', H4_ISOLATED_ANOMALY:'Isolated anomaly'};
+  const HN: Record<string,string> = {
+    H1_WILDFIRE: t('hypothesis.H1_WILDFIRE'),
+    H2_AGRICULTURAL_BURNING: t('hypothesis.H2_AGRICULTURAL_BURNING'),
+    H3_INDUSTRIAL_HEAT: t('hypothesis.H3_INDUSTRIAL_HEAT'),
+    H4_ISOLATED_ANOMALY: t('hypothesis.H4_ISOLATED_ANOMALY'),
+  };
   const realHypotheses = (realIncident?.hypotheses?.length ? realIncident.hypotheses : []);
-  const hypotheses = realHypotheses.length ? realHypotheses.slice(0,4).map((h:any)=>{ const id = h.hypothesis_id || h.hypothesis || h.name || ''; return { name: h.hypothesis_label || HN[id] || id || 'Hypothesis', evidence: h.evidence_summary || h.summary || h.rationale || (h.status ? `Status: ${h.status}` : '') }; }) : [];
+  const hypotheses = realHypotheses.length ? realHypotheses.slice(0,4).map((h:any)=>{ const id = h.hypothesis_id || h.hypothesis || h.name || ''; return { name: h.hypothesis_label && !/^H\d_/.test(id) ? h.hypothesis_label : (HN[id] || h.hypothesis_label || id || t('hypothesis.default')), evidence: h.evidence_summary || h.summary || h.rationale || (h.status ? `${t('common.status')}: ${tStatus(String(h.status))}` : '') }; }) : [];
   const scores = realHypotheses.length ? realHypotheses.slice(0,4).map((h:any)=>Number(h.support_score_0_100 ?? h.net_heuristic_score_0_100 ?? h.score_0_100 ?? h.score ?? 0)) : [];
 
   return <div className="page-content subpage-content"><PageHeading eyebrow={t("page.clusters.eyebrow")} title={t("page.clusters.title")} description="" />
