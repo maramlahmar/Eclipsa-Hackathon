@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Activity, AlertTriangle, Database, Navigation, Play, Wind } from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { HorizonSelector, type ForecastHorizon } from "../../components/forecasts/HorizonSelector";
 import { MapPanel } from "../../components/map/MapPanel";
-import { clusterData, detections } from "../incidents/scenarioData";
+import { clusterData, detections as fallbackDetections } from "../incidents/scenarioData";
 import { api } from "../../services/api";
+import { loadDetections } from "../../services/data";
 import type { Coordinate, Detection } from "../../types";
 
 export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void }) {
@@ -12,6 +13,8 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
   const [forecast, setForecast] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [detections, setDetections] = useState<Detection[]>(fallbackDetections);
+  useEffect(() => { loadDetections(200).then(setDetections); }, []);
   const active = detections.find((item) => item.id === selectedDetection) || detections[0];
   const scenarios: Record<number, { area: string; exposed: string }> = { 1: { area: "2.4", exposed: "No intersection" }, 3: { area: "5.7", exposed: "1 illustrative zone" }, 6: { area: "9.1", exposed: "2 illustrative zones" } };
 
