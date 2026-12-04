@@ -1381,3 +1381,116 @@ input::placeholder, textarea::placeholder { color: #6B7280 !important; }
 /* keep topbar readable */
 .topbar, .topbar * { }
 .topbar .breadcrumb span, .topbar .breadcrumb b { color: #263746 !important; }
+
+
+/* Color harmonization (same design/layout) */
+:root {
+  --navy: #102438;
+  --navy-2: #17344B;
+  --orange: #F28C28;
+  --cyan: #20A8C7;
+  --text: #243746;
+  --text-muted: #526170;
+  --text-light: #F1F5F9;
+  --muted: #64748B;
+  --card: #FFFFFF;
+  --border: #DCE5EB;
+}
+body, .app-shell { background: var(--navy) !important; color: var(--text-light) !important; }
+.main-column, .page-content, .subpage-content, .overview-content, main { background: transparent !important; color: var(--text) !important; }
+.panel, .metric-card, .chart-panel, .missions-list-panel, .detections-full-panel, .map-selection-card,
+.alert-card, .mission-preview-card, .authority-record, .audit-item, .certificate-grid > div, .profile-metrics > div,
+.forecast-panel, .flight-map-panel, .flight-decision-panel, .flight-telemetry-panel, .map-details-panel, .map-inspector,
+.flight-empty, .card {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+.sidebar { background: linear-gradient(180deg,#0b1d30 0%,#102438 100%) !important; border-color: rgba(255,255,255,.08) !important; color: var(--text-light) !important; }
+.topbar { background: rgba(255,255,255,.96) !important; border-color: var(--border) !important; }
+h1, .page-heading h1 { color: var(--orange) !important; }
+h2, h3, .panel-heading h2, .panel-title-row h2, .map-heading h2, .page-heading h2 { color: var(--navy-2) !important; }
+p, li, td, .alert-reason, .panel-heading p, .page-heading p, .map-heading p, .flight-decision-note, .forecast-caution, .input-status-row span, .forecast-stat span, .empty-detail p {
+  color: var(--text) !important;
+}
+label, th, .metric-label, .metric-topline, .detail-measurements span, .profile-metrics span, .profile-metrics small,
+.certificate-grid span, .table-head span, .alert-meta, .cluster-list-meta, .mission-preview-meta, small, .muted, .subtle,
+.data-footnote, .map-footer, .table-count, .mission-preview-bottom span, .map-footer-right, .legend-symbol + * {
+  color: var(--text-muted) !important;
+}
+b, strong, .metric-value, .detail-measurements b, .profile-metrics b, .certificate-grid b, .forecast-stat b, .input-status-row b, .alert-id, .alert-place, td b {
+  color: var(--navy) !important;
+}
+a, .text-link, .panel-action, .mission-open-link { color: var(--cyan) !important; }
+.primary-button, .top-new-mission, .mission-create-inline.primary-button { background: var(--orange) !important; border-color: var(--orange) !important; color: #fff !important; }
+.secondary-button, .export-button, .filter-pill, .scope-select { color: var(--navy-2) !important; border-color: var(--border) !important; background: #fff !important; }
+.nav-item { color: #c9d8e5 !important; }
+.nav-item:hover { color: #f1f5f9 !important; background: rgba(255,255,255,.06) !important; }
+.nav-item-active { color: #fff !important; background: rgba(242,140,40,.14) !important; border-color: rgba(242,140,40,.28) !important; box-shadow: inset 3px 0 0 var(--orange) !important; }
+.nav-item-active svg { color: var(--orange) !important; }
+.panel-heading-icon, .cyan-icon, .blue-icon, .violet-icon, .green-icon { color: var(--cyan) !important; background: rgba(32,168,199,.10) !important; border-color: rgba(32,168,199,.22) !important; }
+.orange-icon { color: var(--orange) !important; background: rgba(242,140,40,.10) !important; border-color: rgba(242,140,40,.22) !important; }
+.sample-tag, .mission-badge { border-color: rgba(32,168,199,.25) !important; color: var(--navy-2) !important; background: rgba(32,168,199,.08) !important; }
+.status-dot, .freshness-dot.live { background: #22c55e !important; }
+input, select, textarea { background: #fff !important; color: var(--navy) !important; border-color: var(--border) !important; }
+input::placeholder, textarea::placeholder { color: #64748B !important; }
+.sidebar .workspace-selector b, .sidebar .system-status b, .sidebar .nav-group-title { color: #f1f5f9 !important; }
+.sidebar .workspace-selector small, .sidebar .system-status small { color: #b7c8d7 !important; }
+.topbar .breadcrumb span { color: var(--text-muted) !important; }
+.topbar .breadcrumb b { color: var(--navy) !important; }
+.user-chip b { color: var(--navy) !important; }
+.user-chip small { color: var(--text-muted) !important; }
+/* charts keep palette */
+.legend-detection { background: #f97316 !important; border-color: #fb923c !important; }
+.legend-cluster { background: rgba(32,168,199,.2) !important; border-color: var(--cyan) !important; }
+.legend-priority { background: rgba(242,140,40,.6) !important; border-color: #ef4444 !important; }
+
+
+/* Spacing system (preserve design) */
+:root {
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+}
+.page-content, .subpage-content, .overview-content { padding: var(--space-4) !important; }
+.page-heading { margin-block-end: var(--space-4) !important; gap: var(--space-3) !important; }
+.panel { padding: var(--space-4) !important; margin-block-end: 0; }
+.metric-card { padding: 20px !important; }
+.panel.compact, .mission-preview-card, .alert-card, .authority-record, .audit-item, .certificate-grid > div, .profile-metrics > div {
+  padding: var(--space-3) !important;
+}
+.panel-heading { margin-block-end: var(--space-3) !important; gap: var(--space-2) !important; align-items: flex-start; }
+.panel-heading p { margin-block-start: 6px !important; }
+.metric-grid { gap: var(--space-4) !important; margin-block-end: var(--space-4) !important; }
+.overview-grid, .secondary-grid, .charts-grid, .cluster-page-grid, .forecast-layout, .priority-page-grid, .authority-layout, .mission-module-grid, .full-map-layout, .flight-layout {
+  gap: var(--space-4) !important;
+  margin-block-start: 0;
+}
+.mission-main, .mission-side, .forecast-side, .cluster-detail-column, .flight-side { gap: var(--space-4) !important; }
+.panel-title-row { gap: 10px !important; align-items: center; }
+.autopilot-actions { gap: var(--space-2) !important; margin-block: var(--space-2) var(--space-4) !important; flex-wrap: wrap; }
+.filter-bar { gap: var(--space-2) !important; margin-block-end: var(--space-4) !important; flex-wrap: wrap; }
+.alert-list, .cluster-list, .handoff-list, .audit-list, .event-feed { gap: var(--space-2) !important; }
+.alert-card, .mission-preview-card, .authority-record, .audit-item { margin-block-end: 0 !important; }
+.table-scroll { margin-block-start: var(--space-2); }
+th, td { padding: 12px 14px !important; }
+.detail-measurements { gap: var(--space-3) !important; }
+.profile-metrics, .certificate-grid { gap: var(--space-2) !important; }
+.map-footer { padding: 12px 16px !important; gap: var(--space-3) !important; }
+.mission-strip { gap: var(--space-3) !important; margin-block-end: var(--space-4) !important; }
+.mission-strip article { padding: var(--space-3) !important; }
+@media (max-width: 900px) {
+  .page-content, .subpage-content, .overview-content { padding: var(--space-3) !important; }
+  .panel { padding: 20px !important; }
+  .metric-card { padding: var(--space-3) !important; }
+  .metric-grid, .overview-grid, .secondary-grid, .charts-grid, .cluster-page-grid, .forecast-layout, .priority-page-grid, .authority-layout, .mission-module-grid, .full-map-layout, .flight-layout {
+    gap: var(--space-3) !important;
+  }
+}
+@media (max-width: 600px) {
+  .page-content, .subpage-content, .overview-content { padding: var(--space-2) !important; }
+  .panel { padding: var(--space-3) !important; }
+  th, td { padding: 10px 12px !important; }
+}
