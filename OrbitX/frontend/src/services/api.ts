@@ -21,6 +21,8 @@ export const api = {
   dataStatus: () => get<any>('/api/data/status'),
   depots: () => get<any>('/api/data/depots'),
   geofences: () => get<any>('/api/data/geofences'),
+  firms: (limit=200) => get<any>(`/api/data/firms?limit=${limit}`),
+  eonet: (limit=100) => get<any>(`/api/data/eonet?limit=${limit}`),
   p1Candidates: () => get<any>('/api/p1/candidates'),
   p2Forecast: (id: string) => get<any>(`/api/p2/forecast/${encodeURIComponent(id)}`),
   p3Alerts: () => get<any>('/api/p3/alerts'),
