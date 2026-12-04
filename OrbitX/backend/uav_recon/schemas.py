@@ -159,3 +159,73 @@ class MissionFeasibilityCertificate(BaseModel):
         "Simulation assessment only. Not flight authorization. "
         "Competent authority and qualified operator review required."
     )
+
+
+# ---------------- P05 SmartSweep ----------------
+
+class CoverageRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    incident_id: str = "incident-unknown"
+    # Polygon as list of [lat, lon] points; first/last may be same.
+    target_polygon: list[list[float]]
+    sensor_swath_m: float = Field(default=450.0, gt=0)
+    overlap: float = Field(default=0.2, ge=0.0, lt=1.0)
+    cruise_speed_kmh: float = Field(default=65.0, gt=0)
+    altitude_m: float = Field(default=120.0, gt=0)
+    start_latitude: float | None = None
+    start_longitude: float | None = None
+
+
+class RouteWaypoint(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    seq: int
+    latitude: float
+    longitude: float
+    kind: Literal["transit", "scan", "turn"] = "scan"
+
+
+class CoveragePlan(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    plan_version: str = "p05-v1"
+    generated_at_utc: str
+    incident_id: str
+    sensor_swath_m: float
+    overlap: float
+    route_spacing_m: float
+    target_area_m2: float
+    covered_area_m2: float
+    coverage_pct: float
+    uncovered_area_m2: float
+    route: list[RouteWaypoint]
+    route_length_m: float
+    estimated_duration_min: float
+    assumptions: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+
+
+class TelemetryFrame(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    seq: int
+    timestamp_sim_s: float
+    latitude: float
+    longitude: float
+    speed_kmh: float
+    battery_pct: float
+    progress_pct: float
+    coverage_pct: float
+    phase: Literal["transit", "scanning", "turn", "complete"]
+
+
+class SimulationResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    simulation_version: str = "p05-sim-v1"
+    deterministic: bool = True
+    frames: list[TelemetryFrame]
+    total_duration_s: float
+    final_battery_pct: float
+    final_coverage_pct: float

@@ -161,3 +161,17 @@ class DroneGuardianService:
         )
         req = request.model_copy(update={"wind": wind, "depots": depots})
         return rank_depots(req, depots)
+
+from .coverage_planner import plan_coverage
+from .schemas import CoveragePlan, CoverageRequest, SimulationResult
+from .simulator import simulate_flight
+
+
+class SmartSweepService:
+    """P05 coverage planning and deterministic simulation."""
+
+    def plan(self, request: CoverageRequest) -> CoveragePlan:
+        return plan_coverage(request)
+
+    def simulate(self, plan: CoveragePlan, cruise_speed_kmh: float = 65.0, tick_s: float = 1.0, max_battery_min: float = 55.0, start_battery_pct: float = 100.0) -> SimulationResult:
+        return simulate_flight(plan, cruise_speed_kmh=cruise_speed_kmh, tick_s=tick_s, max_battery_min=max_battery_min, start_battery_pct=start_battery_pct)

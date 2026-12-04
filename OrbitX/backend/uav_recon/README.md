@@ -1,6 +1,10 @@
-# P04 Drone Guardian (UAV Recon)
+# UAV Recon (P04 + P05)
 
+## P04 Drone Guardian
 Implements PRD §6.4: mission feasibility, wind analysis, multi-depot evaluation, and Mission Feasibility Certificate.
+
+## P05 SmartSweep
+Implements PRD §6.5: Boustrophedon coverage planning, configurable overlap, coverage metrics, and deterministic flight simulation/telemetry.
 
 ## Files
 
