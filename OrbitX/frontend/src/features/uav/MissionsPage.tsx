@@ -62,7 +62,7 @@ function MissionFeasibility() {
             <div>
               <div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Plane size={16} /></span><h2>Mission assessment</h2></div>
             </div>
-            <span className="sample-tag">P04</span>
+            <span className="sample-tag">Feasibility</span>
           </div>
           <div className="profile-metrics">
             <div><b>{incident?.incident_id ? String(incident.incident_id).slice(-16) : "—"}</b><small>Incident</small></div>
@@ -153,7 +153,7 @@ function MissionCoverage() {
       <section className="panel coverage-panel">
         <div className="panel-heading">
           <div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Route size={16} /></span><h2>Coverage plan</h2></div></div>
-          <span className="sample-tag">P05</span>
+          <span className="sample-tag">Coverage plan</span>
         </div>
         <div className="profile-metrics">
           <div><b>{coverage != null ? `${Number(coverage).toFixed(1)}%` : "—"}</b><small>Coverage</small></div>
@@ -196,7 +196,7 @@ function MissionAutopilot() {
       <section className="panel telemetry-panel">
         <div className="panel-heading">
           <div><div className="panel-title-row"><Activity size={16} /><h2>Mission adaptation</h2></div></div>
-          <span className="sample-tag">P06</span>
+          <span className="sample-tag">Adaptation</span>
         </div>
         <div className="profile-metrics">
           <div><b>{p6?.decision || "—"}</b><small>Decision</small></div>
@@ -224,10 +224,10 @@ export function MissionsPage({ missions }: { missions: Mission[] }) {
   const [tab, setTab] = useState<"P04" | "P05" | "P06">("P04");
   return (
     <div className="page-content subpage-content">
-      <PageHeading eyebrow="OPERATIONS" title="UAV mission workflow" description="" right={<span className="sample-tag sample-tag-large">UAV</span>} />
+      <PageHeading eyebrow="OPERATIONS" title="UAV missions" description="" right={<span className="sample-tag sample-tag-large">UAV</span>} />
       <div className="autopilot-actions" style={{ marginBottom: 12 }}>
-        {(["P04","P05","P06"] as const).map((t) => (
-          <button key={t} className={tab === t ? "primary-button" : "secondary-button"} onClick={() => setTab(t)}>{t}</button>
+        {([{k:"P04",l:"Feasibility"},{k:"P05",l:"Coverage plan"},{k:"P06",l:"Adaptation"}] as const).map((t) => (
+          <button key={t.k} className={tab === t.k ? "primary-button" : "secondary-button"} onClick={() => setTab(t.k)}>{t.l}</button>
         ))}
       </div>
       {tab === "P04" && <MissionFeasibility />}

@@ -98,7 +98,7 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   }, [target?.id]);
 
   if (!target || !assessment) {
-    return <div className="page-content subpage-content"><PageHeading eyebrow="OPERATIONS" title="Drone mission replay" description="" right={<span className="sample-tag sample-tag-large">P4 / P5 / P6</span>} /><section className="panel flight-empty"><span><Plane size={24} /></span><h2>No incident selected</h2><button className="primary-button" onClick={onChooseTarget}><MapPinned size={15} />Open map</button></section></div>;
+    return <div className="page-content subpage-content"><PageHeading eyebrow="OPERATIONS" title="Drone mission replay" description="" right={<span className="sample-tag sample-tag-large">UAV</span>} /><section className="panel flight-empty"><span><Plane size={24} /></span><h2>No incident selected</h2><button className="primary-button" onClick={onChooseTarget}><MapPinned size={15} />Open map</button></section></div>;
   }
 
   const selected = assessment.selected;
