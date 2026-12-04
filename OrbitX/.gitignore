@@ -45,3 +45,7 @@ data/03_MODULE_DATA/P03_ALERTBRAIN/*.sqlite
 # Runtime P1 on-demand run artifacts
 data/03_MODULE_DATA/P01_FIREFINGERPRINT/runs/
 
+
+# Runtime P2 forecast artifacts
+data/03_MODULE_DATA/P02_FIREFUTURE/runs/
+
