@@ -63,3 +63,5 @@ class AdaptationEvent(BaseModel):
     p4_decision: str | None = None
     p5_plan_version: str | None = None
     route_regenerated: bool = False
+    mission_status: str | None = None
+    simulation_status: str | None = None

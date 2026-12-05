@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -175,6 +175,9 @@ class CoverageRequest(BaseModel):
     altitude_m: float = Field(default=120.0, gt=0)
     start_latitude: float | None = None
     start_longitude: float | None = None
+    # Optional organizer context persisted with the mission record (P05-FR evidence/provenance).
+    feasibility_context: dict[str, Any] | None = None
+    evidence_context: dict[str, Any] | None = None
 
 
 class RouteWaypoint(BaseModel):
@@ -189,6 +192,7 @@ class RouteWaypoint(BaseModel):
 class CoveragePlan(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    mission_id: str = "MISSION-UNKNOWN"
     plan_version: str = "p05-v1"
     generated_at_utc: str
     incident_id: str

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from datetime import datetime, timezone
 
@@ -134,7 +136,28 @@ def plan_coverage(req: CoverageRequest) -> CoveragePlan:
     route_length_m = sum(line.length for line in lines)
     est_duration_min = (route_length_m / 1000.0) / req.cruise_speed_kmh * 60.0 if req.cruise_speed_kmh > 0 else 0.0
 
+    mission_id = (
+        "MISSION-"
+        + str(req.incident_id).replace("/", "_")
+        + "-"
+        + hashlib.sha256(
+            json.dumps(
+                {
+                    "incident_id": req.incident_id,
+                    "polygon": req.target_polygon,
+                    "sensor_swath_m": req.sensor_swath_m,
+                    "overlap": req.overlap,
+                    "cruise_speed_kmh": req.cruise_speed_kmh,
+                    "altitude_m": req.altitude_m,
+                },
+                sort_keys=True,
+                default=str,
+            ).encode("utf-8")
+        ).hexdigest()[:10].upper()
+    )
+
     return CoveragePlan(
+        mission_id=mission_id,
         generated_at_utc=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         incident_id=req.incident_id,
         sensor_swath_m=req.sensor_swath_m,

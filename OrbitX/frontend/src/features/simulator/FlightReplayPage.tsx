@@ -2,17 +2,11 @@ import { useEffect, useState } from "react";
 import { Activity, ShieldCheck, Route } from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { MapPanel } from "../../components/map/MapPanel";
+import { toIncidentZones } from "../../components/map/incidentZones";
 import { api } from "../../services/api";
 import { loadDetections } from "../../services/data";
-import type { Detection, IncidentCluster, MapRoute } from "../../types";
+import type { Detection, IncidentZone, MapRoute, UavMissionEvidence } from "../../types";
 import { useI18n } from "../../i18n/I18nContext";
-
-function toCluster(it: any): IncidentCluster {
-  const p = String(it?.priority?.priority_category || "MEDIUM").toUpperCase();
-  const priority = p.includes("CRIT") || p.includes("HIGH") ? "High" : p.includes("LOW") ? "Low" : "Medium";
-  const lat = Number(it.latitude ?? it.centroid_latitude ?? 0); const lon = Number(it.longitude ?? it.centroid_longitude ?? 0);
-  return { id: it.incident_id || "INC", region: String(it.incident_id||"").slice(-8), zone:"", priority: priority as any, confidence:"Medium" as any, detections:Number(it.observation_count||0), count:Number(it.observation_count||0), extent:"", period:"", avgFrp:Number(it.positive_frp_median_mw||0), frp:Number(it.positive_frp_median_mw||0), density:"", status:"Active", window:"", areaKm2:0, center:[lat,lon], coordinate:[lat,lon] } as any;
-}
 
 function distanceKm(a: [number, number], b: [number, number]) {
   const R = 6371;
@@ -26,7 +20,7 @@ function distanceKm(a: [number, number], b: [number, number]) {
 export function FlightReplayPage({ target, onChooseTarget }: { target: Detection | null; onChooseTarget: () => void }) {
   const { t, tStatus } = useI18n();
   const [detections, setDetections] = useState<Detection[]>([]);
-  const [clusters, setClusters] = useState<IncidentCluster[]>([]);
+  const [zones, setZones] = useState<IncidentZone[]>([]);
   const [p1Items, setP1Items] = useState<any[]>([]);
   const [linkedIncident, setLinkedIncident] = useState<any>(null);
   const [p4, setP4] = useState<any>(null);
@@ -36,7 +30,7 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => { loadDetections(200).then(setDetections).catch(()=>{}); api.p1Incidents?.(50).then((r:any)=>{ const items=r?.items||[]; setP1Items(items); setClusters(items.map(toCluster)); }).catch(()=>{}); api.depots().then((r:any)=>setDepots(r?.items||[])).catch(()=>{}); }, []);
+  useEffect(() => { loadDetections(200).then(setDetections).catch(()=>{}); api.p1Incidents?.(50).then((r:any)=>{ const items=r?.items||[]; setP1Items(items); setZones(toIncidentZones(items)); }).catch(()=>{}); api.depots().then((r:any)=>setDepots(r?.items||[])).catch(()=>{}); }, []);
 
   useEffect(() => {
     (async () => {
@@ -93,13 +87,24 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
     feasible: !(decision === "NO_GO" || decision === "NO-GO"),
     phase: "Complete",
   } : undefined;
+  const uavEvidence: UavMissionEvidence | null = p5Plan ? {
+    missionId: String(p5Plan.mission_id || ""),
+    incidentId: String(p5Plan.incident_id || linkedIncident?.incident_id || target.id),
+    status: String(p5Plan.status || "SIMULATED"),
+    simulationStatus: String(p5Sim?.status || p5Sim?.simulation_status || ""),
+    platform: "Atlas-Recon-X1",
+    sensorSwathM: Number(p5Plan.sensor_swath_m ?? p5Plan?.plan?.sensor_swath_m ?? 0) || null,
+    incident: null,
+    satelliteEvidence: null,
+    assessment: null,
+  } : null;
 
   const events = [
-    { time: "SAT", title: t("map.satObs"), detail: `${target.id} · ${target.region || "-"} · ${target.coordinate[0].toFixed(3)}, ${target.coordinate[1].toFixed(3)}`, tone: "info" },
-    linkedIncident ? { time: "P1", title: t("common.incident") + " (P1)", detail: `${linkedIncident.incident_id || "-"} · ${t("common.priority")}: ${tStatus(String(linkedIncident?.priority?.priority_category || "-"))}`, tone: "info" } : null,
+    { time: "SAT", title: t("map.satObs"), detail: `${target.id} · ${t("evidence.satellite")} · FIRMS · ${target.coordinate[0].toFixed(3)}, ${target.coordinate[1].toFixed(3)}`, tone: "info" },
+    linkedIncident ? { time: "P1", title: t("common.incident") + " (P1)", detail: `${linkedIncident.incident_id || "-"} · ${t("map.p01Zone")} · ${t("evidence.satellite")} · FIRMS · ${t("common.priority")}: ${tStatus(String(linkedIncident?.priority?.priority_category || "-"))}`, tone: "info" } : null,
     p4 ? { time: "P4", title: t("missions.feasibility"), detail: `${t("common.decision")}: ${tStatus(String(decision))}. ${best?.reason || best?.notes || ""}`, tone: decision === "GO" ? "success" : "warning" } : null,
-    p5Plan ? { time: "P5", title: t("missions.coverage"), detail: `${t("common.mission")}: ${p5Plan.mission_id || "-"} (${t("common.simulatedLabel")})`, tone: "info" } : null,
-    p5Sim ? { time: "P5", title: t("common.simulatedLabel"), detail: `${t("common.status")}: ${tStatus(String(p5Sim.status || p5Sim.state || "completed"))}`, tone: "info" } : null,
+    p5Plan ? { time: "P5", title: t("missions.coverage"), detail: `${t("evidence.uav")}: ${p5Plan.mission_id || "-"} · ${t("evidence.incidentId")}: ${p5Plan.incident_id || "-"}`, tone: "info" } : null,
+    p5Sim ? { time: "P5", title: t("common.simulatedLabel"), detail: `${t("evidence.uav")} · ${t("evidence.missionId")}: ${p5Sim.mission_id || p5Plan?.mission_id || "-"}`, tone: "info" } : null,
   ].filter(Boolean) as any[];
 
   return <div className="page-content subpage-content">
@@ -113,7 +118,7 @@ export function FlightReplayPage({ target, onChooseTarget }: { target: Detection
     <div className="flight-layout">
       <section className="panel flight-map-panel">
         <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Route size={16} /></span><h2>{t("flight.missionMap")}</h2></div></div></div>
-        <MapPanel focus={target.coordinate} selectedDetection={target.id} onDetectionSelect={() => {}} detections={detections} clusters={clusters} route={route} routePath={routePath} full />
+        <MapPanel focus={target.coordinate} selectedDetection={target.id} onDetectionSelect={() => {}} detections={detections} zones={zones} route={route} routePath={routePath} full uavEvidence={uavEvidence} />
       </section>
       <aside className="flight-side">
         <section className="panel flight-decision-panel">

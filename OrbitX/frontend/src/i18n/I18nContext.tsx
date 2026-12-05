@@ -28,6 +28,7 @@ const statusMap: Record<string, {fr:string; ar:string}> = {
   "APPROVED": {fr:"APPROUVÉ", ar:"موافق عليه"}, "REJECTED": {fr:"REJETÉ", ar:"مرفوض"},
   "READY": {fr:"PRÊT", ar:"جاهز"}, "UNAVAILABLE": {fr:"INDISPONIBLE", ar:"غير متاح"}, "UNKNOWN": {fr:"INCONNU", ar:"غير معروف"},
   "SIMULATED": {fr:"SIMULÉ", ar:"محاكاة"}, "ILLUSTRATIVE": {fr:"ILLUSTRATIF", ar:"توضيحي"},
+  "PLANNED": {fr:"PLANIFIÉ", ar:"مخطط"}, "REAL": {fr:"RÉEL", ar:"حقيقي"},
   "NEW": {fr:"NOUVEAU", ar:"جديد"},
   "ESCALATION": {fr:"ESCALADE", ar:"تصعيد"}, "THREAT": {fr:"MENACE", ar:"تهديد"},
   "URGENT": {fr:"URGENT", ar:"عاجل"},

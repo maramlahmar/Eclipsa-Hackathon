@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, ArrowUpRight, BellRing, Check, ChevronRight, Clock3, MessageSquare, ShieldAlert, ShieldCheck } from "lucide-react";
+import { EvidenceBadge } from "../../components/map/evidence";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { loadAlerts } from "../../services/data";
 import type { AlertItem, NotificationState, PublicWarningState } from "../../types";
@@ -38,7 +39,7 @@ export function AuthorityPage({ selectedAlertId, onOpenAlertCenter, role = "oper
         <section className="panel authority-incident-panel">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><BellRing size={16} /></span><h2>{t("authority.selectedIncident")}</h2></div><p>{t("authority.sharedRef")}</p></div><button className="text-link" onClick={onOpenAlertCenter}>{t("common.openAlertHistory")} <ArrowUpRight size={14} /></button></div>
           {selectedAlert ? (
-          <div className="authority-incident-card"><div className="authority-incident-top"><span className={"authority-severity authority-severity-" + String(selectedAlert.priority || "medium").toLowerCase()}>{tStatus(String(selectedAlert.priority || ""))}</span><b>{selectedAlert.id}</b><span>{selectedAlert.latest}</span></div><h3>{selectedAlert.region} - {selectedAlert.municipality || "Incident"}</h3><p>{selectedAlert.reason}</p><div className="authority-incident-meta"><span><MessageSquare size={13} />{selectedAlert.cluster}</span><span><Clock3 size={13} />{selectedAlert.count} linked observations</span></div></div>
+          <div className="authority-incident-card"><div className="authority-incident-top"><EvidenceBadge kind="satellite" label="FIRMS" /><span className={"authority-severity authority-severity-" + String(selectedAlert.priority || "medium").toLowerCase()}>{tStatus(String(selectedAlert.priority || ""))}</span><b>{selectedAlert.id}</b><span>{selectedAlert.latest}</span></div><h3>{selectedAlert.region} - {selectedAlert.municipality || "Incident"}</h3><p>{selectedAlert.reason}</p><div className="authority-incident-meta"><span><MessageSquare size={13} />{selectedAlert.cluster}</span><span><Clock3 size={13} />{selectedAlert.count} {t("evidence.linkedObservations")}</span></div></div>
           ) : <div className="alert-empty">{t("common.noAlertSelected")}</div>}
           
         </section>

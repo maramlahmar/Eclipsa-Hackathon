@@ -1207,6 +1207,53 @@ html, body { min-height: 100%; background: #07111d url("/assets/orbit-earth-back
 .lf-depot-label { color:#dff7fb; font-size: 12px; font-weight:600; white-space:nowrap; text-shadow:0 1px 4px #000; background:rgba(8,17,27,.72); padding:2px 5px; border:1px solid rgba(54,197,217,.25); border-radius:4px; }
 .lf-drone { width:28px; height:28px; display:grid; place-items:center; filter:drop-shadow(0 0 6px rgba(54,197,217,.7)); }
 .lf-cluster { width:34px; height:34px; border-radius:50%; background:rgba(11,18,32,.88); border:2px solid; display:grid; place-items:center; font-size:12px; font-weight:700; box-shadow:0 0 14px rgba(0,0,0,.35); }
+.lf-zone { width:22px; height:22px; display:grid; place-items:center; position:relative; }
+.lf-zone-halo { position:absolute; width:20px; height:20px; border-radius:50%; border:1px solid var(--c); background:color-mix(in srgb, var(--c) 12%, transparent); box-shadow:0 0 12px color-mix(in srgb, var(--c) 42%, transparent); }
+.lf-zone-core { width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 9px var(--c); position:relative; }
+.lf-zone-label { position:absolute; left:20px; top:50%; transform:translateY(-50%); padding:2px 5px; border:1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius:4px; background:rgba(8,17,27,.88); color:#eef7fb; font:600 11px var(--mono); white-space:nowrap; text-shadow:0 1px 3px #000; }
+.lf-zone-count { position:absolute; right:-9px; top:-7px; min-width:16px; height:16px; padding:0 3px; border-radius:8px; background:var(--c); color:#0a1420; font:700 10px var(--mono); display:grid; place-items:center; box-shadow:0 0 8px rgba(0,0,0,.5); }
+.lf-drone-sim { position:absolute; left:50%; top:24px; transform:translateX(-50%) rotate(calc(-1 * var(--drone-rotation, 0deg))); padding:1px 4px; border-radius:3px; background:#ff8a4c; color:#08121e; font:700 8px var(--mono); letter-spacing:.04em; }
+.lf-zone-popup { min-width:240px; max-width:320px; }
+.lf-zone-observations { margin-top:9px; border-top:1px solid #26354a; padding-top:7px; }
+.lf-obs-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px; color:#cfe3ee; font-size:12px; }
+.lf-obs-heading b { margin:0; color:#ffcf9e; font-family:var(--mono); }
+.lf-obs-list { display:flex; flex-direction:column; gap:4px; max-height:190px; overflow:auto; margin:0; padding:0; list-style:none; }
+.lf-obs-list li { display:grid; grid-template-columns:auto minmax(0,1fr); gap:1px 7px; padding:4px 5px; border:1px solid #223247; border-radius:4px; background:#0d1727; }
+.lf-obs-time { color:#8fa6b8; font:11px var(--mono); grid-row:1; }
+.lf-obs-id { color:#e8eef5; font:600 11px var(--mono); grid-row:1; overflow:hidden; text-overflow:ellipsis; }
+.lf-obs-meta, .lf-obs-coord { color:#9fb2c2; font-size:11px; grid-column:1 / -1; }
+.lf-obs-coord { font-family:var(--mono); color:#7f95a8; }
+.lf-obs-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.lf-obs-more { padding:4px 8px; border:1px solid #2c4159; border-radius:4px; background:#122033; color:#9fd7e2; font:600 11px var(--sans); cursor:pointer; }
+.lf-obs-more:hover { border-color:#4d7f93; color:#d7f4fa; }
+.evidence-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; border: 1px solid; font: 700 10px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+.evidence-satellite { color: #ffd4a8; border-color: rgba(255, 145, 63, 0.55); background: rgba(255, 145, 63, 0.12); }
+.evidence-uav { color: #9fe8f2; border-color: rgba(54, 197, 217, 0.55); background: rgba(54, 197, 217, 0.12); }
+.evidence-prediction { color: #d9c2ff; border-color: rgba(167, 139, 250, 0.6); background: rgba(139, 92, 246, 0.14); }
+.lf-evidence { margin-top: 9px; border-top: 1px solid #26354a; padding-top: 8px; }
+.lf-evidence-head { display: flex; align-items: center; gap: 6px; color: #b8c7d5; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.lf-evidence-icon { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: rgba(54, 197, 217, 0.16); color: #8fe3ee; font: 700 10px var(--mono); }
+.lf-evidence-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin-top: 7px; }
+.lf-evidence-grid span:nth-child(odd) { color: #8998AA; }
+.lf-evidence-value { color: #e8eef5; overflow-wrap: anywhere; }
+.detail-source { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; color: #ffb98a; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.alert-source { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.mission-evidence-panel { margin-bottom: 12px; }
+.mission-evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 14px 14px; }
+.mission-evidence-block { border: 1px solid rgba(132, 158, 181, 0.12); border-radius: 7px; background: rgba(13, 23, 36, 0.55); padding: 10px; min-width: 0; }
+.mission-evidence-title { margin-bottom: 8px; color: #b8c7d5; font: 700 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.mission-evidence-status { display: flex; align-items: center; gap: 8px; }
+.legend-p2 { border: 1px solid #c4b5fd; background: #8b5cf6; box-shadow: 0 0 6px rgba(139, 92, 246, 0.45); }
+.legend-uav { border: 1px dashed #43c5d7; background: rgba(54, 197, 217, .18); }
+.mission-wp-tooltip { background: rgba(7, 20, 34, 0.92); color: #bff7ff; border: 1px solid rgba(54,197,217,0.5); border-radius: 6px; box-shadow: none; font: 600 11px/1.2 Inter, sans-serif; padding: 2px 6px; }
+.mission-wp-tooltip:before { border-top-color: rgba(54,197,217,0.5); }
+.mission-status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.mission-status-planned { background: rgba(59,130,246,0.16); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); }
+.mission-status-simulated { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+.mission-status-real { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+.mission-route-summary { padding: 0 14px 14px; }
+
+.legend-violet { border: 1px solid #c4b5fd; background: #8b5cf6; box-shadow: 0 0 6px rgba(139, 92, 246, 0.45); }
 .lf-popup { min-width:190px; color:#E8EEF5; font-size: 13px; }
 .lf-popup-eyebrow { color:#8998AA; font-size: 12px; letter-spacing:.08em; margin-bottom:4px; }
 .lf-popup b { display:block; margin-bottom:8px; font-size:12px; color:#E8EEF5; }

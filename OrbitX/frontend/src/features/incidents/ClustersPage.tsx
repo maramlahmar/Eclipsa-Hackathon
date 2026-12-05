@@ -5,6 +5,7 @@ import { api } from "../../services/api";
 import { loadDetections } from "../../services/data";
 import { PriorityBadge } from "../../components/incidents/PriorityBadge";
 import { MapPanel } from "../../components/map/MapPanel";
+import { toIncidentZones } from "../../components/map/incidentZones";
 import type { Coordinate, Detection, IncidentCluster } from "../../types";
 import { useI18n } from "../../i18n/I18nContext";
 
@@ -80,7 +81,7 @@ export function ClustersPage({ focus, onSelectCluster, selectedCluster }: { focu
       <div className="cluster-detail-column">
         <section className="panel map-panel cluster-map-panel">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><MapPinned size={16} /></span><h2>{active?.region || "Map"}</h2>{active && <span className="sample-tag">{String(active.id).slice(-10)}</span>}</div></div></div>
-          <MapPanel focus={focus || active?.coordinate || null} selectedDetection={null} onDetectionSelect={() => {}} detections={detections} clusters={clusters} />
+          <MapPanel focus={focus || active?.coordinate || null} selectedDetection={null} onDetectionSelect={() => {}} detections={detections} zones={toIncidentZones(p1Items)} />
         </section>
         <section className="panel cluster-stats-panel">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Activity size={16} /></span><h2>{t("clusters.hypothesisAssessment")}</h2></div></div>{active && <PriorityBadge level={active.priority as any} />}</div>

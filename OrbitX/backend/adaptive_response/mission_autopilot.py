@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from typing import Any
 
 from backend.uav_recon import (
     CoverageRequest,
@@ -65,7 +66,49 @@ class MissionAutopilot:
             changes.append(MaterialChange(type="phase_change", severity="info", details={"from": prev.phase.value, "to": new.phase.value}))
         return changes
 
-    def assess(self, prev: MissionState, new: MissionState, inspection_duration_min: float = 10.0) -> AdaptationEvent:
+    def _apply_mission_context(self, new: MissionState, mission_context: dict[str, Any]) -> MissionState:
+        """Overlay a persisted/real P05 mission context onto the current mission state."""
+        updates: dict[str, Any] = {}
+        if mission_context.get("mission_id"):
+            updates["mission_id"] = str(mission_context["mission_id"])
+        if mission_context.get("incident_id"):
+            updates["incident_id"] = str(mission_context["incident_id"])
+        phase_value = mission_context.get("phase")
+        phase = MissionPhase.PLANNED
+        if phase_value:
+            try:
+                phase = MissionPhase(str(phase_value))
+            except Exception:
+                phase = MissionPhase.PLANNED
+        updates["phase"] = phase
+        if mission_context.get("battery_pct") is not None:
+            updates["battery_pct"] = float(mission_context["battery_pct"])
+        if mission_context.get("depot_id") is not None:
+            updates["depot_id"] = str(mission_context["depot_id"])
+        if mission_context.get("target_latitude") is not None:
+            updates["target_latitude"] = float(mission_context["target_latitude"])
+        if mission_context.get("target_longitude") is not None:
+            updates["target_longitude"] = float(mission_context["target_longitude"])
+        if mission_context.get("wind_speed_kmh") is not None:
+            updates["wind_speed_kmh"] = float(mission_context["wind_speed_kmh"])
+        if mission_context.get("wind_bearing_deg") is not None:
+            updates["wind_bearing_deg"] = float(mission_context["wind_bearing_deg"])
+        if mission_context.get("wind_coverage_status") is not None:
+            updates["wind_coverage_status"] = str(mission_context["wind_coverage_status"])
+        updates["route_version"] = int(mission_context.get("route_version") or new.route_version)
+        if mission_context.get("telemetry_timestamp_utc"):
+            updates["telemetry_timestamp_utc"] = str(mission_context["telemetry_timestamp_utc"])
+        return new.model_copy(update=updates)
+
+    def assess(
+        self,
+        prev: MissionState,
+        new: MissionState,
+        inspection_duration_min: float = 10.0,
+        mission_context: dict[str, Any] | None = None,
+    ) -> AdaptationEvent:
+        if mission_context:
+            new = self._apply_mission_context(new, mission_context)
         changes = self.detect_changes(prev, new)
         explanation: list[str] = []
         route_regenerated = False
@@ -73,8 +116,11 @@ class MissionAutopilot:
 
         # If no material change (except info), continue
         material = [c for c in changes if c.severity in {"warning", "critical"}]
+        mission_status_value = str(mission_context.get("status") or mission_context.get("mission_status") or None) if mission_context else None
+        simulation_status_value = str(mission_context.get("simulation_status") or None) if mission_context else None
         if not material:
             explanation.append("No material change detected; continue mission.")
+            p4_decision_ctx = str(mission_context.get("p4_decision")) if mission_context and mission_context.get("p4_decision") else None
             return AdaptationEvent(
                 timestamp_utc=_utc_now(),
                 mission_id=new.mission_id,
@@ -83,7 +129,10 @@ class MissionAutopilot:
                 new_state=new.model_dump(),
                 decision=AdaptationDecision.CONTINUE,
                 explanation=explanation,
+                p4_decision=p4_decision_ctx,
                 route_regenerated=False,
+                mission_status=mission_status_value,
+                simulation_status=simulation_status_value,
             )
 
         # P4 reassessment always requested on material change (PRD P06-FR-04)
@@ -139,4 +188,6 @@ class MissionAutopilot:
             p4_decision=selected_decision.value,
             p5_plan_version=p5_version,
             route_regenerated=route_regenerated,
+            mission_status=mission_status_value,
+            simulation_status=simulation_status_value,
         )

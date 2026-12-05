@@ -1,4 +1,5 @@
 ﻿import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -22,10 +23,13 @@ ROOT = Path(__file__).resolve().parents[3]
 DATA_ROOT = ROOT / "data" / "02_PROCESSED_DATA"
 P01_OUTPUTS = ROOT / "data" / "03_MODULE_DATA" / "P01_FIREFINGERPRINT" / "experiments"
 P01_RUNS = ROOT / "data" / "03_MODULE_DATA" / "P01_FIREFINGERPRINT" / "runs"
+P01_ASSIGNMENTS = P01_RUNS / "latest_assignments.csv"
+P01_INCIDENT_OBSERVATIONS = P01_RUNS / "latest_incident_observations.json"
 FIRMS_CSV = DATA_ROOT / "ORGANIZER" / "TRACK2_EARTHWATCH" / "firms_thermal_detections_normalized.csv"
 
 EONET_CURATED = ROOT / "data" / "02_PROCESSED_DATA" / "ORGANIZER" / "TRACK2_EARTHWATCH" / "eonet_curated_events_normalized.json"
 _LAST_RUN: dict[str, Any] | None = None
+_LAST_OBSERVATIONS: dict[str, Any] | None = None
 _EONET_CACHE: list[dict[str, Any]] | None = None
 
 def _load_eonet_curated() -> list[dict[str, Any]]:
@@ -188,17 +192,30 @@ def _json_safe(obj: Any):
             pass
     return obj
 
-def _persist_run(payload: dict[str, Any]) -> dict[str, str]:
+def _atomic_write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _bbox_area_km2(bbox: dict[str, float]) -> float:
+    lat0 = (bbox["min_latitude"] + bbox["max_latitude"]) / 2.0
+    width = _haversine_km(lat0, bbox["min_longitude"], lat0, bbox["max_longitude"])
+    height = _haversine_km(bbox["min_latitude"], 0.0, bbox["max_latitude"], 0.0)
+    return max(0.0, width * height)
+
+
+def _persist_run(payload: dict[str, Any], incident_observations: dict[str, Any] | None = None) -> dict[str, str]:
     P01_RUNS.mkdir(parents=True, exist_ok=True)
     from datetime import datetime, timezone
     ts = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     latest = P01_RUNS / 'latest_run.json'
     stamped = P01_RUNS / f'run_{ts}.json'
     incidents = P01_RUNS / 'latest_incidents.json'
-    text = json.dumps(payload, ensure_ascii=False, indent=2)
-    stamped.write_text(text, encoding='utf-8')
-    latest.write_text(text, encoding='utf-8')
-    incidents.write_text(json.dumps({
+    _atomic_write_json(stamped, payload)
+    _atomic_write_json(latest, payload)
+    _atomic_write_json(incidents, {
         'status': payload.get('status'),
         'module': payload.get('module'),
         'canonical_code': payload.get('canonical_code'),
@@ -206,8 +223,22 @@ def _persist_run(payload: dict[str, Any]) -> dict[str, str]:
         'incident_count': payload.get('incident_count'),
         'items': payload.get('incidents', []),
         'generated_at_utc': ts,
-    }, ensure_ascii=False, indent=2), encoding='utf-8')
-    return {'latest_run': str(latest), 'timestamped_run': str(stamped), 'latest_incidents': str(incidents)}
+    })
+    artifacts = {'latest_run': str(latest), 'timestamped_run': str(stamped), 'latest_incidents': str(incidents)}
+    if incident_observations is not None:
+        _atomic_write_json(P01_INCIDENT_OBSERVATIONS, {
+            'status': payload.get('status'),
+            'module': payload.get('module'),
+            'canonical_code': payload.get('canonical_code'),
+            'config': payload.get('config'),
+            'generated_at_utc': ts,
+            'source': 'P01 DBSCAN assignments -> temporal event association',
+            'incident_count': payload.get('incident_count'),
+            'items': incident_observations,
+        })
+        artifacts['latest_incident_observations'] = str(P01_INCIDENT_OBSERVATIONS)
+        artifacts['latest_assignments'] = str(P01_ASSIGNMENTS)
+    return artifacts
 
 
 @router.get("/status")
@@ -312,7 +343,7 @@ def _full_pipeline(limit: int, eps_km: float, min_samples: int, window_hours: in
     canonical, duplicate_groups, observation_counts = prepare_canonical_observations(validated)
 
     configs = build_experiment_configs(eps_km_values=[eps_km], min_samples_values=[min_samples], temporal_window_hours_values=[window_hours])
-    result = run_sensitivity_experiment(canonical, configs=configs)
+    result = run_sensitivity_experiment(canonical, configs=configs, assignments_path=P01_ASSIGNMENTS)
     clusters = result.get("cluster_summaries", []) if isinstance(result, dict) else []
     config_summaries = result.get("config_summaries", []) if isinstance(result, dict) else []
 
@@ -335,6 +366,48 @@ def _full_pipeline(limit: int, eps_km: float, min_samples: int, window_hours: in
     nodes_by_event: dict[str, list[dict[str, Any]]] = {}
     for n in nodes:
         nodes_by_event.setdefault(str(n.get("event_id")), []).append(n)
+
+    # Real DBSCAN assignment membership, associated to temporal events through node cluster IDs.
+    # This is read back from the canonical experiment output; no second clustering is performed here.
+    cluster_to_event = {
+        str(n.get("cluster_id")): str(n.get("event_id"))
+        for n in nodes
+        if n.get("cluster_id")
+    }
+    observations_by_event: dict[str, list[dict[str, Any]]] = {}
+    if P01_ASSIGNMENTS.exists():
+        try:
+            assignments = pd.read_csv(P01_ASSIGNMENTS, keep_default_na=False, dtype=str)
+            for row in assignments.to_dict(orient="records"):
+                cluster_id = str(row.get("cluster_id") or "").strip()
+                if not cluster_id:
+                    continue
+                if str(row.get("is_noise") or "").strip().lower() in {"true", "1"}:
+                    continue
+                if str(row.get("is_excluded") or "").strip().lower() in {"true", "1"}:
+                    continue
+                event_id = cluster_to_event.get(cluster_id)
+                if not event_id:
+                    continue
+                observations_by_event.setdefault(event_id, []).append({
+                    "detection_id": str(row.get("detection_id") or ""),
+                    "latitude": _safe_num(row.get("latitude"), None),
+                    "longitude": _safe_num(row.get("longitude"), None),
+                    "acq_datetime_utc": str(row.get("acq_datetime_utc") or ""),
+                    "frp_mw": _safe_num(row.get("frp_mw"), None),
+                    "confidence_raw": str(row.get("confidence_raw") or ""),
+                    "confidence_class": str(row.get("confidence_class") or ""),
+                    "satellite": str(row.get("satellite") or ""),
+                    "daynight": str(row.get("daynight") or ""),
+                    "source_file": str(row.get("source_file") or ""),
+                    "source_row_number": str(row.get("source_row_number") or ""),
+                    "cluster_id": cluster_id,
+                    "window_id": str(row.get("window_id") or ""),
+                })
+        except Exception:
+            observations_by_event = {}
+    for event_items in observations_by_event.values():
+        event_items.sort(key=lambda item: str(item.get("acq_datetime_utc") or ""))
 
     incidents: list[dict[str, Any]] = []
     for summary in event_summaries:
@@ -393,6 +466,25 @@ def _full_pipeline(limit: int, eps_km: float, min_samples: int, window_hours: in
         uncertain_association = sum(1 for n in ev_nodes if str(n.get("event_node_role")) == "associated_activity")
         priority = prioritize_event(metrics, hypothesis_scores, missing_specific_context_count=missing_specific, uncertain_association_count=uncertain_association, completeness_percent_value=comp)
 
+        # Actual cluster-node bounding box, not an invented radius or a verified perimeter.
+        bbox_values = [
+            n for n in ev_nodes
+            if all(n.get(k) is not None and n.get(k) != "" for k in (
+                "bbox_min_latitude", "bbox_min_longitude", "bbox_max_latitude", "bbox_max_longitude"
+            ))
+        ]
+        bbox = None
+        estimated_area_km2 = None
+        if bbox_values:
+            bbox = {
+                "min_latitude": _safe_num(min(n["bbox_min_latitude"] for n in bbox_values), None),
+                "min_longitude": _safe_num(min(n["bbox_min_longitude"] for n in bbox_values), None),
+                "max_latitude": _safe_num(max(n["bbox_max_latitude"] for n in bbox_values), None),
+                "max_longitude": _safe_num(max(n["bbox_max_longitude"] for n in bbox_values), None),
+            }
+            if all(bbox[k] is not None for k in bbox):
+                estimated_area_km2 = round(_bbox_area_km2(bbox), 6)
+        event_observations = observations_by_event.get(event_id, [])
 
         incidents.append({
             "incident_id": event_id,
@@ -402,8 +494,12 @@ def _full_pipeline(limit: int, eps_km: float, min_samples: int, window_hours: in
             "start_time_utc": summary.get("first_observation_utc"),
             "end_time_utc": summary.get("last_observation_utc"),
             "observation_count": metrics.get("observation_count"),
+            "observations_available": len(event_observations),
             "cluster_node_count": metrics.get("cluster_node_count"),
             "positive_frp_median_mw": metrics.get("positive_frp_median_mw"),
+            "bbox": bbox,
+            "estimated_area_km2": estimated_area_km2,
+            "geometry_note": "Bounding box of associated P01 DBSCAN cluster nodes; estimated extent, not a verified fire perimeter.",
             "priority": priority,
             "hypotheses": hypothesis_scores,
             "evidence_count": len(scored),
@@ -434,20 +530,33 @@ def _full_pipeline(limit: int, eps_km: float, min_samples: int, window_hours: in
             "Outputs are candidate incidents, not confirmed wildfire incidents.",
         ],
     })
+    incident_observations = {}
+    for incident in incidents[:200]:
+        event_id = str(incident.get("incident_id"))
+        event_items = observations_by_event.get(event_id, [])
+        incident_observations[event_id] = {
+            "observation_count": len(event_items),
+            "first_observation_utc": incident.get("start_time_utc"),
+            "last_observation_utc": incident.get("end_time_utc"),
+            "items": event_items,
+        }
+    payload["_incident_observations"] = incident_observations
     return payload
 
 
 @router.post("/run")
 def run_pipeline(limit: int = Query(1500, ge=100, le=5000), eps_km: float = Query(5.0, ge=0.5, le=50.0), min_samples: int = Query(3, ge=2, le=20), window_hours: int = Query(24, ge=1, le=72)):
     """Run canonical P01 full pipeline on processed FIRMS data (on-demand)."""
-    global _LAST_RUN
+    global _LAST_RUN, _LAST_OBSERVATIONS
     payload = _full_pipeline(limit=limit, eps_km=eps_km, min_samples=min_samples, window_hours=window_hours)
     if payload.get("status") == "ok":
+        incident_observations = payload.pop("_incident_observations", {})
         try:
-            payload["artifacts"] = _persist_run(payload)
+            payload["artifacts"] = _persist_run(payload, incident_observations)
         except Exception as e:
             payload["artifacts_error"] = str(e)
         _LAST_RUN = payload
+        _LAST_OBSERVATIONS = incident_observations
     return payload
 
 
@@ -487,6 +596,42 @@ def incidents(limit: int = Query(200, ge=1, le=1000)):
         "count": len(items),
         "total": run.get("incident_count", len(items)),
         "config": run.get("config"),
+        "items": items,
+    }
+
+
+@router.get("/incidents/{incident_id}/observations")
+def incident_observations(incident_id: str):
+    """Return the real FIRMS observations assigned to one P01 incident by DBSCAN."""
+    data = _LAST_OBSERVATIONS
+    if data is None and P01_INCIDENT_OBSERVATIONS.exists():
+        loaded = _load_json(P01_INCIDENT_OBSERVATIONS)
+        if isinstance(loaded, dict):
+            data = loaded.get("items") or {}
+    if not isinstance(data, dict):
+        return {
+            "status": "no_observations",
+            "incident_id": incident_id,
+            "count": 0,
+            "items": [],
+            "message": "No persisted P01 observation membership. Run POST /api/p1/run first.",
+        }
+    item = data.get(incident_id)
+    if not item:
+        return {
+            "status": "not_found",
+            "incident_id": incident_id,
+            "count": 0,
+            "items": [],
+        }
+    items = item.get("items") or []
+    return {
+        "status": "ok",
+        "incident_id": incident_id,
+        "count": len(items),
+        "source": "P01 DBSCAN assignments -> temporal event association",
+        "first_observation_utc": item.get("first_observation_utc"),
+        "last_observation_utc": item.get("last_observation_utc"),
         "items": items,
     }
 

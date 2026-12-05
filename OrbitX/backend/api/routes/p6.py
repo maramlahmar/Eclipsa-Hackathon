@@ -1,6 +1,7 @@
 ﻿import json
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 from fastapi import APIRouter
 from pydantic import BaseModel
@@ -16,11 +17,18 @@ class AssessRequest(BaseModel):
     previous: MissionState
     current: MissionState
     inspection_duration_min: float = 10.0
+    mission_id: str | None = None
+    mission_context: dict[str, Any] | None = None
 
 
 @router.post("/assess")
 def assess(req: AssessRequest):
-    event = ap.assess(req.previous, req.current, inspection_duration_min=req.inspection_duration_min)
+    event = ap.assess(
+        req.previous,
+        req.current,
+        inspection_duration_min=req.inspection_duration_min,
+        mission_context=req.mission_context,
+    )
     payload = event.model_dump() if hasattr(event, 'model_dump') else event
     try:
         RUNS.mkdir(parents=True, exist_ok=True)
