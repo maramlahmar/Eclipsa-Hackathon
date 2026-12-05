@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { CircleMarker, GeoJSON, MapContainer, Marker, Polygon, Polyline, Popup, Rectangle, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+import { Circle, CircleMarker, GeoJSON, MapContainer, Marker, Polygon, Polyline, Popup, Rectangle, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Crosshair, Maximize2, Minus, Plane, Plus, X } from 'lucide-react';
@@ -279,17 +279,27 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
           <ZoomControls zones={zones} />
 
           {showZones && zones.filter(zone => isValidCoordinate(zone.coordinate)).map((zone) => {
-            const color = priorityColors[zone.priority];
+            const priorityColor = priorityColors[zone.priority];
             const bbox = zone.bbox;
             const bounds = bbox ? [[bbox.min_latitude, bbox.min_longitude], [bbox.max_latitude, bbox.max_longitude]] as [[number, number], [number, number]] : null;
             const label = showZoneLabels ? zoneLabel(zone.id) : undefined;
+            const count = Number(zone.observationCount || zone.clusterNodeCount || 1);
+            // Orange ring: radius based on cluster size / detection count (meters). Distinct from depots.
+            const radiusM = Math.max(1200, Math.min(18000, 1200 + (count * 220) + (Number(zone.estimatedAreaKm2 || 0) * 180)));
             return <Fragment key={zone.id + '-zone'}>
-              {bounds && <Rectangle bounds={bounds} pathOptions={{ color, weight: zoom >= 8 ? 1.4 : 1, opacity: 0.62, fillColor: color, fillOpacity: zoom >= 8 ? 0.10 : 0.055, dashArray: '5 4' }}>
+              {bounds && <Rectangle bounds={bounds} pathOptions={{ color: priorityColor, weight: zoom >= 8 ? 1.1 : 0.9, opacity: 0.35, fillColor: priorityColor, fillOpacity: zoom >= 8 ? 0.05 : 0.03, dashArray: '5 4' }}>
                 <Popup><ZonePopupContent zone={zone} /></Popup>
               </Rectangle>}
-              <Marker position={[zone.coordinate[0], zone.coordinate[1]]} icon={makeIcon('zone', color, label, undefined, showZoneCounts ? zone.observationCount : undefined)}>
+              <Circle center={[zone.coordinate[0], zone.coordinate[1]]} radius={radiusM} pathOptions={{ color: '#FF8733', weight: 2.5, opacity: 0.95, fillColor: '#FF8733', fillOpacity: 0.08 }}>
                 <Popup><ZonePopupContent zone={zone} /></Popup>
-              </Marker>
+                {showZoneLabels && <Tooltip permanent direction="top" offset={[0, -10]} className="cluster-ring-tooltip">
+                  <span>{label} ({count})</span>
+                </Tooltip>}
+              </Circle>
+              <CircleMarker center={[zone.coordinate[0], zone.coordinate[1]]} radius={zoom >= 9 ? 6 : 5} pathOptions={{ color: '#FFB36B', weight: 2, fillColor: '#FF8733', fillOpacity: 0.95 }}>
+                <Popup><ZonePopupContent zone={zone} /></Popup>
+                {showZoneCounts && <Tooltip direction="bottom" offset={[0, 8]} opacity={0.95}><span className="lf-tooltip">{count} detections</span></Tooltip>}
+              </CircleMarker>
             </Fragment>;
           })}
 
