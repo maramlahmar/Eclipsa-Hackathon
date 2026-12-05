@@ -318,6 +318,16 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
           {showMissionRoute && missionRoute && missionRouteCoords.length > 1 && (
             <>
               {missionCoveragePolygon.length >= 3 && <Polygon positions={missionCoveragePolygon.map(p => [p[0], p[1]] as [number, number])} pathOptions={{ color: '#36C5D9', weight: 1.5, opacity: 0.75, fillColor: '#36C5D9', fillOpacity: 0.10, dashArray: '6 4' }} />}
+              {missionRoute.depotCoord && Number.isFinite(missionRoute.depotCoord[0]) && Number.isFinite(missionRoute.depotCoord[1]) && (
+                <>
+                  <Polyline positions={[[missionRoute.depotCoord[0], missionRoute.depotCoord[1]], missionRouteCoords[0]]} pathOptions={{ color: '#36C5D9', weight: 2, opacity: 0.7, dashArray: '6 8' }} />
+                  <Polyline positions={[missionRouteCoords[missionRouteCoords.length - 1], [missionRoute.depotCoord[0], missionRoute.depotCoord[1]]]} pathOptions={{ color: '#36C5D9', weight: 2, opacity: 0.7, dashArray: '6 8' }} />
+                  <CircleMarker center={[missionRoute.depotCoord[0], missionRoute.depotCoord[1]]} radius={7} pathOptions={{ color: '#36C5D9', fillColor: '#083344', fillOpacity: 1, weight: 2 }}>
+                    <Tooltip permanent direction="top" offset={[0, -8]} className="mission-wp-tooltip"><span>{missionRoute.depotName || t('common.depot')}</span></Tooltip>
+                    <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t('mission.transitEstimated')}</div><b>{missionRoute.depotName || missionRoute.depotId || t('common.depot')}</b><div className="lf-popup-grid"><span>{t('common.depot')}</span><span>{missionRoute.depotId || '—'}</span><span>{t('evidence.coordinates')}</span><span>{missionRoute.depotCoord[0].toFixed(4)}, {missionRoute.depotCoord[1].toFixed(4)}</span></div><small className="lf-note">{t('mission.transitNote')}</small></div></Popup>
+                  </CircleMarker>
+                </>
+              )}
               <Polyline positions={missionRouteCoords} pathOptions={{ color: '#36C5D9', weight: 3, opacity: 0.95 }} />
               {missionWaypoints.map((w, idx) => {
                 const isStart = idx === 0;

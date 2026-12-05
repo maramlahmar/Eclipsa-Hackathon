@@ -140,6 +140,9 @@ export type MissionRoute = {
   batteryPct?: number | null;
   generatedAtUtc?: string;
   coveragePolygon?: Coordinate[];
+  depotId?: string;
+  depotName?: string;
+  depotCoord?: Coordinate;
 };
 
 export type MapRoute = {

@@ -73,6 +73,32 @@ export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSen
         const coveragePolygon = Array.isArray(polyRaw)
           ? polyRaw.map((pt: any) => Array.isArray(pt) && pt.length >= 2 ? [Number(pt[0]), Number(pt[1])] as [number, number] : null).filter((pt: any): pt is [number, number] => !!pt && Number.isFinite(pt[0]) && Number.isFinite(pt[1]))
           : [];
+
+        // Resolve real depot (P4 selected depot for this incident) for transit display only.
+        let depotId: string | undefined;
+        let depotName: string | undefined;
+        let depotCoord: [number, number] | undefined;
+        try {
+          const incidentId = String(best.incident_id || plan.incident_id || "");
+          const p1: any = await api.p1Incidents?.(50).catch(() => null);
+          const incident = (p1?.items || []).find((it: any) => String(it?.incident_id) === incidentId);
+          const lat = Number(incident?.latitude ?? incident?.centroid_latitude ?? waypoints[0]?.latitude);
+          const lon = Number(incident?.longitude ?? incident?.centroid_longitude ?? waypoints[0]?.longitude);
+          if (Number.isFinite(lat) && Number.isFinite(lon)) {
+            const p4: any = await api.p4Evaluate?.({ incident_id: incidentId, target_latitude: lat, target_longitude: lon, inspection_duration_min: 10, uav_profile: { crosswind_limit_is_assumption: true } }).catch(() => null);
+            const selected = String(p4?.selected_depot_id || "");
+            const depotsRes: any = await api.depots().catch(() => null);
+            const dep = (depotsRes?.depots || depotsRes?.items || []).find((d: any) => String(d.depot_id || d.id) === selected) || (depotsRes?.depots || [])[0];
+            if (dep) {
+              depotId = String(dep.depot_id || dep.id || "");
+              depotName = String(dep.name || dep.depot_id || "Depot");
+              const dlat = Number(dep.latitude ?? dep.lat);
+              const dlon = Number(dep.longitude ?? dep.lon);
+              if (Number.isFinite(dlat) && Number.isFinite(dlon)) depotCoord = [dlat, dlon];
+            }
+          }
+        } catch {}
+
         const route: MissionRoute = {
           missionId: String(best.mission_id || plan.mission_id || ""),
           incidentId: String(best.incident_id || plan.incident_id || ""),
@@ -86,6 +112,9 @@ export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSen
           batteryPct: best.simulation?.final_battery_pct ?? best.final_battery_pct ?? null,
           generatedAtUtc: String(plan.generated_at_utc || best.generated_at_utc || ""),
           coveragePolygon: coveragePolygon.length >= 3 ? coveragePolygon : undefined,
+          depotId,
+          depotName,
+          depotCoord,
         };
         setMissionRoute(route);
       } catch { if (!cancelled) setMissionRoute(null); }
