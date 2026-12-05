@@ -1,25 +1,95 @@
-# EARTHWATCH AI — PDF-aligned repository
+# VIGIFEU DZ
 
-This repository structure is aligned to the two uploaded updated task packs.
+VIGIFEU DZ is a wildfire monitoring and decision-support prototype for Algeria. It combines satellite incident detection, forecast/risk analysis, UAV mission feasibility/simulation, alerting, and authority-coordination workflows in one web platform.
 
-## Pair 1 — Satellite Intelligence & Fire Prediction
-- `backend/earth_intelligence/`: data, detection, incidents, prediction, risk and engine.
-- NASA FIRMS ingestion, NASA EONET context, and Copernicus feasibility are assigned to the appropriate Pair 1 student.
-- Supplied datasets remain the offline baseline; external APIs are optional enrichments.
+> **Safety / honesty:** UAV movement and telemetry are **simulated** (no real drone control). Prediction/risk outputs are decision-support only and must be interpreted with stated assumptions/limitations. Public warning broadcast is blocked when no real provider is configured.
 
-## Pair 2 — UAV Reconnaissance, Adaptive Response & Platform Integration
-- `backend/uav_recon/`: depot selection, wind, battery, feasibility, coverage and simulation.
-- `backend/adaptive_response/`: event processing, alerts, deduplication, crisis injection, orchestration and state.
-- `backend/api/`: FastAPI routes, schemas and WebSocket endpoint.
-- `frontend/`: one shared React + TypeScript + Vite platform; Pair 2 leads assembly and Pair 1 contributes its layers/components.
+## Modules (P1–P6)
 
-## Shared conventions
-- GeoJSON API coordinates: [longitude, latitude].
-- Timestamps: UTC; every measurement has explicit units.
-- Label historical, live, contextual and simulated data separately.
-- API credentials stay in backend environment variables.
-- Full demo must run offline from supplied data.
-- UAV movement and telemetry are simulated, not real hardware control.
-- Prediction and risk outputs must state assumptions and limitations.
+- **P1 FireFingerprint (Earth Intelligence):** FIRMS-based candidate incident detection/clustering and prioritization.
+- **P2 FireFuture:** spread/risk forecast and geofence exposure context (real data provenance).
+- **P3 AlertBrain:** alert generation, deduplication, event history, and public-warning workflow (human approval required).
+- **P4 DroneGuardian:** UAV feasibility (wind/endurance/range/reserve) using organizer data/specs.
+- **P5 SmartSweep:** mission/coverage planning and simulation.
+- **P6 MissionAutopilot:** mission adaptation decisions (CONTINUE / ADAPT / ABORT) based on real P4/P5 context.
 
-This is a scaffold, not a completed implementation. Implement and test each module before claiming it is done.
+## Tech stack
+
+**Frontend**
+- React + TypeScript + Vite
+- Leaflet / React-Leaflet (map)
+- Lucide React (icons)
+
+**Backend**
+- Python + FastAPI
+- Uvicorn
+- Pydantic
+- SQLite (P3 alerts/warnings persistence)
+
+**Data**
+- Organizer/processed CSV/JSON/GeoJSON datasets under `data/`
+- FIRMS detections, weather/wind datasets (including organizer wind grid), UAV/depot specs
+
+## Repository structure
+
+```text
+OrbitX/
+  backend/                 # FastAPI app, P1-P6 APIs/services
+  frontend/                # React + Vite web app
+  data/                    # Raw/processed/module data
+  docs/                    # Screenshots and documentation
+  tests/                   # Backend tests
+```
+
+## Run locally
+
+### 1) Backend (FastAPI)
+
+From `OrbitX/`:
+
+```bash
+python -m uvicorn backend.main:app --reload --port 8000
+```
+
+API base URL: `http://localhost:8000`
+
+### 2) Frontend (Vite)
+
+From `OrbitX/frontend/`:
+
+```bash
+npm install
+npm run dev
+```
+
+Frontend dev URL (Vite default): `http://localhost:5173`
+
+The frontend uses `VITE_API_BASE_URL` (defaults to `http://localhost:8000`).
+
+## Build / checks
+
+Frontend (`OrbitX/frontend/`):
+
+```bash
+npx tsc --noEmit
+npm run build
+```
+
+Backend tests (`OrbitX/`):
+
+```bash
+python -m pytest tests/api tests/uav_recon -q
+```
+
+## Hosting note
+
+- **Vercel** can host the frontend (`OrbitX/frontend`).
+- The **backend must be hosted separately** (e.g. Render/Railway/Fly) because it serves APIs and reads/writes local project data/SQLite.
+- Set frontend env var: `VITE_API_BASE_URL=https://<your-backend-url>`.
+
+## Data & integration rules
+
+- Use real processed/organizer data where available; label simulations clearly.
+- Preserve provenance (source, timestamp, coordinates) in backend/audit records.
+- Do not claim real SMS/public warning delivery without a configured provider.
+- Do not claim real UAV telemetry/control.
