@@ -5,7 +5,7 @@ import { DetectionDetail } from "../../components/incidents/DetectionDetail";
 import { MapPanel } from "../../components/map/MapPanel";
 import { toIncidentZones, toSpreadForecasts } from "../../components/map/incidentZones";
 import { api } from "../../services/api";
-import type { Coordinate, Detection, IncidentZone, P2SpreadForecast, Priority } from "../../types";
+import type { Coordinate, Detection, IncidentZone, MissionRoute, P2SpreadForecast, Priority } from "../../types";
 import { useI18n } from "../../i18n/I18nContext";
 
 function toPriority(conf?: string | null, frp?: number | null): Priority {
@@ -17,12 +17,13 @@ function toPriority(conf?: string | null, frp?: number | null): Priority {
 }
 
 export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSendDrone }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void; onSendDrone: (item: Detection) => void }) {
-  const { t } = useI18n();
+  const { t, tStatus } = useI18n();
   const [rows, setRows] = useState<Detection[]>([]);
   const [depots, setDepots] = useState<{id:string;name:string;coord:Coordinate}[]>([]);
   const [geofences, setGeofences] = useState<any>(null);
   const [zones, setZones] = useState<IncidentZone[]>([]);
   const [spreads, setSpreads] = useState<P2SpreadForecast[]>([]);
+  const [missionRoute, setMissionRoute] = useState<MissionRoute | null>(null);
 
   useEffect(() => {
     api.firms(300).then((res) => {
@@ -51,6 +52,47 @@ export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSen
     api.p2LatestForecasts?.().then((r:any)=>{ if(r?.items) setSpreads(toSpreadForecasts(r.items)); }).catch(()=>{});
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res: any = await api.p5Missions?.();
+        const items: any[] = Array.isArray(res) ? res : (res?.items || []);
+        const candidates = (Array.isArray(items) ? items : [])
+          .map((m: any) => ({ mission: m, plan: m?.plan || m }))
+          .filter((entry: any) => Array.isArray(entry.plan?.route) && entry.plan.route.length >= 2);
+        const sorted = [...candidates].sort((a: any, b: any) => String(b.mission?.created_at_utc || "").localeCompare(String(a.mission?.created_at_utc || "")));
+        const best = (sorted.find((c: any) => String(c.mission?.incident_id || c.plan?.incident_id || "").startsWith("P01-")) || sorted[0])?.mission || null;
+        if (cancelled) return;
+        if (!best) { setMissionRoute(null); return; }
+        const plan = best.plan || best;
+        const waypoints: any[] = (Array.isArray(plan?.route) ? plan.route : []).filter((w: any) => w && Number.isFinite(Number(w.latitude)) && Number.isFinite(Number(w.longitude)));
+        if (waypoints.length < 2) { setMissionRoute(null); return; }
+        const coveredAreaM2 = Number(plan?.covered_area_m2 ?? 0);
+        const polyRaw = best?.planning_request?.target_polygon;
+        const coveragePolygon = Array.isArray(polyRaw)
+          ? polyRaw.map((pt: any) => Array.isArray(pt) && pt.length >= 2 ? [Number(pt[0]), Number(pt[1])] as [number, number] : null).filter((pt: any): pt is [number, number] => !!pt && Number.isFinite(pt[0]) && Number.isFinite(pt[1]))
+          : [];
+        const route: MissionRoute = {
+          missionId: String(best.mission_id || plan.mission_id || ""),
+          incidentId: String(best.incident_id || plan.incident_id || ""),
+          status: String(best.status || plan.status || "PLANNED"),
+          waypoints: waypoints.map((w: any) => ({ seq: Number(w.seq ?? 0), latitude: Number(w.latitude), longitude: Number(w.longitude), kind: String(w.kind || "scan") })),
+          coveragePct: plan.coverage_pct != null ? Number(plan.coverage_pct) : null,
+          coverageAreaKm2: Number.isFinite(coveredAreaM2) && coveredAreaM2 > 0 ? coveredAreaM2 / 1e6 : null,
+          distanceKm: plan.route_length_m != null ? Number(plan.route_length_m) / 1000 : null,
+          durationMin: plan.estimated_duration_min != null ? Number(plan.estimated_duration_min) : null,
+          windSpeedKmh: best.feasibility_context?.wind_speed_kmh ?? best.wind_speed_kmh ?? null,
+          batteryPct: best.simulation?.final_battery_pct ?? best.final_battery_pct ?? null,
+          generatedAtUtc: String(plan.generated_at_utc || best.generated_at_utc || ""),
+          coveragePolygon: coveragePolygon.length >= 3 ? coveragePolygon : undefined,
+        };
+        setMissionRoute(route);
+      } catch { if (!cancelled) setMissionRoute(null); }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
   const activeDetection = selectedDetection ? rows.find((item) => item.id === selectedDetection) || null : null;
   return (
     <div className="page-content subpage-content">
@@ -59,7 +101,7 @@ export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSen
       <div className="full-map-layout">
         <section className="panel map-panel full-map-card">
           <div className="panel-heading map-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Map size={16} /></span><h2>{t("map.nationalView")}</h2><span className="sample-tag">{zones.length} {t("map.zonesP01")}</span></div><p>{t("map.clickInspect")}</p></div></div>
-          <MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={rows} zones={zones} spreads={spreads} onSendDrone={onSendDrone} depots={depots} geofences={geofences} full />
+          <MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={rows} zones={zones} spreads={spreads} onSendDrone={onSendDrone} depots={depots} geofences={geofences} full missionRoute={missionRoute} />
           <div className="map-footer"><span><span className="legend-symbol legend-detection" />{t("evidence.satellite")}</span><span><span className="legend-symbol legend-priority" />{t("map.zonesP01")}</span><span><span className="legend-symbol legend-p2" />{t("evidence.prediction")}</span><span><span className="legend-symbol legend-uav" />{t("evidence.uav")} · {t("evidence.simulated")}</span><span className="map-footer-right"><Navigation size={12} />{t("map.osmProcessed")}</span></div>
         </section>
         <aside className="panel map-details-panel">
@@ -77,6 +119,24 @@ export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSen
             <div><span className="layer-dot layer-violet" />{t("evidence.prediction")} <b>{spreads.length}</b></div>
             <div><span className="layer-dot layer-cyan" />{t("map.depots")} <b>{depots.length}</b></div>
           </div>
+          {missionRoute && (
+            <>
+              <div className="map-detail-separator" />
+              <div className="mission-route-summary">
+                <div className="section-eyebrow">{t("mission.title")}</div>
+                <div className="certificate-grid">
+                  <div><span>{t("mission.status")}</span><b><span className={"mission-status mission-status-" + String(missionRoute.status || "").toLowerCase()}>{tStatus(missionRoute.status)}</span></b></div>
+                  <div><span>{t("mission.missionId")}</span><b>{missionRoute.missionId}</b></div>
+                  <div><span>{t("mission.incident")}</span><b>{missionRoute.incidentId}</b></div>
+                  <div><span>{t("mission.distance")}</span><b>{missionRoute.distanceKm != null ? `${Number(missionRoute.distanceKm).toFixed(2)} km` : "—"}</b></div>
+                  <div><span>{t("mission.duration")}</span><b>{missionRoute.durationMin != null ? `${Number(missionRoute.durationMin).toFixed(1)} min` : "—"}</b></div>
+                  <div><span>{t("mission.wind")}</span><b>{missionRoute.windSpeedKmh != null ? `${Number(missionRoute.windSpeedKmh).toFixed(1)} km/h` : "—"}</b></div>
+                  <div><span>{t("mission.battery")}</span><b>{missionRoute.batteryPct != null ? `${Number(missionRoute.batteryPct).toFixed(0)} %` : "—"}</b></div>
+                  <div><span>{t("mission.coverage")}</span><b>{missionRoute.coveragePct != null ? `${Number(missionRoute.coveragePct).toFixed(1)} %` : "—"}</b></div>
+                </div>
+              </div>
+            </>
+          )}
         </aside>
       </div>
     </div>

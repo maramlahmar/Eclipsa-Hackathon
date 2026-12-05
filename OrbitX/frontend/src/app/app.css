@@ -1245,6 +1245,14 @@ html, body { min-height: 100%; background: #07111d url("/assets/orbit-earth-back
 .mission-evidence-status { display: flex; align-items: center; gap: 8px; }
 .legend-p2 { border: 1px solid #c4b5fd; background: #8b5cf6; box-shadow: 0 0 6px rgba(139, 92, 246, 0.45); }
 .legend-uav { border: 1px dashed #43c5d7; background: rgba(54, 197, 217, .18); }
+.mission-wp-tooltip { background: rgba(7, 20, 34, 0.92); color: #bff7ff; border: 1px solid rgba(54,197,217,0.5); border-radius: 6px; box-shadow: none; font: 600 11px/1.2 Inter, sans-serif; padding: 2px 6px; }
+.mission-wp-tooltip:before { border-top-color: rgba(54,197,217,0.5); }
+.mission-status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.mission-status-planned { background: rgba(59,130,246,0.16); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); }
+.mission-status-simulated { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+.mission-status-real { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+.mission-route-summary { padding: 0 14px 14px; }
+
 .legend-violet { border: 1px solid #c4b5fd; background: #8b5cf6; box-shadow: 0 0 6px rgba(139, 92, 246, 0.45); }
 .lf-popup { min-width:190px; color:#E8EEF5; font-size: 13px; }
 .lf-popup-eyebrow { color:#8998AA; font-size: 12px; letter-spacing:.08em; margin-bottom:4px; }

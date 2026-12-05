@@ -120,6 +120,28 @@ export type UavMissionEvidence = {
   sensorSwathM?: number | null;
 };
 
+export type MissionRouteWaypoint = {
+  seq: number;
+  latitude: number;
+  longitude: number;
+  kind: string;
+};
+
+export type MissionRoute = {
+  missionId: string;
+  incidentId: string;
+  status: string;
+  waypoints: MissionRouteWaypoint[];
+  coveragePct?: number | null;
+  coverageAreaKm2?: number | null;
+  distanceKm?: number | null;
+  durationMin?: number | null;
+  windSpeedKmh?: number | null;
+  batteryPct?: number | null;
+  generatedAtUtc?: string;
+  coveragePolygon?: Coordinate[];
+};
+
 export type MapRoute = {
   from: { x: number; y: number };
   to: { x: number; y: number };

@@ -1,9 +1,9 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { CircleMarker, GeoJSON, MapContainer, Marker, Polyline, Popup, Rectangle, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+import { CircleMarker, GeoJSON, MapContainer, Marker, Polygon, Polyline, Popup, Rectangle, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Crosshair, Maximize2, Minus, Plane, Plus, X } from 'lucide-react';
-import type { Coordinate, Detection, IncidentZone, MapRoute, P1IncidentObservation, P2SpreadForecast, UavMissionEvidence } from '../../types';
+import type { Coordinate, Detection, IncidentZone, MapRoute, MissionRoute, P1IncidentObservation, P2SpreadForecast, UavMissionEvidence } from '../../types';
 import { useI18n } from "../../i18n/I18nContext";
 import { priorityColors } from '../../features/incidents/priority';
 import { PriorityBadge } from '../incidents/PriorityBadge';
@@ -197,7 +197,7 @@ function ZonePopupContent({ zone }: { zone: IncidentZone }) {
   </div>;
 }
 
-export function MapPanel({ focus, selectedDetection, onDetectionSelect, detections, zones = [], onSendDrone, onClearSelection, route, full = false, depots, routePath, spreads = [], geofences, uavEvidence }: {
+export function MapPanel({ focus, selectedDetection, onDetectionSelect, detections, zones = [], onSendDrone, onClearSelection, route, full = false, depots, routePath, spreads = [], geofences, uavEvidence, missionRoute }: {
   focus: Coordinate | null;
   selectedDetection: string | null;
   onDetectionSelect: (item: Detection) => void;
@@ -212,12 +212,14 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
   spreads?: P2SpreadForecast[];
   geofences?: any;
   uavEvidence?: UavMissionEvidence | null;
+  missionRoute?: MissionRoute | null;
 }) {
   const { t, tStatus } = useI18n();
   const [showDetections, setShowDetections] = useState(false);
   const [showZones, setShowZones] = useState(true);
   const [showSpread, setShowSpread] = useState(false);
   const [showUav, setShowUav] = useState(true);
+  const [showMissionRoute, setShowMissionRoute] = useState(true);
   const [showDepots, setShowDepots] = useState(false);
   const [showGeofences, setShowGeofences] = useState(false);
   const [zoom, setZoom] = useState(6);
@@ -233,6 +235,10 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
   const routeProgress = routePath?.progress ?? route?.progress ?? 0;
   const routeFeasible = routePath?.feasible ?? route?.feasible ?? true;
   const routePhase = routePath?.phase ?? route?.phase;
+  const missionWaypoints = useMemo(() => (missionRoute ? (missionRoute.waypoints || []).filter((w) => Number.isFinite(w.latitude) && Number.isFinite(w.longitude)) : []), [missionRoute]);
+  const missionRouteCoords = missionWaypoints.length > 1 ? missionWaypoints.map((w) => [w.latitude, w.longitude] as Coordinate) : [];
+  const missionCoveragePolygon = useMemo(() => (missionRoute?.coveragePolygon || []).filter((pt) => Array.isArray(pt) && Number.isFinite(pt[0]) && Number.isFinite(pt[1])) as Coordinate[], [missionRoute]);
+  const hasMissionRoute = missionRouteCoords.length > 1;
 
   const drone = useMemo(() => {
     if (!routeLatLngs.length || routeLatLngs.length < 2 || routeProgress <= 0) return null;
@@ -309,6 +315,24 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
             </Marker>
           ))}
 
+          {showMissionRoute && missionRoute && missionRouteCoords.length > 1 && (
+            <>
+              {missionCoveragePolygon.length >= 3 && <Polygon positions={missionCoveragePolygon.map(p => [p[0], p[1]] as [number, number])} pathOptions={{ color: '#36C5D9', weight: 1.5, opacity: 0.75, fillColor: '#36C5D9', fillOpacity: 0.10, dashArray: '6 4' }} />}
+              <Polyline positions={missionRouteCoords} pathOptions={{ color: '#36C5D9', weight: 3, opacity: 0.95 }} />
+              {missionWaypoints.map((w, idx) => {
+                const isStart = idx === 0;
+                const isEnd = idx === missionWaypoints.length - 1;
+                const label = isStart ? t("mission.start") : isEnd ? t("mission.destination") : `#${w.seq}`;
+                const radius = isStart || isEnd ? 8 : 6;
+                return (
+                  <CircleMarker key={`mission-wp-${w.seq}-${idx}`} center={[w.latitude, w.longitude]} radius={radius} pathOptions={{ color: '#36C5D9', fillColor: isStart || isEnd ? '#0ea5b7' : '#36C5D9', fillOpacity: 0.95, weight: 2 }}>
+                    <Tooltip permanent direction="top" offset={[0, -8]} className="mission-wp-tooltip"><span>{label}</span></Tooltip>
+                    <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("mission.route")} · {t("evidence.uav")}</div><b>{label}</b><div className="lf-popup-grid"><span>{t("mission.missionId")}</span><span>{missionRoute.missionId}</span><span>{t("mission.incident")}</span><span>{missionRoute.incidentId}</span><span>{t("mission.status")}</span><span>{tStatus(missionRoute.status)}</span><span>{t("mission.waypoint")}</span><span>#{w.seq} ({w.kind})</span><span>{t("evidence.coordinates")}</span><span>{w.latitude.toFixed(4)}, {w.longitude.toFixed(4)}</span><span>{t("mission.coverage")}</span><span>{missionRoute.coveragePct != null ? `${Number(missionRoute.coveragePct).toFixed(1)} %` : '—'}</span></div></div></Popup>
+                  </CircleMarker>
+                );
+              })}
+            </>
+          )}
           {showUav && routeLatLngs.length > 1 && <>
             <Polyline positions={routeLatLngs.map(c=>[c[0],c[1]] as [number,number])} pathOptions={{ color: routeFeasible ? '#FF8733' : '#EF4444', weight: 2, opacity: 0.45, dashArray: '8 8' }} />
             {progressLine.length > 1 && <Polyline positions={progressLine.map(c=>[c[0],c[1]] as [number,number])} pathOptions={{ color: routeFeasible ? '#36C5D9' : '#EF4444', weight: 3, opacity: 0.95 }} />}
@@ -336,6 +360,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
         <button className={showZones ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowZones(!showZones)} aria-pressed={showZones}><span className="layer-dot layer-gold" />{t("map.zonesP01")}</button>
         {spreads.length > 0 && <button className={showSpread ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowSpread(!showSpread)} aria-pressed={showSpread}><span className="layer-dot layer-violet" />{t("evidence.prediction")}</button>}
         {hasUavRoute && <button className={showUav ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowUav(!showUav)} aria-pressed={showUav}><span className="layer-dot layer-cyan" />{t("evidence.uav")} · {t("evidence.simulated")}</button>}
+        {hasMissionRoute && <button className={showMissionRoute ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowMissionRoute(!showMissionRoute)} aria-pressed={showMissionRoute}><span className="layer-dot layer-cyan" />{t("mission.route")} · {tStatus(missionRoute?.status || 'PLANNED')}</button>}
         <button className={showDepots ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDepots(!showDepots)} aria-pressed={showDepots}><span className="layer-dot layer-cyan" />{t("map.depots")}</button>
         {geofences && <button className={showGeofences ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowGeofences(!showGeofences)} aria-pressed={showGeofences}><span className="layer-dot layer-red" />{t("map.geofences")}</button>}
       </div>
