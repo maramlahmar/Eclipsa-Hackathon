@@ -63,16 +63,14 @@ export function SatelliteEvidencePanel({
   const sourceDatasetName = sourceDataset || sourceName;
   const rows: Array<[string, string]> = [
     [t("evidence.source"), sourceName],
-    [t("evidence.sourceDataset"), sourceDatasetName],
-    [t("evidence.sourceRow"), sourceRow || "—"],
-    [t("evidence.observationId"), observationId || "—"],
+    [t("evidence.observationId"), observationId || "-"],
   ];
   if (satellite) rows.push([t("evidence.satellite"), satellite]);
   rows.push(
-    [t("evidence.acquisition"), acquiredAt || "—"],
-    [t("evidence.latitude"), latitude != null ? `${Number(latitude).toFixed(3)}° N` : "—"],
-    [t("evidence.longitude"), longitude != null ? `${Number(longitude).toFixed(3)}° E` : "—"],
-    [t("evidence.frp"), frpMw != null ? `${Number(frpMw).toFixed(1)} MW` : "—"],
+    [t("evidence.acquisition"), acquiredAt || "-"],
+    [t("evidence.latitude"), latitude != null ? `${Number(latitude).toFixed(3)}° N` : "-"],
+    [t("evidence.longitude"), longitude != null ? `${Number(longitude).toFixed(3)}° E` : "-"],
+    [t("evidence.frp"), frpMw != null ? `${Number(frpMw).toFixed(1)} MW` : "-"],
     [t("evidence.confidence"), confidence ? tStatus(String(confidence)) : t("common.unavailable")],
   );
   return (
@@ -122,9 +120,9 @@ export function UavEvidencePanel({
   const simulated = String(status || "").toUpperCase() === "SIMULATED";
   const rows: Array<[string, string]> = [
     [t("evidence.source"), sourceName],
-    [t("evidence.missionId"), missionId || "—"],
-    [t("evidence.incidentId"), incidentId || "—"],
-    [t("evidence.platform"), platform || "—"],
+    [t("evidence.missionId"), missionId || "-"],
+    [t("evidence.incidentId"), incidentId || "-"],
+    [t("evidence.platform"), platform || "-"],
     [t("evidence.captureTime"), captureAt || t("common.unavailable")],
     [t("evidence.coordinates"), latitude != null && longitude != null ? `${Number(latitude).toFixed(3)}° N, ${Number(longitude).toFixed(3)}° E` : t("common.unavailable")],
     [t("evidence.sensor"), sensorSwathM != null ? `${sensorSwathM} m` : t("common.unavailable")],
@@ -167,12 +165,12 @@ export function PredictionEvidencePanel({ source, horizonHours, modelStatus, gen
   const sourceName = source || t("evidence.predictionSource");
   const rows: Array<[string, string]> = [
     [t("evidence.predictionSource"), sourceName],
-    [t("evidence.forecastHorizon"), horizonHours != null ? `T+${Number(horizonHours)} h` : "—"],
+    [t("evidence.forecastHorizon"), horizonHours != null ? `T+${Number(horizonHours)} h` : "-"],
     [t("evidence.modelStatus"), modelStatus || status || t("common.unavailable")],
-    [t("evidence.generatedAt"), generatedAt || "—"],
-    [t("map.scenarioArea"), scenarioAreaKm2 != null ? `${Number(scenarioAreaKm2).toFixed(1)} km²` : "—"],
-    [t("evidence.sourceIncident"), sourceIncidentId || "—"],
-    [t("evidence.sourceSatelliteObservations"), observationCount != null ? String(observationCount) : "—"],
+    [t("evidence.generatedAt"), generatedAt || "-"],
+    [t("map.scenarioArea"), scenarioAreaKm2 != null ? `${Number(scenarioAreaKm2).toFixed(1)} km²` : "-"],
+    [t("evidence.sourceIncident"), sourceIncidentId || "-"],
+    [t("evidence.sourceSatelliteObservations"), observationCount != null ? String(observationCount) : "-"],
   ];
   return (
     <div className="lf-evidence lf-evidence-prediction">

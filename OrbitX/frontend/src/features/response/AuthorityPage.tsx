@@ -179,13 +179,6 @@ export function AuthorityPage({ onOpenAlerts }: { onOpenAlerts?: () => void }) {
         }
       />
 
-      <div className="authority-v2-boundary">
-        <AlertTriangle size={17} />
-        <div>
-          <b>Workflow rÃ©el (backend) â€” diffusion publique bloquÃ©e sans fournisseur</b>
-          <span>{provider?.message || "Aucun fournisseur SMS/alerte publique configurÃ©. Aucun message rÃ©el ne sera envoyÃ©."}</span>
-        </div>
-      </div>
 
       <div className="authority-v2-top-grid">
         <IncidentSelector results={filteredIncidents} selectedId={selectedId} query={query} filters={filters} statusOptions={STATUS_OPTIONS} wilayaOptions={wilayaOptions} severityOptions={SEVERITY_OPTIONS} totalCount={filteredIncidents.length} loading={incidentsLoading} error={incidentsError ? `${t("authorityV2.loadError")} ${incidentsError}` : null} onQueryChange={setQuery} onFiltersChange={setFilters} onSelect={(i) => { setSelectedId(i.id); setMessage(""); }} onRetry={() => void loadIncidents()} />

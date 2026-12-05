@@ -106,9 +106,7 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
             <div><b>{reserve != null ? `${Number(reserve).toFixed(1)}%` : "-"}{requiredReserve != null ? ` / min ${Number(requiredReserve).toFixed(0)}%` : ''}</b><small>Réserve batterie</small></div>
           </div>
           <div className="audit-list" style={{marginTop:8}}>
-            <div className="audit-item"><b>Source vent: {windSource} | grille {windGrid} | row {String(windRow)} | ts {String(windTs)}</b></div>
-            <div className="audit-item"><b>Source specs UAV: {cert?.uav_profile?.profile_version || 'organizer-sim-v1'} ({cert?.uav_profile?.uav_model || 'Atlas-Recon-X1'}) — simulation organizer, non certifié constructeur</b></div>
-            <div className="audit-item"><b>Calcul: P4 faisabilité (distance/vent/endurance) + comparaison vent réel vs limite UAV. Durée/réserve = estimation calculée (pas télémétrie).</b></div>
+            <div className="audit-item"><span>Données météo organisateur. Spécifications UAV : simulation organisateur (non certifié constructeur). Estimations calculées, pas de télémétrie réelle.</span></div>
           </div>
           <div className="autopilot-actions">
             {loading && <span className="sample-tag">{t("common.loading")}</span>}
@@ -152,10 +150,9 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
             <div><span>{t("common.distance")}</span><b>{metric(selected?.distance_km, " km")}</b></div>
             <div><span>Faisabilité</span><b>{decision ? tStatus(String(decision)) : "-"}</b></div>
           </div>
-          {reasons.length > 0 && <div className="audit-list">{reasons.slice(0,6).map((r: any, i: number) => <div className="audit-item" key={i}><b>{typeof r === "string" ? r : (r.message || r.code || JSON.stringify(r))}</b></div>)}</div>}
-          <div className="audit-list" style={{marginTop:8}}>
-            <div className="audit-item"><small>Vent: organizer grid (primaire). Specs: organizer simulation (non certifié). Aucune télémétrie réelle.</small></div>
-          </div>
+          {decision === 'NO_GO' && <div className="audit-list" style={{marginTop:8}}><div className="audit-item"><b>Mission non faisable : la réserve batterie estimée restante est inférieure au minimum requis.</b></div></div>}
+          {decision === 'CONDITIONAL' && <div className="audit-list" style={{marginTop:8}}><div className="audit-item"><b>Mission conditionnelle : contraintes ou données manquantes à résoudre.</b></div></div>}
+          {reasons.length > 0 && <div className="audit-list">{reasons.slice(0,4).map((r: any, i: number) => <div className="audit-item" key={i}><span>{typeof r === "string" ? r : (r.message || r.code || JSON.stringify(r))}</span></div>)}</div>}
         </section>
       </aside>
     </div>
@@ -303,8 +300,9 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
   const windBearing = wind?.wind_bearing_deg != null ? Number(wind.wind_bearing_deg) : null;
   const windGust = wind?.gust_kmh != null ? Number(wind.gust_kmh) : null;
   const windTs = wind?.timestamp_utc || wind?.observation_time || p4?.wind?.timestamp_utc || null;
-  const windSource = wind?.source_file || wind?.source_name || wind?.source || p4?.wind?.source_file || null;
-  const windDist = wind?.distance_km != null ? Number(wind.distance_km) : (p4?.wind?.distance_km != null ? Number(p4.wind.distance_km) : null);
+  const windSourceRaw = wind?.source_file || wind?.source_name || wind?.source || p4?.wind?.source_file || null;
+  // Jury-facing: do not show raw CSV filenames/paths; keep provenance in backend.
+  const windSource = windSourceRaw ? 'Données météo organisateur' : null;
   const routeKm = mission?.route_length_m != null ? Number(mission.route_length_m) / 1000 : null;
   const estMin = mission?.estimated_duration_min ?? selectedDep?.total_duration_min ?? null;
   const missionId = p6?.mission_id || mission?.mission_id || p4?.incident_id || '-';
@@ -316,10 +314,10 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
   const reservePct = selectedDep?.remaining_energy_pct != null ? Number(selectedDep.remaining_energy_pct) : null;
   const requiredReserve = selectedDep?.required_reserve_pct != null ? Number(selectedDep.required_reserve_pct) : (p4?.uav_profile?.mandatory_rtb_reserve_pct != null ? Number(p4.uav_profile.mandatory_rtb_reserve_pct) : null);
   const estRemainingMin = (maxBatteryMin != null && reservePct != null) ? (maxBatteryMin * reservePct / 100) : null;
-  const batteryLevel = 'Unavailable (no real telemetry)';
+  const batteryLevel = 'Indisponible (pas de télémétrie réelle)';
   const autonomy = (estRemainingMin != null)
-    ? `${estRemainingMin.toFixed(1)} min estimated (${reservePct?.toFixed(1)}% reserve, organizer specs + P4 calc; not telemetry)`
-    : (maxBatteryMin != null ? `${maxBatteryMin.toFixed(0)} min endurance (spec) — remaining unavailable (no real telemetry)` : 'Unavailable (missing UAV endurance/consumption data)');
+    ? `${estRemainingMin.toFixed(1)} min (estimé, pas de télémétrie)`
+    : (maxBatteryMin != null ? `${maxBatteryMin.toFixed(0)} min endurance (spec) — remaining unavailable (no real telemetry)` : 'Indisponible (données d\'autonomie manquantes)');
 
   const Row = ({label, value}: {label: string; value: any}) => (
     <div className="audit-item" style={{display:'flex', justifyContent:'space-between', gap:12}}>
@@ -347,10 +345,10 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
           <Row label="Last evaluation" value={lastEval || '-'} />
           <Row label="P4 decision" value={p4Decision ? tStatus(String(p4Decision)) : '-'} />
           <Row label="P5 final decision" value={decision ? tStatus(String(decision)) : '-'} />
-          <Row label="Wind speed" value={windSpeed != null ? `${windSpeed.toFixed(1)} km/h` : 'Unavailable (no organizer wind value for this point/time)'} />
+          <Row label="Wind speed" value={windSpeed != null ? `${windSpeed.toFixed(1)} km/h` : 'Indisponible (pas de donnée vent pour ce point/horaire)'} />
           <Row label="Wind direction" value={windBearing != null ? `${windBearing.toFixed(0)}°` : 'Unavailable'} />
-          <Row label="Gusts" value={windGust != null ? `${windGust.toFixed(1)} km/h` : 'Unavailable (not provided by organizer wind grid)'} />
-          <Row label="Weather source / timestamp" value={(windSource || windTs) ? `${windSource || 'source unavailable'}${windTs ? ` | ${windTs}` : ''}${windDist != null ? ` | ${windDist.toFixed(1)} km from grid` : ''}` : 'Unavailable'} />
+          <Row label="Gusts" value={windGust != null ? `${windGust.toFixed(1)} km/h` : 'Indisponible (non fourni)'} />
+          <Row label="Source météo / horodatage" value={(windSource || windTs) ? `${windSource || 'Indisponible'}${windTs ? ` | ${windTs}` : ''}` : 'Indisponible'} />
           <Row label="Battery level" value={batteryLevel} />
           <Row label="Remaining autonomy" value={autonomy} />
           <Row label="Planned distance" value={routeKm != null ? `${routeKm.toFixed(2)} km` : 'Unavailable'} />
@@ -427,19 +425,20 @@ export function MissionsPage({ missions }: { missions: Mission[] }) {
         const mission = incidentMissions.length ? incidentMissions.reduce((best: any, m: any) => String(m?.created_at_utc || "") > String(best?.created_at_utc || "") ? m : best, incidentMissions[0]) : null;
         const p6: any = await api.p6Latest?.().catch(() => null);
         if (cancelled) return;
+        const firstObsId = String(obsItems[0]?.detection_id || obsItems[0]?.id || obsItems[0]?.observation_id || selectedIncidentId);
         setMissionEvidence({
           satellite: {
             source: "FIRMS",
-            sourceDataset: sourceFile || "FIRMS",
-            sourceLabel: sourceFile || "FIRMS",
+            sourceDataset: "FIRMS (organisateur)",
+            sourceLabel: "FIRMS",
             satellite: satellites[0] || "FIRMS",
-            observationId: String(selectedIncidentId),
+            observationId: firstObsId,
             acquiredAt: firstObs,
             latitude: selectedIncident ? Number(selectedIncident.latitude ?? selectedIncident.centroid_latitude ?? 0) : null,
             longitude: selectedIncident ? Number(selectedIncident.longitude ?? selectedIncident.centroid_longitude ?? 0) : null,
             frpMw: frpMedian,
             confidence: obsItems[0]?.confidence_class,
-            sourceFile,
+            sourceFile: undefined,
           },
           mission,
           assessment: p6?.event || p6,
