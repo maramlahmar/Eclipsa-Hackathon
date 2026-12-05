@@ -1,0 +1,528 @@
+{
+  "coordinates": {
+    "latitude": 36.6091538713799,
+    "longitude": 4.159816839863714
+  },
+  "observations": [
+    {
+      "timestamp_utc": "2026-11-26T00:00:00Z",
+      "temperature_c": 9.93,
+      "relative_humidity_percent": 80.74,
+      "wind_speed_ms": 1.6,
+      "wind_direction_degrees": 254.7,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-26T01:00:00Z",
+      "temperature_c": 9.75,
+      "relative_humidity_percent": 79.82,
+      "wind_speed_ms": 1.58,
+      "wind_direction_degrees": 250.1,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-26T02:00:00Z",
+      "temperature_c": 9.6,
+      "relative_humidity_percent": 78.85,
+      "wind_speed_ms": 1.55,
+      "wind_direction_degrees": 249.2,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-26T03:00:00Z",
+      "temperature_c": 9.5,
+      "relative_humidity_percent": 77.99,
+      "wind_speed_ms": 1.5,
+      "wind_direction_degrees": 249.8,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-26T04:00:00Z",
+      "temperature_c": 9.32,
+      "relative_humidity_percent": 77.91,
+      "wind_speed_ms": 1.47,
+      "wind_direction_degrees": 252.6,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-26T05:00:00Z",
+      "temperature_c": 9.1,
+      "relative_humidity_percent": 78.44,
+      "wind_speed_ms": 1.41,
+      "wind_direction_degrees": 250.5,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-26T06:00:00Z",
+      "temperature_c": 9.04,
+      "relative_humidity_percent": 79.03,
+      "wind_speed_ms": 1.29,
+      "wind_direction_degrees": 242.8,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-26T07:00:00Z",
+      "temperature_c": 9.34,
+      "relative_humidity_percent": 79.12,
+      "wind_speed_ms": 1.17,
+      "wind_direction_degrees": 234.4,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-26T08:00:00Z",
+      "temperature_c": 11.03,
+      "relative_humidity_percent": 71.46,
+      "wind_speed_ms": 1.5,
+      "wind_direction_degrees": 235.6,
+      "precipitation_mm_per_hour": 0.02
+    },
+    {
+      "timestamp_utc": "2026-11-26T09:00:00Z",
+      "temperature_c": 12.63,
+      "relative_humidity_percent": 61.2,
+      "wind_speed_ms": 2.16,
+      "wind_direction_degrees": 255.5,
+      "precipitation_mm_per_hour": 0.03
+    },
+    {
+      "timestamp_utc": "2026-11-26T10:00:00Z",
+      "temperature_c": 13.8,
+      "relative_humidity_percent": 52.59,
+      "wind_speed_ms": 2.61,
+      "wind_direction_degrees": 263.4,
+      "precipitation_mm_per_hour": 0.01
+    },
+    {
+      "timestamp_utc": "2026-11-26T11:00:00Z",
+      "temperature_c": 14.75,
+      "relative_humidity_percent": 46.47,
+      "wind_speed_ms": 2.97,
+      "wind_direction_degrees": 270.0,
+      "precipitation_mm_per_hour": 0.01
+    },
+    {
+      "timestamp_utc": "2026-11-26T12:00:00Z",
+      "temperature_c": 15.36,
+      "relative_humidity_percent": 43.18,
+      "wind_speed_ms": 3.19,
+      "wind_direction_degrees": 279.0,
+      "precipitation_mm_per_hour": 0.03
+    },
+    {
+      "timestamp_utc": "2026-11-26T13:00:00Z",
+      "temperature_c": 15.25,
+      "relative_humidity_percent": 43.21,
+      "wind_speed_ms": 3.26,
+      "wind_direction_degrees": 289.3,
+      "precipitation_mm_per_hour": 0.04
+    },
+    {
+      "timestamp_utc": "2026-11-26T14:00:00Z",
+      "temperature_c": 14.55,
+      "relative_humidity_percent": 45.3,
+      "wind_speed_ms": 3.22,
+      "wind_direction_degrees": 299.0,
+      "precipitation_mm_per_hour": 0.01
+    },
+    {
+      "timestamp_utc": "2026-11-26T15:00:00Z",
+      "temperature_c": 13.4,
+      "relative_humidity_percent": 50.0,
+      "wind_speed_ms": 3.0,
+      "wind_direction_degrees": 303.4,
+      "precipitation_mm_per_hour": 0.03
+    },
+    {
+      "timestamp_utc": "2026-11-26T16:00:00Z",
+      "temperature_c": 12.0,
+      "relative_humidity_percent": 59.01,
+      "wind_speed_ms": 1.83,
+      "wind_direction_degrees": 303.9,
+      "precipitation_mm_per_hour": 0.01
+    },
+    {
+      "timestamp_utc": "2026-11-26T17:00:00Z",
+      "temperature_c": 10.52,
+      "relative_humidity_percent": 68.07,
+      "wind_speed_ms": 1.48,
+      "wind_direction_degrees": 296.4,
+      "precipitation_mm_per_hour": 0.02
+    },
+    {
+      "timestamp_utc": "2026-11-26T18:00:00Z",
+      "temperature_c": 9.74,
+      "relative_humidity_percent": 70.25,
+      "wind_speed_ms": 1.46,
+      "wind_direction_degrees": 281.5,
+      "precipitation_mm_per_hour": 0.02
+    },
+    {
+      "timestamp_utc": "2026-11-26T19:00:00Z",
+      "temperature_c": 9.24,
+      "relative_humidity_percent": 72.55,
+      "wind_speed_ms": 1.39,
+      "wind_direction_degrees": 269.6,
+      "precipitation_mm_per_hour": 0.02
+    },
+    {
+      "timestamp_utc": "2026-11-26T20:00:00Z",
+      "temperature_c": 8.79,
+      "relative_humidity_percent": 74.67,
+      "wind_speed_ms": 1.31,
+      "wind_direction_degrees": 262.1,
+      "precipitation_mm_per_hour": 0.02
+    },
+    {
+      "timestamp_utc": "2026-11-26T21:00:00Z",
+      "temperature_c": 8.22,
+      "relative_humidity_percent": 77.89,
+      "wind_speed_ms": 1.26,
+      "wind_direction_degrees": 255.7,
+      "precipitation_mm_per_hour": 0.01
+    },
+    {
+      "timestamp_utc": "2026-11-26T22:00:00Z",
+      "temperature_c": 7.71,
+      "relative_humidity_percent": 80.92,
+      "wind_speed_ms": 1.24,
+      "wind_direction_degrees": 247.8,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-26T23:00:00Z",
+      "temperature_c": 7.24,
+      "relative_humidity_percent": 84.28,
+      "wind_speed_ms": 1.33,
+      "wind_direction_degrees": 237.6,
+      "precipitation_mm_per_hour": 0.01
+    },
+    {
+      "timestamp_utc": "2026-11-27T00:00:00Z",
+      "temperature_c": 6.82,
+      "relative_humidity_percent": 87.34,
+      "wind_speed_ms": 1.42,
+      "wind_direction_degrees": 232.7,
+      "precipitation_mm_per_hour": 0.03
+    },
+    {
+      "timestamp_utc": "2026-11-27T01:00:00Z",
+      "temperature_c": 6.47,
+      "relative_humidity_percent": 90.24,
+      "wind_speed_ms": 1.38,
+      "wind_direction_degrees": 232.6,
+      "precipitation_mm_per_hour": 0.06
+    },
+    {
+      "timestamp_utc": "2026-11-27T02:00:00Z",
+      "temperature_c": 6.52,
+      "relative_humidity_percent": 91.32,
+      "wind_speed_ms": 1.22,
+      "wind_direction_degrees": 240.5,
+      "precipitation_mm_per_hour": 0.14
+    },
+    {
+      "timestamp_utc": "2026-11-27T03:00:00Z",
+      "temperature_c": 6.73,
+      "relative_humidity_percent": 92.14,
+      "wind_speed_ms": 1.09,
+      "wind_direction_degrees": 250.7,
+      "precipitation_mm_per_hour": 0.22
+    },
+    {
+      "timestamp_utc": "2026-11-27T04:00:00Z",
+      "temperature_c": 6.84,
+      "relative_humidity_percent": 93.71,
+      "wind_speed_ms": 0.99,
+      "wind_direction_degrees": 251.7,
+      "precipitation_mm_per_hour": 0.19
+    },
+    {
+      "timestamp_utc": "2026-11-27T05:00:00Z",
+      "temperature_c": 6.99,
+      "relative_humidity_percent": 94.57,
+      "wind_speed_ms": 0.92,
+      "wind_direction_degrees": 246.2,
+      "precipitation_mm_per_hour": 0.1
+    },
+    {
+      "timestamp_utc": "2026-11-27T06:00:00Z",
+      "temperature_c": 7.08,
+      "relative_humidity_percent": 95.06,
+      "wind_speed_ms": 1.03,
+      "wind_direction_degrees": 246.7,
+      "precipitation_mm_per_hour": 0.04
+    },
+    {
+      "timestamp_utc": "2026-11-27T07:00:00Z",
+      "temperature_c": 7.57,
+      "relative_humidity_percent": 93.13,
+      "wind_speed_ms": 1.39,
+      "wind_direction_degrees": 254.2,
+      "precipitation_mm_per_hour": 0.02
+    },
+    {
+      "timestamp_utc": "2026-11-27T08:00:00Z",
+      "temperature_c": 8.92,
+      "relative_humidity_percent": 85.29,
+      "wind_speed_ms": 1.95,
+      "wind_direction_degrees": 279.8,
+      "precipitation_mm_per_hour": 0.03
+    },
+    {
+      "timestamp_utc": "2026-11-27T09:00:00Z",
+      "temperature_c": 10.46,
+      "relative_humidity_percent": 74.46,
+      "wind_speed_ms": 2.42,
+      "wind_direction_degrees": 295.0,
+      "precipitation_mm_per_hour": 0.05
+    },
+    {
+      "timestamp_utc": "2026-11-27T10:00:00Z",
+      "temperature_c": 11.77,
+      "relative_humidity_percent": 64.66,
+      "wind_speed_ms": 2.58,
+      "wind_direction_degrees": 299.2,
+      "precipitation_mm_per_hour": 0.05
+    },
+    {
+      "timestamp_utc": "2026-11-27T11:00:00Z",
+      "temperature_c": 12.6,
+      "relative_humidity_percent": 58.72,
+      "wind_speed_ms": 2.79,
+      "wind_direction_degrees": 301.8,
+      "precipitation_mm_per_hour": 0.05
+    },
+    {
+      "timestamp_utc": "2026-11-27T12:00:00Z",
+      "temperature_c": 13.04,
+      "relative_humidity_percent": 56.13,
+      "wind_speed_ms": 2.96,
+      "wind_direction_degrees": 308.1,
+      "precipitation_mm_per_hour": 0.07
+    },
+    {
+      "timestamp_utc": "2026-11-27T13:00:00Z",
+      "temperature_c": 13.03,
+      "relative_humidity_percent": 55.95,
+      "wind_speed_ms": 3.03,
+      "wind_direction_degrees": 315.9,
+      "precipitation_mm_per_hour": 0.06
+    },
+    {
+      "timestamp_utc": "2026-11-27T14:00:00Z",
+      "temperature_c": 12.73,
+      "relative_humidity_percent": 57.58,
+      "wind_speed_ms": 3.06,
+      "wind_direction_degrees": 319.9,
+      "precipitation_mm_per_hour": 0.03
+    },
+    {
+      "timestamp_utc": "2026-11-27T15:00:00Z",
+      "temperature_c": 11.94,
+      "relative_humidity_percent": 62.08,
+      "wind_speed_ms": 2.83,
+      "wind_direction_degrees": 320.0,
+      "precipitation_mm_per_hour": 0.08
+    },
+    {
+      "timestamp_utc": "2026-11-27T16:00:00Z",
+      "temperature_c": 10.69,
+      "relative_humidity_percent": 71.01,
+      "wind_speed_ms": 1.66,
+      "wind_direction_degrees": 317.2,
+      "precipitation_mm_per_hour": 0.01
+    },
+    {
+      "timestamp_utc": "2026-11-27T17:00:00Z",
+      "temperature_c": 9.43,
+      "relative_humidity_percent": 77.45,
+      "wind_speed_ms": 1.38,
+      "wind_direction_degrees": 307.6,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-27T18:00:00Z",
+      "temperature_c": 8.9,
+      "relative_humidity_percent": 79.8,
+      "wind_speed_ms": 1.34,
+      "wind_direction_degrees": 304.6,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-27T19:00:00Z",
+      "temperature_c": 8.64,
+      "relative_humidity_percent": 82.06,
+      "wind_speed_ms": 1.07,
+      "wind_direction_degrees": 302.3,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-27T20:00:00Z",
+      "temperature_c": 8.43,
+      "relative_humidity_percent": 83.68,
+      "wind_speed_ms": 1.01,
+      "wind_direction_degrees": 290.2,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-27T21:00:00Z",
+      "temperature_c": 7.95,
+      "relative_humidity_percent": 87.06,
+      "wind_speed_ms": 1.08,
+      "wind_direction_degrees": 276.9,
+      "precipitation_mm_per_hour": 0.0
+    },
+    {
+      "timestamp_utc": "2026-11-27T22:00:00Z",
+      "temperature_c": 8.02,
+      "relative_humidity_percent": 87.39,
+      "wind_speed_ms": 1.07,
+      "wind_direction_degrees": 263.5,
+      "precipitation_mm_per_hour": 0.01
+    },
+    {
+      "timestamp_utc": "2026-11-27T23:00:00Z",
+      "temperature_c": 8.17,
+      "relative_humidity_percent": 87.36,
+      "wind_speed_ms": 1.09,
+      "wind_direction_degrees": 245.1,
+      "precipitation_mm_per_hour": 0.02
+    }
+  ],
+  "units": {
+    "temperature": "°C",
+    "relative_humidity": "%",
+    "wind_speed": "m/s",
+    "wind_direction": "degrees (meteorological: direction wind comes FROM)",
+    "precipitation": "mm/hour"
+  },
+  "source": {
+    "source": "NASA_POWER",
+    "provider_name": "NASA POWER",
+    "dataset_name": "NASA POWER Hourly Point API",
+    "endpoint": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M%2CRH2M%2CWS10M%2CWD10M%2CPRECTOTCORR&community=RE&longitude=4.159816839863714&latitude=36.6091538713799&start=20261126&end=20261127&format=JSON&time-standard=UTC",
+    "api_name": "POWER Hourly API",
+    "api_version": "v2.10.5",
+    "community": "RE",
+    "requested_parameters": [
+      "T2M",
+      "RH2M",
+      "WS10M",
+      "WD10M",
+      "PRECTOTCORR"
+    ],
+    "request_parameters": {
+      "parameters": "T2M,RH2M,WS10M,WD10M,PRECTOTCORR",
+      "community": "RE",
+      "longitude": "4.159816839863714",
+      "latitude": "36.6091538713799",
+      "start": "20261126",
+      "end": "20261127",
+      "format": "JSON",
+      "time-standard": "UTC"
+    },
+    "parameter_metadata": {
+      "T2M": {
+        "parameter": "T2M",
+        "api_units": "C",
+        "normalized_units": "°C",
+        "api_long_name": "Temperature at 2 Meters",
+        "meaning": "Temperature at 2 metres above ground",
+        "measurement_height": "2 m above ground",
+        "meteorological_convention": null
+      },
+      "RH2M": {
+        "parameter": "RH2M",
+        "api_units": "%",
+        "normalized_units": "%",
+        "api_long_name": "Relative Humidity at 2 Meters",
+        "meaning": "Relative humidity at 2 metres above ground",
+        "measurement_height": "2 m above ground",
+        "meteorological_convention": null
+      },
+      "WS10M": {
+        "parameter": "WS10M",
+        "api_units": "m/s",
+        "normalized_units": "m/s",
+        "api_long_name": "Wind Speed at 10 Meters",
+        "meaning": "Wind speed at 10 metres above ground",
+        "measurement_height": "10 m above ground",
+        "meteorological_convention": null
+      },
+      "WD10M": {
+        "parameter": "WD10M",
+        "api_units": "Degrees",
+        "normalized_units": "degrees",
+        "api_long_name": "Wind Direction at 10 Meters",
+        "meaning": "Wind direction at 10 metres above ground",
+        "measurement_height": "10 m above ground",
+        "meteorological_convention": "Meteorological convention: the direction the wind comes FROM"
+      },
+      "PRECTOTCORR": {
+        "parameter": "PRECTOTCORR",
+        "api_units": "mm/hour",
+        "normalized_units": "mm/hour",
+        "api_long_name": "Precipitation Corrected",
+        "meaning": "Corrected precipitation rate",
+        "measurement_height": null,
+        "meteorological_convention": null
+      }
+    },
+    "data_sources": [
+      "GEOSIT",
+      "POWER"
+    ],
+    "source_title": "NASA/POWER Source Native Resolution Hourly Data",
+    "time_standard": "UTC",
+    "fill_value": -999.0,
+    "requested_period": {
+      "start": "2026-11-26",
+      "end": "2026-11-27"
+    },
+    "returned_period": {
+      "start": "2026-11-26",
+      "end": "2026-11-27"
+    },
+    "api_geometry": {
+      "type": "Point",
+      "longitude": 4.16,
+      "latitude": 36.609,
+      "site_elevation_m": 641.03,
+      "raw_coordinates": [
+        4.16,
+        36.609,
+        641.03
+      ]
+    },
+    "api_messages": [],
+    "processing_latency": "NASA POWER meteorology (including MERRA-2 / GEOS-IT based parameters) typically has a 2-3 day processing delay. The most recent timestamps returned can therefore lag real time. The values are modelled/reanalysis estimates, not live local weather-station observations.",
+    "data_nature": "NASA POWER hourly values are modelled/reanalysis estimates at the source grid resolution. They are not direct measurements from a local weather station and may differ from conditions at the exact requested point.",
+    "attribution": "Source: NASA POWER (Prediction Of Worldwide Energy Resources), NASA Langley Research Center. See https://power.larc.nasa.gov/ for terms, documentation and attribution guidance."
+  },
+  "retrieval": {
+    "retrieved_at_utc": "2026-12-05T02:56:10.990635Z",
+    "request_url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M%2CRH2M%2CWS10M%2CWD10M%2CPRECTOTCORR&community=RE&longitude=4.159816839863714&latitude=36.6091538713799&start=20261126&end=20261127&format=JSON&time-standard=UTC",
+    "status_code": 200
+  },
+  "data_classification": "historical_estimate",
+  "is_forecast": false,
+  "future_forecast_supported": false,
+  "forecast_limitation": "NASA POWER is a historical/reanalysis data service. Future forecast data is NOT provided. These values must not be used as a substitute for a future wind or weather forecast.",
+  "observation_count": 48,
+  "missing_value_counts": {
+    "T2M": 0,
+    "RH2M": 0,
+    "WS10M": 0,
+    "WD10M": 0,
+    "PRECTOTCORR": 0
+  },
+  "latest_available_observation_at_utc": "2026-11-27T23:00:00Z",
+  "raw_response_reference": {
+    "kind": "raw_json",
+    "path": "01_RAW_DATA/04_WEATHER/NASA_POWER/HOURLY/nasa_power_hourly_lat36.609154N_lon4.159817E_20261126_20261127_retrieved_20261205T025610Z_b07ca853225c.json",
+    "sha256": "4c42321d66a9d522bb757b5ee15d4abcc4b70c3c7e05199649b02dfd233e4b62",
+    "size_bytes": 5185,
+    "stored_at_utc": "2026-12-05T02:56:11.004073Z"
+  },
+  "processed_output_reference": null
+}

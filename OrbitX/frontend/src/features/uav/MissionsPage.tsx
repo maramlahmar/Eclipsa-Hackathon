@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Activity, Layers2, Plane, Route, Shield, ShieldCheck } from "lucide-react";
+import { Activity, Layers2, Plane, Route, Satellite, Shield, ShieldCheck } from "lucide-react";
+import { EvidenceBadge, SatelliteEvidencePanel, UavEvidencePanel } from "../../components/map/evidence";
 import { PageHeading } from "../../components/layout/PageHeading";
 import { api } from "../../services/api";
 import type { Mission } from "../../types";
@@ -54,6 +55,7 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
           target_latitude: lat,
           target_longitude: lon,
           inspection_duration_min: 10,
+          wind_timestamp_utc: (incident as any).start_time_utc || (incident as any).end_time_utc || undefined,
           uav_profile: { crosswind_limit_is_assumption: true },
         });
         if (!cancelled) setCert(result);
@@ -85,8 +87,8 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
             <div><b>{incident?.incident_id ? String(incident.incident_id).slice(-16) : "—"}</b><small>{t("common.incident")} (P1)</small></div>
             <div><b>{incident ? `${incidentCoord(incident).lat.toFixed(3)}, ${incidentCoord(incident).lon.toFixed(3)}` : "—"}</b><small>{t("common.target")}</small></div>
             <div><b>{tStatus(decision)}</b><small>{t("common.decision")}</small></div>
-            <div><b>{metric(cert?.uav_profile?.max_wind_kmh ?? cert?.uav_profile?.max_wind_speed_kmh, " km/h")}</b><small>{t("common.windLimit")}</small></div>
-            <div><b>{metric(cert?.uav_profile?.endurance_min, " min")}</b><small>{t("common.endurance")}</small></div>
+            <div><b>{metric(cert?.uav_profile?.max_safe_wind_kmh ?? cert?.uav_profile?.max_wind_kmh ?? cert?.uav_profile?.max_wind_speed_kmh, " km/h")}</b><small>{t("common.windLimit")}</small></div>
+            <div><b>{metric(cert?.uav_profile?.max_battery_min ?? cert?.uav_profile?.endurance_min, " min")}</b><small>{t("common.endurance")}</small></div>
           </div>
           <div className="autopilot-actions">
             {loading && <span className="sample-tag">{t("common.loading")}</span>}
@@ -186,23 +188,57 @@ function MissionCoverage({ incident }: { incident: P1Incident | null }) {
 function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
   const { t, tStatus } = useI18n();
   const [p6, setP6] = useState<any | null>(null);
+  const [p4, setP4] = useState<any | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!incident?.incident_id) { setP6(null); return; }
+    if (!incident?.incident_id) { setP6(null); setP4(null); return; }
     let cancelled = false;
     (async () => {
       setError(null);
       try {
         const { lat, lon } = incidentCoord(incident);
-        const prev = { mission_id: `MISSION-${String(incident.incident_id).slice(-6)}`, incident_id: incident.incident_id, phase: "IN_FLIGHT", depot_id: "AUTO", target_latitude: lat, target_longitude: lon, battery_pct: 83, wind_speed_kmh: 24, wind_bearing_deg: 315, wind_coverage_status: "ok" };
-        const cur = { ...prev, battery_pct: 78 };
-        const res = await api.p6Assess({ previous: prev, current: cur, inspection_duration_min: 10 });
-        if (!cancelled) setP6(res);
-      } catch (e: any) { if (!cancelled) setError(e.message || "Unavailable"); }
+        // Real P4 feasibility (actual wind/specs) - no fabricated values
+        const p4res: any = await api.p4Evaluate({
+          incident_id: incident.incident_id,
+          target_latitude: lat,
+          target_longitude: lon,
+          inspection_duration_min: 10,
+          wind_timestamp_utc: (incident as any).start_time_utc || (incident as any).end_time_utc || undefined,
+          uav_profile: { crosswind_limit_is_assumption: true },
+        }).catch(() => null);
+        if (!cancelled) setP4(p4res);
+
+        const d = 0.01;
+        const planReq = { incident_id: incident.incident_id, target_polygon: [[lat - d, lon - d], [lat - d, lon + d], [lat + d, lon + d], [lat + d, lon - d], [lat - d, lon - d]], sensor_swath_m: 450, overlap: 0.2, cruise_speed_kmh: 65 };
+        const plan = await api.p5Plan(planReq).catch(() => null);
+        const missionId = plan?.mission_id || null;
+        const mission = missionId ? await api.p5Mission(missionId).catch(() => plan) : plan;
+        const sim = mission?.simulation ? mission : (plan ? await api.p5Simulate(planReq).catch(() => null) : null);
+
+        const selectedDep = p4res?.selected_depot || (Array.isArray(p4res?.depots_evaluated) ? p4res.depots_evaluated[0] : null);
+        const wind = selectedDep?.outbound?.wind || null;
+        const windSpeed = (wind && wind.coverage_status === 'ok' && wind.wind_speed_kmh != null) ? Number(wind.wind_speed_kmh) : null;
+        const windBearing = (wind && wind.coverage_status === 'ok' && wind.wind_bearing_deg != null) ? Number(wind.wind_bearing_deg) : null;
+        const windStatus = wind?.coverage_status ? String(wind.coverage_status) : (p4res ? 'missing' : null);
+        const depotId = p4res?.selected_depot_id || selectedDep?.depot_id || null;
+
+        const prev: any = { mission_id: missionId || `MISSION-${incident.incident_id}`, incident_id: incident.incident_id, phase: "PLANNED", depot_id: depotId, target_latitude: lat, target_longitude: lon, battery_pct: 100, wind_speed_kmh: windSpeed, wind_bearing_deg: windBearing, wind_coverage_status: windStatus };
+        const finalFrame = sim?.simulation?.frames?.slice(-1)?.[0];
+        const phaseFromFrame: any = finalFrame ? ({ transit: "IN_FLIGHT", scanning: "SCANNING", turn: "SCANNING", complete: "COMPLETED" } as any)[finalFrame.phase] || "COMPLETED" : "PLANNED";
+        const cur: any = { ...prev, phase: phaseFromFrame, battery_pct: finalFrame ? finalFrame.battery_pct : (sim?.simulation?.final_battery_pct ?? prev.battery_pct) };
+        const missionContext: any = { mission_id: missionId, incident_id: incident.incident_id, phase: cur.phase, battery_pct: cur.battery_pct, depot_id: depotId, target_latitude: lat, target_longitude: lon, wind_speed_kmh: windSpeed, wind_bearing_deg: windBearing, wind_coverage_status: windStatus, mission_status: sim?.status || mission?.status || null, simulation_status: sim?.simulation_status || mission?.simulation_status || null, p4_decision: p4res?.selected_decision || null };
+
+        const res = await api.p6Assess({ previous: prev, current: cur, inspection_duration_min: 10, mission_id: missionId || undefined, mission_context: missionContext }).catch(() => null);
+        if (!cancelled) setP6(res ? { ...res, _p4: p4res } : { _p4: p4res, decision: null, explanation: [] });
+      } catch (e: any) { if (!cancelled) setError(e?.message || "Unavailable"); }
     })();
     return () => { cancelled = true; };
   }, [incident?.incident_id]);
+
+  const p4Decision = p6?.p4_decision || p4?.selected_decision || p6?._p4?.selected_decision || null;
+  const decision = p6?.decision || null;
+  const explanation = Array.isArray(p6?.explanation) ? p6.explanation : [];
 
   return (
     <div className="mission-module-grid">
@@ -212,10 +248,10 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
           <span className="sample-tag">{t("common.simulatedLabel")}</span>
         </div>
         <div className="profile-metrics">
-          <div><b>{p6?.decision ? tStatus(String(p6.decision)) : "—"}</b><small>{t("common.decision")}</small></div>
-          <div><b>{p6?.p4_decision ? tStatus(String(p6.p4_decision)) : "—"}</b><small>P4</small></div>
+          <div><b>{decision ? tStatus(String(decision)) : "-"}</b><small>{t("common.decision")}</small></div>
+          <div><b>{p4Decision ? tStatus(String(p4Decision)) : "-"}</b><small>P4</small></div>
           <div><b>{p6?.route_regenerated ? t("common.yes") : t("common.no")}</b><small>{t("common.routeRegenerated")}</small></div>
-          <div><b>{incident?.incident_id ? String(incident.incident_id).slice(-16) : "—"}</b><small>{t("common.incident")} (P1)</small></div>
+          <div><b>{incident?.incident_id ? String(incident.incident_id).slice(-16) : "-"}</b><small>{t("common.incident")} (P1)</small></div>
         </div>
         {error && <div className="autopilot-actions"><span className="danger-text">{t("common.unavailable")}</span></div>}
         {!incident && <div className="autopilot-actions"><span className="danger-text">{t("common.selectIncident")}</span></div>}
@@ -225,9 +261,12 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
         <section className="panel audit-panel">
           <div className="panel-heading"><div><div className="panel-title-row"><Shield size={16} /><h2>{t("common.decision")}</h2></div></div></div>
           <div className="audit-list">
-            {Array.isArray(p6?.explanation) && p6.explanation.length ? p6.explanation.map((x: string, i: number) => (
+            {p4Decision && !p6?.p4_decision && (
+              <div className="audit-item"><b>{`P4 (feasibility, real data): ${p4Decision}`}</b></div>
+            )}
+            {explanation.length ? explanation.map((x: string, i: number) => (
               <div className="audit-item" key={i}><b>{x}</b></div>
-            )) : <div className="audit-item"><b>{t("missions.noDecision")}</b></div>}
+            )) : <div className="audit-item"><b>{t("common.unavailable")}</b></div>}
           </div>
         </section>
       </aside>
@@ -253,11 +292,72 @@ export function MissionsPage({ missions }: { missions: Mission[] }) {
     })();
   }, []);
 
+
+  const [missionEvidence, setMissionEvidence] = useState<{ satellite: any; mission: any; assessment: any; observations: any[] } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      setMissionEvidence(null);
+      if (!selectedIncidentId) return;
+      try {
+        const obsRes: any = await api.p1IncidentObservations?.(String(selectedIncidentId)).catch(() => null);
+        const obsItems: any[] = (obsRes?.items || []) as any[];
+        const satellites = Array.from(new Set<string>(obsItems.map((o) => String(o?.satellite || "")).filter(Boolean)));
+        const sourceFile = Array.from(new Set<string>(obsItems.map((o) => String(o?.source_file || "")).filter(Boolean)))[0] || "";
+        const firstObs = obsItems[0]?.acq_datetime_utc || "";
+        const lastObs = obsItems[obsItems.length - 1]?.acq_datetime_utc || "";
+        const frpMedian = obsItems.length ? Number(obsItems[0]?.frp_mw ?? 0) : null;
+        const missionsRes: any = await api.p5Missions?.().catch(() => null);
+        const allMissions: any[] = missionsRes?.items || [];
+        const incidentMissions = allMissions.filter((m: any) => String(m?.incident_id || "") === String(selectedIncidentId));
+        const mission = incidentMissions.length ? incidentMissions.reduce((best: any, m: any) => String(m?.created_at_utc || "") > String(best?.created_at_utc || "") ? m : best, incidentMissions[0]) : null;
+        const p6: any = await api.p6Latest?.().catch(() => null);
+        if (cancelled) return;
+        setMissionEvidence({
+          satellite: {
+            source: "FIRMS",
+            sourceDataset: sourceFile || "FIRMS",
+            sourceLabel: sourceFile || "FIRMS",
+            satellite: satellites[0] || "FIRMS",
+            observationId: String(selectedIncidentId),
+            acquiredAt: firstObs,
+            latitude: selectedIncident ? Number(selectedIncident.latitude ?? selectedIncident.centroid_latitude ?? 0) : null,
+            longitude: selectedIncident ? Number(selectedIncident.longitude ?? selectedIncident.centroid_longitude ?? 0) : null,
+            frpMw: frpMedian,
+            confidence: obsItems[0]?.confidence_class,
+            sourceFile,
+          },
+          mission,
+          assessment: p6?.event || p6,
+          observations: obsItems,
+        });
+      } catch {}
+    })();
+    return () => { cancelled = true; };
+  }, [selectedIncidentId]);
+
   const selectedIncident = incidents.find((it: any) => String(it?.incident_id) === String(selectedIncidentId)) || null;
 
   return (
     <div className="page-content subpage-content">
       <PageHeading eyebrow={t("page.missions.eyebrow")} title={t("page.missions.title")} description="" />
+      {selectedIncident ? (
+        <section className="panel mission-evidence-panel">
+          <div className="panel-heading">
+            <div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Satellite size={16} /></span><h2>{t("evidence.satToUav")} <EvidenceBadge kind="satellite" /> <EvidenceBadge kind="uav" label={t("evidence.simulated")} /></h2></div><p>{t("evidence.satToUavDesc")}</p></div><span className="sample-tag">{t("evidence.satToUav")}</span></div>
+          <div className="mission-evidence-grid">
+            <div className="mission-evidence-block">
+              <div className="mission-evidence-title">{t("evidence.satelliteEvidence")}</div>
+              {missionEvidence ? <SatelliteEvidencePanel source={missionEvidence.satellite?.source} sourceDataset={missionEvidence.satellite?.sourceDataset} sourceLabel={missionEvidence.satellite?.source} observationId={missionEvidence.satellite?.observationId} acquiredAt={missionEvidence.satellite?.acquiredAt} latitude={missionEvidence.satellite?.latitude} longitude={missionEvidence.satellite?.longitude} frpMw={missionEvidence.satellite?.frpMw} confidence={missionEvidence.satellite?.confidence} /> : <div className="alert-empty">{t("common.loading")}</div>}
+            </div>
+            <div className="mission-evidence-block">
+              <div className="mission-evidence-title">{t("evidence.uavEvidence")}</div>
+              {missionEvidence ? <UavEvidencePanel source={t("evidence.uav")} missionId={missionEvidence.mission?.mission_id || "-"} incidentId={String(selectedIncidentId)} status={missionEvidence.mission?.status || "SIMULATED"} platform={missionEvidence.mission?.plan?.planning_request?.uav_profile?.uav_model || missionEvidence.mission?.planning_request?.uav_profile?.uav_model || "Atlas-Recon-X1"} latitude={selectedIncident ? Number(selectedIncident.latitude ?? selectedIncident.centroid_latitude ?? 0) : null} longitude={selectedIncident ? Number(selectedIncident.longitude ?? selectedIncident.centroid_longitude ?? 0) : null} sensorSwathM={missionEvidence.mission?.sensor_swath_m ?? missionEvidence.mission?.plan?.sensor_swath_m ?? null} assessment={missionEvidence.assessment} /> : <div className="alert-empty">{t("common.loading")}</div>}
+            </div>
+          </div>
+        </section>
+      ) : null}
       <div className="autopilot-actions" style={{ marginBottom: 12, display: 'flex', gap: 12, alignItems: 'end', flexWrap: 'wrap' }}>
         <IncidentPicker incidents={incidents} selectedId={selectedIncidentId} onSelect={setSelectedIncidentId} />
         <span className="sample-tag">{t("map.satObs")} (P1) → UAV ({t("common.simulatedLabel")})</span>

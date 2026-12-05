@@ -16,6 +16,12 @@ async function get<T>(path: string): Promise<T> {
   return res.json();
 }
 
+async function getByPath<T>(path: string): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`);
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
 export const api = {
   health: () => get<any>('/health'),
   dataStatus: () => get<any>('/api/data/status'),
@@ -38,5 +44,8 @@ export const api = {
   p4Evaluate: (body: any) => post<any>('/api/p4/evaluate', body),
   p5Plan: (body: any) => post<any>('/api/p5/plan', body),
   p5Simulate: (body: any) => post<any>('/api/p5/simulate', body),
+  p5Mission: (missionId: string) => getByPath<any>(`/api/p5/missions/${encodeURIComponent(missionId)}`),
+  p5Missions: () => get<any[]>('/api/p5/missions'),
   p6Assess: (body: any) => post<any>('/api/p6/assess', body),
+  p6Latest: () => get<any>('/api/p6/latest'),
 };
