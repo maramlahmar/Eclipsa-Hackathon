@@ -19,6 +19,12 @@ const statusMap: Record<string, {fr:string; ar:string}> = {
   "Active": {fr:"ACTIF", ar:"نشط"}, "ACTIVE": {fr:"ACTIF", ar:"نشط"},
   "Pending": {fr:"EN ATTENTE", ar:"قيد الانتظار"}, "PENDING": {fr:"EN ATTENTE", ar:"قيد الانتظار"},
   "Sent": {fr:"Envoyé", ar:"مرسل"}, "Acknowledged": {fr:"Accusé réception", ar:"تم الاستلام"},
+  "Failed": {fr:"Échec", ar:"فشل"}, "FAILED": {fr:"ÉCHEC", ar:"فشل"},
+  "Detected": {fr:"Détecté", ar:"مرصود"},
+  "Under Verification": {fr:"Sous vérification", ar:"قيد التحقق"},
+  "Confirmed": {fr:"Confirmé", ar:"مؤكد"},
+  "False Positive": {fr:"Faux positif", ar:"إنذار كاذب"},
+  "Resolved": {fr:"Résolu", ar:"محلول"},
   "Not Issued": {fr:"Non émis", ar:"غير صادر"}, "Pending Approval": {fr:"En attente d'approbation", ar:"بانتظار الموافقة"},
   "Approved": {fr:"Approuvé", ar:"موافق عليه"}, "Broadcast": {fr:"Diffusé", ar:"تم البث"},
 

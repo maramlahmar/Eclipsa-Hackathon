@@ -71,7 +71,7 @@ export default function App() {
           {activePage === "priorities" && <PrioritiesPage onAlertSelect={selectAlert} />}
           {activePage === "missions" && <MissionsPage missions={missions} />}
           {activePage === "flight" && <FlightReplayPage target={flightTarget} onChooseTarget={() => setActivePage("map")} />}
-          {activePage === "authority" && <AuthorityPage selectedAlertId={selectedAlert} onOpenAlertCenter={() => setActivePage("priorities")} />}
+          {activePage === "authority" && <AuthorityPage />}
         </main>
       </div>
 

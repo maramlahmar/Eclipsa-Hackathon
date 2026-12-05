@@ -1,174 +1,574 @@
-import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ArrowUpRight, BellRing, Check, ChevronRight, Clock3, MessageSquare, ShieldAlert, ShieldCheck } from "lucide-react";
-import { EvidenceBadge } from "../../components/map/evidence";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  AlertTriangle,
+  BellRing,
+  Info,
+  RefreshCw,
+  ShieldCheck,
+} from "lucide-react";
 import { PageHeading } from "../../components/layout/PageHeading";
-import { api } from "../../services/api";
-import type { AlertItem, NotificationState, PublicWarningState } from "../../types";
+import { toIncidentZone } from "../../components/map/incidentZones";
 import { useI18n } from "../../i18n/I18nContext";
-import { demonstrationAuthorities as authorityDirectory } from "./authorityData";
+import { api } from "../../services/api";
+import type { P1IncidentObservation, Priority } from "../../types";
+import { AUTHORITY_DEFINITIONS } from "./authorityData";
+import {
+  buildGeographicContext,
+  buildNotificationPreview,
+  buildReport,
+  enrichIncidentFromObservations,
+  filterIncidents,
+  getWilayaOptions,
+  normalizeIncident,
+  reportIdFor,
+} from "./authorityEngine";
+import { makeNotificationRecord, useAuthorityWorkflow } from "./authorityStore";
+import type {
+  AuthorityAssignment,
+  AuthorityIncident,
+  IncidentFilters,
+  IncidentStatus,
+  NotificationRecord,
+} from "./authorityTypes";
+import { assignAuthorities, loadWilayaBoundaries, resolveJurisdiction } from "./jurisdiction";
+import { AuthorityNotificationCard } from "./AuthorityNotificationCard";
+import { IncidentMap } from "./IncidentMap";
+import { IncidentReportPreview } from "./IncidentReportPreview";
+import { IncidentSelector } from "./IncidentSelector";
+import { IncidentSummary } from "./IncidentSummary";
+import { NotificationHistory } from "./NotificationHistory";
+import { NotificationPreviewModal } from "./NotificationPreviewModal";
+import "./authority.css";
 
-const warningOrder: PublicWarningState[] = ["Not Issued", "Pending Approval", "Approved", "Broadcast", "Completed"];
+const STATUS_OPTIONS: IncidentStatus[] = [
+  "Detected",
+  "Under Verification",
+  "Confirmed",
+  "False Positive",
+  "Resolved",
+];
 
-function nextNotificationState(state: NotificationState) {
-  if (state === "Pending") return "Sent" as const;
-  if (state === "Sent") return "Acknowledged" as const;
-  return state;
-}
+const SEVERITY_OPTIONS: Priority[] = ["Critical", "High", "Medium", "Low"];
 
-function mapWarningStatus(s?: string | null): PublicWarningState {
-  const v = String(s || "").toUpperCase();
-  if (v === "APPROVED") return "Approved";
-  if (v === "BROADCAST" || v === "BROADCASTED") return "Broadcast";
-  if (v === "COMPLETED") return "Completed";
-  if (v === "PENDING_APPROVAL" || v === "DRAFT") return "Pending Approval";
-  return "Not Issued";
-}
+const DEFAULT_FILTERS: IncidentFilters = {
+  status: "all",
+  wilaya: "all",
+  severity: "all",
+  date: "",
+};
 
-export function AuthorityPage({ selectedAlertId, onOpenAlertCenter, role = "operator" }: { selectedAlertId: string | null; onOpenAlertCenter: () => void; role?: "operator" | "supervisor" | "admin" }) {
-  const { t, tStatus } = useI18n();
-  const canCoordinate = role === "supervisor" || role === "admin";
-  const [alerts, setAlerts] = useState<AlertItem[]>([]);
-  const [notificationStates, setNotificationStates] = useState<Record<string, NotificationState>>(() => Object.fromEntries(authorityDirectory.map((authority) => [authority.id, authority.state])));
-  const [warningState, setWarningState] = useState<PublicWarningState>("Not Issued");
-  const [warningId, setWarningId] = useState<string | null>(null);
-  const [provider, setProvider] = useState<any>({ configured: false, status: "NOT_CONFIGURED", message: "No SMS/public-warning provider configured. External integration required before any real citizen messaging.", delivery_tracking: "UNAVAILABLE" });
-  const [actionLog, setActionLog] = useState<string[]>(["No SMS/public-warning provider configured. No messages are sent to citizens."]);
-  const [busy, setBusy] = useState(false);
+export function AuthorityPage() {
+  const { t } = useI18n();
+  const workflow = useAuthorityWorkflow();
+  const [rawIncidents, setRawIncidents] = useState<any[]>([]);
+  const [incidentsLoading, setIncidentsLoading] = useState(true);
+  const [incidentsError, setIncidentsError] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<IncidentFilters>(DEFAULT_FILTERS);
+  const [observations, setObservations] = useState<P1IncidentObservation[]>([]);
+  const [observationsLoading, setObservationsLoading] = useState(false);
+  const [observationsError, setObservationsError] = useState<string | null>(null);
+  const [geofences, setGeofences] = useState<any>(null);
+  const [boundaries, setBoundaries] = useState<any[]>([]);
+  const [boundaryError, setBoundaryError] = useState<string | null>(null);
+  const [reportGeneratedAt, setReportGeneratedAt] = useState(
+    new Date().toISOString(),
+  );
+  const [modalAuthorityId, setModalAuthorityId] = useState<
+    AuthorityAssignment["definition"]["id"] | null
+  >(null);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
-  useEffect(() => {
-    api.p3Alerts().then((res: any) => {
-      const items = (res?.items || []).map((item: any, index: number) => ({
-        id: item.alert_id || item.id || `AL-${index + 1}`,
-        priority: (item.priority || "Medium") as any,
-        region: item.incident_id || "Incident",
-        municipality: tStatus(item.alert_type) || "",
-        coordinate: [Number(item.latitude ?? 0), Number(item.longitude ?? 0)] as any,
-        reason: item.trigger_reason || item.explanation || "",
-        count: item.observation_count ?? 0,
-        latest: item.timestamp_utc || item.created_at_utc || "",
-        cluster: item.incident_id || "-",
-      }));
-      setAlerts(items);
-    }).catch(() => setAlerts([]));
+  const loadIncidents = useCallback(async () => {
+    setIncidentsLoading(true);
+    setIncidentsError(null);
+    try {
+      let response = await api.p1Incidents(200);
+      let items = Array.isArray(response?.items) ? response.items : [];
+      if (!items.length) {
+        await api.p1Run(1500);
+        response = await api.p1Incidents(200);
+        items = Array.isArray(response?.items) ? response.items : [];
+      }
+      setRawIncidents(items);
+      setSelectedId((current) => {
+        const ids = items.map((item: any) =>
+          String(item?.incident_id || item?.id || ""),
+        );
+        if (current && ids.includes(current)) return current;
+        return ids[0] || null;
+      });
+    } catch (error) {
+      setIncidentsError(
+        error instanceof Error ? error.message : String(error),
+      );
+    } finally {
+      setIncidentsLoading(false);
+    }
   }, []);
 
-  const selectedAlert: AlertItem | undefined = useMemo(() => alerts.find((item: any) => item.id === selectedAlertId) || alerts.find((item: any) => item.priority === "Critical" || item.priority === "High") || alerts[0], [alerts, selectedAlertId]);
+  useEffect(() => {
+    void loadIncidents();
+  }, [loadIncidents]);
 
-  async function refreshWarnings(alertId?: string) {
-    if (!alertId) return;
-    try {
-      const res: any = await api.p3PublicWarnings({ alertId, limit: 20 });
-      if (res?.provider) setProvider(res.provider);
-      const item = (res?.items || [])[0];
-      if (item) { setWarningId(item.warning_id); setWarningState(mapWarningStatus(item.status)); }
-      else { setWarningId(null); setWarningState("Not Issued"); }
-    } catch { /* keep local state */ }
-  }
-  useEffect(() => { void refreshWarnings(selectedAlert?.id); }, [selectedAlert?.id]);
-
-  function record(message: string) { setActionLog((prev) => [message, ...prev].slice(0, 8)); }
-
-  async function createDraft() {
-    if (!selectedAlert || busy) return;
-    setBusy(true);
-    try {
-      const res: any = await api.p3CreatePublicWarning({
-        alert_id: selectedAlert.id,
-        incident_id: selectedAlert.cluster || selectedAlert.region,
-        region: `${selectedAlert.region}${selectedAlert.municipality ? ` - ${selectedAlert.municipality}` : ""}`,
-        message: `VIGIFEU DZ advisory (draft): ${selectedAlert.reason} Incident ${selectedAlert.cluster}. Human approval required before any public release.`,
-        actor: "EOC_OPERATOR",
+  useEffect(() => {
+    let active = true;
+    api
+      .geofences()
+      .then((payload) => {
+        if (active) setGeofences(payload);
+      })
+      .catch(() => {
+        if (active) setGeofences(null);
       });
-      if (res?.item) { setWarningId(res.item.warning_id); setWarningState(mapWarningStatus(res.item.status)); record(`Draft created (${res.item.warning_id}) - pending human approval.`); }
-      if (res?.provider) setProvider(res.provider);
-    } catch { record("Draft creation failed (backend unavailable)."); }
-    setBusy(false);
+    loadWilayaBoundaries()
+      .then((items) => {
+        if (active) setBoundaries(items);
+      })
+      .catch((error) => {
+        if (active) {
+          setBoundaryError(
+            error instanceof Error ? error.message : String(error),
+          );
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!selectedId) {
+      setObservations([]);
+      setObservationsError(null);
+      return;
+    }
+    let active = true;
+    setObservationsLoading(true);
+    setObservationsError(null);
+    api
+      .p1IncidentObservations(selectedId)
+      .then((payload) => {
+        if (!active) return;
+        setObservations(
+          Array.isArray(payload?.items) ? payload.items : [],
+        );
+      })
+      .catch((error) => {
+        if (!active) return;
+        setObservations([]);
+        setObservationsError(
+          error instanceof Error ? error.message : String(error),
+        );
+      })
+      .finally(() => {
+        if (active) setObservationsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedId]);
+
+  useEffect(() => {
+    setReportGeneratedAt(new Date().toISOString());
+    setModalAuthorityId(null);
+    setSendError(null);
+  }, [selectedId]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timeout = window.setTimeout(() => setToast(null), 5200);
+    return () => window.clearTimeout(timeout);
+  }, [toast]);
+
+  const incidents = useMemo<AuthorityIncident[]>(() => {
+    return rawIncidents
+      .map((raw): AuthorityIncident | null => {
+        const id = String(raw?.incident_id || raw?.id || "");
+        if (!id) return null;
+        const base = normalizeIncident(raw, workflow.validationFor(id));
+        const jurisdiction = resolveJurisdiction(base, boundaries, geofences);
+        return {
+          ...base,
+          wilaya: jurisdiction.wilaya,
+          commune: jurisdiction.commune,
+          jurisdiction,
+        };
+      })
+      .filter((incident): incident is AuthorityIncident => incident !== null);
+  }, [
+    rawIncidents,
+    boundaries,
+    geofences,
+    workflow.validationFor,
+  ]);
+
+  const selectedBase = useMemo(
+    () => incidents.find((incident) => incident.id === selectedId) || null,
+    [incidents, selectedId],
+  );
+
+  const selectedIncident = useMemo(
+    () =>
+      selectedBase
+        ? enrichIncidentFromObservations(selectedBase, observations)
+        : null,
+    [selectedBase, observations],
+  );
+
+  const selectedJurisdiction = selectedIncident?.jurisdiction || null;
+  const zone = selectedIncident ? toIncidentZone(selectedIncident.raw) : null;
+
+  const geographicContext = useMemo(
+    () =>
+      selectedIncident
+        ? buildGeographicContext(selectedIncident, geofences)
+        : null,
+    [selectedIncident, geofences],
+  );
+
+  const report = useMemo(() => {
+    if (!selectedIncident || !geographicContext) return null;
+    return buildReport(
+      selectedIncident,
+      observations,
+      reportIdFor(selectedIncident.id, reportGeneratedAt),
+      reportGeneratedAt,
+      geographicContext,
+    );
+  }, [
+    selectedIncident,
+    observations,
+    reportGeneratedAt,
+    geographicContext,
+  ]);
+
+  const assignments = useMemo(
+    () =>
+      selectedJurisdiction ? assignAuthorities(selectedJurisdiction) : [],
+    [selectedJurisdiction],
+  );
+
+  const filteredIncidents = useMemo(
+    () => filterIncidents(incidents, query, filters),
+    [incidents, query, filters],
+  );
+
+  const wilayaOptions = useMemo(
+    () => getWilayaOptions(incidents),
+    [incidents],
+  );
+
+  const historyRecords = useMemo(
+    () =>
+      selectedId
+        ? workflow.recordsForIncident(selectedId)
+        : ([] as NotificationRecord[]),
+    [selectedId, workflow.recordsForIncident],
+  );
+
+  const modalAssignment = useMemo(
+    () =>
+      assignments.find(
+        (assignment) => assignment.definition.id === modalAuthorityId,
+      ) || null,
+    [assignments, modalAuthorityId],
+  );
+
+  const preview = useMemo(
+    () =>
+      report && modalAssignment && selectedIncident
+        ? buildNotificationPreview(report, modalAssignment, selectedIncident, t)
+        : null,
+    [report, modalAssignment, selectedIncident, t],
+  );
+
+  function selectIncident(incident: AuthorityIncident) {
+    setSelectedId(incident.id);
   }
 
-  async function approveWarning() {
-    if (!warningId || busy || !canCoordinate) return;
-    setBusy(true);
-    try {
-      const res: any = await api.p3ApprovePublicWarning(warningId, { actor: role.toUpperCase(), note: "Approved by EOC authority for institutional handoff." });
-      if (res?.item) { setWarningState(mapWarningStatus(res.item.status)); record(`Approved by ${role} (${warningId}).`); }
-      if (res?.provider) setProvider(res.provider);
-    } catch { record("Approval failed."); }
-    setBusy(false);
+  function handleValidation(status: IncidentStatus) {
+    if (!selectedIncident) return;
+    workflow.setValidation(selectedIncident.id, status);
+    if (status !== "Confirmed") {
+      setModalAuthorityId(null);
+    }
+    setToast(t("authorityV2.validationSaved"));
   }
 
-  async function broadcastWarning() {
-    if (!warningId || busy || !canCoordinate) return;
-    setBusy(true);
-    try {
-      const res: any = await api.p3BroadcastPublicWarning(warningId, { actor: role.toUpperCase(), channel: "INSTITUTIONAL_HANDOFF" });
-      if (res?.provider) setProvider(res.provider);
-      if (res?.status === "provider_not_configured") {
-        record("Broadcast blocked: SMS/public-warning provider NOT configured. No message was sent.");
-        if (res?.item) setWarningState(mapWarningStatus(res.item.status));
-      } else if (res?.status === "approval_required") {
-        record("Broadcast blocked: human approval required.");
-      } else if (res?.item) {
-        setWarningState(mapWarningStatus(res.item.status));
-        record(`Broadcast status: ${res?.status}`);
+  function openNotification(assignment: AuthorityAssignment) {
+    setSendError(null);
+    setModalAuthorityId(assignment.definition.id);
+  }
+
+  function addRecord(
+    assignment: AuthorityAssignment,
+    status: NotificationRecord["status"],
+    note: string,
+  ) {
+    if (!selectedIncident || !report) return;
+    workflow.addNotification(
+      makeNotificationRecord({
+        incidentId: selectedIncident.id,
+        authority: assignment.definition,
+        authorityName: t(assignment.definition.nameKey),
+        reportId: report.reportId,
+        status,
+        channel: t("authorityV2.simulatedChannel"),
+        note,
+      }),
+    );
+  }
+
+  function handleSend(simulateFailure: boolean) {
+    if (!modalAssignment || !selectedIncident || !report) return;
+    setSending(true);
+    setSendError(null);
+    window.setTimeout(() => {
+      if (simulateFailure) {
+        addRecord(
+          modalAssignment,
+          "Failed",
+          t("authorityV2.simulatedFailureNote"),
+        );
+        setSendError(t("authorityV2.simulatedFailureError"));
+      } else {
+        addRecord(
+          modalAssignment,
+          "Sent",
+          t("authorityV2.simulatedSuccessNote"),
+        );
+        setModalAuthorityId(null);
+        setToast(
+          t("authorityV2.notificationLogged").replace(
+            "{authority}",
+            t(modalAssignment.definition.nameKey),
+          ),
+        );
       }
-    } catch { record("Broadcast request failed."); }
-    setBusy(false);
+      setSending(false);
+    }, 650);
   }
 
-  const nextLabel = !warningId ? "Create draft (pending approval)" : warningState === "Pending Approval" ? "Approve warning (human)" : warningState === "Approved" ? "Attempt broadcast (provider required)" : "Workflow complete";
-  const nextAction = !warningId ? createDraft : warningState === "Pending Approval" ? approveWarning : warningState === "Approved" ? broadcastWarning : async () => {};
+  function handleAcknowledge(assignment: AuthorityAssignment) {
+    addRecord(
+      assignment,
+      "Acknowledged",
+      t("authorityV2.acknowledgementNote"),
+    );
+    setToast(
+      t("authorityV2.acknowledgementLogged").replace(
+        "{authority}",
+        t(assignment.definition.nameKey),
+      ),
+    );
+  }
+
+  const noIncidentState = (
+    <section className="panel authority-v2-empty-panel">
+      <Info size={20} />
+      <h2>{t("authorityV2.noIncidentSelected")}</h2>
+      <p>{t("authorityV2.noIncidentSelectedDesc")}</p>
+    </section>
+  );
 
   return (
-    <div className="page-content subpage-content authority-page">
-      <PageHeading eyebrow="EOC � AUTHORITY COORDINATION" title={t("page.authority.title")} description="" />
-      <div className="authority-boundary"><ShieldAlert size={16} /><span><b>{t("authority.humanRequired")}</b> {t("authority.humanBody")}</span></div>
-      <div className="authority-layout">
-        <section className="panel authority-incident-panel">
-          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><BellRing size={16} /></span><h2>{t("authority.selectedIncident")}</h2></div><p>{t("authority.sharedRef")}</p></div><button className="text-link" onClick={onOpenAlertCenter}>{t("common.openAlertHistory")} <ArrowUpRight size={14} /></button></div>
-          {selectedAlert ? (
-          <div className="authority-incident-card"><div className="authority-incident-top"><EvidenceBadge kind="satellite" label="FIRMS" /><span className={"authority-severity authority-severity-" + String(selectedAlert.priority || "medium").toLowerCase()}>{tStatus(String(selectedAlert.priority || ""))}</span><b>{selectedAlert.id}</b><span>{selectedAlert.latest}</span></div><h3>{selectedAlert.region} - {selectedAlert.municipality || "Incident"}</h3><p>{selectedAlert.reason}</p><div className="authority-incident-meta"><span><MessageSquare size={13} />{selectedAlert.cluster}</span><span><Clock3 size={13} />{selectedAlert.count} {t("evidence.linkedObservations")}</span></div></div>
-          ) : <div className="alert-empty">{t("common.noAlertSelected")}</div>}
-
-          <div style={{marginTop:12, padding:12, border:"1px solid rgba(255,255,255,0.08)", borderRadius:10}}>
-            <div style={{display:"flex", justifyContent:"space-between", gap:12, alignItems:"center", flexWrap:"wrap"}}>
-              <div><b>Public warning workflow</b><div style={{opacity:.8, fontSize:12}}>Draft → Pending approval → Approved → Broadcast (blocked if no provider). Human approval required.</div></div>
-              <div style={{fontSize:12, padding:"4px 8px", borderRadius:999, border:"1px solid rgba(255,180,0,.4)"}}>SMS provider: {String(provider?.status || "NOT_CONFIGURED")}</div>
-            </div>
-            <div style={{marginTop:8, fontSize:12, opacity:.85}}>Warning ID: {warningId || "none"} · Status: {warningState} · Delivery: {provider?.configured ? "provider configured" : "NOT CONFIGURED (no message sent)"}</div>
-            <div style={{marginTop:8, fontSize:12, opacity:.8}}>{provider?.message || "No SMS/public-warning provider configured. External integration required before any real citizen messaging."}</div>
-            <div style={{marginTop:10, display:"flex", gap:8, flexWrap:"wrap"}}>
-              <button className="secondary-button" disabled={busy || !selectedAlert || (warningState !== "Not Issued" && !warningId)} onClick={() => void createDraft()}>Create draft</button>
-              <button className="secondary-button" disabled={busy || !warningId || !canCoordinate || warningState !== "Pending Approval"} onClick={() => void approveWarning()}>Approve (human)</button>
-              <button className="primary-button" disabled={busy || !warningId || !canCoordinate || warningState !== "Approved"} onClick={() => void broadcastWarning()}>Broadcast</button>
-            </div>
-            {!canCoordinate && <div style={{marginTop:8, fontSize:12, color:"#ffcc80"}}>Read-only role: supervisor/admin approval required for approval/broadcast actions.</div>}
-            <div style={{marginTop:10, fontSize:12}}>
-              <b>Audit log</b>
-              <ul style={{margin:"6px 0 0 16px"}}>
-                {actionLog.map((l, i) => <li key={i}>{l}</li>)}
-              </ul>
-            </div>
+    <div className="page-content subpage-content authority-v2-page">
+      <PageHeading
+        eyebrow={t("authorityV2.eyebrow")}
+        title={t("authorityV2.title")}
+        description={t("authorityV2.description")}
+        right={
+          <div className="authority-v2-heading-actions">
+            <span className="authority-v2-prototype-tag">
+              <ShieldCheck size={13} />
+              {t("authorityV2.prototype")}
+            </span>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => void loadIncidents()}
+              disabled={incidentsLoading}
+            >
+              <RefreshCw
+                size={14}
+                className={incidentsLoading ? "authority-v2-spin" : ""}
+              />
+              {t("authorityV2.refresh")}
+            </button>
           </div>
+        }
+      />
 
-        </section>
-        <section className="panel authority-status-panel">
-          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon green-icon"><ShieldCheck size={16} /></span><h2>{t("authority.notifStatus")}</h2></div><p>{t("authority.notifDesc")}</p></div><span className="meta-pill meta-pill-dim">Simulated coordination</span></div>
-          <div className="authority-status-list">
-            {authorityDirectory.map((authority) => {
-              const state = notificationStates[authority.id] ?? authority.state;
+      <div className="authority-v2-boundary">
+        <AlertTriangle size={17} />
+        <div>
+          <b>{t("authorityV2.prototypeNoticeTitle")}</b>
+          <span>{t("authorityV2.prototypeNotice")}</span>
+        </div>
+      </div>
+
+      {boundaryError && (
+        <div className="authority-v2-boundary authority-v2-boundary-error">
+          <AlertTriangle size={17} />
+          <div>
+            <b>{t("authorityV2.boundaryLoadError")}</b>
+            <span>{boundaryError}</span>
+          </div>
+        </div>
+      )}
+
+      <div className="authority-v2-top-grid">
+        <IncidentSelector
+          results={filteredIncidents}
+          selectedId={selectedId}
+          query={query}
+          filters={filters}
+          statusOptions={STATUS_OPTIONS}
+          wilayaOptions={wilayaOptions}
+          severityOptions={SEVERITY_OPTIONS}
+          totalCount={filteredIncidents.length}
+          loading={incidentsLoading}
+          error={
+            incidentsError
+              ? `${t("authorityV2.loadError")} ${incidentsError}`
+              : null
+          }
+          onQueryChange={setQuery}
+          onFiltersChange={setFilters}
+          onSelect={selectIncident}
+          onRetry={() => void loadIncidents()}
+        />
+        {selectedIncident && selectedJurisdiction ? (
+          <IncidentSummary
+            incident={selectedIncident}
+            jurisdiction={selectedJurisdiction}
+            onValidation={handleValidation}
+          />
+        ) : (
+          !incidentsLoading && noIncidentState
+        )}
+      </div>
+
+      {selectedIncident && selectedJurisdiction && report ? (
+        <div className="authority-v2-middle-grid">
+          <IncidentMap
+            incident={selectedIncident}
+            zone={zone}
+            geofences={geofences}
+          />
+          <IncidentReportPreview
+            report={report}
+            incident={selectedIncident}
+            jurisdiction={selectedJurisdiction}
+          />
+        </div>
+      ) : null}
+
+      {observationsError && selectedIncident && (
+        <div className="authority-v2-boundary authority-v2-boundary-error">
+          <AlertTriangle size={17} />
+          <div>
+            <b>{t("authorityV2.observationLoadError")}</b>
+            <span>{observationsError}</span>
+          </div>
+        </div>
+      )}
+
+      <section className="authority-v2-coordination">
+        <div className="authority-v2-section-heading">
+          <div>
+            <span className="authority-v2-eyebrow">
+              {t("authorityV2.coordinationEyebrow")}
+            </span>
+            <h2>{t("authorityV2.coordinationTitle")}</h2>
+            <p>{t("authorityV2.coordinationDesc")}</p>
+          </div>
+          <div className="authority-v2-coordination-status">
+            <BellRing size={15} />
+            <span>
+              {selectedIncident
+                ? t("authorityV2.trackedIndependently")
+                : t("authorityV2.noIncidentSelected")}
+            </span>
+          </div>
+        </div>
+
+        {selectedIncident && selectedJurisdiction ? (
+          <div className="authority-v2-authority-grid">
+            {AUTHORITY_DEFINITIONS.map((definition) => {
+              const assignment =
+                assignments.find(
+                  (item) => item.definition.id === definition.id,
+                ) || {
+                  definition,
+                  available: false,
+                  jurisdictionLabel: null,
+                  assignmentNoteKey: "authorityV2.assignmentUnavailable",
+                };
               return (
-                <div key={authority.id} className="authority-status-card">
-                  <div className="authority-status-top"><div><div className="authority-type">{authority.type}</div><div className="authority-responsibility">{authority.responsibility}</div></div><span className={"authority-state authority-state-" + state.toLowerCase()}>{tStatus(state)}</span></div>
-                  <div className="authority-contact">Channel: {authority.channel}</div>
-                  <div className="authority-contact-note">{authority.note}</div>
-                  <button className="secondary-button" disabled={!canCoordinate} onClick={() => { setNotificationStates((prev) => ({ ...prev, [authority.id]: nextNotificationState(state) })); record(`${authority.type} notification marked ${nextNotificationState(state)} (local handoff log).`); }}>{t("authority.markAs")} {tStatus(nextNotificationState(state))}</button>
-                </div>
+                <AuthorityNotificationCard
+                  key={definition.id}
+                  assignment={assignment}
+                  incident={selectedIncident}
+                  notificationState={workflow.notificationStateFor(
+                    selectedIncident.id,
+                    definition.id,
+                  )}
+                  onNotify={() => openNotification(assignment)}
+                  onAcknowledge={() => handleAcknowledge(assignment)}
+                  onRetry={() => openNotification(assignment)}
+                />
               );
             })}
           </div>
-          <div className="authority-limit">{t("authority.trackedStates")}</div>
-        </section>
-      </div>
+        ) : (
+          <div className="authority-v2-empty-inline">
+            {t("authorityV2.noIncidentSelectedDesc")}
+          </div>
+        )}
+      </section>
+
+      <NotificationHistory
+        records={historyRecords}
+        incidentId={selectedId}
+      />
+
+      {observationsLoading && selectedIncident && (
+        <div className="authority-v2-loading-note">
+          <RefreshCw size={14} className="authority-v2-spin" />
+          {t("authorityV2.loadingObservations")}
+        </div>
+      )}
+
+      <NotificationPreviewModal
+        open={Boolean(modalAssignment)}
+        assignment={modalAssignment}
+        incident={selectedIncident}
+        preview={preview}
+        reportId={report?.reportId || null}
+        sending={sending}
+        error={sendError}
+        onClose={() => {
+          if (!sending) {
+            setModalAuthorityId(null);
+            setSendError(null);
+          }
+        }}
+        onSend={handleSend}
+      />
+
+      {toast && (
+        <div className="toast-message authority-v2-toast">
+          <span>
+            <ShieldCheck size={15} />
+          </span>
+          {toast}
+        </div>
+      )}
     </div>
   );
 }
