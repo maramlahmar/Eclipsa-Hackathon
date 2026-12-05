@@ -4,10 +4,6 @@
 
 **OrbitX · ECLIPSA Hackathon · AstroTech / Space Technology**
 
-![Status](https://img.shields.io/badge/status-hackathon%20prototype-blue)
-![Approach](https://img.shields.io/badge/approach-explainable%20intelligence-228B22)
-![Frontend](https://img.shields.io/badge/frontend-React%20%2B%20TypeScript-3178C6)
-![Backend](https://img.shields.io/badge/backend-FastAPI-009688)
 
 **Detect. Understand. Anticipate. Respond.**
 
