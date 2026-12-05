@@ -7,6 +7,9 @@ export type Detection = {
   region: string;
   coordinate: Coordinate;
   satellite: string;
+  source?: string;
+  sourceDataset?: string;
+  sourceRowNumber?: string;
   frp: number;
   confidence: string;
   brightness: number;
@@ -58,6 +61,9 @@ export type IncidentZone = {
   estimatedAreaKm2: number | null;
   status: string;
   frpMedianMw: number | null;
+  source?: string;
+  sourceDataset?: string;
+  sourceObservationIds?: string[];
 };
 
 export type P1IncidentObservation = {
@@ -82,6 +88,36 @@ export type P2SpreadForecast = {
   geometry: unknown;
   scenario_area_km2?: number;
   status?: string;
+  source?: string;
+  generatedAt?: string;
+  modelStatus?: string;
+  sourceIncidentId?: string;
+  observationCount?: number;
+};
+
+export type UavMissionEvidence = {
+  missionId: string;
+  incidentId: string;
+  status: string;
+  simulationStatus?: string;
+  platform?: string;
+  incident?: IncidentZone | null;
+  satelliteEvidence?: {
+    source?: string;
+    sourceDataset?: string;
+    sourceRowNumber?: string;
+    satellite?: string;
+    detectionId?: string;
+    acquisitionUtc?: string;
+    firstObservationUtc?: string;
+    lastObservationUtc?: string;
+    observationCount?: number;
+    frpMedianMw?: number | null;
+    confidenceClass?: string;
+    sourceFile?: string;
+  } | null;
+  assessment?: any;
+  sensorSwathM?: number | null;
 };
 
 export type MapRoute = {

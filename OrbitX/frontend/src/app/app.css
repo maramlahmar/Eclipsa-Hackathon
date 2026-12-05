@@ -1226,6 +1226,26 @@ html, body { min-height: 100%; background: #07111d url("/assets/orbit-earth-back
 .lf-obs-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
 .lf-obs-more { padding:4px 8px; border:1px solid #2c4159; border-radius:4px; background:#122033; color:#9fd7e2; font:600 11px var(--sans); cursor:pointer; }
 .lf-obs-more:hover { border-color:#4d7f93; color:#d7f4fa; }
+.evidence-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; border: 1px solid; font: 700 10px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+.evidence-satellite { color: #ffd4a8; border-color: rgba(255, 145, 63, 0.55); background: rgba(255, 145, 63, 0.12); }
+.evidence-uav { color: #9fe8f2; border-color: rgba(54, 197, 217, 0.55); background: rgba(54, 197, 217, 0.12); }
+.evidence-prediction { color: #d9c2ff; border-color: rgba(167, 139, 250, 0.6); background: rgba(139, 92, 246, 0.14); }
+.lf-evidence { margin-top: 9px; border-top: 1px solid #26354a; padding-top: 8px; }
+.lf-evidence-head { display: flex; align-items: center; gap: 6px; color: #b8c7d5; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.lf-evidence-icon { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: rgba(54, 197, 217, 0.16); color: #8fe3ee; font: 700 10px var(--mono); }
+.lf-evidence-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin-top: 7px; }
+.lf-evidence-grid span:nth-child(odd) { color: #8998AA; }
+.lf-evidence-value { color: #e8eef5; overflow-wrap: anywhere; }
+.detail-source { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; color: #ffb98a; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.alert-source { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.mission-evidence-panel { margin-bottom: 12px; }
+.mission-evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 14px 14px; }
+.mission-evidence-block { border: 1px solid rgba(132, 158, 181, 0.12); border-radius: 7px; background: rgba(13, 23, 36, 0.55); padding: 10px; min-width: 0; }
+.mission-evidence-title { margin-bottom: 8px; color: #b8c7d5; font: 700 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.mission-evidence-status { display: flex; align-items: center; gap: 8px; }
+.legend-p2 { border: 1px solid #c4b5fd; background: #8b5cf6; box-shadow: 0 0 6px rgba(139, 92, 246, 0.45); }
+.legend-uav { border: 1px dashed #43c5d7; background: rgba(54, 197, 217, .18); }
+.legend-violet { border: 1px solid #c4b5fd; background: #8b5cf6; box-shadow: 0 0 6px rgba(139, 92, 246, 0.45); }
 .lf-popup { min-width:190px; color:#E8EEF5; font-size: 13px; }
 .lf-popup-eyebrow { color:#8998AA; font-size: 12px; letter-spacing:.08em; margin-bottom:4px; }
 .lf-popup b { display:block; margin-bottom:8px; font-size:12px; color:#E8EEF5; }

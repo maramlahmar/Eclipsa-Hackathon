@@ -34,7 +34,7 @@ await page.waitForTimeout(500);
 const obsRowsAll = await page.locator('.lf-zone-popup .lf-obs-list li').count();
 
 // Toggle the individual observations layer on.
-await page.getByRole('button', { name: /Observations thermiques \(FIRMS\)/ }).click();
+await page.getByRole('button', { name: /Satellite · FIRMS/ }).click();
 await page.waitForTimeout(700);
 const detectionAfter = await page.locator('.full-map-card .lf-detection-marker').count();
 

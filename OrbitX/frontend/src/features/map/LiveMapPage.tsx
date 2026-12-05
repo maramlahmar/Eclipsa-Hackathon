@@ -31,6 +31,9 @@ export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSen
         region: d.source || "FIRMS",
         coordinate: [Number(d.latitude), Number(d.longitude)] as [number, number],
         satellite: d.source || "FIRMS",
+        source: d.source || "FIRMS",
+        sourceDataset: d.source_file || d.source || "FIRMS",
+        sourceRowNumber: d.source_row_number,
         frp: Number(d.frp_mw ?? 0),
         confidence: d.confidence_label || "Unknown",
         brightness: Number(d.brightness ?? d.bright_ti4 ?? 0),
@@ -57,7 +60,7 @@ export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSen
         <section className="panel map-panel full-map-card">
           <div className="panel-heading map-heading"><div><div className="panel-title-row"><span className="panel-heading-icon cyan-icon"><Map size={16} /></span><h2>{t("map.nationalView")}</h2><span className="sample-tag">{zones.length} {t("map.zonesP01")}</span></div><p>{t("map.clickInspect")}</p></div></div>
           <MapPanel focus={focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={rows} zones={zones} spreads={spreads} onSendDrone={onSendDrone} depots={depots} geofences={geofences} full />
-          <div className="map-footer"><span><span className="legend-symbol legend-priority" />{t("map.zonesP01")}</span><span><span className="legend-symbol legend-detection" />{t("map.thermal")} (FIRMS)</span><span><span className="legend-symbol legend-p2" />{t("map.predictedSpread")} (P2)</span><span><span className="legend-symbol legend-uav" />{t("map.uavMissions")} ({t("common.simulatedLabel")})</span><span className="map-footer-right"><Navigation size={12} />{t("map.osmProcessed")}</span></div>
+          <div className="map-footer"><span><span className="legend-symbol legend-detection" />{t("evidence.satellite")}</span><span><span className="legend-symbol legend-priority" />{t("map.zonesP01")}</span><span><span className="legend-symbol legend-p2" />{t("evidence.prediction")}</span><span><span className="legend-symbol legend-uav" />{t("evidence.uav")} · {t("evidence.simulated")}</span><span className="map-footer-right"><Navigation size={12} />{t("map.osmProcessed")}</span></div>
         </section>
         <aside className="panel map-details-panel">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Crosshair size={16} /></span><h2>{t("map.selectedObservation")}</h2></div><p>{selectedDetection || t("map.choosePoint")}</p></div></div>
@@ -70,9 +73,9 @@ export function LiveMapPage({ focus, selectedDetection, onDetectionSelect, onSen
           <div className="layer-summary">
             <div className="section-eyebrow">{t("map.visibleLayers")}</div>
             <div><span className="layer-dot layer-gold" />{t("map.zonesP01")} <b>{zones.length}</b></div>
-            <div><span className="layer-dot layer-orange" />{t("map.satObs")} <b>{rows.length}</b></div>
-            <div><span className="layer-dot layer-violet" />{t("map.predictedSpread")} (P2) <b>{spreads.length}</b></div>
-            <div><span className="layer-dot layer-cyan" />{t("map.depotsLabel")} <b>{depots.length}</b></div>
+            <div><span className="layer-dot layer-orange" />{t("evidence.satellite")} <b>{rows.length}</b></div>
+            <div><span className="layer-dot layer-violet" />{t("evidence.prediction")} <b>{spreads.length}</b></div>
+            <div><span className="layer-dot layer-cyan" />{t("map.depots")} <b>{depots.length}</b></div>
           </div>
         </aside>
       </div>

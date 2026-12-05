@@ -65,6 +65,9 @@ export function toIncidentZone(raw: any): IncidentZone | null {
     estimatedAreaKm2: area,
     status: String(raw?.status || "candidate_incident"),
     frpMedianMw: frp,
+    source: String(raw?.source || "FIRMS"),
+    sourceDataset: String(raw?.source_dataset || raw?.source || "FIRMS"),
+    sourceObservationIds: Array.isArray(raw?.source_observation_ids) ? raw.source_observation_ids.map(String) : [],
   };
 }
 
@@ -91,6 +94,11 @@ export function toSpreadForecasts(items: unknown): P2SpreadForecast[] {
         geometry: forecast.geometry,
         scenario_area_km2: finiteNumber(forecast.scenario_area_km2) ?? undefined,
         status: String(forecast.status || ""),
+        source: String((item as any)?.source || (forecast as any)?.source || "P2 FireFuture"),
+        generatedAt: String((item as any)?.generated_at_utc || (forecast as any)?.generated_at_utc || ""),
+        modelStatus: String(forecast.status || (item as any)?.model_status || ""),
+        sourceIncidentId: incidentId,
+        observationCount: finiteNumber((item as any)?.p1_observation_count ?? (forecast as any)?.p1_observation_count) ?? undefined,
       });
     }
   }

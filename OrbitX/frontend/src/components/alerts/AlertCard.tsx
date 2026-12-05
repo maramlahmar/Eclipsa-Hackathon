@@ -1,4 +1,5 @@
 import { CircleDot, Clock3, Layers2, Plane, ShieldCheck } from "lucide-react";
+import { EvidenceBadge } from "../map/evidence";
 import type { AlertItem } from "../../types";
 import { PriorityBadge } from "../incidents/PriorityBadge";
 import { useI18n } from "../../i18n/I18nContext";
@@ -23,6 +24,7 @@ export function AlertCard({ item, active, onSelect, onPlan, onContact }: {
       <button className="alert-main" onClick={onSelect} aria-label={item.region}>
         <div className="alert-priority-row"><PriorityBadge level={item.priority} /><span className="alert-id">{item.id || "-"}</span></div>
         <div className="alert-place">{item.region || t("common.incident")}<span>{item.municipality || "-"}</span></div>
+        <div className="alert-source"><EvidenceBadge kind="satellite" label="FIRMS" /></div>
         <p className="alert-reason">{reason}</p>
         <div className="alert-meta"><span><CircleDot size={12} />{item.count ?? 0}</span><span><Clock3 size={12} />{item.latest || "-"}</span></div>
       </button>

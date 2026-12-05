@@ -3,13 +3,14 @@ import { CircleMarker, GeoJSON, MapContainer, Marker, Polyline, Popup, Rectangle
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Crosshair, Maximize2, Minus, Plane, Plus, X } from 'lucide-react';
-import type { Coordinate, Detection, IncidentZone, MapRoute, P1IncidentObservation, P2SpreadForecast } from '../../types';
+import type { Coordinate, Detection, IncidentZone, MapRoute, P1IncidentObservation, P2SpreadForecast, UavMissionEvidence } from '../../types';
 import { useI18n } from "../../i18n/I18nContext";
 import { priorityColors } from '../../features/incidents/priority';
 import { PriorityBadge } from '../incidents/PriorityBadge';
 import { candidateDepots } from '../../features/uav/missionData';
 import { api } from '../../services/api';
 import { isValidCoordinate } from './incidentZones';
+import { EvidenceBadge, PredictionEvidencePanel, SatelliteEvidencePanel, UavEvidencePanel } from './evidence';
 
 type DepotMarker = { id: string; name: string; coord: Coordinate };
 type RouteLatLng = { coordinates: Coordinate[]; progress: number; feasible: boolean; phase?: MapRoute['phase'] };
@@ -182,11 +183,21 @@ function ZonePopupContent({ zone }: { zone: IncidentZone }) {
       <span>{t("common.source")}</span><span>FIRMS → P01 DBSCAN</span>
     </div>
     <small className="lf-note">{t("map.zoneGeometryNote")}</small>
+    <SatelliteEvidencePanel
+      source={zone.source}
+      sourceDataset={zone.sourceDataset}
+      sourceLabel={zone.source}
+      observationId={zone.id}
+      acquiredAt={zone.firstObservation}
+      latitude={zone.coordinate[0]}
+      longitude={zone.coordinate[1]}
+      frpMw={zone.frpMedianMw}
+    />
     <ZoneObservationList incidentId={zone.id} expectedCount={zone.observationCount} />
   </div>;
 }
 
-export function MapPanel({ focus, selectedDetection, onDetectionSelect, detections, zones = [], onSendDrone, onClearSelection, route, full = false, depots, routePath, spreads = [], geofences }: {
+export function MapPanel({ focus, selectedDetection, onDetectionSelect, detections, zones = [], onSendDrone, onClearSelection, route, full = false, depots, routePath, spreads = [], geofences, uavEvidence }: {
   focus: Coordinate | null;
   selectedDetection: string | null;
   onDetectionSelect: (item: Detection) => void;
@@ -200,6 +211,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
   routePath?: RouteLatLng;
   spreads?: P2SpreadForecast[];
   geofences?: any;
+  uavEvidence?: UavMissionEvidence | null;
 }) {
   const { t, tStatus } = useI18n();
   const [showDetections, setShowDetections] = useState(false);
@@ -278,15 +290,15 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
           {showSpread && spreads.map((spread) => <GeoJSON
             key={`${spread.incident_id}-${spread.horizon_hours}-p2`}
             data={spread.geometry as any}
-            style={{ color: '#ff8a4c', weight: spread.horizon_hours >= 6 ? 2 : 1.2, opacity: 0.8, fillColor: '#ff8a4c', fillOpacity: 0.025 + Math.min(spread.horizon_hours, 6) * 0.006, dashArray: spread.horizon_hours >= 6 ? '10 5' : spread.horizon_hours >= 3 ? '7 5' : '4 5' }}
+            style={{ color: '#a78bfa', weight: spread.horizon_hours >= 6 ? 2 : 1.2, opacity: 0.8, fillColor: '#a78bfa', fillOpacity: 0.025 + Math.min(spread.horizon_hours, 6) * 0.006, dashArray: spread.horizon_hours >= 6 ? '10 5' : spread.horizon_hours >= 3 ? '7 5' : '4 5' }}
             onEachFeature={(_feature: any, layer: any) => {
-              layer.bindPopup(`<div class="lf-popup"><div class="lf-popup-eyebrow">P2 · ${t("map.predictedSpread")}</div><b>${spread.incident_id}</b><div class="lf-popup-grid"><span>T+</span><span>${spread.horizon_hours} h</span><span>${t("map.scenarioArea")}</span><span>${spread.scenario_area_km2 != null ? spread.scenario_area_km2.toFixed(1) + ' km²' : '—'}</span><span>${t("common.source")}</span><span>P2 FireFuture</span></div><small class="lf-note">${t("map.p2NotValidated")}</small></div>`);
+              layer.bindPopup(`<div class="lf-popup"><div class="lf-popup-eyebrow">P2 · ${t("evidence.prediction")}</div><b>${spread.incident_id}</b><div class="lf-popup-grid"><span>${t("evidence.predictionSource")}</span><span>${spread.source || "P2 FireFuture"}</span><span>${t("evidence.forecastHorizon")}</span><span>T+${spread.horizon_hours} h</span><span>${t("evidence.modelStatus")}</span><span>${spread.modelStatus || spread.status || "—"}</span><span>${t("evidence.generatedAt")}</span><span>${spread.generatedAt || "—"}</span><span>${t("map.scenarioArea")}</span><span>${spread.scenario_area_km2 != null ? spread.scenario_area_km2.toFixed(1) + ' km²' : '—'}</span><span>${t("common.source")}</span><span>${t("map.p2Scenario")}</span></div><small class="lf-note">${t("map.p2NotValidated")}</small></div>`);
             }}
           />)}
 
           {showDetections && detections.filter(item => isValidCoordinate(item.coordinate)).map((item, index) => (
-            <CircleMarker key={`${item.id}-${item.coordinate[0]}-${item.coordinate[1]}-${item.acquired}-${index}`} center={[item.coordinate[0], item.coordinate[1]]} radius={zoom >= 10 ? 5 : zoom >= 8 ? 4 : 3} pathOptions={{ className: 'lf-detection-marker', color: '#ffd4a8', weight: 1, fillColor: priorityColors[item.priority], fillOpacity: 0.95 }}>
-              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("map.thermalObs")}</div><b>{item.id}</b><div className="lf-popup-grid"><span>{t("common.source")}</span><span>{item.satellite}</span><span>{t("common.priority")}</span><span>{tStatus(item.priority)}</span><span>{t("map.confidenceValue")}</span><span>{confidenceText(item.confidence, tStatus, t("common.unknown"))}</span><span>{t("map.acquired")}</span><span>{formatUtc(item.acquired)}</span><span>FRP</span><span>{item.frp.toFixed(1)} MW</span><span>Lat/Lng</span><span>{item.coordinate[0].toFixed(3)}, {item.coordinate[1].toFixed(3)}</span></div>{onSendDrone && <button className="lf-popup-action" onClick={() => onSendDrone(item)}>{t("common.openMission")}</button>}</div></Popup>
+            <CircleMarker key={`${item.id}-${item.coordinate[0]}-${item.coordinate[1]}-${item.acquired}-${index}`} center={[item.coordinate[0], item.coordinate[1]]} radius={zoom >= 10 ? 5 : zoom >= 8 ? 4 : 3} pathOptions={{ className: 'lf-detection-marker', color: '#ffd4a8', weight: 1, fillColor: '#ff913f', fillOpacity: 0.95 }}>
+              <Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("map.thermalObs")} · {t("evidence.satellite")}</div><b>{item.id}</b><SatelliteEvidencePanel source={item.source || "FIRMS"} sourceDataset={item.sourceDataset} sourceLabel="FIRMS" observationId={item.id} acquiredAt={item.acquired} latitude={item.coordinate[0]} longitude={item.coordinate[1]} frpMw={item.frp} confidence={item.confidence} /><div className="lf-popup-grid"><span>{t("common.priority")}</span><span>{tStatus(item.priority)}</span><span>{t("map.confidenceValue")}</span><span>{confidenceText(item.confidence, tStatus, t("common.unknown"))}</span><span>{t("evidence.frp")}</span><span>{item.frp.toFixed(1)} MW</span><span>{t("evidence.coordinates")}</span><span>{item.coordinate[0].toFixed(3)}, {item.coordinate[1].toFixed(3)}</span></div>{onSendDrone && <button className="lf-popup-action" onClick={() => onSendDrone(item)}>{t("common.openMission")}</button>}</div></Popup>
               {zoom >= 9 && <Tooltip direction="top" offset={[0,-6]} opacity={0.95}><span className="lf-tooltip">{item.satellite} · {item.id}</span></Tooltip>}
             </CircleMarker>
           ))}
@@ -303,7 +315,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
             <CircleMarker center={[routeLatLngs[0][0], routeLatLngs[0][1]]} radius={5} pathOptions={{color:'#36C5D9',fillColor:'#36C5D9',fillOpacity:1,weight:2}}><Popup><div className="lf-popup"><b>{t("common.depotReturn")}</b></div></Popup></CircleMarker>
             {routeLatLngs.slice(1,-1).map((p,i)=>(<CircleMarker key={i} center={[p[0],p[1]]} radius={5} pathOptions={{color:i===0?'#FF8733':'#E8EEF5',fillColor:i===0?'#FF8733':'#E8EEF5',fillOpacity:0.9,weight:2}}><Popup><div className="lf-popup"><b>{i===0?t('map.incidentTarget'):t('map.inspectionWaypoint')}</b></div></Popup></CircleMarker>))}
           </>}
-          {showUav && drone && routeFeasible && <Marker position={[drone.pos[0], drone.pos[1]]} icon={makeIcon('drone', '#36C5D9', undefined, drone.heading)}><Popup><div className="lf-popup"><div className="lf-popup-eyebrow">{t("map.uavSimulated")}</div><b>Atlas-Recon-X1</b><div className="lf-popup-grid"><span>{t("common.phase")}</span><span>{routePhase || t("map.inFlight")}</span><span>{t("common.progress")}</span><span>{Math.round(routeProgress*100)}%</span></div><small className="lf-note">{t("common.simulatedPosition")}</small></div></Popup></Marker>}
+          {showUav && drone && routeFeasible && <Marker position={[drone.pos[0], drone.pos[1]]} icon={makeIcon('drone', '#36C5D9', undefined, drone.heading)}><Popup><div className="lf-popup"><UavEvidencePanel source={t("evidence.uav")} missionId={uavEvidence?.missionId || "-"} incidentId={uavEvidence?.incidentId || "-"} status={uavEvidence?.status || "SIMULATED"} platform={uavEvidence?.platform || "Atlas-Recon-X1"} latitude={drone.pos[0]} longitude={drone.pos[1]} sensorSwathM={uavEvidence?.sensorSwathM} assessment={uavEvidence?.assessment} /><div className="lf-popup-grid"><span>{t("common.phase")}</span><span>{routePhase || t("map.inFlight")}</span><span>{t("common.progress")}</span><span>{Math.round(routeProgress*100)}%</span></div><small className="lf-note">{t("common.simulatedPosition")}</small></div></Popup></Marker>}
 
           {showGeofences && geofences && <GeoJSON data={geofences} style={(feature: any) => {
             const p = feature?.properties?.priority || '';
@@ -317,13 +329,13 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
       </div>
 
       <div className="map-overlay-grid" />
-      {!full && selectedItem && onSendDrone && <aside className="map-selection-card"><div className="map-selection-top"><div><small>{t("map.selectedIncident")}</small><b>{selectedItem.satellite} · {selectedItem.id}</b></div>{onClearSelection && <button className="map-selection-close" onClick={onClearSelection} aria-label={t("map.closeSelection")}><X size={14} /></button>}</div><div className="map-selection-meta"><PriorityBadge level={selectedItem.priority} /><span>{selectedItem.frp.toFixed(1)} MW · {confidenceText(selectedItem.confidence, tStatus, t("common.unknown"))}</span></div><button className="primary-button" onClick={() => onSendDrone(selectedItem)}><Plane size={15} />{t("common.openMission")}</button><small className="map-selection-note">{t("map.simStartsAfterP4")}</small></aside>}
+      {!full && selectedItem && onSendDrone && <aside className="map-selection-card"><div className="map-selection-top"><div><small>{t("map.selectedIncident")}</small><b>{selectedItem.satellite} · {selectedItem.id}</b><div style={{ marginTop: 6 }}><EvidenceBadge kind="satellite" /></div></div>{onClearSelection && <button className="map-selection-close" onClick={onClearSelection} aria-label={t("map.closeSelection")}><X size={14} /></button>}</div><div className="map-selection-meta"><PriorityBadge level={selectedItem.priority} /><span>{selectedItem.frp.toFixed(1)} MW · {confidenceText(selectedItem.confidence, tStatus, t("common.unknown"))}</span></div><button className="primary-button" onClick={() => onSendDrone(selectedItem)}><Plane size={15} />{t("common.openMission")}</button><small className="map-selection-note">{t("map.simStartsAfterP4")}</small></aside>}
 
       <div className="map-layer-switcher" aria-label={t("map.layers")}>
-        <button className={showDetections ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDetections(!showDetections)} aria-pressed={showDetections}><span className="layer-dot layer-orange" />{t("map.thermal")} (FIRMS)</button>
+        <button className={showDetections ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDetections(!showDetections)} aria-pressed={showDetections}><span className="layer-dot layer-orange" />{t("evidence.satellite")}</button>
         <button className={showZones ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowZones(!showZones)} aria-pressed={showZones}><span className="layer-dot layer-gold" />{t("map.zonesP01")}</button>
-        {spreads.length > 0 && <button className={showSpread ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowSpread(!showSpread)} aria-pressed={showSpread}><span className="layer-dot layer-violet" />{t("map.predictedSpread")} (P2)</button>}
-        {hasUavRoute && <button className={showUav ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowUav(!showUav)} aria-pressed={showUav}><span className="layer-dot layer-cyan" />{t("map.uavMissions")} ({t("common.simulatedLabel")})</button>}
+        {spreads.length > 0 && <button className={showSpread ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowSpread(!showSpread)} aria-pressed={showSpread}><span className="layer-dot layer-violet" />{t("evidence.prediction")}</button>}
+        {hasUavRoute && <button className={showUav ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowUav(!showUav)} aria-pressed={showUav}><span className="layer-dot layer-cyan" />{t("evidence.uav")} · {t("evidence.simulated")}</button>}
         <button className={showDepots ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowDepots(!showDepots)} aria-pressed={showDepots}><span className="layer-dot layer-cyan" />{t("map.depots")}</button>
         {geofences && <button className={showGeofences ? 'layer-chip selected' : 'layer-chip'} onClick={() => setShowGeofences(!showGeofences)} aria-pressed={showGeofences}><span className="layer-dot layer-red" />{t("map.geofences")}</button>}
       </div>
