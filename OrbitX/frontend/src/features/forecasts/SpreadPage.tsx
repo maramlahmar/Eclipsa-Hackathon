@@ -16,7 +16,7 @@ function finiteNumber(value: unknown): number | null {
 }
 
 function formatAreaKm2(value: number | null): string {
-  if (value === null) return "â€”";
+  if (value === null) return "—";
   if (value >= 100) return value.toFixed(0);
   if (value >= 10) return value.toFixed(1);
   return value.toFixed(2);
@@ -75,7 +75,7 @@ function formatWind(forecast: any): string | null {
   const bearing = finiteNumber(weather.wind_bearing_deg);
   const speedText = Number.isInteger(speed) ? speed.toFixed(0) : speed.toFixed(1);
   const bearingText = bearing === null ? null : (Number.isInteger(bearing) ? bearing.toFixed(0) : bearing.toFixed(1));
-  return bearingText === null ? speedText + " km/h" : speedText + " km/h @ " + bearingText + "Â°";
+  return bearingText === null ? speedText + " km/h" : speedText + " km/h @ " + bearingText + "°";
 }
 
 export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void }) {
@@ -147,7 +147,7 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
       <div className="spread-map-wrap"><MapPanel focus={activeCoord || focus} selectedDetection={selectedDetection} onDetectionSelect={onDetectionSelect} detections={detections} zones={zones} spreads={real ? [{ incident_id: String(activeForecast?.incident_id || selectedP1 || 'P2'), horizon_hours: Number(real.horizon_hours), geometry: real.geometry, scenario_area_km2: areaKm2 ?? undefined, status: String(real.status || '') }] : []} /></div>
       <div className="map-footer"><span><span className="legend-symbol legend-detection" />{t("evidence.satellite")}</span><span><span className="legend-symbol legend-priority" />{t("map.zonesP01")}</span><span><span className="legend-symbol legend-p2" />{t("evidence.prediction")}</span></div>
     </section>
-    <aside className="forecast-side"><section className="panel forecast-result"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={16} /></span><h2>{t("spread.output")}</h2></div></div></div><div className="forecast-area"><strong>{area}</strong><span>kmÂ²</span></div><div className="forecast-stat"><span>{t("spread.intersection")}</span><b>{exposed}</b></div><div className="forecast-stat"><span>{t("spread.eti")}</span><b className={etiAvailable ? undefined : "unknown-state"}>{eti}</b></div><div className="forecast-stat"><span>{t("spread.modelStatus")}</span><b>{activeForecast?.status ? tStatus(String(activeForecast.status)) : (loading ? t("common.loading") : "-")}</b></div><div className="forecast-stat"><span>{t("evidence.source")}</span><b>{activeForecast?.module || t("evidence.predictionSource")}</b></div><div className="forecast-stat"><span>{t("evidence.forecastHorizon")}</span><b>{real ? `T+${Number(real.horizon_hours)} h` : "-"}</b></div><div className="forecast-stat"><span>{t("evidence.generatedAt")}</span><b>{activeForecast?.generated_at_utc || "-"}</b></div></section>
+    <aside className="forecast-side"><section className="panel forecast-result"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={16} /></span><h2>{t("spread.output")}</h2></div></div></div><div className="forecast-area"><strong>{area}</strong><span>km²</span></div><div className="forecast-stat"><span>{t("spread.intersection")}</span><b>{exposed}</b></div><div className="forecast-stat"><span>{t("spread.eti")}</span><b className={etiAvailable ? undefined : "unknown-state"}>{eti}</b></div><div className="forecast-stat"><span>{t("spread.modelStatus")}</span><b>{activeForecast?.status ? tStatus(String(activeForecast.status)) : (loading ? t("common.loading") : "-")}</b></div><div className="forecast-stat"><span>{t("evidence.source")}</span><b>{activeForecast?.module || t("evidence.predictionSource")}</b></div><div className="forecast-stat"><span>{t("evidence.forecastHorizon")}</span><b>{real ? `T+${Number(real.horizon_hours)} h` : "-"}</b></div><div className="forecast-stat"><span>{t("evidence.generatedAt")}</span><b>{activeForecast?.generated_at_utc || "-"}</b></div></section>
       <section className="panel forecast-inputs"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Database size={16} /></span><h2>{t("spread.inputs")}</h2></div></div></div>
         <div className="input-status-row"><span>{t("common.wind")}</span><b>{wind ?? (activeForecast ? t("spread.modelInput") : "-")}</b></div>
         <div className="input-status-row"><span>Grid (lat,lon)</span><b>{activeForecast?.weather_used?.grid_latitude != null ? `${Number(activeForecast.weather_used.grid_latitude).toFixed(3)}, ${Number(activeForecast.weather_used.grid_longitude).toFixed(3)}` : "-"}</b></div>
@@ -172,12 +172,12 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
           return (
           <div key={g.zone_id} style={{padding:"8px 0", borderTop:"1px solid rgba(255,255,255,0.06)"}}>
             <div style={{display:"flex", justifyContent:"space-between", gap:8, alignItems:"center"}}><b>{g.name}</b><span className="sample-tag">{clsLabel}</span></div>
-            <div style={{fontSize:12, opacity:.85}}>{g.zone_id} Â· {g.category} Â· {g.distance_km} km</div>
+            <div style={{fontSize:12, opacity:.85}}>{g.zone_id} · {g.category} · {g.distance_km} km</div>
             <div style={{fontSize:12, opacity:.75}}>{g.why}</div>
           </div>);
         })}
         {!association?.items?.length && <div className="muted-empty">{t("common.unavailable")}</div>}
-        {association?.observation_count != null && <div style={{fontSize:11, opacity:.7, marginTop:8}}>Incident {association.incident_id} Â· {association.observation_count} obs Â· forecast: {String(association.forecast_used)}</div>}
+        {association?.observation_count != null && <div style={{fontSize:11, opacity:.7, marginTop:8}}>Incident {association.incident_id} · {association.observation_count} obs · forecast: {String(association.forecast_used)}</div>}
       </section>
     </aside></div>
   </div>;

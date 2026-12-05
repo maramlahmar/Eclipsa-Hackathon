@@ -130,7 +130,7 @@ export function AuthorityPage({ onOpenAlerts, initialIncidentId }: { onOpenAlert
     if (!selectedIncident) return "";
     const lat = Number(selectedIncident.latitude ?? 0).toFixed(5);
     const lon = Number(selectedIncident.longitude ?? 0).toFixed(5);
-    return `VIGIFEU DZ - Alerte institutionnelle (brouillon)\nIncident: ${selectedIncident.id}\nAlerte: ${relatedAlert?.alert_id || "N/A"}\nLocalisation: ${lat}, ${lon}\nStatut: ${selectedIncident.status}\nPrioritÃ©: ${selectedIncident.priority}\nMessage: vÃ©rification humaine requise avant toute diffusion.`;
+    return `VIGIFEU DZ - Alerte institutionnelle (brouillon)\nIncident: ${selectedIncident.id}\nAlerte: ${relatedAlert?.alert_id || "N/A"}\nLocalisation: ${lat}, ${lon}\nStatut: ${selectedIncident.status}\nPriorité: ${selectedIncident.priority}\nMessage: vérification humaine requise avant toute diffusion.`;
   };
 
   const doCreate = async () => {
@@ -142,7 +142,7 @@ export function AuthorityPage({ onOpenAlerts, initialIncidentId }: { onOpenAlert
       if (res?.status !== "ok") throw new Error(res?.message || "Create failed");
       setMessage("");
       await loadWarnings(selectedIncident.id);
-      setFeedback("Brouillon enregistrÃ© (backend).");
+      setFeedback("Brouillon enregistré (backend).");
     } catch (e: any) { setFeedback(`Erreur: ${e?.message || e}`); }
     finally { setBusy(null); }
   };
@@ -152,7 +152,7 @@ export function AuthorityPage({ onOpenAlerts, initialIncidentId }: { onOpenAlert
       const res = await api.p3ApprovePublicWarning(id, { actor: "EOC_SUPERVISOR", note: "Approbation humaine EOC" });
       if (res?.status !== "ok") throw new Error(res?.message || "Approve failed");
       await loadWarnings(selectedId);
-      setFeedback("Avertissement approuvÃ© (backend).");
+      setFeedback("Avertissement approuvé (backend).");
     } catch (e: any) { setFeedback(`Erreur: ${e?.message || e}`); }
     finally { setBusy(null); }
   };
@@ -161,7 +161,7 @@ export function AuthorityPage({ onOpenAlerts, initialIncidentId }: { onOpenAlert
     try {
       const res = await api.p3BroadcastPublicWarning(id, { actor: "EOC_SUPERVISOR", channel: "SMS" });
       // backend blocks when not configured
-      setFeedback(res?.message || (res?.status === 'ok' ? 'Diffusion enregistrÃ©e.' : String(res?.status)));
+      setFeedback(res?.message || (res?.status === 'ok' ? 'Diffusion enregistrée.' : String(res?.status)));
       await loadWarnings(selectedId);
     } catch (e: any) { setFeedback(`Erreur: ${e?.message || e}`); }
     finally { setBusy(null); }
@@ -205,35 +205,35 @@ export function AuthorityPage({ onOpenAlerts, initialIncidentId }: { onOpenAlert
           <div>
             <span className="authority-v2-eyebrow">Alerte publique (backend)</span>
             <h2>Brouillon / Approbation / Diffusion</h2>
-            <p>Incident rÃ©el + alerte rÃ©elle. Approbation humaine requise. Diffusion bloquÃ©e si fournisseur non configurÃ©.</p>
+            <p>Incident réel + alerte réelle. Approbation humaine requise. Diffusion bloquée si fournisseur non configuré.</p>
           </div>
           <div className="authority-v2-coordination-status"><BellRing size={15} /><span>{selectedIncident ? selectedIncident.id : t("authorityV2.noIncidentSelected")}</span></div>
         </div>
 
         {selectedIncident ? (
           <div style={{display:'grid', gap:12}}>
-            <div className="audit-item"><b>Incident:</b> {selectedIncident.id} {relatedAlert?.alert_id ? ` | Alerte: ${relatedAlert.alert_id}` : ' | Alerte: non associÃ©e'}</div>
+            <div className="audit-item"><b>Incident:</b> {selectedIncident.id} {relatedAlert?.alert_id ? ` | Alerte: ${relatedAlert.alert_id}` : ' | Alerte: non associée'}</div>
             <label style={{display:'grid', gap:6}}>
               <span>Message (brouillon)</span>
               <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder={draftMessage()} rows={5} style={{width:'100%'}} />
             </label>
             <div style={{display:'flex', gap:8, flexWrap:'wrap'}}>
-              <button type="button" className="primary-button" onClick={doCreate} disabled={busy==='create' || !selectedIncident}><Send size={14} /> CrÃ©er brouillon</button>
+              <button type="button" className="primary-button" onClick={doCreate} disabled={busy==='create' || !selectedIncident}><Send size={14} /> Créer brouillon</button>
               <span className="sample-tag">Fournisseur: {provider?.status || 'NOT_CONFIGURED'}</span>
-              <span className="sample-tag">Aucun SMS rÃ©el envoyÃ©</span>
+              <span className="sample-tag">Aucun SMS réel envoyé</span>
             </div>
             {feedback && <div className="audit-item"><b>{feedback}</b></div>}
 
             <div className="audit-list">
-              <div className="audit-item"><b>Enregistrements (persistÃ©s backend)</b></div>
+              <div className="audit-item"><b>Enregistrements (persistés backend)</b></div>
               {warnings.length === 0 ? <div className="audit-item"><span>Aucun brouillon.</span></div> : warnings.map((w) => (
                 <div className="audit-item" key={w.warning_id} style={{display:'grid', gap:6}}>
-                  <div><b>{w.warning_id}</b> â€” {w.status} â€” livraison: {w.delivery_status || 'N/A'} â€” provider: {w.provider_status || 'N/A'}</div>
+                  <div><b>{w.warning_id}</b> — {w.status} — livraison: {w.delivery_status || 'N/A'} — provider: {w.provider_status || 'N/A'}</div>
                   <div style={{opacity:.85}}>{String(w.message || '').slice(0,160)}</div>
                   <div style={{display:'flex', gap:8, flexWrap:'wrap'}}>
                     <button type="button" className="secondary-button" disabled={busy===`approve:${w.warning_id}` || w.status === 'APPROVED'} onClick={() => doApprove(w.warning_id)}>Approuver (humain)</button>
                     <button type="button" className="secondary-button" disabled={busy===`broadcast:${w.warning_id}` || w.status !== 'APPROVED' || !provider?.configured} onClick={() => doBroadcast(w.warning_id)}>Diffuser</button>
-                    {!provider?.configured && <span className="sample-tag">Broadcast dÃ©sactivÃ© (provider NOT_CONFIGURED)</span>}
+                    {!provider?.configured && <span className="sample-tag">Broadcast désactivé (provider NOT_CONFIGURED)</span>}
                   </div>
                 </div>
               ))}
