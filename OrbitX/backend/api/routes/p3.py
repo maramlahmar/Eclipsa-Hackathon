@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Body, Query
 
 # P3 modules use bare `adaptive_response.*` imports; ensure backend/ is on sys.path.
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -76,9 +76,12 @@ def _evaluate_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "severity": _severity_from_detection(row),
             "is_simulated": True,
             "source": row.get("satellite") or row.get("source_file"),
+            "source_file": row.get("source_file"),
             "acq_datetime_utc": row.get("acq_datetime_utc"),
+            "observation_count": row.get("observation_count"),
+            "start_time_utc": row.get("acq_datetime_utc"),
         }
-        weather = {"status": "matched", "wind_speed_kmh": 24.0, "wind_bearing_deg": 315.0, "terrain_slope_deg": 10.0, "fuel_dryness_index": 0.5}
+        weather = {"status": "demo_assumption", "source": "no_real_per_incident_weather_wired", "wind_speed_kmh": 24.0, "wind_bearing_deg": 315.0, "terrain_slope_deg": 10.0, "fuel_dryness_index": 0.5, "note": "Default assumptions (not measured). Real per-incident weather integration required for weather-driven urgency."}
         try:
             forecast = generate_spread_forecasts(incident=incident, weather=weather)
         except Exception as e:
@@ -121,6 +124,8 @@ def _evaluate_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "status": "ok",
         "module": "P3 AlertBrain",
+        "canonical": False,
+        "warning": "Legacy FIRMS-row evaluation (non-canonical incident IDs). Prefer /api/p3/evaluate-from-p1 or /api/p3/evaluate-incident for canonical P1 incident linkage.",
         "processed_incidents": processed,
         "alerts_created": created,
         "duplicates_suppressed": suppressed,
@@ -135,34 +140,60 @@ def _evaluate_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _shape_alert(a: dict[str, Any], previous: dict[str, Any] | None = None) -> dict[str, Any]:
+    incident = a.get("incident") or {}
+    lat = a.get("latitude") if a.get("latitude") is not None else incident.get("latitude")
+    lon = a.get("longitude") if a.get("longitude") is not None else incident.get("longitude")
+    prev_state = "NO_PRIOR_ALERT" if a.get("trigger") == "NEW" else (previous.get("trigger") if previous else "PREVIOUS_STATE_RECORDED")
+    return {
+        "alert_id": a.get("alert_id"),
+        "incident_id": a.get("incident_id"),
+        "alert_type": a.get("trigger"),
+        "priority": a.get("severity"),
+        "trigger_reason": a.get("explanation"),
+        "evidence": a.get("evidence"),
+        "affected_zone_ids": a.get("affected_zone_ids", []),
+        "created_at_utc": a.get("created_at_utc"),
+        "timestamp_utc": a.get("created_at_utc"),
+        "status": a.get("status"),
+        "acknowledged": a.get("acknowledged", False),
+        "acknowledged_at_utc": a.get("acknowledged_at_utc"),
+        "acknowledged_by": a.get("acknowledged_by"),
+        "latitude": lat,
+        "longitude": lon,
+        "observation_count": a.get("observation_count") or incident.get("observation_count"),
+        "source": a.get("source") or incident.get("source"),
+        "previous_state": prev_state,
+        "new_state": a.get("trigger"),
+        "raw": a,
+    }
+
+
 @router.get("/history")
 def history(incident_id: str | None = Query(None), limit: int = Query(200)):
-    return alerts(incident_id=incident_id, limit=limit)
+    sm = _state_manager()
+    return {
+        "status": "ok",
+        "module": "P3 AlertBrain",
+        "incident_id": incident_id,
+        "items": sm.list_events(incident_id=incident_id, limit=max(0, min(limit, 2000))),
+        "storage": str(DB_PATH),
+    }
 
 
 @router.get("/alerts")
 def alerts(incident_id: str | None = Query(None), limit: int = Query(200)):
     sm = _state_manager()
     items = sm.list_alerts(incident_id=incident_id)
-    # normalize to frontend-friendly shape while preserving real fields
+    sliced = items[-max(0, min(limit, 1000)):]
+    # build previous-state lookup per incident
+    by_incident: dict[str, dict[str, Any] | None] = {}
     out = []
-    for a in items[-max(0, min(limit, 1000)):]:
-        out.append({
-            "alert_id": a.get("alert_id"),
-            "incident_id": a.get("incident_id"),
-            "alert_type": a.get("trigger"),
-            "priority": a.get("severity"),
-            "trigger_reason": a.get("explanation"),
-            "evidence": a.get("evidence"),
-            "affected_zone_ids": a.get("affected_zone_ids", []),
-            "created_at_utc": a.get("created_at_utc"),
-            "timestamp_utc": a.get("created_at_utc"),
-            "status": a.get("status"),
-            "acknowledged": a.get("acknowledged", False),
-            "previous_state": "No prior alert/state" if a.get("trigger") == "NEW" else "Previous state",
-            "new_state": a.get("trigger"),
-            "raw": a,
-        })
+    for a in sliced:
+        iid = str(a.get("incident_id") or "")
+        prev = by_incident.get(iid)
+        out.append(_shape_alert(a, previous=prev))
+        by_incident[iid] = a
     return {
         "status": "real_engine" if out else "empty",
         "module": "P3 AlertBrain",
@@ -171,9 +202,74 @@ def alerts(incident_id: str | None = Query(None), limit: int = Query(200)):
         "storage": str(DB_PATH),
         "notes": [
             "Alerts come from real P3 state machine (evaluate_alerts + dedup + SQLite state).",
-            "Use POST /api/p3/evaluate to generate alerts from processed FIRMS + geofences.",
+            "Use POST /api/p3/evaluate-from-p1 or /api/p3/evaluate-incident for canonical P1 incident linkage.",
         ],
     }
+
+
+@router.post("/alerts/{alert_id}/acknowledge")
+def acknowledge_alert(alert_id: str, actor: str = Query("EOC_OPERATOR")):
+    sm = _state_manager()
+    item = sm.acknowledge_alert(alert_id, actor=actor)
+    if not item:
+        return {"status": "not_found", "alert_id": alert_id}
+    return {"status": "ok", "item": _shape_alert(item)}
+
+
+# --- Public warning workflow (human approval required; no auto-send) ---
+
+def _provider_status():
+    # No SMS/push provider configured in this repo. Do not fake delivery.
+    return {
+        "configured": False,
+        "provider": None,
+        "status": "NOT_CONFIGURED",
+        "message": "No SMS/public-warning provider configured. External integration required before any real citizen messaging.",
+        "delivery_tracking": "UNAVAILABLE",
+    }
+
+
+@router.get("/public-warnings")
+def list_public_warnings(incident_id: str | None = Query(None), alert_id: str | None = Query(None), limit: int = Query(200)):
+    sm = _state_manager()
+    return {"status": "ok", "items": sm.list_public_warnings(incident_id=incident_id, alert_id=alert_id, limit=limit), "provider": _provider_status()}
+
+
+@router.post("/public-warnings")
+def create_public_warning(payload: dict[str, Any] = Body(default={})): 
+    sm = _state_manager()
+    msg = str((payload or {}).get("message") or "").strip()
+    if not msg:
+        return {"status": "error", "message": "message is required"}
+    item = sm.create_public_warning(payload or {})
+    return {"status": "ok", "item": item, "provider": _provider_status()}
+
+
+@router.post("/public-warnings/{warning_id}/approve")
+def approve_public_warning(warning_id: str, payload: dict[str, Any] = Body(default={})): 
+    p = payload or {}
+    actor = str(p.get("actor") or "EOC_SUPERVISOR").strip() or "EOC_SUPERVISOR"
+    note = p.get("note")
+    sm = _state_manager()
+    item = sm.approve_public_warning(warning_id, actor=actor, note=note)
+    if not item:
+        return {"status": "not_found", "warning_id": warning_id}
+    return {"status": "ok", "item": item, "provider": _provider_status()}
+
+
+@router.post("/public-warnings/{warning_id}/broadcast")
+def broadcast_public_warning(warning_id: str, payload: dict[str, Any] = Body(default={})): 
+    p = payload or {}
+    actor = str(p.get("actor") or "EOC_SUPERVISOR").strip() or "EOC_SUPERVISOR"
+    channel = p.get("channel")
+    sm = _state_manager()
+    res = sm.mark_warning_broadcast(warning_id, actor=actor, channel=channel)
+    if res.get("error") == "not_found":
+        return {"status": "not_found", "warning_id": warning_id}
+    if res.get("error") == "approval_required":
+        return {"status": "approval_required", "item": res.get("item"), "provider": _provider_status(), "message": "Human approval is required before any public warning broadcast."}
+    # provider_not_configured - never fake send
+    return {"status": "provider_not_configured", "item": res.get("item"), "provider": _provider_status(), "message": "Broadcast blocked: no SMS/public-warning provider configured. No message was sent."}
 
 
 @router.post("/evaluate")
@@ -193,6 +289,41 @@ def _p1_incidents(limit: int = 20) -> tuple[list[dict[str, Any]], dict[str, Any]
     except Exception:
         return [], None
     return (last.get("incidents") or [])[:limit], last
+
+
+@router.post("/evaluate-incident")
+def evaluate_incident(incident_id: str = Query(...), limit: int = Query(20, ge=1, le=200)):
+    """Evaluate P3 alerts for a specific canonical P1 incident (P1->P2->P3)."""
+    incidents, last = _p1_incidents(limit=max(limit, 50))
+    match = next((inc for inc in incidents if str(inc.get("incident_id")) == str(incident_id)), None)
+    if match is None:
+        # try direct run if not in cached list
+        try:
+            from backend.api.routes import p1 as p1_route
+            last = p1_route.run_pipeline(limit=1500, eps_km=5.0, min_samples=3, window_hours=24)
+            incidents = (last.get("incidents") or [])
+            match = next((inc for inc in incidents if str(inc.get("incident_id")) == str(incident_id)), None)
+        except Exception:
+            match = None
+    if match is None:
+        return {"status": "not_found", "module": "P3 AlertBrain", "message": f"P1 incident {incident_id} not found.", "incident_id": incident_id}
+    lat = match.get("centroid_latitude") or match.get("latitude")
+    lon = match.get("centroid_longitude") or match.get("longitude")
+    if lat is None or lon is None:
+        return {"status": "missing_coordinates", "module": "P3 AlertBrain", "incident_id": incident_id}
+    row = {
+        "detection_id": match.get("incident_id"),
+        "_lat": float(lat), "_lon": float(lon),
+        "_frp": float(match.get("mean_frp_mw") or match.get("positive_frp_median_mw") or 0),
+        "confidence_class": match.get("confidence_summary") or "nominal",
+        "satellite": "P1_CLUSTER", "source_file": "P1_on_demand_run",
+        "acq_datetime_utc": match.get("start_time_utc") or match.get("end_time_utc"),
+        "observation_count": match.get("observation_count") or match.get("cluster_node_count"),
+    }
+    result = _evaluate_rows([row])
+    result["source"] = "P1_canonical_incident"
+    result["incident_id"] = incident_id
+    return result
 
 
 @router.post("/evaluate-from-p1")
@@ -237,7 +368,7 @@ def simulate_progression(limit: int = Query(3, ge=1, le=10)):
     suppressed = 0
     processed = 0
     details = []
-    weather = {"status": "matched", "wind_speed_kmh": 24.0, "wind_bearing_deg": 315.0, "terrain_slope_deg": 10.0, "fuel_dryness_index": 0.5}
+    weather = {"status": "demo_assumption", "source": "no_real_per_incident_weather_wired", "wind_speed_kmh": 24.0, "wind_bearing_deg": 315.0, "terrain_slope_deg": 10.0, "fuel_dryness_index": 0.5, "note": "Default assumptions (not measured). Real per-incident weather integration required for weather-driven urgency."}
     for inc in incidents:
         lat = inc.get("centroid_latitude") or inc.get("latitude")
         lon = inc.get("centroid_longitude") or inc.get("longitude")

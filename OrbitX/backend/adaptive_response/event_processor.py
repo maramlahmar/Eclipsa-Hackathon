@@ -28,6 +28,19 @@ def process_incident_update(
     duplicates_suppressed = 0
 
     for alert in candidate_alerts:
+        # attach real incident evidence for traceability (no fabricated values)
+        alert.setdefault("incident", {
+            "incident_id": incident_id,
+            "latitude": current_state.get("latitude"),
+            "longitude": current_state.get("longitude"),
+            "acq_datetime_utc": current_state.get("acq_datetime_utc") or current_state.get("start_time_utc"),
+            "source": current_state.get("source"),
+            "observation_count": current_state.get("observation_count"),
+            "frp_mean_mw": current_state.get("frp_mean_mw"),
+        })
+        for k in ("latitude", "longitude", "acq_datetime_utc", "source", "observation_count", "frp_mean_mw", "source_file"):
+            if alert.get(k) is None and current_state.get(k) is not None:
+                alert[k] = current_state.get(k)
         fingerprint = alert_fingerprint(alert)
         if state_manager.save_alert(alert, fingerprint):
             saved_alerts.append(alert)

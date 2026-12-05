@@ -217,7 +217,7 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
   const { t, tStatus } = useI18n();
   const [showDetections, setShowDetections] = useState(false);
   const [showZones, setShowZones] = useState(true);
-  const [showSpread, setShowSpread] = useState(false);
+  const [showSpread, setShowSpread] = useState(true);
   const [showUav, setShowUav] = useState(true);
   const [showMissionRoute, setShowMissionRoute] = useState(true);
   const [showDepots, setShowDepots] = useState(false);
@@ -293,14 +293,14 @@ export function MapPanel({ focus, selectedDetection, onDetectionSelect, detectio
             </Fragment>;
           })}
 
-          {showSpread && spreads.map((spread) => <GeoJSON
+          {showSpread && spreads.map((spread) => (spread?.geometry ? <GeoJSON
             key={`${spread.incident_id}-${spread.horizon_hours}-p2`}
             data={spread.geometry as any}
-            style={{ color: '#a78bfa', weight: spread.horizon_hours >= 6 ? 2 : 1.2, opacity: 0.8, fillColor: '#a78bfa', fillOpacity: 0.025 + Math.min(spread.horizon_hours, 6) * 0.006, dashArray: spread.horizon_hours >= 6 ? '10 5' : spread.horizon_hours >= 3 ? '7 5' : '4 5' }}
+            style={{ color: '#6d28d9', weight: 2, opacity: 0.95, fillColor: '#a855f7', fillOpacity: 0.25 }}
             onEachFeature={(_feature: any, layer: any) => {
               layer.bindPopup(`<div class="lf-popup"><div class="lf-popup-eyebrow">P2 · ${t("evidence.prediction")}</div><b>${spread.incident_id}</b><div class="lf-popup-grid"><span>${t("evidence.predictionSource")}</span><span>${spread.source || "P2 FireFuture"}</span><span>${t("evidence.forecastHorizon")}</span><span>T+${spread.horizon_hours} h</span><span>${t("evidence.modelStatus")}</span><span>${spread.modelStatus || spread.status || "—"}</span><span>${t("evidence.generatedAt")}</span><span>${spread.generatedAt || "—"}</span><span>${t("map.scenarioArea")}</span><span>${spread.scenario_area_km2 != null ? spread.scenario_area_km2.toFixed(1) + ' km²' : '—'}</span><span>${t("common.source")}</span><span>${t("map.p2Scenario")}</span></div><small class="lf-note">${t("map.p2NotValidated")}</small></div>`);
             }}
-          />)}
+          /> : null))}
 
           {showDetections && detections.filter(item => isValidCoordinate(item.coordinate)).map((item, index) => (
             <CircleMarker key={`${item.id}-${item.coordinate[0]}-${item.coordinate[1]}-${item.acquired}-${index}`} center={[item.coordinate[0], item.coordinate[1]]} radius={zoom >= 10 ? 5 : zoom >= 8 ? 4 : 3} pathOptions={{ className: 'lf-detection-marker', color: '#ffd4a8', weight: 1, fillColor: '#ff913f', fillOpacity: 0.95 }}>

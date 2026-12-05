@@ -36,11 +36,26 @@ export const api = {
   p1Incidents: (limit=200) => get<any>(`/api/p1/incidents?limit=${limit}`),
   p1IncidentObservations: (incidentId: string) => get<any>(`/api/p1/incidents/${encodeURIComponent(incidentId)}/observations`),
   p2Forecast: (id: string) => get<any>(`/api/p2/forecast/${encodeURIComponent(id)}`),
+  p2GeofenceAssociation: (incidentId: string) => get<any>(`/api/p2/geofence-association?incident_id=${encodeURIComponent(incidentId)}`),
   p2ForecastFromP1: (limit = 10) => post<any>(`/api/p2/forecast-from-p1?limit=${limit}`, {}),
   p2LatestForecasts: () => get<any>('/api/p2/forecasts/latest'),
   p3Alerts: () => get<any>('/api/p3/alerts'),
+  p3History: (incidentId?: string, limit = 200) => get<any>(`/api/p3/history?limit=${limit}${incidentId ? `&incident_id=${encodeURIComponent(incidentId)}` : ''}`),
   p3Evaluate: (limit = 20) => post<any>(`/api/p3/evaluate?limit=${limit}`, {}),
   p3EvaluateFromP1: (limit = 20) => post<any>(`/api/p3/evaluate-from-p1?limit=${limit}`, {}),
+  p3EvaluateIncident: (incidentId: string) => post<any>(`/api/p3/evaluate-incident?incident_id=${encodeURIComponent(incidentId)}`, {}),
+  p3AcknowledgeAlert: (alertId: string, actor = 'EOC_OPERATOR') => post<any>(`/api/p3/alerts/${encodeURIComponent(alertId)}/acknowledge?actor=${encodeURIComponent(actor)}`, {}),
+  p3PublicWarnings: (params?: { incidentId?: string; alertId?: string; limit?: number }) => {
+    const q = new URLSearchParams();
+    if (params?.incidentId) q.set('incident_id', params.incidentId);
+    if (params?.alertId) q.set('alert_id', params.alertId);
+    if (params?.limit) q.set('limit', String(params.limit));
+    const s = q.toString();
+    return get<any>(`/api/p3/public-warnings${s ? `?${s}` : ''}`);
+  },
+  p3CreatePublicWarning: (body: any) => post<any>('/api/p3/public-warnings', body),
+  p3ApprovePublicWarning: (warningId: string, body: any) => post<any>(`/api/p3/public-warnings/${encodeURIComponent(warningId)}/approve`, body),
+  p3BroadcastPublicWarning: (warningId: string, body: any) => post<any>(`/api/p3/public-warnings/${encodeURIComponent(warningId)}/broadcast`, body),
   p4Evaluate: (body: any) => post<any>('/api/p4/evaluate', body),
   p5Plan: (body: any) => post<any>('/api/p5/plan', body),
   p5Simulate: (body: any) => post<any>('/api/p5/simulate', body),

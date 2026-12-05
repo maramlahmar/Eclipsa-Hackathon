@@ -73,9 +73,9 @@ function formatWind(forecast: any): string | null {
   const speed = finiteNumber(weather.wind_speed_kmh) ?? finiteNumber(forecast?.wind?.speed_kmh);
   if (speed === null) return null;
   const bearing = finiteNumber(weather.wind_bearing_deg);
-  return bearing === null
-    ? `${speed.toFixed(0)} km/h`
-    : `${speed.toFixed(0)} km/h · ${bearing.toFixed(0)}°`;
+  const speedText = Number.isInteger(speed) ? speed.toFixed(0) : speed.toFixed(1);
+  const bearingText = bearing === null ? null : (Number.isInteger(bearing) ? bearing.toFixed(0) : bearing.toFixed(1));
+  return bearingText === null ? speedText + " km/h" : speedText + " km/h @ " + bearingText + "°";
 }
 
 export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { focus: Coordinate | null; selectedDetection: string | null; onDetectionSelect: (item: Detection) => void }) {
@@ -89,6 +89,7 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
   const [selectedP1, setSelectedP1] = useState<string>("");
   const [zones, setZones] = useState<IncidentZone[]>([]);
   const [batchLimitations, setBatchLimitations] = useState<string[]>([]);
+  const [association, setAssociation] = useState<any | null>(null);
 
   useEffect(() => { loadDetections(200).then(setDetections).catch(()=>{}); }, []);
   useEffect(() => { api.p1Incidents?.(50).then((r:any)=>{ if(r?.items) setZones(toIncidentZones(r.items)); }).catch(()=>{}); }, []);
@@ -108,6 +109,12 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
 
   const activeForecast = p1Forecasts.find((f:any) => f.incident_id === selectedP1) || forecast;
   const real = (activeForecast?.forecasts || []).find((f: any) => Number(f.horizon_hours) === horizon);
+
+  useEffect(() => {
+    const id = String(activeForecast?.incident_id || selectedP1 || "");
+    if (!id) { setAssociation(null); return; }
+    api.p2GeofenceAssociation(id).then(setAssociation).catch(() => setAssociation(null));
+  }, [activeForecast?.incident_id, selectedP1]);
   const areaKm2 = real
     ? finiteNumber(real.scenario_area_km2) ??
       finiteNumber(real.area_km2) ??
@@ -141,6 +148,37 @@ export function SpreadPage({ focus, selectedDetection, onDetectionSelect }: { fo
       <div className="map-footer"><span><span className="legend-symbol legend-detection" />{t("evidence.satellite")}</span><span><span className="legend-symbol legend-priority" />{t("map.zonesP01")}</span><span><span className="legend-symbol legend-p2" />{t("evidence.prediction")}</span></div>
     </section>
     <aside className="forecast-side"><section className="panel forecast-result"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Activity size={16} /></span><h2>{t("spread.output")}</h2></div></div></div><div className="forecast-area"><strong>{area}</strong><span>km²</span></div><div className="forecast-stat"><span>{t("spread.intersection")}</span><b>{exposed}</b></div><div className="forecast-stat"><span>{t("spread.eti")}</span><b className={etiAvailable ? undefined : "unknown-state"}>{eti}</b></div><div className="forecast-stat"><span>{t("spread.modelStatus")}</span><b>{activeForecast?.status ? tStatus(String(activeForecast.status)) : (loading ? t("common.loading") : "-")}</b></div><div className="forecast-stat"><span>{t("evidence.source")}</span><b>{activeForecast?.module || t("evidence.predictionSource")}</b></div><div className="forecast-stat"><span>{t("evidence.forecastHorizon")}</span><b>{real ? `T+${Number(real.horizon_hours)} h` : "-"}</b></div><div className="forecast-stat"><span>{t("evidence.generatedAt")}</span><b>{activeForecast?.generated_at_utc || "-"}</b></div></section>
-      <section className="panel forecast-inputs"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Database size={16} /></span><h2>{t("spread.inputs")}</h2></div></div></div><div className="input-status-row"><span>{t("common.wind")}</span><b>{wind ?? (activeForecast ? t("spread.modelInput") : "-")}</b></div><div className="input-status-row"><span>{t("common.origin")}</span><b>{activeCoord ? `${activeCoord[0].toFixed(3)}, ${activeCoord[1].toFixed(3)}` : "-"}</b></div><div className="input-status-row"><span>{t("common.data")}</span><b>{activeForecast ? t("spread.dataP1P2") : "-"}</b></div><div className="forecast-caution"><AlertTriangle size={14} />{limitation}</div></section></aside></div>
+      <section className="panel forecast-inputs"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><Database size={16} /></span><h2>{t("spread.inputs")}</h2></div></div></div>
+        <div className="input-status-row"><span>{t("common.wind")}</span><b>{wind ?? (activeForecast ? t("spread.modelInput") : "-")}</b></div>
+        <div className="input-status-row"><span>Grid (lat,lon)</span><b>{activeForecast?.weather_used?.grid_latitude != null ? `${Number(activeForecast.weather_used.grid_latitude).toFixed(3)}, ${Number(activeForecast.weather_used.grid_longitude).toFixed(3)}` : "-"}</b></div>
+        <div className="input-status-row"><span>Distance incident→grid</span><b>{activeForecast?.weather_used?.distance_km != null ? `${Number(activeForecast.weather_used.distance_km).toFixed(2)} km` : "-"}</b></div>
+        <div className="input-status-row"><span>Timestamp (grid)</span><b>{activeForecast?.weather_used?.timestamp_utc || "-"}</b></div>
+        <div className="input-status-row"><span>Source</span><b>{activeForecast?.weather_used?.source_file || activeForecast?.weather_meta?.wind_match?.source_file || "-"}</b></div>
+        <div className="input-status-row"><span>Row / Grid ID</span><b>{activeForecast?.weather_used?.source_row_number ? `row ${activeForecast.weather_used.source_row_number}` : "-"}{activeForecast?.weather_used?.grid_id ? ` / ${activeForecast.weather_used.grid_id}` : ""}</b></div>
+        <div className="input-status-row"><span>Terrain slope</span><b>{activeForecast?.weather_used?.terrain_slope_deg != null ? `${Number(activeForecast.weather_used.terrain_slope_deg)} deg` : "-"}</b></div>
+        <div className="input-status-row"><span>Fuel dryness</span><b>{activeForecast?.weather_used?.fuel_dryness_index != null ? `${Number(activeForecast.weather_used.fuel_dryness_index)}` : "-"}</b></div>
+        <div className="input-status-row"><span>{t("common.origin")}</span><b>{activeCoord ? `${activeCoord[0].toFixed(3)}, ${activeCoord[1].toFixed(3)}` : "-"}</b></div>
+        <div className="input-status-row"><span>{t("common.data")}</span><b>{activeForecast ? t("spread.dataP1P2") : "-"}</b></div>
+        <div className="forecast-caution"><AlertTriangle size={14} />{limitation}</div>
+        <div style={{fontSize:11, opacity:.75, marginTop:8}}>REAL OBSERVATION: P1/FIRMS coords. DERIVED: distance. MODEL OUTPUT: P2 polygon/area. ASSUMPTION: coefficients/direction convention. UNAVAILABLE: slope aspect, live weather.</div>
+      </section>
+      <section className="panel forecast-result"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon red-icon"><AlertTriangle size={16} /></span><h2>{t("spread.geoAssoc")}</h2></div></div><span className="sample-tag">Real geometry</span></div>
+        <div style={{fontSize:12, opacity:.8, marginBottom:8}}>{t("spread.geoAssocNote")}</div>
+        {(association?.items || []).map((g:any) => {
+          const cls = String(g.classification || "UNKNOWN");
+          const key = `threat.${cls}`;
+          const translated = t(key);
+          const clsLabel = translated === key ? cls.replaceAll('_', ' ') : translated;
+          return (
+          <div key={g.zone_id} style={{padding:"8px 0", borderTop:"1px solid rgba(255,255,255,0.06)"}}>
+            <div style={{display:"flex", justifyContent:"space-between", gap:8, alignItems:"center"}}><b>{g.name}</b><span className="sample-tag">{clsLabel}</span></div>
+            <div style={{fontSize:12, opacity:.85}}>{g.zone_id} · {g.category} · {g.distance_km} km</div>
+            <div style={{fontSize:12, opacity:.75}}>{g.why}</div>
+          </div>);
+        })}
+        {!association?.items?.length && <div className="muted-empty">{t("common.unavailable")}</div>}
+        {association?.observation_count != null && <div style={{fontSize:11, opacity:.7, marginTop:8}}>Incident {association.incident_id} · {association.observation_count} obs · forecast: {String(association.forecast_used)}</div>}
+      </section>
+    </aside></div>
   </div>;
 }

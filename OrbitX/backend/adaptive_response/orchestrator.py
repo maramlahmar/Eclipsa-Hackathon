@@ -31,6 +31,14 @@ def build_alert_state(
     state["eti"] = eti_result
     state["forecast_status"] = forecast_result.get("status", "unavailable")
     state["forecast_generated_at_utc"] = forecast_result.get("generated_at_utc")
+    # preserve real evidence/coords for UI and audit
+    for k in ("latitude", "longitude", "acq_datetime_utc", "source", "frp_mean_mw", "observation_count", "positive_frp_median_mw", "start_time_utc", "end_time_utc"):
+        if incident.get(k) is not None and state.get(k) is None:
+            state[k] = incident.get(k)
+    state["geofence_intersections"] = [
+        {"zone_id": row.get("zone_id"), "zone_name": row.get("zone_name"), "zone_type": row.get("zone_type")}
+        for row in intersections if row.get("intersects")
+    ]
     return state
 
 
