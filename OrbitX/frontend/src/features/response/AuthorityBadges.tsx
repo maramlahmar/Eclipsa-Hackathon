@@ -44,7 +44,7 @@ export function NotificationStatusBadge({
   status: NotificationStatus;
   className?: string;
 }) {
-  const { tStatus } = useI18n();
+  const { t, tStatus } = useI18n();
   const Icon =
     status === "Acknowledged"
       ? CheckCircle2
@@ -53,6 +53,12 @@ export function NotificationStatusBadge({
         : status === "Failed"
           ? TriangleAlert
           : Clock3;
+  const label =
+    status === "Sent"
+      ? t("authorityV2.sentSimulatedLabel")
+      : status === "Failed"
+        ? t("authorityV2.failedSimulatedLabel")
+        : tStatus(status);
   return (
     <span
       className={`authority-v2-status authority-v2-notification-status authority-v2-notification-${slug(
@@ -60,7 +66,7 @@ export function NotificationStatusBadge({
       )} ${className}`.trim()}
     >
       <Icon size={12} />
-      {tStatus(status)}
+      {label}
     </span>
   );
 }

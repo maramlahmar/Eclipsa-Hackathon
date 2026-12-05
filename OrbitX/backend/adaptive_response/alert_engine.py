@@ -118,7 +118,7 @@ def evaluate_alerts(
         alerts.append(_make_alert(
             incident_id, "THREAT", "HIGH",
             [f"New projected geofence intersection: {zone_id}." for zone_id in added_zones],
-            "The projected hazard intersects one or more newly threatened demonstration geofences.",
+            "Projected spread intersects one or more geofences not previously intersected (based on available forecast/geofence geometry).",
             current, affected_zone_ids=added_zones,
         ))
 
