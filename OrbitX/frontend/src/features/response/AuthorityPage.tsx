@@ -28,7 +28,7 @@ const DEFAULT_FILTERS: IncidentFilters = { status: "all", wilaya: "all", severit
 
 type WarningItem = any;
 
-export function AuthorityPage({ onOpenAlerts }: { onOpenAlerts?: () => void }) {
+export function AuthorityPage({ onOpenAlerts, initialIncidentId }: { onOpenAlerts?: () => void; initialIncidentId?: string | null }) {
   const { t } = useI18n();
   const [rawIncidents, setRawIncidents] = useState<any[]>([]);
   const [incidentsLoading, setIncidentsLoading] = useState(true);
@@ -61,6 +61,7 @@ export function AuthorityPage({ onOpenAlerts }: { onOpenAlerts?: () => void }) {
       setRawIncidents(items);
       setSelectedId((current) => {
         const ids = items.map((item: any) => String(item?.incident_id || item?.id || ""));
+        if (initialIncidentId && ids.includes(initialIncidentId)) return initialIncidentId;
         if (current && ids.includes(current)) return current;
         return ids[0] || null;
       });
@@ -82,6 +83,11 @@ export function AuthorityPage({ onOpenAlerts }: { onOpenAlerts?: () => void }) {
   }, []);
 
   useEffect(() => { void loadIncidents(); }, [loadIncidents]);
+  useEffect(() => {
+    if (!initialIncidentId) return;
+    // When coming from AlertBrain, select the same canonical incident.
+    setSelectedId((current) => (current === initialIncidentId ? current : initialIncidentId));
+  }, [initialIncidentId]);
   useEffect(() => { api.p3Alerts().then((r: any) => setAlerts(Array.isArray(r?.items) ? r.items : [])).catch(() => {}); }, []);
   useEffect(() => { void loadWarnings(selectedId); }, [selectedId, loadWarnings]);
   useEffect(() => {

@@ -24,6 +24,7 @@ export default function App() {
   const [focus, setFocus] = useState<Coordinate | null>(null);
   const [selectedAlert, setSelectedAlert] = useState<string | null>(null);
   const [selectedCluster, setSelectedCluster] = useState("CL-024");
+  const [authorityIncidentId, setAuthorityIncidentId] = useState<string | null>(null);
   const [flightTarget, setFlightTarget] = useState<Detection | null>(null);
   const [missions, setMissions] = useState(initialMissions);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -52,6 +53,15 @@ export default function App() {
     setActivePage("map");
   }
 
+  function openAuthorityFromAlert(item: AlertItem & { incident_id?: string }) {
+    const incidentId = String((item as any).incident_id || "").trim() || null;
+    setSelectedAlert(item.id);
+    setFocus(item.coordinate);
+    setSelectedDetection(null);
+    if (incidentId) setAuthorityIncidentId(incidentId);
+    setActivePage("authority");
+  }
+
   function selectCluster(item: IncidentCluster) {
     setSelectedCluster(item.id);
     setFocus(item.coordinate);
@@ -69,10 +79,10 @@ export default function App() {
           {activePage === "detections" && <DetectionsPage onSelect={(item) => { selectDetection(item); setActivePage("map"); }} />}
           {activePage === "clusters" && <ClustersPage focus={focus} onSelectCluster={selectCluster} selectedCluster={selectedCluster} />}
           {activePage === "spread" && <SpreadPage focus={focus} selectedDetection={selectedDetection} onDetectionSelect={selectDetection} />}
-          {activePage === "priorities" && <PrioritiesPage onAlertSelect={selectAlert} />}
+          {activePage === "priorities" && <PrioritiesPage onAlertSelect={selectAlert} onOpenAuthority={openAuthorityFromAlert} />}
           {activePage === "missions" && <MissionsPage missions={missions} />}
           {activePage === "flight" && <FlightReplayPage target={flightTarget} onChooseTarget={() => setActivePage("map")} />}
-          {activePage === "authority" && <AuthorityPage onOpenAlerts={() => setActivePage("priorities")} />}
+          {activePage === "authority" && <AuthorityPage onOpenAlerts={() => setActivePage("priorities")} initialIncidentId={authorityIncidentId} />}
         </main>
       </div>
 
