@@ -60,6 +60,89 @@ def _load_candidate_detections(limit: int = 20) -> list[dict[str, Any]]:
     return rows[: max(0, min(limit, 200))]
 
 
+_FIRMS_BY_ID: dict[str, dict[str, Any]] | None = None
+
+def _firms_lookup() -> dict[str, dict[str, Any]]:
+    global _FIRMS_BY_ID
+    if _FIRMS_BY_ID is not None:
+        return _FIRMS_BY_ID
+    out: dict[str, dict[str, Any]] = {}
+    if FIRMS_CSV.exists():
+        with FIRMS_CSV.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                did = str(row.get("detection_id") or "")
+                if not did:
+                    continue
+                try:
+                    lat = float(row["latitude"]); lon = float(row["longitude"])
+                except Exception:
+                    lat = None; lon = None
+                try:
+                    frp = float(row["frp_mw"]) if row.get("frp_mw") not in (None, "") else None
+                except Exception:
+                    frp = None
+                out[did] = {
+                    "detection_id": did,
+                    "latitude": lat,
+                    "longitude": lon,
+                    "acq_datetime_utc": row.get("acq_datetime_utc"),
+                    "satellite": row.get("satellite"),
+                    "confidence_class": row.get("confidence_class"),
+                    "confidence_raw": row.get("confidence_raw"),
+                    "frp_mw": frp,
+                    "source_file": row.get("source_file"),
+                    "source_row_number": row.get("source_row_number"),
+                }
+    _FIRMS_BY_ID = out
+    return out
+
+
+def _resolve_alert_location(alert: dict[str, Any]) -> dict[str, Any]:
+    # Resolve real coordinates/provenance for an alert. No invented coordinates.
+    incident = alert.get("incident") or {}
+    lat = alert.get("latitude") if alert.get("latitude") is not None else incident.get("latitude")
+    lon = alert.get("longitude") if alert.get("longitude") is not None else incident.get("longitude")
+    evidence = alert.get("evidence") or {}
+    if isinstance(evidence, dict):
+        lat = lat if lat is not None else evidence.get("latitude")
+        lon = lon if lon is not None else evidence.get("longitude")
+    source = alert.get("source") or incident.get("source") or (evidence.get("source") if isinstance(evidence, dict) else None)
+    observation = None
+    incident_id = str(alert.get("incident_id") or "")
+    # FIRMS direct alert (legacy/non-canonical) - resolve original observation by detection_id
+    if incident_id.startswith("FIRMS-"):
+        observation = _firms_lookup().get(incident_id)
+        if observation:
+            lat = lat if lat is not None else observation.get("latitude")
+            lon = lon if lon is not None else observation.get("longitude")
+            source = source or observation.get("source_file") or "FIRMS"
+    # P1 incident - resolve canonical incident centroid (do not confuse with FIRMS point)
+    p1 = None
+    if (lat is None or lon is None) and incident_id.startswith("P01-"):
+        try:
+            p1_path = Path(__file__).resolve().parents[3] / "data" / "03_MODULE_DATA" / "P01_FIREFINGERPRINT" / "runs" / "latest_incidents.json"
+            if p1_path.exists():
+                payload = json.loads(p1_path.read_text(encoding="utf-8"))
+                rows = payload.get("items") or payload.get("incidents") or []
+                for r in rows:
+                    if str(r.get("incident_id")) == incident_id:
+                        p1 = r
+                        break
+        except Exception:
+            p1 = None
+        if p1:
+            lat = lat if lat is not None else p1.get("latitude") or p1.get("centroid_latitude")
+            lon = lon if lon is not None else p1.get("longitude") or p1.get("centroid_longitude")
+            source = source or "P01 incident"
+    return {
+        "latitude": lat,
+        "longitude": lon,
+        "source": source,
+        "firms_observation": observation,
+        "p1_incident_ref": {"incident_id": incident_id, "latitude": p1.get("latitude") or p1.get("centroid_latitude"), "longitude": p1.get("longitude") or p1.get("centroid_longitude")} if p1 else None,
+    }
+
+
 def _evaluate_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
     sm = _state_manager()
     created = 0
@@ -142,9 +225,11 @@ def _evaluate_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 def _shape_alert(a: dict[str, Any], previous: dict[str, Any] | None = None) -> dict[str, Any]:
     incident = a.get("incident") or {}
-    lat = a.get("latitude") if a.get("latitude") is not None else incident.get("latitude")
-    lon = a.get("longitude") if a.get("longitude") is not None else incident.get("longitude")
+    loc = _resolve_alert_location(a)
+    lat = loc.get("latitude")
+    lon = loc.get("longitude")
     prev_state = "NO_PRIOR_ALERT" if a.get("trigger") == "NEW" else (previous.get("trigger") if previous else "PREVIOUS_STATE_RECORDED")
+    obs = loc.get("firms_observation") or {}
     return {
         "alert_id": a.get("alert_id"),
         "incident_id": a.get("incident_id"),
@@ -162,7 +247,15 @@ def _shape_alert(a: dict[str, Any], previous: dict[str, Any] | None = None) -> d
         "latitude": lat,
         "longitude": lon,
         "observation_count": a.get("observation_count") or incident.get("observation_count"),
-        "source": a.get("source") or incident.get("source"),
+        "source": loc.get("source") or a.get("source") or incident.get("source"),
+        "acq_datetime_utc": (obs.get("acq_datetime_utc") if obs else None) or incident.get("acq_datetime_utc") or a.get("acq_datetime_utc"),
+        "satellite": (obs.get("satellite") if obs else None) or incident.get("satellite"),
+        "confidence": (obs.get("confidence_class") if obs else None) or incident.get("confidence_class"),
+        "frp_mw": (obs.get("frp_mw") if obs else None) or incident.get("frp_mean_mw"),
+        "firms_observation_id": (obs.get("detection_id") if obs else None),
+        "source_file": (obs.get("source_file") if obs else None) or incident.get("source_file"),
+        "source_row_number": (obs.get("source_row_number") if obs else None),
+        "p1_incident_ref": loc.get("p1_incident_ref"),
         "previous_state": prev_state,
         "new_state": a.get("trigger"),
         "raw": a,
