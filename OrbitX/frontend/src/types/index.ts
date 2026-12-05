@@ -38,6 +38,52 @@ export type IncidentCluster = {
   density: string;
 };
 
+export type IncidentBBox = {
+  min_latitude: number;
+  min_longitude: number;
+  max_latitude: number;
+  max_longitude: number;
+};
+
+export type IncidentZone = {
+  id: string;
+  priority: Priority;
+  priorityCategory: string;
+  coordinate: Coordinate;
+  bbox: IncidentBBox | null;
+  observationCount: number;
+  clusterNodeCount: number;
+  firstObservation: string;
+  lastObservation: string;
+  estimatedAreaKm2: number | null;
+  status: string;
+  frpMedianMw: number | null;
+};
+
+export type P1IncidentObservation = {
+  detection_id: string;
+  latitude: number | null;
+  longitude: number | null;
+  acq_datetime_utc: string;
+  frp_mw: number | null;
+  confidence_raw?: string;
+  confidence_class?: string;
+  satellite?: string;
+  daynight?: string;
+  source_file?: string;
+  source_row_number?: string;
+  cluster_id?: string;
+  window_id?: string;
+};
+
+export type P2SpreadForecast = {
+  incident_id: string;
+  horizon_hours: number;
+  geometry: unknown;
+  scenario_area_km2?: number;
+  status?: string;
+};
+
 export type MapRoute = {
   from: { x: number; y: number };
   to: { x: number; y: number };

@@ -2,6 +2,7 @@
 
 import csv
 import json
+import os
 from datetime import datetime, timezone
 from math import hypot
 from pathlib import Path
@@ -19,6 +20,14 @@ ORG = ROOT / "data" / "02_PROCESSED_DATA" / "ORGANIZER" / "TRACK2_EARTHWATCH"
 WIND_CSV = ORG / "wind_terrain_grid_normalized.csv"
 GEOFENCES = ORG / "geofences_normalized.geojson"
 RUNS = ROOT / "data" / "03_MODULE_DATA" / "P02_FIREFUTURE" / "runs"
+LATEST_FORECASTS = RUNS / "latest_forecasts.json"
+
+
+def _atomic_write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def _nearest_wind(lat: float, lon: float) -> dict[str, Any] | None:
@@ -151,9 +160,19 @@ def forecast_from_p1(
         from backend.api.routes import p1 as p1_route
         last = p1_route._LAST_RUN
         if not last or not last.get("incidents"):
-            last = p1_route.run_pipeline(limit=1500, eps_km=5.0, min_samples=3, window_hours=24)
+            # Read the persisted P01 run instead of re-clustering: P2 must never
+            # trigger a second DBSCAN pass over the same observations.
+            persisted = p1_route.incidents(limit=100)
+            last = {"incidents": persisted.get("items", []), "config": persisted.get("config")}
     except Exception as e:
         return {"status": "p1_error", "module": "P2 FireFuture", "message": f"Could not obtain P1 incidents: {e}", "items": []}
+    if not last.get("incidents"):
+        return {
+            "status": "p1_missing",
+            "module": "P2 FireFuture",
+            "message": "No persisted P01 run. Call POST /api/p1/run first.",
+            "items": [],
+        }
 
     incidents = (last.get("incidents") or [])[:limit]
     items: list[dict[str, Any]] = []
@@ -187,10 +206,11 @@ def forecast_from_p1(
         except Exception as e:
             errors.append(f"{incident.get('incident_id')}: {e}")
 
-    return {
+    payload = {
         "status": "ok",
         "module": "P2 FireFuture",
         "source": "P1_on_demand_incidents",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "p1_config": last.get("config") if isinstance(last, dict) else None,
         "count": len(items),
         "items": items,
@@ -201,3 +221,25 @@ def forecast_from_p1(
             "ETI is a coarse horizon interval only when intersection exists; otherwise undetermined.",
         ],
     }
+    try:
+        _atomic_write_json(LATEST_FORECASTS, payload)
+    except Exception as exc:
+        payload["persistence_error"] = str(exc)
+    return payload
+
+
+@router.get("/forecasts/latest")
+def latest_forecasts():
+    """Read the last P1->P2 forecast batch without recomputing the model."""
+    if not LATEST_FORECASTS.exists():
+        return {
+            "status": "no_forecast",
+            "module": "P2 FireFuture",
+            "count": 0,
+            "items": [],
+            "message": "No persisted P2 forecast batch. Run POST /api/p2/forecast-from-p1 first.",
+        }
+    data = json.loads(LATEST_FORECASTS.read_text(encoding="utf-8"))
+    if isinstance(data, dict):
+        return data
+    return {"status": "invalid_forecast", "module": "P2 FireFuture", "count": 0, "items": []}
