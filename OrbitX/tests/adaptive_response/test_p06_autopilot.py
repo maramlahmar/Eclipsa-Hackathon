@@ -47,10 +47,26 @@ def _state(**kw):
     return MissionState(**base)
 
 
-def test_no_material_change_continues():
+def test_no_material_change_continues_when_p4_go():
+    ap = MissionAutopilot(p4=FakeP4(), p5=FakeP5())
+    ev = ap.assess(_state(), _state(battery_pct=79.0), mission_context={"p4_decision": "GO"})
+    assert ev.decision == AdaptationDecision.CONTINUE
+    assert "P4 feasibility is GO" in " ".join(ev.explanation)
+
+
+def test_no_material_change_p4_no_go_does_not_continue():
+    ap = MissionAutopilot(p4=FakeP4(), p5=FakeP5())
+    ev = ap.assess(_state(phase=MissionPhase.PLANNED), _state(phase=MissionPhase.PLANNED, battery_pct=79.0), mission_context={"p4_decision": "NO_GO", "p4_reasons": ["Wind exceeds limit"]})
+    assert ev.decision == AdaptationDecision.DO_NOT_LAUNCH
+    assert ev.p4_decision == "NO_GO"
+    assert any("NO-GO" in x or "NO_GO" in x for x in ev.explanation)
+
+
+def test_no_material_change_missing_p4_is_conservative():
     ap = MissionAutopilot(p4=FakeP4(), p5=FakeP5())
     ev = ap.assess(_state(), _state(battery_pct=79.0))
-    assert ev.decision == AdaptationDecision.CONTINUE
+    assert ev.decision == AdaptationDecision.DO_NOT_LAUNCH
+    assert any("unavailable" in x.lower() for x in ev.explanation)
 
 
 def test_target_moved_with_go_replans():

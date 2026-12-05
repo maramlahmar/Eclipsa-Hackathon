@@ -114,20 +114,66 @@ class MissionAutopilot:
         route_regenerated = False
         p5_version = None
 
-        # If no material change (except info), continue
+        # If no material change (except info), continue only when safety context allows it.
         material = [c for c in changes if c.severity in {"warning", "critical"}]
-        mission_status_value = str(mission_context.get("status") or mission_context.get("mission_status") or None) if mission_context else None
-        simulation_status_value = str(mission_context.get("simulation_status") or None) if mission_context else None
+        mission_status_value = str(mission_context.get("status") or mission_context.get("mission_status")) if mission_context and (mission_context.get("status") or mission_context.get("mission_status")) else None
+        simulation_status_value = str(mission_context.get("simulation_status")) if mission_context and mission_context.get("simulation_status") else None
+        p4_decision_ctx = str(mission_context.get("p4_decision")) if mission_context and mission_context.get("p4_decision") else None
         if not material:
-            explanation.append("No material change detected; continue mission.")
-            p4_decision_ctx = str(mission_context.get("p4_decision")) if mission_context and mission_context.get("p4_decision") else None
+            # Reconcile with P4/mission safety context (no silent contradiction).
+            if p4_decision_ctx == "NO_GO" or mission_status_value in {"blocked", "invalid"}:
+                explanation.append("P4 feasibility is NO-GO or mission is blocked; continuation not allowed.")
+                if mission_context and mission_context.get("p4_reasons"):
+                    for r in (mission_context.get("p4_reasons") or [])[:3]:
+                        if isinstance(r, str):
+                            explanation.append(f"P4: {r}")
+                decision = AdaptationDecision.DO_NOT_LAUNCH if new.phase == MissionPhase.PLANNED else AdaptationDecision.RETURN_TO_BASE
+                return AdaptationEvent(
+                    timestamp_utc=_utc_now(),
+                    mission_id=new.mission_id,
+                    trigger_changes=changes,
+                    previous_state=prev.model_dump(),
+                    new_state=new.model_dump(),
+                    decision=decision,
+                    explanation=explanation,
+                    p4_decision=p4_decision_ctx,
+                    route_regenerated=False,
+                    mission_status=mission_status_value,
+                    simulation_status=simulation_status_value,
+                )
+            if p4_decision_ctx == "CONDITIONAL" or mission_status_value == "partial":
+                explanation.append("P4 feasibility is CONDITIONAL / mission context incomplete; conservative hold until resolved.")
+                if mission_context and mission_context.get("p4_reasons"):
+                    for r in (mission_context.get("p4_reasons") or [])[:2]:
+                        if isinstance(r, str):
+                            explanation.append(f"P4: {r}")
+                decision = AdaptationDecision.DO_NOT_LAUNCH if new.phase == MissionPhase.PLANNED else AdaptationDecision.RETURN_TO_BASE
+                return AdaptationEvent(
+                    timestamp_utc=_utc_now(),
+                    mission_id=new.mission_id,
+                    trigger_changes=changes,
+                    previous_state=prev.model_dump(),
+                    new_state=new.model_dump(),
+                    decision=decision,
+                    explanation=explanation,
+                    p4_decision=p4_decision_ctx,
+                    route_regenerated=False,
+                    mission_status=mission_status_value,
+                    simulation_status=simulation_status_value,
+                )
+            if p4_decision_ctx == "GO":
+                explanation.append("P4 feasibility is GO and no material mission-state change detected.")
+            elif p4_decision_ctx:
+                explanation.append(f"P4 decision: {p4_decision_ctx}. No material mission-state change detected.")
+            else:
+                explanation.append("No material mission-state change detected. P4 decision unavailable; no continuation claim made.")
             return AdaptationEvent(
                 timestamp_utc=_utc_now(),
                 mission_id=new.mission_id,
                 trigger_changes=changes,
                 previous_state=prev.model_dump(),
                 new_state=new.model_dump(),
-                decision=AdaptationDecision.CONTINUE,
+                decision=AdaptationDecision.CONTINUE if p4_decision_ctx == "GO" else AdaptationDecision.DO_NOT_LAUNCH,
                 explanation=explanation,
                 p4_decision=p4_decision_ctx,
                 route_regenerated=False,

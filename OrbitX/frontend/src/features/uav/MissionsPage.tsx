@@ -245,16 +245,16 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
   const { t, tStatus } = useI18n();
   const [p6, setP6] = useState<any | null>(null);
   const [p4, setP4] = useState<any | null>(null);
+  const [mission, setMission] = useState<any | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!incident?.incident_id) { setP6(null); setP4(null); return; }
+    if (!incident?.incident_id) { setP6(null); setP4(null); setMission(null); return; }
     let cancelled = false;
     (async () => {
       setError(null);
       try {
         const { lat, lon } = incidentCoord(incident);
-        // Real P4 feasibility (actual wind/specs) - no fabricated values
         const p4res: any = await api.p4Evaluate({
           incident_id: incident.incident_id,
           target_latitude: lat,
@@ -269,8 +269,9 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
         const planReq = { incident_id: incident.incident_id, target_polygon: [[lat - d, lon - d], [lat - d, lon + d], [lat + d, lon + d], [lat + d, lon - d], [lat - d, lon - d]], sensor_swath_m: 450, overlap: 0.2, cruise_speed_kmh: 65 };
         const plan = await api.p5Plan(planReq).catch(() => null);
         const missionId = plan?.mission_id || null;
-        const mission = missionId ? await api.p5Mission(missionId).catch(() => plan) : plan;
-        const sim = mission?.simulation ? mission : (plan ? await api.p5Simulate(planReq).catch(() => null) : null);
+        const missionRec = missionId ? await api.p5Mission(missionId).catch(() => plan) : plan;
+        const sim = missionRec?.simulation ? missionRec : (plan ? await api.p5Simulate(planReq).catch(() => null) : null);
+        if (!cancelled) setMission(missionRec || plan || null);
 
         const selectedDep = p4res?.selected_depot || (Array.isArray(p4res?.depots_evaluated) ? p4res.depots_evaluated[0] : null);
         const wind = selectedDep?.outbound?.wind || null;
@@ -278,12 +279,13 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
         const windBearing = (wind && wind.coverage_status === 'ok' && wind.wind_bearing_deg != null) ? Number(wind.wind_bearing_deg) : null;
         const windStatus = wind?.coverage_status ? String(wind.coverage_status) : (p4res ? 'missing' : null);
         const depotId = p4res?.selected_depot_id || selectedDep?.depot_id || null;
+        const p4Reasons = Array.isArray(p4res?.decision_reasons) ? p4res.decision_reasons : [];
 
         const prev: any = { mission_id: missionId || `MISSION-${incident.incident_id}`, incident_id: incident.incident_id, phase: "PLANNED", depot_id: depotId, target_latitude: lat, target_longitude: lon, battery_pct: 100, wind_speed_kmh: windSpeed, wind_bearing_deg: windBearing, wind_coverage_status: windStatus };
         const finalFrame = sim?.simulation?.frames?.slice(-1)?.[0];
         const phaseFromFrame: any = finalFrame ? ({ transit: "IN_FLIGHT", scanning: "SCANNING", turn: "SCANNING", complete: "COMPLETED" } as any)[finalFrame.phase] || "COMPLETED" : "PLANNED";
         const cur: any = { ...prev, phase: phaseFromFrame, battery_pct: finalFrame ? finalFrame.battery_pct : (sim?.simulation?.final_battery_pct ?? prev.battery_pct) };
-        const missionContext: any = { mission_id: missionId, incident_id: incident.incident_id, phase: cur.phase, battery_pct: cur.battery_pct, depot_id: depotId, target_latitude: lat, target_longitude: lon, wind_speed_kmh: windSpeed, wind_bearing_deg: windBearing, wind_coverage_status: windStatus, mission_status: sim?.status || mission?.status || null, simulation_status: sim?.simulation_status || mission?.simulation_status || null, p4_decision: p4res?.selected_decision || null };
+        const missionContext: any = { mission_id: missionId, incident_id: incident.incident_id, phase: cur.phase, battery_pct: cur.battery_pct, depot_id: depotId, target_latitude: lat, target_longitude: lon, wind_speed_kmh: windSpeed, wind_bearing_deg: windBearing, wind_coverage_status: windStatus, mission_status: sim?.status || missionRec?.status || null, simulation_status: sim?.simulation_status || missionRec?.simulation_status || null, p4_decision: p4res?.selected_decision || null, p4_reasons: p4Reasons };
 
         const res = await api.p6Assess({ previous: prev, current: cur, inspection_duration_min: 10, mission_id: missionId || undefined, mission_context: missionContext }).catch(() => null);
         if (!cancelled) setP6(res ? { ...res, _p4: p4res } : { _p4: p4res, decision: null, explanation: [] });
@@ -294,7 +296,27 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
 
   const p4Decision = p6?.p4_decision || p4?.selected_decision || p6?._p4?.selected_decision || null;
   const decision = p6?.decision || null;
-  const explanation = Array.isArray(p6?.explanation) ? p6.explanation : [];
+  const explanation = Array.isArray(p6?.explanation) ? p6.explanation.filter((x: any) => typeof x === 'string' && x.trim() && x !== 'No material change detected; continue mission.') : [];
+  const selectedDep = p4?.selected_depot || (Array.isArray(p4?.depots_evaluated) ? p4.depots_evaluated[0] : null);
+  const wind = selectedDep?.outbound?.wind || null;
+  const windSpeed = wind?.wind_speed_kmh != null ? Number(wind.wind_speed_kmh) : null;
+  const windBearing = wind?.wind_bearing_deg != null ? Number(wind.wind_bearing_deg) : null;
+  const windGust = wind?.gust_kmh != null ? Number(wind.gust_kmh) : null;
+  const windTs = wind?.timestamp_utc || wind?.observation_time || null;
+  const windSource = wind?.source_file || wind?.source || null;
+  const routeKm = mission?.route_length_m != null ? Number(mission.route_length_m) / 1000 : null;
+  const estMin = mission?.estimated_duration_min ?? p4?.selected_depot?.total_duration_min ?? null;
+  const missionId = p6?.mission_id || mission?.mission_id || p4?.incident_id || '-';
+  const missionStatus = p6?.mission_status || mission?.status || null;
+  const lastEval = p6?.timestamp_utc || p6?.saved_at_utc || null;
+  const p4Reasons = Array.isArray(p4?.decision_reasons) ? p4.decision_reasons : [];
+  const triggered = (Array.isArray(p6?.trigger_changes) ? p6.trigger_changes : []).filter((c: any) => c && c.severity && c.severity !== 'info');
+
+  const Row = ({label, value}: {label: string; value: any}) => (
+    <div className="audit-item" style={{display:'flex', justifyContent:'space-between', gap:12}}>
+      <span style={{opacity:.8}}>{label}</span><b style={{textAlign:'right'}}>{value ?? '-'}</b>
+    </div>
+  );
 
   return (
     <div className="mission-module-grid">
@@ -304,25 +326,52 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
           <span className="sample-tag">{t("common.simulatedLabel")}</span>
         </div>
         <div className="profile-metrics">
-          <div><b>{decision ? tStatus(String(decision)) : "-"}</b><small>{t("common.decision")}</small></div>
-          <div><b>{p4Decision ? tStatus(String(p4Decision)) : "-"}</b><small>P4</small></div>
+          <div><b>{decision ? tStatus(String(decision)) : "-"}</b><small>P5 {t("common.decision")}</small></div>
+          <div><b>{p4Decision ? tStatus(String(p4Decision)) : "-"}</b><small>P4 {t("missions.feasibility")}</small></div>
           <div><b>{p6?.route_regenerated ? t("common.yes") : t("common.no")}</b><small>{t("common.routeRegenerated")}</small></div>
-          <div><b>{incident?.incident_id ? String(incident.incident_id).slice(-16) : "-"}</b><small>{t("common.incident")} (P1)</small></div>
+          <div><b>{missionStatus ? String(missionStatus) : "-"}</b><small>Mission status</small></div>
         </div>
+
+        <div className="audit-list" style={{marginTop:10}}>
+          <Row label="Mission ID" value={missionId} />
+          <Row label="Incident (P1)" value={incident?.incident_id || '-'} />
+          <Row label="Last evaluation" value={lastEval || '-'} />
+          <Row label="P4 decision" value={p4Decision ? tStatus(String(p4Decision)) : '-'} />
+          <Row label="P5 final decision" value={decision ? tStatus(String(decision)) : '-'} />
+          <Row label="Wind speed" value={windSpeed != null ? `${windSpeed.toFixed(1)} km/h` : 'Unavailable (no verified measurement)'} />
+          <Row label="Wind direction" value={windBearing != null ? `${windBearing.toFixed(0)}°` : 'Unavailable'} />
+          <Row label="Gusts" value={windGust != null ? `${windGust.toFixed(1)} km/h` : 'Unavailable'} />
+          <Row label="Weather source" value={windSource || 'Unavailable'} />
+          <Row label="Weather timestamp" value={windTs || 'Unavailable'} />
+          <Row label="Battery level" value={'Unavailable (no real telemetry)'} />
+          <Row label="Remaining autonomy" value={'Unavailable (no real telemetry)'} />
+          <Row label="Planned distance" value={routeKm != null ? `${routeKm.toFixed(2)} km` : 'Unavailable'} />
+          <Row label="Estimated duration" value={estMin != null ? `${Number(estMin).toFixed(1)} min` : 'Unavailable'} />
+        </div>
+
+        {triggered.length > 0 && (
+          <div className="audit-list" style={{marginTop:10}}>
+            <div className="audit-item"><b>Safety constraints / triggered warnings</b></div>
+            {triggered.map((c: any, i: number) => <div className="audit-item" key={i}><b>{String(c.type)} ({String(c.severity)})</b></div>)}
+          </div>
+        )}
+
+        {(!triggered.length) && <div className="audit-list" style={{marginTop:10}}><div className="audit-item"><span style={{opacity:.8}}>Safety warnings: none triggered by current evidence.</span></div></div>}
+
         {error && <div className="autopilot-actions"><span className="danger-text">{t("common.unavailable")}</span></div>}
         {!incident && <div className="autopilot-actions"><span className="danger-text">{t("common.selectIncident")}</span></div>}
       </section>
 
       <aside className="mission-side">
-        <section className="panel audit-panel">
-          <div className="panel-heading"><div><div className="panel-title-row"><Shield size={16} /><h2>{t("common.decision")}</h2></div></div></div>
+        <section className="panel certificate">
+          <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Shield size={16} /></span><h2>{t("missions.auditTrail")}</h2></div></div></div>
           <div className="audit-list">
-            {p4Decision && !p6?.p4_decision && (
-              <div className="audit-item"><b>{`P4 (feasibility, real data): ${p4Decision}`}</b></div>
-            )}
+            <div className="audit-item"><b>P4 feasibility</b></div>
+            {p4Reasons.length ? p4Reasons.slice(0,4).map((r:any,i:number)=><div className="audit-item" key={`p4-${i}`}><span>{typeof r==='string'?r:JSON.stringify(r)}</span></div>) : <div className="audit-item"><span>Unavailable</span></div>}
+            <div className="audit-item" style={{marginTop:8}}><b>P5 decision rationale</b></div>
             {explanation.length ? explanation.map((x: string, i: number) => (
-              <div className="audit-item" key={i}><b>{x}</b></div>
-            )) : <div className="audit-item"><b>{t("common.unavailable")}</b></div>}
+              <div className="audit-item" key={i}><span>{x}</span></div>
+            )) : <div className="audit-item"><span>Unavailable</span></div>}
           </div>
         </section>
       </aside>
