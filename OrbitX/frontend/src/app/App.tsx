@@ -45,10 +45,11 @@ export default function App() {
     setActivePage("flight");
   }
 
-  function selectAlert(item: AlertItem) {
+  function selectAlert(item: AlertItem & { incident_id?: string }) {
     setSelectedAlert(item.id);
     setFocus(item.coordinate);
     setSelectedDetection(null);
+    setActivePage("map");
   }
 
   function selectCluster(item: IncidentCluster) {
@@ -71,7 +72,7 @@ export default function App() {
           {activePage === "priorities" && <PrioritiesPage onAlertSelect={selectAlert} />}
           {activePage === "missions" && <MissionsPage missions={missions} />}
           {activePage === "flight" && <FlightReplayPage target={flightTarget} onChooseTarget={() => setActivePage("map")} />}
-          {activePage === "authority" && <AuthorityPage />}
+          {activePage === "authority" && <AuthorityPage onOpenAlerts={() => setActivePage("priorities")} />}
         </main>
       </div>
 

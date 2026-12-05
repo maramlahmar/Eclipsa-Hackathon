@@ -57,7 +57,7 @@ const DEFAULT_FILTERS: IncidentFilters = {
   date: "",
 };
 
-export function AuthorityPage() {
+export function AuthorityPage({ onOpenAlerts }: { onOpenAlerts?: () => void }) {
   const { t } = useI18n();
   const workflow = useAuthorityWorkflow();
   const [rawIncidents, setRawIncidents] = useState<any[]>([]);
@@ -387,6 +387,7 @@ export function AuthorityPage() {
               <ShieldCheck size={13} />
               {t("authorityV2.prototype")}
             </span>
+            {onOpenAlerts && <button type="button" className="secondary-button" onClick={onOpenAlerts}>{t("page.alerts.title")}</button>}
             <button
               type="button"
               className="secondary-button"

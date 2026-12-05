@@ -4,16 +4,18 @@ import { PageHeading } from "../../components/layout/PageHeading";
 import { PriorityBadge } from "../../components/incidents/PriorityBadge";
 import { api } from "../../services/api";
 import { EvidenceBadge } from "../../components/map/evidence";
-import type { AlertItem } from "../../types";
+import type { AlertItem, Coordinate } from "../../types";
 import { useI18n } from "../../i18n/I18nContext";
 
 type ApiAlert = { alert_id: string; incident_id?: string; alert_type?: string; priority?: string; trigger_reason?: string; evidence?: any; previous_state?: any; new_state?: any; timestamp_utc?: string };
 
-export function PrioritiesPage({ onAlertSelect }: { onAlertSelect: (item: AlertItem) => void }) {
+export function PrioritiesPage({ onAlertSelect }: { onAlertSelect: (item: AlertItem & { incident_id?: string }) => void }) {
   const { t, lang, tStatus } = useI18n();
   const [items, setItems] = useState<any[]>([]);
   const [source, setSource] = useState("demo");
   const [busy, setBusy] = useState(false);
+  const [incidentsById, setIncidentsById] = useState<Record<string, any>>({});
+  const [navError, setNavError] = useState<string | null>(null);
 
   const loadAlerts = async () => {
     const res = await api.p3Alerts();
@@ -25,7 +27,17 @@ export function PrioritiesPage({ onAlertSelect }: { onAlertSelect: (item: AlertI
   useEffect(() => {
     const load = async () => {
       try {
-        const arr = await loadAlerts();
+        const [arr] = await Promise.all([
+          loadAlerts(),
+          api.p1Incidents(200).then((r: any) => {
+            const map: Record<string, any> = {};
+            for (const it of (r?.items || [])) {
+              const id = String(it?.incident_id || it?.id || "");
+              if (id) map[id] = it;
+            }
+            setIncidentsById(map);
+          }).catch(() => undefined),
+        ]);
         if (arr.length) return;
         await api.p3EvaluateFromP1(15).catch(() => api.p3Evaluate(15));
         const res2 = await api.p3Alerts();
@@ -90,17 +102,42 @@ export function PrioritiesPage({ onAlertSelect }: { onAlertSelect: (item: AlertI
     for (const [re, rep] of map) out = out.replace(re, rep);
     return out;
   };
-  const toAlertItem = (item: any, index: number): AlertItem => ({
-    id: item.alert_id || item.id || `AL-${index+1}`,
-    priority: (item.priority || "Medium") as any,
-    region: item.region || item.incident_id || "Incident",
-    municipality: item.municipality || tStatus(item.alert_type) || "",
-    coordinate: [Number(item.latitude ?? item?.raw?.latitude ?? item?.incident?.latitude ?? 36.75), Number(item.longitude ?? item?.raw?.longitude ?? item?.incident?.longitude ?? 3.06)] as any,
-    reason: friendlyReason(item),
-    count: item.observation_count ?? item.count ?? item?.raw?.observation_count ?? 0,
-    latest: fmtTs(item.timestamp_utc).date,
-    cluster: item.incident_id || item.cluster_id || "-",
-  });
+  const resolveIncidentCoord = (item: any): Coordinate | null => {
+    const incidentId = String(item?.incident_id || item?.cluster_id || "");
+    const inc = incidentId ? incidentsById[incidentId] : null;
+    const lat = Number(inc?.latitude ?? inc?.centroid_latitude ?? inc?.centroid?.latitude ?? item?.latitude ?? item?.raw?.latitude ?? item?.incident?.latitude);
+    const lon = Number(inc?.longitude ?? inc?.centroid_longitude ?? inc?.centroid?.longitude ?? item?.longitude ?? item?.raw?.longitude ?? item?.incident?.longitude);
+    if (Number.isFinite(lat) && Number.isFinite(lon)) return [lat, lon] as Coordinate;
+    return null;
+  };
 
-  return <div className="page-content subpage-content"><PageHeading eyebrow={t("page.alerts.eyebrow")} title={t("page.alerts.title")} description="" /><div className="priority-summary-grid"><article className="priority-summary-card"><span className="summary-level summary-high">{t("alerts.escalation")}</span><b>{String(counts.ESCALATION).padStart(2,"0")}</b><small>{t("alerts.escalationAlerts")}</small></article><article className="priority-summary-card"><span className="summary-level summary-critical">{t("alerts.threat")}</span><b>{String(counts.THREAT).padStart(2,"0")}</b><small>{t("alerts.threatAlerts")}</small></article><article className="priority-summary-card"><span className="summary-level summary-medium">{t("alerts.new")}</span><b>{String(counts.NEW).padStart(2,"0")}</b><small>{t("alerts.newCandidateAlerts")}</small></article><article className="priority-summary-card"><span className="summary-level summary-low">{t("alerts.urgent")}</span><b>{counts.URGENT ? String(counts.URGENT).padStart(2,"0") : "00"}</b><small>{t("alerts.urgentAlerts")}</small></article></div><div className="priority-page-grid"><section className="panel event-history-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Bell size={16} /></span><h2>{t("alerts.timeline")}</h2></div><p>{t("alerts.timelineDesc")}</p></div><span className="sample-tag">{display.length} {t("common.eventsTotal")}</span></div>{display.map((item, index) => { const ts = fmtTs(item.timestamp_utc); return <article key={item.alert_id + index} className="event-history-row"><div className="event-history-time"><span className="event-history-date">{ts.date}</span><span className="event-history-clock">{ts.time}</span><i /></div><div className="event-history-content"><div><PriorityBadge level={(item.priority as any) || "Medium"} /><EvidenceBadge kind="satellite" label="FIRMS" /><span className="event-trigger">{tStatus(item.alert_type || "NEW")}</span><span className="event-ref">{item.alert_id}</span></div><h3>{item.incident_id || t("common.incident")}</h3><p>{friendlyReason(item)}</p><div className="event-state"><span>{String(item.previous_state) === 'NO_PRIOR_ALERT' ? t('alerts.noPriorState') : (String(item.previous_state) === 'PREVIOUS_STATE_RECORDED' ? t('alerts.previousStateRecorded') : tStatus(String(item.previous_state ?? '-')))}</span><ChevronRight size={13} /><b>{tStatus(String(item.new_state ?? '-'))}</b></div><button className="text-link" onClick={() => onAlertSelect(toAlertItem(item, index))}>{t("alerts.focusEvent")} <ArrowUpRight size={13} /></button></div></article>; })}<div className="eti-unavailable"><AlertTriangle size={15} /><span><b>{t("alerts.urgentNotGenerated")}</b> {t("alerts.etiUndetermined")}</span></div></section><section className="panel bulletin-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><ShieldCheck size={16} /></span><h2>{t("alerts.authorityReview")}</h2></div><p>{t("alerts.draftOutput")}</p></div><span className="draft-state">{t("alerts.draft")}</span></div><div className="authority-steps"><span>{t("alerts.candidateAssessed")}</span><i /><b>{t("alerts.reviewRequired")}</b><i /><span>{t("alerts.authorityApproval")}</span><i /><span>{t("alerts.existingChannels")}</span></div><div className="bulletin-preview"><small>{t("alerts.sampleBulletin")}</small><h3>Potential wildfire activity near {display[0]?.region || "selected area"}</h3><p>{t("alerts.sampleBody")}</p><div><AlertTriangle size={14} />{t("alerts.noDirectCitizen")}</div></div><p className="method-note"><ShieldAlert size={14} />{t("alerts.platformPrepares")}</p></section></div></div>;
+  const toAlertItem = (item: any, index: number): (AlertItem & { incident_id?: string }) | null => {
+    const incidentId = String(item?.incident_id || item?.cluster_id || "");
+    const coord = resolveIncidentCoord(item);
+    if (!coord) return null;
+    return {
+      id: item.alert_id || item.id || `AL-${index+1}`,
+      priority: (item.priority || "Medium") as any,
+      region: item.region || incidentId || "Incident",
+      municipality: item.municipality || tStatus(item.alert_type) || "",
+      coordinate: coord,
+      reason: friendlyReason(item),
+      count: item.observation_count ?? item.count ?? item?.raw?.observation_count ?? 0,
+      latest: fmtTs(item.timestamp_utc).date,
+      cluster: incidentId || "-",
+      incident_id: incidentId || undefined,
+    };
+  };
+
+  const focusEvent = (item: any, index: number) => {
+    const mapped = toAlertItem(item, index);
+    if (!mapped) {
+      setNavError(`No real incident coordinates available for ${item?.incident_id || item?.alert_id || 'this event'}.`);
+      return;
+    }
+    setNavError(null);
+    onAlertSelect(mapped);
+  };
+
+  return <div className="page-content subpage-content"><PageHeading eyebrow={t("page.alerts.eyebrow")} title={t("page.alerts.title")} description="" /><div className="priority-summary-grid"><article className="priority-summary-card"><span className="summary-level summary-high">{t("alerts.escalation")}</span><b>{String(counts.ESCALATION).padStart(2,"0")}</b><small>{t("alerts.escalationAlerts")}</small></article><article className="priority-summary-card"><span className="summary-level summary-critical">{t("alerts.threat")}</span><b>{String(counts.THREAT).padStart(2,"0")}</b><small>{t("alerts.threatAlerts")}</small></article><article className="priority-summary-card"><span className="summary-level summary-medium">{t("alerts.new")}</span><b>{String(counts.NEW).padStart(2,"0")}</b><small>{t("alerts.newCandidateAlerts")}</small></article><article className="priority-summary-card"><span className="summary-level summary-low">{t("alerts.urgent")}</span><b>{counts.URGENT ? String(counts.URGENT).padStart(2,"0") : "00"}</b><small>{t("alerts.urgentAlerts")}</small></article></div><div className="priority-page-grid"><section className="panel event-history-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><Bell size={16} /></span><h2>{t("alerts.timeline")}</h2></div><p>{t("alerts.timelineDesc")}</p></div><span className="sample-tag">{display.length} {t("common.eventsTotal")}</span></div>{navError && <div className="eti-unavailable"><AlertTriangle size={15} /><span><b>Navigation</b> {navError}</span></div>}{display.map((item, index) => { const ts = fmtTs(item.timestamp_utc); const incidentId = String(item?.incident_id || item?.cluster_id || ""); return <article key={item.alert_id + index} className="event-history-row"><div className="event-history-time"><span className="event-history-date">{ts.date}</span><span className="event-history-clock">{ts.time}</span><i /></div><div className="event-history-content"><div><PriorityBadge level={(item.priority as any) || "Medium"} /><EvidenceBadge kind="satellite" label="FIRMS" /><span className="event-trigger">{tStatus(item.alert_type || "NEW")}</span><button type="button" className="text-link event-ref" onClick={() => focusEvent(item, index)} title={t("alerts.focusEvent")}>{item.alert_id}</button></div>{incidentId ? <button type="button" className="text-link" style={{padding:0,textAlign:'inherit'}} onClick={() => focusEvent(item, index)} title={t("alerts.focusEvent")}><h3 style={{margin:0}}>{incidentId}</h3></button> : <h3>{t("common.incident")}</h3>}<p>{friendlyReason(item)}</p><div className="event-state"><span>{String(item.previous_state) === 'NO_PRIOR_ALERT' ? t('alerts.noPriorState') : (String(item.previous_state) === 'PREVIOUS_STATE_RECORDED' ? t('alerts.previousStateRecorded') : tStatus(String(item.previous_state ?? '-')))}</span><ChevronRight size={13} /><b>{tStatus(String(item.new_state ?? '-'))}</b></div><button type="button" className="text-link" onClick={() => focusEvent(item, index)}>{t("alerts.focusEvent")} <ArrowUpRight size={13} /></button></div></article>; })}<div className="eti-unavailable"><AlertTriangle size={15} /><span><b>{t("alerts.urgentNotGenerated")}</b> {t("alerts.etiUndetermined")}</span></div></section><section className="panel bulletin-panel"><div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon blue-icon"><ShieldCheck size={16} /></span><h2>{t("alerts.authorityReview")}</h2></div><p>{t("alerts.draftOutput")}</p></div><span className="draft-state">{t("alerts.draft")}</span></div><div className="authority-steps"><span>{t("alerts.candidateAssessed")}</span><i /><b>{t("alerts.reviewRequired")}</b><i /><span>{t("alerts.authorityApproval")}</span><i /><span>{t("alerts.existingChannels")}</span></div><div className="bulletin-preview"><small>{t("alerts.sampleBulletin")}</small><h3>Potential wildfire activity near {display[0]?.region || "selected area"}</h3><p>{t("alerts.sampleBody")}</p><div><AlertTriangle size={14} />{t("alerts.noDirectCitizen")}</div></div><p className="method-note"><ShieldAlert size={14} />{t("alerts.platformPrepares")}</p></section></div></div>;
 }
