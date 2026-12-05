@@ -43,27 +43,8 @@ The objective is not to replace emergency authorities, but to give them a cleare
 - **P5 SmartSweep:** mission/coverage planning and simulation.
 - **P6 MissionAutopilot:** mission adaptation decisions (CONTINUE / ADAPT / ABORT) based on real P4/P5 context.
 
-## System architecture
 
-The following diagram shows the conceptual decision workflow across the six modules. It represents their operational relationships, not a claim that every connection is a direct API dependency.
 
-```mermaid
-flowchart TD
-    A[Satellite FIRMS observations] --> P1[P1 · FireFingerprint]
-    B[Weather and wind data] --> P2[P2 · FireFuture]
-    P1 --> P2
-    P1 --> P3[P3 · AlertBrain]
-    P2 --> P3
-    P3 --> H[Human review and authority coordination]
-    C[UAV and depot specifications] --> P4[P4 · DroneGuardian]
-    B --> P4
-    P4 --> P5[P5 · SmartSweep]
-    P4 --> P6[P6 · MissionAutopilot]
-    P5 --> P6
-    P6 --> D[CONTINUE / ADAPT / ABORT]
-```
-
-The React interface provides the map-based interaction layer, while FastAPI serves the module APIs and processed datasets. SQLite supports alert and warning persistence in P3.
 
 ## Technical approach: explainable intelligence
 
