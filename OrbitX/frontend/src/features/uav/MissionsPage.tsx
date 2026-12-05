@@ -302,15 +302,24 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
   const windSpeed = wind?.wind_speed_kmh != null ? Number(wind.wind_speed_kmh) : null;
   const windBearing = wind?.wind_bearing_deg != null ? Number(wind.wind_bearing_deg) : null;
   const windGust = wind?.gust_kmh != null ? Number(wind.gust_kmh) : null;
-  const windTs = wind?.timestamp_utc || wind?.observation_time || null;
-  const windSource = wind?.source_file || wind?.source || null;
+  const windTs = wind?.timestamp_utc || wind?.observation_time || p4?.wind?.timestamp_utc || null;
+  const windSource = wind?.source_file || wind?.source_name || wind?.source || p4?.wind?.source_file || null;
+  const windDist = wind?.distance_km != null ? Number(wind.distance_km) : (p4?.wind?.distance_km != null ? Number(p4.wind.distance_km) : null);
   const routeKm = mission?.route_length_m != null ? Number(mission.route_length_m) / 1000 : null;
-  const estMin = mission?.estimated_duration_min ?? p4?.selected_depot?.total_duration_min ?? null;
+  const estMin = mission?.estimated_duration_min ?? selectedDep?.total_duration_min ?? null;
   const missionId = p6?.mission_id || mission?.mission_id || p4?.incident_id || '-';
   const missionStatus = p6?.mission_status || mission?.status || null;
   const lastEval = p6?.timestamp_utc || p6?.saved_at_utc || null;
   const p4Reasons = Array.isArray(p4?.decision_reasons) ? p4.decision_reasons : [];
   const triggered = (Array.isArray(p6?.trigger_changes) ? p6.trigger_changes : []).filter((c: any) => c && c.severity && c.severity !== 'info');
+  const maxBatteryMin = p4?.uav_profile?.max_battery_min != null ? Number(p4.uav_profile.max_battery_min) : null;
+  const reservePct = selectedDep?.remaining_energy_pct != null ? Number(selectedDep.remaining_energy_pct) : null;
+  const requiredReserve = selectedDep?.required_reserve_pct != null ? Number(selectedDep.required_reserve_pct) : (p4?.uav_profile?.mandatory_rtb_reserve_pct != null ? Number(p4.uav_profile.mandatory_rtb_reserve_pct) : null);
+  const estRemainingMin = (maxBatteryMin != null && reservePct != null) ? (maxBatteryMin * reservePct / 100) : null;
+  const batteryLevel = 'Unavailable (no real telemetry)';
+  const autonomy = (estRemainingMin != null)
+    ? `${estRemainingMin.toFixed(1)} min estimated (${reservePct?.toFixed(1)}% reserve, organizer specs + P4 calc; not telemetry)`
+    : (maxBatteryMin != null ? `${maxBatteryMin.toFixed(0)} min endurance (spec) — remaining unavailable (no real telemetry)` : 'Unavailable (missing UAV endurance/consumption data)');
 
   const Row = ({label, value}: {label: string; value: any}) => (
     <div className="audit-item" style={{display:'flex', justifyContent:'space-between', gap:12}}>
@@ -338,15 +347,14 @@ function MissionAutopilot({ incident }: { incident: P1Incident | null }) {
           <Row label="Last evaluation" value={lastEval || '-'} />
           <Row label="P4 decision" value={p4Decision ? tStatus(String(p4Decision)) : '-'} />
           <Row label="P5 final decision" value={decision ? tStatus(String(decision)) : '-'} />
-          <Row label="Wind speed" value={windSpeed != null ? `${windSpeed.toFixed(1)} km/h` : 'Unavailable (no verified measurement)'} />
+          <Row label="Wind speed" value={windSpeed != null ? `${windSpeed.toFixed(1)} km/h` : 'Unavailable (no organizer wind value for this point/time)'} />
           <Row label="Wind direction" value={windBearing != null ? `${windBearing.toFixed(0)}°` : 'Unavailable'} />
-          <Row label="Gusts" value={windGust != null ? `${windGust.toFixed(1)} km/h` : 'Unavailable'} />
-          <Row label="Weather source" value={windSource || 'Unavailable'} />
-          <Row label="Weather timestamp" value={windTs || 'Unavailable'} />
-          <Row label="Battery level" value={'Unavailable (no real telemetry)'} />
-          <Row label="Remaining autonomy" value={'Unavailable (no real telemetry)'} />
+          <Row label="Gusts" value={windGust != null ? `${windGust.toFixed(1)} km/h` : 'Unavailable (not provided by organizer wind grid)'} />
+          <Row label="Weather source / timestamp" value={(windSource || windTs) ? `${windSource || 'source unavailable'}${windTs ? ` | ${windTs}` : ''}${windDist != null ? ` | ${windDist.toFixed(1)} km from grid` : ''}` : 'Unavailable'} />
+          <Row label="Battery level" value={batteryLevel} />
+          <Row label="Remaining autonomy" value={autonomy} />
           <Row label="Planned distance" value={routeKm != null ? `${routeKm.toFixed(2)} km` : 'Unavailable'} />
-          <Row label="Estimated duration" value={estMin != null ? `${Number(estMin).toFixed(1)} min` : 'Unavailable'} />
+          <Row label="Estimated duration" value={estMin != null ? `${Number(estMin).toFixed(1)} min (estimated)` : 'Unavailable'} />
         </div>
 
         {triggered.length > 0 && (
