@@ -87,6 +87,9 @@ class DroneGuardianService:
                             "timestamp_utc": row.get("timestamp_utc") or None,
                             "wind_speed_kmh": float(row["wind_speed_kmh"]) if row.get("wind_speed_kmh") else None,
                             "wind_bearing_deg": float(row["wind_bearing_deg"]) if row.get("wind_bearing_deg") else None,
+                            "grid_id": row.get("grid_id") or None,
+                            "source_file": row.get("source_file") or None,
+                            "source_row_number": row.get("source_row_number") or None,
                         }
                     )
                 except Exception:
@@ -199,55 +202,73 @@ class DroneGuardianService:
         payload.setdefault('coordinates', {'latitude': lat, 'longitude': lon})
         return self._wind_from_nasa_payload(payload, lat, lon, target_dt, source_override)
 
+    def _haversine_km(self, lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+        R = 6371.0088
+        p1, p2 = math.radians(lat1), math.radians(lat2)
+        dphi = math.radians(lat2 - lat1)
+        dl = math.radians(lon2 - lon1)
+        a = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+        return 2 * R * math.asin(math.sqrt(a))
+
     def sample_wind(self, lat: float, lon: float, timestamp_utc: str | None = None) -> WindSample:
         rows = self._load_wind_rows()
         if rows:
-            lats = [r["latitude"] for r in rows]
-            lons = [r["longitude"] for r in rows]
-            min_lat, max_lat = min(lats), max(lats)
-            min_lon, max_lon = min(lons), max(lons)
-            if min_lat <= lat <= max_lat and min_lon <= lon <= max_lon:
-                target_dt = _parse_dt(timestamp_utc)
-                candidates = rows
-                if target_dt is not None:
-                    # pick rows with nearest timestamp, then nearest location
-                    ts_rows = []
-                    for r in rows:
-                        dt = _parse_dt(r.get("timestamp_utc"))
-                        if dt is not None:
-                            ts_rows.append((abs((dt - target_dt).total_seconds()), r))
-                    if ts_rows:
-                        min_ts = min(t for t, _ in ts_rows)
-                        candidates = [r for t, r in ts_rows if t == min_ts]
-                # nearest by simple euclidean in degrees (small grid, sufficient)
-                best = min(candidates, key=lambda r: (r["latitude"] - lat) ** 2 + (r["longitude"] - lon) ** 2)
-                return WindSample(
-                    wind_speed_kmh=best["wind_speed_kmh"],
-                    wind_bearing_deg=best["wind_bearing_deg"],
-                    timestamp_utc=best.get("timestamp_utc"),
-                    source=str(self.wind_grid_path),
-                    coverage_status=WindCoverageStatus.OK,
-                    note="Sampled from nearest organizer wind/terrain grid cell (organizer simulation grid).",
-                )
-
-        # Fallback: real NASA POWER historical data via intelligence/weather module
-        nasa = self._sample_wind_nasa_power(lat, lon, timestamp_utc)
-        if nasa is not None:
-            return nasa
-
-        if not rows:
-            return WindSample(
-                coverage_status=WindCoverageStatus.MISSING,
-                source=str(self.wind_grid_path),
-                note="Wind grid not available and no NASA POWER data available.",
+            # Primary source: organizer wind/terrain grid. Always use nearest cell and disclose distance.
+            # Do NOT silently substitute NASA POWER when organizer grid is available.
+            target_dt = _parse_dt(timestamp_utc)
+            # 1) nearest spatial cell (by haversine)
+            nearest_dist = min(self._haversine_km(lat, lon, r["latitude"], r["longitude"]) for r in rows)
+            # include same-location rows (grid cell may have multiple timestamps)
+            loc_candidates = [r for r in rows if abs(self._haversine_km(lat, lon, r["latitude"], r["longitude"]) - nearest_dist) <= 0.01]
+            candidates = loc_candidates or rows
+            # 2) nearest timestamp within that cell
+            if target_dt is not None:
+                ts_rows = []
+                for r in candidates:
+                    dt = _parse_dt(r.get("timestamp_utc"))
+                    if dt is not None:
+                        ts_rows.append((abs((dt - target_dt).total_seconds()), r))
+                if ts_rows:
+                    min_ts = min(t for t, _ in ts_rows)
+                    candidates = [r for t, r in ts_rows if t == min_ts] or candidates
+            best = min(candidates, key=lambda r: self._haversine_km(lat, lon, r["latitude"], r["longitude"]))
+            dist_km = self._haversine_km(lat, lon, best["latitude"], best["longitude"])
+            # Coverage is based on nearest organizer cell availability; distance is disclosed.
+            status = WindCoverageStatus.OK if dist_km <= 250.0 else WindCoverageStatus.OUT_OF_COVERAGE
+            note = (
+                f"Organizer wind/terrain grid (primary). Nearest cell {best.get('grid_id')} "
+                f"row={best.get('source_row_number')} at {best['latitude']},{best['longitude']} "
+                f"distance={dist_km:.3f}km from incident. Simulation/demo grid; not live station measurement."
             )
+            if target_dt is not None and best.get("timestamp_utc"):
+                note += f" Requested timestamp={timestamp_utc}; selected grid timestamp={best.get('timestamp_utc')}."
+            if status != WindCoverageStatus.OK:
+                note += " Nearest organizer cell is far; treat as out-of-coverage."
+            return WindSample(
+                wind_speed_kmh=best["wind_speed_kmh"],
+                wind_bearing_deg=best["wind_bearing_deg"],
+                timestamp_utc=best.get("timestamp_utc"),
+                source=str(self.wind_grid_path),
+                coverage_status=status,
+                note=note,
+                source_file=best.get("source_file") or Path(str(self.wind_grid_path)).name,
+                source_row_number=best.get("source_row_number"),
+                grid_id=best.get("grid_id"),
+                grid_latitude=best["latitude"],
+                grid_longitude=best["longitude"],
+                distance_km=round(dist_km, 3),
+                original_units={"wind_speed": "km/h", "wind_bearing": "degrees", "terrain_slope": "degrees", "fuel_dryness_index": "index 0-1"},
+                is_primary_source=True,
+                source_kind="organizer_provided_simulation_demo_grid",
+            )
+
+        # No organizer grid available at all -> cannot use NASA POWER silently.
         return WindSample(
-            coverage_status=WindCoverageStatus.OUT_OF_COVERAGE,
+            coverage_status=WindCoverageStatus.MISSING,
             source=str(self.wind_grid_path),
-            note=(
-                f"Requested point ({lat:.5f},{lon:.5f}) outside organizer wind grid bbox "
-                f"lat[{min(lats)},{max(lats)}] lon[{min(lons)},{max(lons)}]; no NASA POWER observation available."
-            ),
+            note="Organizer wind grid not available. No wind substituted.",
+            is_primary_source=True,
+            source_kind="organizer_grid_missing",
         )
 
     def evaluate(self, request: MissionRequest) -> MissionFeasibilityCertificate:

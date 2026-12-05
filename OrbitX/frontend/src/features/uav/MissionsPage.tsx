@@ -70,8 +70,20 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
 
   const rows = Array.isArray(cert?.depots_evaluated) ? cert.depots_evaluated : [];
   const selected = cert?.selected_depot || rows.find((r: any) => r.depot_id === cert?.selected_depot_id) || rows[0] || null;
-  const decision = cert?.selected_decision || selected?.decision || "—";
+  const decision = cert?.selected_decision || selected?.decision || null;
   const reasons = Array.isArray(cert?.decision_reasons) ? cert.decision_reasons : [];
+  const wind = selected?.outbound?.wind || null;
+  const windSpeed = (wind && wind.wind_speed_kmh != null) ? Number(wind.wind_speed_kmh) : null;
+  const windBearing = (wind && wind.wind_bearing_deg != null) ? Number(wind.wind_bearing_deg) : null;
+  const maxWind = cert?.uav_profile?.max_safe_wind_kmh ?? null;
+  const endurance = cert?.uav_profile?.max_battery_min ?? null;
+  const estDuration = selected?.total_duration_min ?? null;
+  const reserve = selected?.remaining_energy_pct ?? null;
+  const requiredReserve = selected?.required_reserve_pct ?? cert?.uav_profile?.mandatory_rtb_reserve_pct ?? null;
+  const windSource = wind?.source_file || (typeof wind?.source === 'string' ? wind.source.split(/[\\/]/).pop() : null) || '-';
+  const windGrid = wind?.grid_id ? `${wind.grid_id}${wind.distance_km != null ? ` (${Number(wind.distance_km).toFixed(1)} km)` : ''}` : '-';
+  const windTs = wind?.timestamp_utc || cert?.wind?.timestamp_utc || '-';
+  const windRow = wind?.source_row_number ?? '-';
 
   return (
     <div className="mission-module-grid">
@@ -84,11 +96,19 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
             <span className="sample-tag">{t("missions.feasibility")}</span>
           </div>
           <div className="profile-metrics">
-            <div><b>{incident?.incident_id ? String(incident.incident_id).slice(-16) : "—"}</b><small>{t("common.incident")} (P1)</small></div>
-            <div><b>{incident ? `${incidentCoord(incident).lat.toFixed(3)}, ${incidentCoord(incident).lon.toFixed(3)}` : "—"}</b><small>{t("common.target")}</small></div>
-            <div><b>{tStatus(decision)}</b><small>{t("common.decision")}</small></div>
-            <div><b>{metric(cert?.uav_profile?.max_safe_wind_kmh ?? cert?.uav_profile?.max_wind_kmh ?? cert?.uav_profile?.max_wind_speed_kmh, " km/h")}</b><small>{t("common.windLimit")}</small></div>
-            <div><b>{metric(cert?.uav_profile?.max_battery_min ?? cert?.uav_profile?.endurance_min, " min")}</b><small>{t("common.endurance")}</small></div>
+            <div><b>{incident?.incident_id ? String(incident.incident_id).slice(-16) : "-"}</b><small>{t("common.incident")} (P1)</small></div>
+            <div><b>{incident ? `${incidentCoord(incident).lat.toFixed(3)}, ${incidentCoord(incident).lon.toFixed(3)}` : "-"}</b><small>{t("common.target")}</small></div>
+            <div><b>{decision ? tStatus(String(decision)) : "-"}</b><small>{t("common.decision")} / Faisabilité</small></div>
+            <div><b>{windSpeed != null ? `${windSpeed.toFixed(1)} km/h${windBearing != null ? ` @ ${windBearing.toFixed(0)}°` : ''}` : "-"}</b><small>Vent réel (grille)</small></div>
+            <div><b>{maxWind != null ? `${Number(maxWind).toFixed(0)} km/h` : "-"}</b><small>{t("common.windLimit")} (UAV)</small></div>
+            <div><b>{endurance != null ? `${Number(endurance).toFixed(0)} min` : "-"}</b><small>{t("common.endurance")} / Autonomie</small></div>
+            <div><b>{estDuration != null ? `${Number(estDuration).toFixed(1)} min` : "-"}</b><small>Durée estimée</small></div>
+            <div><b>{reserve != null ? `${Number(reserve).toFixed(1)}%` : "-"}{requiredReserve != null ? ` / min ${Number(requiredReserve).toFixed(0)}%` : ''}</b><small>Réserve batterie</small></div>
+          </div>
+          <div className="audit-list" style={{marginTop:8}}>
+            <div className="audit-item"><b>Source vent: {windSource} | grille {windGrid} | row {String(windRow)} | ts {String(windTs)}</b></div>
+            <div className="audit-item"><b>Source specs UAV: {cert?.uav_profile?.profile_version || 'organizer-sim-v1'} ({cert?.uav_profile?.uav_model || 'Atlas-Recon-X1'}) — simulation organizer, non certifié constructeur</b></div>
+            <div className="audit-item"><b>Calcul: P4 faisabilité (distance/vent/endurance) + comparaison vent réel vs limite UAV. Durée/réserve = estimation calculée (pas télémétrie).</b></div>
           </div>
           <div className="autopilot-actions">
             {loading && <span className="sample-tag">{t("common.loading")}</span>}
@@ -101,7 +121,7 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon green-icon"><Layers2 size={16} /></span><h2>{t("missions.depots")}</h2></div></div></div>
           <div className="table-scroll">
             <table className="feasibility-table">
-              <thead><tr><th>{t("common.depot")}</th><th>{t("common.distance")}</th><th>{t("common.wind")}</th><th>{t("common.reserve")}</th><th>{t("common.result")}</th></tr></thead>
+              <thead><tr><th>{t("common.depot")}</th><th>{t("common.distance")}</th><th>{t("common.wind")}</th><th>{t("common.reserve")}</th><th>Durée est.</th><th>{t("common.result")}</th></tr></thead>
               <tbody>
                 {rows.length ? rows.map((r: any) => (
                   <tr key={r.depot_id || r.name} className={r.depot_id === cert?.selected_depot_id ? "row-selected" : ""}>
@@ -109,9 +129,10 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
                     <td>{metric(r.distance_km, " km")}</td>
                     <td>{metric(r.outbound?.wind?.wind_speed_kmh, " km/h")}</td>
                     <td>{metric(r.remaining_energy_pct, "%")}</td>
-                    <td>{tStatus(r.decision || "—")}</td>
+                    <td>{metric(r.total_duration_min, " min")}</td>
+                    <td>{tStatus(r.decision || "-")}</td>
                   </tr>
-                )) : <tr><td colSpan={5}>{t("common.noDataShort")}</td></tr>}
+                )) : <tr><td colSpan={6}>{t("common.noDataShort")}</td></tr>}
               </tbody>
             </table>
           </div>
@@ -122,12 +143,19 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
         <section className="panel certificate">
           <div className="panel-heading"><div><div className="panel-title-row"><span className="panel-heading-icon orange-icon"><ShieldCheck size={16} /></span><h2>{t("missions.feasibility")}</h2></div></div></div>
           <div className="certificate-grid">
-            <div><span>{t("missions.selectedDepot")}</span><b>{selected?.depot_name || selected?.name || selected?.depot_id || "—"}</b></div>
-            <div><span>{t("common.decision")}</span><b>{tStatus(decision)}</b></div>
-            <div><span>{t("common.reserve")}</span><b>{metric(selected?.remaining_energy_pct, "%")}</b></div>
+            <div><span>{t("missions.selectedDepot")}</span><b>{selected?.depot_name || selected?.name || selected?.depot_id || "-"}</b></div>
+            <div><span>{t("common.decision")}</span><b>{decision ? tStatus(String(decision)) : "-"}</b></div>
+            <div><span>Vent réel / Limite</span><b>{windSpeed != null ? `${windSpeed.toFixed(1)}` : "-"} / {maxWind != null ? `${Number(maxWind).toFixed(0)}` : "-"} km/h</b></div>
+            <div><span>Autonomie (endurance)</span><b>{endurance != null ? `${Number(endurance).toFixed(0)} min` : "-"}</b></div>
+            <div><span>Durée estimée</span><b>{estDuration != null ? `${Number(estDuration).toFixed(1)} min` : "-"}</b></div>
+            <div><span>Réserve batterie</span><b>{reserve != null ? `${Number(reserve).toFixed(1)}%` : "-"}{requiredReserve != null ? ` (min ${Number(requiredReserve).toFixed(0)}%)` : ""}</b></div>
             <div><span>{t("common.distance")}</span><b>{metric(selected?.distance_km, " km")}</b></div>
+            <div><span>Faisabilité</span><b>{decision ? tStatus(String(decision)) : "-"}</b></div>
           </div>
           {reasons.length > 0 && <div className="audit-list">{reasons.slice(0,6).map((r: any, i: number) => <div className="audit-item" key={i}><b>{typeof r === "string" ? r : (r.message || r.code || JSON.stringify(r))}</b></div>)}</div>}
+          <div className="audit-list" style={{marginTop:8}}>
+            <div className="audit-item"><small>Vent: organizer grid (primaire). Specs: organizer simulation (non certifié). Aucune télémétrie réelle.</small></div>
+          </div>
         </section>
       </aside>
     </div>
@@ -137,25 +165,36 @@ function MissionFeasibility({ incident }: { incident: P1Incident | null }) {
 function MissionCoverage({ incident }: { incident: P1Incident | null }) {
   const { t } = useI18n();
   const [plan, setPlan] = useState<any | null>(null);
+  const [p4, setP4] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!incident?.incident_id) { setPlan(null); return; }
+    if (!incident?.incident_id) { setPlan(null); setP4(null); return; }
     let cancelled = false;
     (async () => {
       setLoading(true); setError(null);
       try {
         const { lat, lon } = incidentCoord(incident);
         const d = 0.01;
-        const result = await api.p5Plan({
-          incident_id: incident.incident_id,
-          target_polygon: [[lat-d,lon-d],[lat-d,lon+d],[lat+d,lon+d],[lat+d,lon-d],[lat-d,lon-d]],
-          sensor_swath_m: 450,
-          overlap: 0.2,
-          cruise_speed_kmh: 65,
-        });
-        if (!cancelled) setPlan(result);
+        const [result, p4res] = await Promise.all([
+          api.p5Plan({
+            incident_id: incident.incident_id,
+            target_polygon: [[lat-d,lon-d],[lat-d,lon+d],[lat+d,lon+d],[lat+d,lon-d],[lat-d,lon-d]],
+            sensor_swath_m: 450,
+            overlap: 0.2,
+            cruise_speed_kmh: 65,
+          }),
+          api.p4Evaluate({
+            incident_id: incident.incident_id,
+            target_latitude: lat,
+            target_longitude: lon,
+            inspection_duration_min: 10,
+            wind_timestamp_utc: (incident as any).start_time_utc || (incident as any).end_time_utc || undefined,
+            uav_profile: { crosswind_limit_is_assumption: true },
+          }).catch(() => null),
+        ]);
+        if (!cancelled) { setPlan(result); setP4(p4res); }
       } catch (e: any) {
         if (!cancelled) setError(e.message || "Unavailable");
       } finally { if (!cancelled) setLoading(false); }
@@ -165,6 +204,14 @@ function MissionCoverage({ incident }: { incident: P1Incident | null }) {
 
   const coverage = plan?.coverage_pct ?? plan?.plan?.coverage_pct;
   const route = plan?.route ?? plan?.plan?.route ?? [];
+  const routeLenM = plan?.route_length_m ?? plan?.plan?.route_length_m ?? null;
+  const routeKm = routeLenM != null ? Number(routeLenM) / 1000 : null;
+  const estMin = plan?.estimated_duration_min ?? plan?.plan?.estimated_duration_min ?? null;
+  const missionId = plan?.mission_id || plan?.plan?.mission_id || "-";
+  const endurance = p4?.uav_profile?.max_battery_min ?? null;
+  const cruise = p4?.uav_profile?.cruise_airspeed_kmh ?? 65;
+  const withinEndurance = (estMin != null && endurance != null) ? Number(estMin) <= Number(endurance) : null;
+
   return (
     <div className="mission-module-grid">
       <section className="panel coverage-panel">
@@ -173,9 +220,18 @@ function MissionCoverage({ incident }: { incident: P1Incident | null }) {
           <span className="sample-tag">{t("common.simulatedLabel")}</span>
         </div>
         <div className="profile-metrics">
-          <div><b>{coverage != null ? `${Number(coverage).toFixed(1)}%` : "—"}</b><small>{t("common.coverage")}</small></div>
-          <div><b>{Array.isArray(route) ? route.length : "—"}</b><small>{t("common.waypoints")}</small></div>
-          <div><b>{plan?.incident_id || plan?.plan?.incident_id || "—"}</b><small>{t("common.incident")} (P1)</small></div>
+          <div><b>{coverage != null ? `${Number(coverage).toFixed(1)}%` : "-"}</b><small>{t("common.coverage")}</small></div>
+          <div><b>{Array.isArray(route) ? route.length : "-"}</b><small>{t("common.waypoints")}</small></div>
+          <div><b>{routeKm != null ? `${routeKm.toFixed(2)} km` : "-"}</b><small>Distance route (P5)</small></div>
+          <div><b>{estMin != null ? `${Number(estMin).toFixed(1)} min` : "-"}</b><small>Durée estimée (P5)</small></div>
+          <div><b>{endurance != null ? `${Number(endurance).toFixed(0)} min` : "-"}</b><small>Autonomie (UAV)</small></div>
+          <div><b>{withinEndurance == null ? "-" : (withinEndurance ? "OK" : "DÉPASSE")}</b><small>Autonomie suffisante</small></div>
+          <div><b>{missionId}</b><small>mission_id (P5)</small></div>
+          <div><b>{incident?.incident_id ? String(incident.incident_id) : "-"}</b><small>{t("common.incident")} (P1)</small></div>
+        </div>
+        <div className="audit-list" style={{marginTop:8}}>
+          <div className="audit-item"><b>Calcul durée: route P5 ({routeKm != null ? routeKm.toFixed(2)+' km' : '-'}) / vitesse croisière {Number(cruise).toFixed(0)} km/h = {estMin != null ? Number(estMin).toFixed(1)+' min' : '-'} (estimation, pas télémétrie).</b></div>
+          <div className="audit-item"><b>Specs UAV source: {p4?.uav_profile?.profile_version || 'organizer-sim-v1'} / {p4?.uav_profile?.uav_model || 'Atlas-Recon-X1'} (organizer simulation, non certifié).</b></div>
         </div>
         {loading && <div className="autopilot-actions"><span className="sample-tag">{t("common.loading")}</span></div>}
         {error && <div className="autopilot-actions"><span className="danger-text">{t("common.unavailable")}</span></div>}

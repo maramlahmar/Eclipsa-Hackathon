@@ -58,6 +58,14 @@ def wind_components(
             wind_bearing_deg=wind.wind_bearing_deg,
             coverage_status=status if status != WindCoverageStatus.OK else WindCoverageStatus.MISSING,
             note=note,
+            source_file=wind.source_file,
+            source_row_number=wind.source_row_number,
+            grid_id=wind.grid_id,
+            grid_latitude=wind.grid_latitude,
+            grid_longitude=wind.grid_longitude,
+            distance_km=wind.distance_km,
+            source_kind=wind.source_kind,
+            is_primary_source=wind.is_primary_source,
         )
 
     speed = float(wind.wind_speed_kmh)
@@ -82,4 +90,12 @@ def wind_components(
         effective_travel_kmh=round(effective, 3),
         coverage_status=WindCoverageStatus.OK,
         note=wind.note,
+        source_file=wind.source_file,
+        source_row_number=wind.source_row_number,
+        grid_id=wind.grid_id,
+        grid_latitude=wind.grid_latitude,
+        grid_longitude=wind.grid_longitude,
+        distance_km=wind.distance_km,
+        source_kind=wind.source_kind,
+        is_primary_source=wind.is_primary_source,
     )

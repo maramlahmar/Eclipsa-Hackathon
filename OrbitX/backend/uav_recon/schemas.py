@@ -66,6 +66,16 @@ class WindSample(BaseModel):
     source: str = "unknown"
     coverage_status: WindCoverageStatus = WindCoverageStatus.MISSING
     note: str | None = None
+    # Provenance (organizer grid / real source). Additive, never fabricated.
+    source_file: str | None = None
+    source_row_number: str | int | None = None
+    grid_id: str | None = None
+    grid_latitude: float | None = None
+    grid_longitude: float | None = None
+    distance_km: float | None = None
+    original_units: dict[str, str] | None = None
+    is_primary_source: bool | None = None
+    source_kind: str | None = None
 
 
 class MissionRequest(BaseModel):
@@ -94,6 +104,15 @@ class WindComponent(BaseModel):
     effective_travel_kmh: float | None = None
     coverage_status: WindCoverageStatus
     note: str | None = None
+    # provenance (additive)
+    source_file: str | None = None
+    source_row_number: str | int | None = None
+    grid_id: str | None = None
+    grid_latitude: float | None = None
+    grid_longitude: float | None = None
+    distance_km: float | None = None
+    source_kind: str | None = None
+    is_primary_source: bool | None = None
 
 
 class LegEstimate(BaseModel):
